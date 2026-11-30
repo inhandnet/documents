@@ -373,7 +373,7 @@ hide:
         <li><a href="IG532/certifications.html" title="IG532 认证证书">认证证书</a></li>
         <li><a href="IG532/Manuals/DSA%E6%89%8B%E5%86%8C/DSA%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.html" title="DSA 用户手册 V2.0">DSA手册 V1.0</a></li>
         <li><a href="IG532/Manuals/%E5%AE%89%E8%A3%85%E6%8C%87%E5%8D%97/IG532%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85%E6%89%8B%E5%86%8C_V1.0.html" title="IG532 快速安装手册">安装指南 V1.0</a></li>
-        <li><a href="IG532/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/IG902%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.html" title="IG系列用户手册V1.0">用户手册 V1.0</a></li>
+        <li><a href="IG532/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/IG%E7%B3%BB%E5%88%97%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.html" title="IG系列用户手册V1.0">用户手册 V1.0</a></li>
         </ul>
       </div>
     </div>
@@ -408,7 +408,7 @@ hide:
         <li><a href="IG974/certifications.html" title="IG974 认证证书">认证证书</a></li>
         <li><a href="IG974/Manuals/DSA%E6%89%8B%E5%86%8C/DSA%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.html" title="DSA 用户手册 V2.0">DSA手册 V1.0</a></li>
         <li><a href="IG974/Manuals/%E5%AE%89%E8%A3%85%E6%8C%87%E5%8D%97/IG974%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85%E6%89%8B%E5%86%8C_V1.0.html" title="IG974快速安装手册V1.0">安装指南 V1.0</a></li>
-        <li><a href="IG974/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/IG902%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.html" title="IG系列用户手册V1.0">用户手册 V1.0</a></li>
+        <li><a href="IG974/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/IG%E7%B3%BB%E5%88%97%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.html" title="IG系列用户手册V1.0">用户手册 V1.0</a></li>
         </ul>
       </div>
     </div>

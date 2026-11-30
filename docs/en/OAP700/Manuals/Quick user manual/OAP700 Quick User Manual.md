@@ -275,7 +275,7 @@ Select one of 5.4.1, 5.4.2 or 5.4.3 according to the on-site mounting method; on
 3. When the device is out of use for a long time, please disconnect the power and keep the interface cover of the bottom shell and the waterproof covers closed.
 4. Please dispose of the discarded device and packaging in accordance with local regulations, and do not discard them with household waste.
 
-**Certification and Compliance Information**
+**Hardware Information**
 
 | Item | Information |
 |---|---|

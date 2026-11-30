@@ -473,7 +473,7 @@ The PC IP address should be set to any value in the range "192.168.2.2 ~ 192.168
 
 **Fig. 3-11 Add Device to Platform**
 
-3. After adding the device and successfully connecting it to the platform, select the corresponding device from the **Gateways** list, then click **Web management** under **Action** to remotely access the device configuration page.
+4. After adding the device and successfully connecting it to the platform, select the corresponding device from the **Gateways** list, then click **Web management** under **Action** to remotely access the device configuration page.
 
 <!-- 这是一张图片，ocr 内容为： -->
 ![](https://cdn.nlark.com/yuque/0/2026/png/12838153/1781768736368-7d559a1e-59da-4ca5-b30f-f25d12161a3b.png)

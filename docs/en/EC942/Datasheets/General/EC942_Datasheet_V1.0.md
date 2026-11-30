@@ -161,12 +161,16 @@
 
 ## <span style="color: green;">Model code</span>
 
-EC942-\<B/H\>-\<WMNN\>-\<B/C\>-[X]-[Y]
+EC942-\<B/H\>-\<WMNN\>-\<B/C\>-[X]-T
 
 <div style="display: flex; justify-content: center;">
   <div style="width: 75%;">
     <img src="images/model_structure.png" alt="Model Structure" style="width:100%;" />
   </div>
+</div>
+
+<div style="margin-top: 12px;">
+  <div><b>Note: All EC942 models are configured with terminal block serial ports (-T). The model code must include the -T suffix when ordering.</b></div>
 </div>
 
 ## <span style="color: green;">Base Model</span>
@@ -199,13 +203,16 @@ EC942-\<B/H\>-\<WMNN\>-\<B/C\>-[X]-[Y]
   <tr><td style="white-space: nowrap;">EC942-H-EN00</td><td>Global</td><td>YES</td><td>No Cellular</td><td>YES</td><td>YES</td></tr>
 </table>
 
+<div style="margin-top: 12px;">
+  <div><b>Note: All EC942 models are configured with terminal block serial ports (-T). The model code must include the -T suffix when ordering.</b></div>
+</div>
+
 ## <span style="color: green;">Extended Model (Optional)</span>
 
 | Option | Description |
 |--------|-------------|
 | \<B/C\> | RAM:B=4GB, C=4GB; eMMC: B = 16GB eMMC, C = 32GB eMMC |
 | [X] | Operating System (see OS Option below) |
-| [Y] | -T:Terminal block serial ports |
 
 ## <span style="color: black; font-size: 14px;">OS Option (Optional)</span>
 
@@ -219,8 +226,14 @@ EC942-\<B/H\>-\<WMNN\>-\<B/C\>-[X]-[Y]
   <div>· Debian Linux OS: Debian OS without InHand application.</div>
 </div>
 
+## <span style="color: green;">Fixed Configuration (Mandatory)</span>
+
+| Option | Description |
+|--------|-------------|
+| -T | Terminal block serial ports |
+
 <div style="margin-top: 12px;">
-  <div>Note: -T indicates terminal block serial ports. The EC942 supports TPM when it is equipped with Terminal Block serial ports (-T) and is the high-spec (-H) variant.</div>
+  <div>Note: The EC942 supports TPM when it is equipped with Terminal Block serial ports (-T) and is the high-spec (-H) variant.</div>
 </div>
 
 # <span style="color: green;">6. Contact Us</span>

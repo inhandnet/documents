@@ -803,6 +803,7 @@ hide:
         <ul class="pm-card__links">
         <li><a href="ODU302/certifications.html" title="ODU302 Certifications">Certifications</a></li>
         <li><a href="ODU302/drawings.html" title="ODU302 Drawings">Drawings</a></li>
+        <li><a href="ODU302/Manuals/Quick%20user%20manual/ODU302%20Quick%20User%20Manual.html" title="ODU302 Quick user manual">Quick user manual</a></li>
         <li><a href="ODU302/Manuals/User%20manual/ODU302%20Product%20User%20Manual.html" title="Industrial Router ODU302 Product User Manual">User manual</a></li>
         </ul>
       </div>

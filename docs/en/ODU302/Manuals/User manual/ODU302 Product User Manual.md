@@ -92,17 +92,17 @@ In addition, according to different site characteristics, InHand can provide cus
 ## 1.3 Appearance and Interfaces
 <!-- 这是一张图片，ocr 内容为： -->
 ![](images/img_a82f479d.webp)<!-- 这是一张图片，ocr 内容为： -->
-![](https://cdn.nlark.com/yuque/0/2026/png/12838153/1781754018749-baa71f3d-2dae-4a6f-9a9b-37e94e29ab8c.png)
+![](images/1781754018749-baa71f3d-2dae-4a6f-9a9b-37e94e29ab8c.png)
 
 **Fig. 1-1 Equipment Panel (Front View)**
 
 <!-- 这是一张图片，ocr 内容为： -->
-![](https://cdn.nlark.com/yuque/0/2026/png/12838153/1781754116790-381bad6c-ca1b-444d-a000-83ef28b43371.png)
+![](images/1781754116790-381bad6c-ca1b-444d-a000-83ef28b43371.png)
 
 **Fig. 1-2 Equipment Panel (Rear View)**
 
 <!-- 这是一张图片，ocr 内容为： -->
-![](https://cdn.nlark.com/yuque/0/2026/png/12838153/1781755018067-c97daf56-0948-41d5-a2cd-82109f52b98f.png)
+![](images/1781755018067-c97daf56-0948-41d5-a2cd-82109f52b98f.png)
 
 **Fig. 1-3** **Equipment Panel (Bottom View)**
 
@@ -227,7 +227,7 @@ Connect the bottom thread of ODU unit with M30 nut of cable gland and tighten fu
 + Tighten the gland claw firmly after cable routing to eliminate gaps and prevent water penetration.
 
 <!-- 这是一张图片，ocr 内容为： -->
-![](https://cdn.nlark.com/yuque/0/2026/png/12838153/1781760463961-240350c0-0c31-41e1-adc9-2fe9662d771f.png)
+![](images/1781760463961-240350c0-0c31-41e1-adc9-2fe9662d771f.png)
 
 **Fig. 2-1 DIN-Rail Installation**
 
@@ -260,7 +260,7 @@ Connect the bottom thread of ODU unit with M30 nut of cable gland and tighten fu
 + Mount the unit above flood-prone areas with the cable port facing downwards to minimize rainwater accumulation.
 
 <!-- 这是一张图片，ocr 内容为： -->
-![](https://cdn.nlark.com/yuque/0/2026/png/12838153/1781760756970-a36c6ff8-1bad-4621-b121-6bc8a816cdb0.png)
+![](images/1781760756970-a36c6ff8-1bad-4621-b121-6bc8a816cdb0.png)
 
 **Fig. 2-2  Pole Mount Installation**
 
@@ -288,7 +288,7 @@ Connect the bottom thread of ODU unit with M30 nut of cable gland and tighten fu
 + Do not remove sealing gaskets at threaded joints, otherwise the outdoor ingress protection will fail.
 
 <!-- 这是一张图片，ocr 内容为： -->
-![](https://cdn.nlark.com/yuque/0/2026/png/12838153/1781761058738-e7c3aae9-07fe-4bb6-bd02-6c1a8cc82db8.png)
+![](images/1781761058738-e7c3aae9-07fe-4bb6-bd02-6c1a8cc82db8.png)
 
 **Fig. 2-3  Cabinet Mount Installation**
 
@@ -338,7 +338,7 @@ Open a web browser and enter the IP address of the ODU302, such as `http://192.1
 3. Click **Network >> Cellular** in the navigation tree to set the dial-up access parameters. The device has the dial-up function enabled by default. Wait a few minutes for the device to access the Internet. (If it does not dial up, the cellular service can be restarted.)
 
 <!-- 这是一张图片，ocr 内容为： -->
-![](https://cdn.nlark.com/yuque/0/2026/png/12838153/1781766575732-48e4a0ee-5201-4551-b17f-1fc110ee6824.png)
+![](images/1781766575732-48e4a0ee-5201-4551-b17f-1fc110ee6824.png)
 
 **Fig. 3-1 SIM Card Dial-Up Configuration**
 
@@ -346,14 +346,14 @@ Open a web browser and enter the IP address of the ODU302, such as `http://192.1
 
 <!-- 这是一张图片，ocr 内容为： -->
 ![](images/img_111a0a60.webp)<!-- 这是一张图片，ocr 内容为： -->
-![](https://cdn.nlark.com/yuque/0/2026/png/12838153/1781766632006-e4d0c88e-84b8-44a1-a759-5a15f6315974.png)
+![](images/1781766632006-e4d0c88e-84b8-44a1-a759-5a15f6315974.png)
 
 **Fig. 3-2 Dialing Parameters**
 
 5. Click **Status >> Network Connections** in the navigation tree to view the network status. If the status shows "connected" and an IP address has been assigned, this indicates that the SIM card has successfully accessed the Internet. 
 
 <!-- 这是一张图片，ocr 内容为： -->
-![](https://cdn.nlark.com/yuque/0/2026/png/12838153/1781766671054-284b60ee-e81a-4874-ba5c-42c68be03039.png)
+![](images/1781766671054-284b60ee-e81a-4874-ba5c-42c68be03039.png)
 
 **Fig. 3-3 Dial-Up Connection Status**
 
@@ -381,7 +381,7 @@ Open a web browser and enter the IP address of the ODU302, such as `http://192.1
 2. Set the PC to be in the same network segment as the IP address of the gateway device.
 
 <!-- 这是一张图片，ocr 内容为： -->
-![](https://cdn.nlark.com/yuque/0/2026/png/12838153/1781767035964-2b838220-08ec-4bd1-80cb-8a93cf4dd859.png)<!-- 这是一张图片，ocr 内容为： -->
+![](images/1781767035964-2b838220-08ec-4bd1-80cb-8a93cf4dd859.png)<!-- 这是一张图片，ocr 内容为： -->
 ![](images/img_b02e5b16.webp)
 
 **Fig. 3-4 Dynamic Acquisition / Manual Configuration**
@@ -393,40 +393,40 @@ The PC IP address should be set to any value in the range "192.168.2.2 ~ 192.168
 3. Enter the device default address `192.168.2.1` in the browser to enter the device Web management page. (If the page indicates that the connection is not secure, open hidden or advanced options and select continue.)
 
 <!-- 这是一张图片，ocr 内容为： -->
-![](https://cdn.nlark.com/yuque/0/2026/png/12838153/1781767788259-8d2ad779-3235-45a9-9d36-2f0b6e1044af.png)
+![](images/1781767788259-8d2ad779-3235-45a9-9d36-2f0b6e1044af.png)
 
 **Fig. 3-5 Login to Web Page Management**
 
 4. Configure the WAN port. Click **Network >> WAN/LAN Switch** in the navigation bar, select WAN mode, and configure the IP address of the WAN port so that the device can access the Internet. (Ensure that the interface is in WAN mode; the initial default is LAN mode.)
 
 <!-- 这是一张图片，ocr 内容为： -->
-![](https://cdn.nlark.com/yuque/0/2026/png/12838153/1781767893231-821c4fd9-0725-4330-aa29-94ede925fcf3.png)
+![](images/1781767893231-821c4fd9-0725-4330-aa29-94ede925fcf3.png)
 
 **Fig. 3-6 WAN Port Setup**
 
 5. Three address assignment methods are available: Dynamic DHCP (recommended), Static IP, and ADSL Dial-up (PPPoE). Click **Apply** after configuration is completed.
 
 <!-- 这是一张图片，ocr 内容为： -->
-![](https://cdn.nlark.com/yuque/0/2026/png/12838153/1781767929635-3aaf9cc1-97c3-4766-9845-5375b4a41916.png)
+![](images/1781767929635-3aaf9cc1-97c3-4766-9845-5375b4a41916.png)
 
 **Fig. 3-7-a Dynamic IP Configuration of WAN**
 
 <!-- 这是一张图片，ocr 内容为： -->
 ![](images/img_a0064504.webp)<!-- 这是一张图片，ocr 内容为： -->
-![](https://cdn.nlark.com/yuque/0/2026/png/12838153/1781767917951-f1052c0c-f249-497f-9055-b4af0dd0fa49.png)
+![](images/1781767917951-f1052c0c-f249-497f-9055-b4af0dd0fa49.png)
 
 **Fig. 3-7-b Static IP Configuration of WAN**
 
 <!-- 这是一张图片，ocr 内容为： -->
 ![](images/img_b3cf4f7e.webp)<!-- 这是一张图片，ocr 内容为： -->
-![](https://cdn.nlark.com/yuque/0/2026/png/12838153/1781767950284-105b6913-686d-4977-8a11-05ff8e482dc2.png)
+![](images/1781767950284-105b6913-686d-4977-8a11-05ff8e482dc2.png)
 
 **Fig. 3-7-c ADSL Dial-up of WAN**
 
 6. Use the ping tool to verify the network connection.
 
 <!-- 这是一张图片，ocr 内容为： -->
-![](https://cdn.nlark.com/yuque/0/2026/png/12838153/1781767991427-44e39624-9a5c-44d3-957e-378c912af35d.png)
+![](images/1781767991427-44e39624-9a5c-44d3-957e-378c912af35d.png)
 
 **Fig. 3-8 Ping Result Diagram**
 
@@ -453,7 +453,7 @@ The PC IP address should be set to any value in the range "192.168.2.2 ~ 192.168
 1. Ensure the device has successfully accessed the Internet. Click **Service >> Device Remote Management Platform** in the navigation menu to set up access to the DM Cloud Platform.Server address: the address of the Device Manager. The addresses developed by InHand are as follows:
 
 <!-- 这是一张图片，ocr 内容为： -->
-![](https://cdn.nlark.com/yuque/0/2026/png/12838153/1781768062285-aa6cb18f-a287-42a1-b48a-3a151c7149b8.png)
+![](images/1781768062285-aa6cb18f-a287-42a1-b48a-3a151c7149b8.png)
 
 **Fig. 3-9 Remote Platform Configuration**
 
@@ -462,21 +462,21 @@ The PC IP address should be set to any value in the range "192.168.2.2 ~ 192.168
 2. Register or log in to the DM Cloud Platform account. Access the registration/login page via the link: [https://iot.inhandnetworks.com](https://iot.inhandnetworks.com).
 
 <!-- 这是一张图片，ocr 内容为： -->
-![](https://cdn.nlark.com/yuque/0/2026/png/12838153/1781768283031-ffee81f9-cee9-4e2d-8a00-4ea53bc99e37.png)
+![](images/1781768283031-ffee81f9-cee9-4e2d-8a00-4ea53bc99e37.png)
 
 **Fig. 3-10 Account Registration/Login**
 
 3. Log in to the DM platform and click **Gateway >> Create** to add the device. Name the device and fill in the serial number to add the device to the cloud platform.
 
 <!-- 这是一张图片，ocr 内容为： -->
-![](https://cdn.nlark.com/yuque/0/2026/png/12838153/1781768458894-81e8cbda-c133-4976-a7b7-91f18d2bee70.png)
+![](images/1781768458894-81e8cbda-c133-4976-a7b7-91f18d2bee70.png)
 
 **Fig. 3-11 Add Device to Platform**
 
 4. After adding the device and successfully connecting it to the platform, select the corresponding device from the **Gateways** list, then click **Web management** under **Action** to remotely access the device configuration page.
 
 <!-- 这是一张图片，ocr 内容为： -->
-![](https://cdn.nlark.com/yuque/0/2026/png/12838153/1781768736368-7d559a1e-59da-4ca5-b30f-f25d12161a3b.png)
+![](images/1781768736368-7d559a1e-59da-4ca5-b30f-f25d12161a3b.png)
 
 **Fig. 3-12 Remotely Access the Device Configuration Page**
 

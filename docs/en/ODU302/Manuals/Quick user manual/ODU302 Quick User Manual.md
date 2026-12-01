@@ -170,7 +170,7 @@ If no upstream network or terminal device needs to be connected, the above steps
 
 7. Install the outdoor waterproof cover on the unused interface and screw it tight; the plug installation tool can be used to tighten it.
 
-![Waterproof cover installation](<img/Waterproof covers.png>)
+![Waterproof cover installation](img/Waterproof-covers.png)
 <p align="center"><strong>Figure 7 Waterproof Cover Installation</strong></p>
 
 ## 5.4 Mounting and Securing
@@ -236,7 +236,7 @@ Select one of 5.4.1, 5.4.2 or 5.4.3 according to the on-site mounting method; on
 4. Open the browser on the computer and enter the management address `http://192.168.2.1`.
 5. Enter the account and password on the login page: the default username and password are on the device nameplate.
 
-![login page](<img/login page.png>)
+![login page](img/login-page.png)
 <p align="center"><strong>Figure 11 ODU302 Login Page</strong></p>
 
 **CAUTION**: For security reasons, it is recommended to change the default login password after the first login and keep it safe.

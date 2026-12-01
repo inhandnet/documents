@@ -3096,6 +3096,21 @@
         "zh"
       ],
       "public": true
+    },
+    {
+      "id": "InDTU954CN",
+      "kind": "model",
+      "display_names": {
+        "zh": "InDTU954CN"
+      },
+      "aliases": [],
+      "source_folders": [
+        "InDTU954CN"
+      ],
+      "expected_languages": [
+        "zh"
+      ],
+      "public": true
     }
   ]
 }

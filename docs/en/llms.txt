@@ -1122,15 +1122,15 @@
 
 ## MDT600
 
-- [MDT600 Standard Version Android User Manual](MDT600/Manuals/User%20manual/MDT600%20Standard%20Version%20Android%20User%20Manual_Rewritten.md): MDT600 User manual — The MDT600 is a high-performance embedded development platform based on the Rockchip RK3576 processor. Built on an 8 nm…
-  - [Preliminary Information](MDT600/Manuals/User%20manual/MDT600%20Standard%20Version%20Android%20User%20Manual_Rewritten.md#preliminary-information)
-  - [1. Getting to Know the Device](MDT600/Manuals/User%20manual/MDT600%20Standard%20Version%20Android%20User%20Manual_Rewritten.md#1-getting-to-know-the-device)
-  - [2. Installation and First Use](MDT600/Manuals/User%20manual/MDT600%20Standard%20Version%20Android%20User%20Manual_Rewritten.md#2-installation-and-first-use)
-  - [3. Common Scenarios](MDT600/Manuals/User%20manual/MDT600%20Standard%20Version%20Android%20User%20Manual_Rewritten.md#3-common-scenarios)
-  - [4. Function Description and Parameter Reference](MDT600/Manuals/User%20manual/MDT600%20Standard%20Version%20Android%20User%20Manual_Rewritten.md#4-function-description-and-parameter-reference)
-  - [5. Typical Application](MDT600/Manuals/User%20manual/MDT600%20Standard%20Version%20Android%20User%20Manual_Rewritten.md#5-typical-application)
-  - [Appendix A Troubleshooting](MDT600/Manuals/User%20manual/MDT600%20Standard%20Version%20Android%20User%20Manual_Rewritten.md#appendix-a-troubleshooting)
-  - [Appendix B FAQ](MDT600/Manuals/User%20manual/MDT600%20Standard%20Version%20Android%20User%20Manual_Rewritten.md#appendix-b-faq)
+- [MDT600 Standard Version Android User Manual](MDT600/Manuals/User%20manual/MDT600%20Standard%20Version%20Android%20User%20Manual.md): MDT600 User manual — The MDT600 is a high-performance embedded development platform based on the Rockchip RK3576 processor. Built on an 8 nm…
+  - [Preliminary Information](MDT600/Manuals/User%20manual/MDT600%20Standard%20Version%20Android%20User%20Manual.md#preliminary-information)
+  - [1. Getting to Know the Device](MDT600/Manuals/User%20manual/MDT600%20Standard%20Version%20Android%20User%20Manual.md#1-getting-to-know-the-device)
+  - [2. Installation and First Use](MDT600/Manuals/User%20manual/MDT600%20Standard%20Version%20Android%20User%20Manual.md#2-installation-and-first-use)
+  - [3. Common Scenarios](MDT600/Manuals/User%20manual/MDT600%20Standard%20Version%20Android%20User%20Manual.md#3-common-scenarios)
+  - [4. Function Description and Parameter Reference](MDT600/Manuals/User%20manual/MDT600%20Standard%20Version%20Android%20User%20Manual.md#4-function-description-and-parameter-reference)
+  - [5. Typical Application](MDT600/Manuals/User%20manual/MDT600%20Standard%20Version%20Android%20User%20Manual.md#5-typical-application)
+  - [Appendix A Troubleshooting](MDT600/Manuals/User%20manual/MDT600%20Standard%20Version%20Android%20User%20Manual.md#appendix-a-troubleshooting)
+  - [Appendix B FAQ](MDT600/Manuals/User%20manual/MDT600%20Standard%20Version%20Android%20User%20Manual.md#appendix-b-faq)
 - [MDT600 FlexAPI](MDT600/Developer%20Documentation/FlexAPI/MDT600%20Standard%20Version%20Android%20User%20Manual.md): MDT600 FlexAPI — The MDT600 is a high-performance embedded development platform based on the Rockchip RK3576 processor. This product adop…
 - [MDT600 Datasheet v1.0](MDT600/Datasheets/General/MDT600_Datasheet_V1.0.md): MDT600 Datasheet v1.0 — Vehicle HMI &amp; Edge AI · 5G &amp; Wi-Fi 6 Connectivity
 - [MDT600 Certifications](MDT600/certifications.md): MDT600 certification list (E-Mark) with links to the original certificate files

@@ -724,6 +724,7 @@ hide:
         <li><a href="MDT600/certifications.html" title="MDT600 Certifications">Certifications</a></li>
         <li><a href="MDT600/drawings.html" title="MDT600 Drawings">Drawings</a></li>
         <li><a href="MDT600/Developer%20Documentation/FlexAPI/MDT600%20Standard%20Version%20Android%20User%20Manual.html" title="MDT600 FlexAPI">FlexAPI</a></li>
+        <li><a href="MDT600/Manuals/User%20manual/MDT600%20Standard%20Version%20Android%20User%20Manual_Rewritten.html" title="MDT600 Standard Version Android User Manual">User manual</a></li>
         </ul>
       </div>
     </div>

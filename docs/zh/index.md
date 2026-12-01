@@ -373,7 +373,8 @@ hide:
         <li><a href="IG532/certifications.html" title="IG532 认证证书">认证证书</a></li>
         <li><a href="IG532/Manuals/DSA%E6%89%8B%E5%86%8C/DSA%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.html" title="DSA 用户手册 V2.0">DSA手册 V1.0</a></li>
         <li><a href="IG532/Manuals/%E5%AE%89%E8%A3%85%E6%8C%87%E5%8D%97/IG532%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85%E6%89%8B%E5%86%8C_V1.0.html" title="IG532 快速安装手册">安装指南 V1.0</a></li>
-        <li><a href="IG532/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/IG%E7%B3%BB%E5%88%97%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.html" title="IG系列用户手册V1.0">用户手册 V1.0</a></li>
+        <li><a href="IG532/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/IG532%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.html" title="IG系列用户手册V1.0">IG系列用户手册V1.0</a></li>
+        <li><a href="IG532/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/IG%E7%B3%BB%E5%88%97%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.html" title="IG系列用户手册V1.0">IG系列用户手册V1.0</a></li>
         </ul>
       </div>
     </div>
@@ -408,7 +409,8 @@ hide:
         <li><a href="IG974/certifications.html" title="IG974 认证证书">认证证书</a></li>
         <li><a href="IG974/Manuals/DSA%E6%89%8B%E5%86%8C/DSA%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.html" title="DSA 用户手册 V2.0">DSA手册 V1.0</a></li>
         <li><a href="IG974/Manuals/%E5%AE%89%E8%A3%85%E6%8C%87%E5%8D%97/IG974%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85%E6%89%8B%E5%86%8C_V1.0.html" title="IG974快速安装手册V1.0">安装指南 V1.0</a></li>
-        <li><a href="IG974/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/IG%E7%B3%BB%E5%88%97%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.html" title="IG系列用户手册V1.0">用户手册 V1.0</a></li>
+        <li><a href="IG974/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/IG974%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.html" title="IG系列用户手册V1.0">IG系列用户手册V1.0</a></li>
+        <li><a href="IG974/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/IG%E7%B3%BB%E5%88%97%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.html" title="IG系列用户手册V1.0">IG系列用户手册V1.0</a></li>
         </ul>
       </div>
     </div>
@@ -474,6 +476,14 @@ hide:
         <div class="pm-card__title">InDTU954C</div>
         <ul class="pm-card__links">
         <li><a href="InDTU954C/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/InDTU954C%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.html" title="InDTU954C 用户手册_V1.0">用户手册 V1.0</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pm-card">
+      <div class="pm-card__body">
+        <div class="pm-card__title">InDTU954CN</div>
+        <ul class="pm-card__links">
+        <li><a href="InDTU954CN/Manuals/InDTU954CN%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.html" title="InDTU954CNN 用户手册_V1.0">Manuals V1.0</a></li>
         </ul>
       </div>
     </div>

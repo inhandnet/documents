@@ -1043,6 +1043,10 @@
 
 - [ISM7312D-P Certifications](ISM7312D-P/certifications.md): ISM7312D-P certification list (CE) with links to the original certificate files
 
+## InBOX Computers
+
+- [InBOX700 Series (Debian) User Manual](InBOX%20Computers/Manuals/User%20manual/inbox700-series-user-manual.md): InBOX Computers User manual — InBOX700 series is a 4G smart terminal developed by InHand Networks for the smart business and industrial sectors. The s…
+
 ## InBOX710 Industrial Computer
 
 - [InBOX710 Industrial Computer Datasheet v1.0](InBOX710%20Industrial%20Computer/Datasheets/General/InBOX710_Datasheet_V1.0.md): InBOX710 Industrial Computer Datasheet v1.0 — High-Performance, Stable, ARM Industrial Computer
@@ -1098,6 +1102,10 @@
 ## InConnect Service
 
 - [InConnect Service Datasheet v1.0](InConnect%20Service/Datasheets/General/InConnectService_Datasheet_V1.0.md): InConnect Service Datasheet v1.0 — Simple and Secure Remote Connection
+
+## InFMS Cloud
+
+- [InFMS Cloud Platform User Manual](InFMS%20Cloud/Manuals/User%20manual/infms-cloud-user-manual.md): InFMS Cloud User manual
 
 ## InLink
 

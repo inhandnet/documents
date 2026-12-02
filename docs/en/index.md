@@ -370,6 +370,14 @@ hide:
     </div>
     <div class="pm-card">
       <div class="pm-card__body">
+        <div class="pm-card__title">InBOX Computers</div>
+        <ul class="pm-card__links">
+        <li><a href="InBOX%20Computers/Manuals/User%20manual/inbox700-series-user-manual.html" title="InBOX700 Series (Debian) User Manual">User manual</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pm-card">
+      <div class="pm-card__body">
         <div class="pm-card__title">InCloudManager</div>
         <ul class="pm-card__links">
         <li><a href="InCloudManager/Manuals/User%20manual/InCloud%20Manager%20User%20Manual.html" title="**About the platform**">User manual</a></li>
@@ -381,6 +389,14 @@ hide:
         <div class="pm-card__title">InConnect</div>
         <ul class="pm-card__links">
         <li><a href="InConnect/Manuals/User%20manual/InConnect%20User%20Manual_V1.0.html" title="Declarations">User manual V1.0</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pm-card">
+      <div class="pm-card__body">
+        <div class="pm-card__title">InFMS Cloud</div>
+        <ul class="pm-card__links">
+        <li><a href="InFMS%20Cloud/Manuals/User%20manual/infms-cloud-user-manual.html" title="InFMS Cloud Platform User Manual">User manual</a></li>
         </ul>
       </div>
     </div>

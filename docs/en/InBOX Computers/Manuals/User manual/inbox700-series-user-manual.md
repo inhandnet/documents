@@ -42,10 +42,10 @@ First of all, thank you for choosing an InHand Networks product. Read this user 
 | **Bold** | Command-line keywords (the part that remains unchanged in the command and is entered as it is) are expressed in **bold**. |
 | *Italic* | Command-line parameters (the part that must be replaced with the actual value in the command) are expressed in *italic*. |
 | [ ] | The part enclosed in "[ ]" is optional in command configuration. |
-| { x \| y \| ... } | Select one from multiple options. |
-| [ x \| y \| ... ] | Select one or none from multiple options. |
-| { x \| y \| ... } * | Select at least one from multiple options. |
-| [ x \| y \| ... ] * | Select one, multiple, or none from multiple options. |
+| { x or y or ... } | Select one from multiple options. |
+| [ x or y or ... ] | Select one or none from multiple options. |
+| { x or y or ... } * | Select at least one from multiple options. |
+| [ x or y or ... ] * | Select one, multiple, or none from multiple options. |
 | &<1-n> | The parameter preceding the & symbol can be repeated 1 to n times. |
 | # | Lines starting with "#" are comment lines. |
 

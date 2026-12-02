@@ -473,6 +473,14 @@ hide:
     </div>
     <div class="pm-card">
       <div class="pm-card__body">
+        <div class="pm-card__title">InDTU951CN</div>
+        <ul class="pm-card__links">
+        <li><a href="InDTU951CN/Manuals/%E5%BF%AB%E9%80%9F%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/InDTU951%E7%B3%BB%E5%88%97%E4%BA%A7%E5%93%81%E5%BF%AB%E9%80%9F%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8CV1.0.html" title="InDTU951系列产品快速用户手册V1.0">快速用户手册 V1.0</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pm-card">
+      <div class="pm-card__body">
         <div class="pm-card__title">InDTU954C</div>
         <ul class="pm-card__links">
         <li><a href="InDTU954C/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/InDTU954C%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.html" title="InDTU954C 用户手册_V1.0">用户手册 V1.0</a></li>

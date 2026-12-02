@@ -483,7 +483,7 @@ hide:
       <div class="pm-card__body">
         <div class="pm-card__title">InDTU954CN</div>
         <ul class="pm-card__links">
-        <li><a href="InDTU954CN/Manuals/InDTU954CN%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.html" title="InDTU954CNN 用户手册_V1.0">Manuals V1.0</a></li>
+        <li><a href="InDTU954CN/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/InDTU954CN%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.html" title="InDTU954CNN 用户手册_V1.0">用户手册 V1.0</a></li>
         </ul>
       </div>
     </div>

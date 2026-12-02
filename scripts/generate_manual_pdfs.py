@@ -39,7 +39,9 @@ from playwright.sync_api import sync_playwright
 SCRIPT_VERSION = "3"  # bump to force full regeneration on behavior changes
 
 SIZE_MIN = 50 * 1024
-SIZE_MAX = 30 * 1024 * 1024
+# 50MB：超过才逐级压缩（250dpi/quality80 → 仍超则 200dpi/quality75），再超才判失败。
+# 上限从 30MB 放宽——重度截图手册（如 DSA）的 34MB 产物按原参数直接过门。
+SIZE_MAX = 50 * 1024 * 1024
 
 PROD_BASES = {
     "zh": "https://www.inhand.com.cn/manuals/",
@@ -137,17 +139,19 @@ def rewrite_links_and_meta(pdf_path: Path, local_base: str, prod_base: str,
     tmp.replace(pdf_path)
 
 
-def compress(pdf_path: Path) -> None:
-    """Re-encode embedded images (JPEG q85, ~300dpi cap) to shrink the file.
+def compress(pdf_path: Path, dpi_target: int = 300, quality: int = 85) -> None:
+    """Re-encode embedded images to shrink the file.
 
-    Replaces the earlier ghostscript /ebook pass: its 150dpi downsampling
-    made small text in full-width UI screenshots illegible. pymupdf keeps
-    the effective resolution while roughly halving the size.
+    Default (300dpi / quality85) preserves the legacy behavior applied to
+    every manual. PDFs over SIZE_MAX get tiered extra passes from the main
+    loop (250dpi/quality80, then 200dpi/quality75) before the quality gate.
+    History: replaced a ghostscript /ebook pass whose 150dpi downsampling
+    made small text in full-width UI screenshots illegible.
     """
     tmp = pdf_path.with_suffix(".cmp.pdf")
     try:
         doc = fitz.open(pdf_path)
-        doc.rewrite_images(dpi_threshold=301, dpi_target=300, quality=85)
+        doc.rewrite_images(dpi_threshold=dpi_target + 1, dpi_target=dpi_target, quality=quality)
         doc.save(tmp, garbage=2, deflate=True)
         doc.close()
     except Exception as exc:  # noqa: BLE001 - keep the uncompressed original
@@ -281,6 +285,11 @@ def main() -> int:
             )
             rewrite_links_and_meta(pdf_path, local_base, prod_base, title)
             compress(pdf_path)
+            # 超 50MB 才逐级压缩：250dpi/quality80 → 仍超则 200dpi/quality75
+            if pdf_path.stat().st_size > SIZE_MAX:
+                compress(pdf_path, dpi_target=250, quality=80)
+                if pdf_path.stat().st_size > SIZE_MAX:
+                    compress(pdf_path, dpi_target=200, quality=75)
             problems = quality_gate(pdf_path)
             if problems:
                 failures.append(f"{rel}: " + "; ".join(problems))

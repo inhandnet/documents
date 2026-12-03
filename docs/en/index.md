@@ -122,6 +122,7 @@ hide:
         <li><a href="EC312/Developer%20Documentation/FlexAPI/DSAAPIDocumentationV1.0.html" title="DSA API Documentation V1.0">DSA API Documentation V1.0</a></li>
         <li><a href="EC312/Developer%20Documentation/FlexAPI/ECSeriesAPIDocumentationV1.0.html" title="EC Series API Documentation V1.0">EC Series API Documentation V1.0</a></li>
         <li><a href="EC312/Developer%20Documentation/FlexAPI/ECSeriesLinuxSoftwareUser%27sManualV1.0.html" title="EC Series Linux Software User&#x27;s Manual V1.0">EC Series Linux Software User&#x27;s Manual V1.0</a></li>
+        <li><a href="EC312/Manuals/DSA%20manual/dsa%20user-manual.html" title="DeviceSupervisor Agent User&#x27;s Manual">DSA manual</a></li>
         <li><a href="EC312/Manuals/Installation%20Guide/EC312%20Quick%20Start%20Guide_V1.0.html" title="EC312 Quick Start Guide">Installation Guide V1.0</a></li>
         <li><a href="EC312/Manuals/User%20manual/EC312_User%20manual_V1.0.html" title="EC300 Series Edge Computer User Manual">User manual V1.0</a></li>
         <li><a href="EC312/Use%20Cases/CAN%20to%20AWS%20Solution/CAN%20to%20AWS%20Configuration%20Guide.html" title="EC312 CAN-to-AWS Configuration Manual">EC312 CAN-to-AWS Configuration Manual</a></li>
@@ -133,6 +134,7 @@ hide:
       <div class="pm-card__body">
         <div class="pm-card__title">EC312-LoRaWAN</div>
         <ul class="pm-card__links">
+        <li><a href="EC312-LoRaWAN/Manuals/DSA%20manual/dsa%20user-manual.html" title="DeviceSupervisor Agent User&#x27;s Manual">DSA manual</a></li>
         <li><a href="EC312-LoRaWAN/Manuals/User%20manual/EC300-LoRaWAN%20User%20Manual_V1.0.html" title="EC300-LoRaWAN Series LoRaWAN Gateway User Manual">User manual V1.0</a></li>
         </ul>
       </div>
@@ -145,6 +147,7 @@ hide:
         <li><a href="EC3320/Developer%20Documentation/FlexAPI/DSAAPIDocumentationV1.0.html" title="DSA API Documentation V1.0">DSA API Documentation V1.0</a></li>
         <li><a href="EC3320/Developer%20Documentation/FlexAPI/ECSeriesAPIDocumentationV1.0.html" title="EC Series API Documentation V1.0">EC Series API Documentation V1.0</a></li>
         <li><a href="EC3320/Developer%20Documentation/FlexAPI/ECSeriesLinuxSoftwareUser%27sManualV1.0.html" title="EC Series Linux Software User&#x27;s Manual V1.0">EC Series Linux Software User&#x27;s Manual V1.0</a></li>
+        <li><a href="EC3320/Manuals/DSA%20manual/dsa%20user-manual.html" title="DeviceSupervisor Agent User&#x27;s Manual">DSA manual</a></li>
         <li><a href="EC3320/Manuals/User%20manual/EC3320_User%20manual_V1.0.html" title="EC3000 Series AI Edge Computer User Manual">User manual V1.0</a></li>
         <li><a href="EC3320/Use%20Cases/Power-Station-Data-Acquisition/case-manual.html" title="Power Station Data Acquisition Intelligent Analysis Solution">Power-Station-Data-Acquisition</a></li>
         </ul>
@@ -157,6 +160,7 @@ hide:
         <li><a href="EC5350/Developer%20Documentation/FlexAPI/DSAAPIDocumentationV1.0.html" title="DSA API Documentation V1.0">DSA API Documentation V1.0</a></li>
         <li><a href="EC5350/Developer%20Documentation/FlexAPI/ECSeriesAPIDocumentationV1.0.html" title="EC Series API Documentation V1.0">EC Series API Documentation V1.0</a></li>
         <li><a href="EC5350/Developer%20Documentation/FlexAPI/ECSeriesLinuxSoftwareUser%27sManualV1.0.html" title="EC Series Linux Software User&#x27;s Manual V1.0">EC Series Linux Software User&#x27;s Manual V1.0</a></li>
+        <li><a href="EC5350/Manuals/DSA%20manual/dsa%20user-manual.html" title="DeviceSupervisor Agent User&#x27;s Manual">DSA manual</a></li>
         <li><a href="EC5350/Manuals/User%20manual/EC5350_User%20manual_V1.0.html" title="EC5000 Series AI Edge Computer User Manual">User manual V1.0</a></li>
         </ul>
       </div>
@@ -169,6 +173,7 @@ hide:
         <li><a href="EC5550/Developer%20Documentation/FlexAPI/DSAAPIDocumentationV1.0.html" title="DSA API Documentation V1.0">DSA API Documentation V1.0</a></li>
         <li><a href="EC5550/Developer%20Documentation/FlexAPI/ECSeriesAPIDocumentationV1.0.html" title="EC Series API Documentation V1.0">EC Series API Documentation V1.0</a></li>
         <li><a href="EC5550/Developer%20Documentation/FlexAPI/ECSeriesLinuxSoftwareUser%27sManualV1.0.html" title="EC Series Linux Software User&#x27;s Manual V1.0">EC Series Linux Software User&#x27;s Manual V1.0</a></li>
+        <li><a href="EC5550/Manuals/DSA%20manual/dsa%20user-manual.html" title="DeviceSupervisor Agent User&#x27;s Manual">DSA manual</a></li>
         <li><a href="EC5550/Manuals/User%20manual/EC5550_User%20manual_V1.0.html" title="EC5000 Series AI Edge Computer User Manual">User manual V1.0</a></li>
         </ul>
       </div>
@@ -181,6 +186,7 @@ hide:
         <li><a href="EC942/Developer%20Documentation/FlexAPI/DSAAPIDocumentationV1.0.html" title="DSA API Documentation V1.0">DSA API Documentation V1.0</a></li>
         <li><a href="EC942/Developer%20Documentation/FlexAPI/ECSeriesAPIDocumentationV1.0.html" title="EC Series API Documentation V1.0">EC Series API Documentation V1.0</a></li>
         <li><a href="EC942/Developer%20Documentation/FlexAPI/ECSeriesLinuxSoftwareUser%27sManualV1.0.html" title="EC Series Linux Software User&#x27;s Manual V1.0">EC Series Linux Software User&#x27;s Manual V1.0</a></li>
+        <li><a href="EC942/Manuals/DSA%20manual/dsa%20user-manual.html" title="DeviceSupervisor Agent User&#x27;s Manual">DSA manual</a></li>
         <li><a href="EC942/Manuals/Installation%20Guide/EC942%20Quick%20Start%20Guide_V1.0.html" title="Part One: Quick Installation (Visual Step-by-Step)">Installation Guide V1.0</a></li>
         <li><a href="EC942/Manuals/User%20manual/EC942_User%20manual_V1.0.html" title="EC942 Edge Computer User Manual">User manual V1.0</a></li>
         </ul>
@@ -194,6 +200,7 @@ hide:
         <li><a href="EC954/Developer%20Documentation/FlexAPI/DSAAPIDocumentationV1.0.html" title="DSA API Documentation V1.0">DSA API Documentation V1.0</a></li>
         <li><a href="EC954/Developer%20Documentation/FlexAPI/ECSeriesAPIDocumentationV1.0.html" title="EC Series API Documentation V1.0">EC Series API Documentation V1.0</a></li>
         <li><a href="EC954/Developer%20Documentation/FlexAPI/ECSeriesLinuxSoftwareUser%27sManualV1.0.html" title="EC Series Linux Software User&#x27;s Manual V1.0">EC Series Linux Software User&#x27;s Manual V1.0</a></li>
+        <li><a href="EC954/Manuals/DSA%20manual/dsa%20user-manual.html" title="DeviceSupervisor Agent User&#x27;s Manual">DSA manual</a></li>
         <li><a href="EC954/Manuals/Installation%20Guide/EC954%20Quick%20Start%20Guide_V1.0.html" title="EC954 Quick Start Guide">Installation Guide V1.0</a></li>
         <li><a href="EC954/Manuals/User%20manual/EC954_User%20manual_V1.0.html" title="EC954 Edge Computer User Manual">User manual V1.0</a></li>
         </ul>
@@ -323,6 +330,7 @@ hide:
         <li><a href="IG502/certifications.html" title="IG502 Certifications">Certifications</a></li>
         <li><a href="IG502/Developer%20Documentation/FlexAPI/IGSeriesAPIDocumentationV1.0.html" title="IG Series API Documentation V1.0">IG Series API Documentation V1.0</a></li>
         <li><a href="IG502/Developer%20Documentation/FlexAPI/IGsupportsIEC.APIDocumentationV1.0.html" title="IG supports IEC.API Documentation V1.0">IG supports IEC.API Documentation V1.0</a></li>
+        <li><a href="IG502/Manuals/DSA%20manual/dsa%20user-manual.html" title="DeviceSupervisor Agent User&#x27;s Manual">DSA manual</a></li>
         <li><a href="IG502/Manuals/Installation%20Guide/InGateway502%20Quick%20Start%20Guide_V1.0.html" title="IG502 Quick Start Guide">Installation Guide V1.0</a></li>
         <li><a href="IG502/Manuals/User%20manual/IG502_User%20manual_V1.0.html" title="InGateway502 Edge Computing Gateway User Manual">User manual V1.0</a></li>
         <li><a href="IG502/Use%20Cases/Digital-Factory-Transformation/case-manual.html" title="Digital Factory Project Solution">Digital Factory Project Solution</a></li>
@@ -341,6 +349,7 @@ hide:
         <div class="pm-card__title">IG504</div>
         <ul class="pm-card__links">
         <li><a href="IG504/certifications.html" title="IG504 Certifications">Certifications</a></li>
+        <li><a href="IG504/Manuals/DSA%20manual/dsa%20user-manual.html" title="DeviceSupervisor Agent User&#x27;s Manual">DSA manual</a></li>
         <li><a href="IG504/Manuals/User%20manual/IG504_User%20manual_V1.0.html" title="InGateway502 Edge Computing Gateway User Manual">User manual V1.0</a></li>
         </ul>
       </div>
@@ -360,6 +369,7 @@ hide:
         <li><a href="IG902/certifications.html" title="IG902 Certifications">Certifications</a></li>
         <li><a href="IG902/Developer%20Documentation/FlexAPI/IGSeriesAPIDocumentationV1.0.html" title="IG Series API Documentation V1.0">IG Series API Documentation V1.0</a></li>
         <li><a href="IG902/Developer%20Documentation/FlexAPI/IGsupportsIEC.APIDocumentationV1.0.html" title="IG supports IEC.API Documentation V1.0">IG supports IEC.API Documentation V1.0</a></li>
+        <li><a href="IG902/Manuals/DSA%20manual/dsa%20user-manual.html" title="DeviceSupervisor Agent User&#x27;s Manual">DSA manual</a></li>
         <li><a href="IG902/Manuals/Installation%20Guide/InGateway902%20Quick%20Start%20Guide_V1.0.html" title="Part 1: Quick Installation">Installation Guide V1.0</a></li>
         <li><a href="IG902/Manuals/User%20manual/IG902_User%20manual_V1.0.html" title="InGateway902 User Manual">User manual V1.0</a></li>
         <li><a href="IG902/Use%20Cases/Secondary-Water-Supply-Remote-Monitoring/case-manual.html" title="Remote Intelligent Management System for Large-City Secondary Water Supply Facilities">Remote Intelligent Management System for Large-City Secondary Water Supply Facilities</a></li>
@@ -371,6 +381,7 @@ hide:
       <div class="pm-card__body">
         <div class="pm-card__title">IG925</div>
         <ul class="pm-card__links">
+        <li><a href="IG925/Manuals/DSA%20manual/dsa%20user-manual.html" title="DeviceSupervisor Agent User&#x27;s Manual">DSA manual</a></li>
         <li><a href="IG925/Manuals/Installation%20Guide/IG925%20Quick%20Start%20Guide_V1.0.html" title="IG925 Quick Start Guide">Installation Guide V1.0</a></li>
         <li><a href="IG925/Manuals/User%20manual/IG925_User%20manual_V1.0.html" title="InGateway925 Edge Computing Gateway User Manual">User manual V1.0</a></li>
         </ul>

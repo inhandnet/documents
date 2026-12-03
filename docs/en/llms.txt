@@ -169,6 +169,22 @@
 
 ## EC312
 
+- [DeviceSupervisor Agent User's Manual](EC312/Manuals/DSA%20manual/dsa%20user-manual.md): EC312 DSA manual — DeviceSupervisor Agent (hereinafter referred to as DSA) is industrial edge gateway software that runs on InHand EC and I…
+  - [Graphic Conventions](EC312/Manuals/DSA%20manual/dsa%20user-manual.md#graphic-conventions)
+  - [How to Use This Manual](EC312/Manuals/DSA%20manual/dsa%20user-manual.md#how-to-use-this-manual)
+  - [Chapter 1 Product Introduction](EC312/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-1-product-introduction)
+  - [Chapter 2 Installation and Startup](EC312/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-2-installation-and-startup)
+  - [Chapter 3 Quick Start](EC312/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-3-quick-start)
+  - [Chapter 4 Core Functions](EC312/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-4-core-functions)
+  - [Chapter 5 Application Examples](EC312/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-5-application-examples)
+  - [Chapter 6 Developer Guide](EC312/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-6-developer-guide)
+  - [Appendix A Southbound Driver Reference](EC312/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-a-southbound-driver-reference)
+  - [Appendix B Northbound Protocol Conversion Services](EC312/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-b-northbound-protocol-conversion-services)
+  - [Appendix C Northbound Cloud Services](EC312/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-c-northbound-cloud-services)
+  - [Appendix D Exported Configuration File Reference](EC312/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-d-exported-configuration-file-reference)
+  - [Appendix E Troubleshooting](EC312/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-e-troubleshooting)
+  - [Appendix F Performance Test Data](EC312/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-f-performance-test-data)
+  - [FAQ Frequently Asked Questions](EC312/Manuals/DSA%20manual/dsa%20user-manual.md#faq-frequently-asked-questions)
 - [EC312 Quick Start Guide](EC312/Manuals/Installation%20Guide/EC312%20Quick%20Start%20Guide_V1.0.md): EC312 Installation Guide v1.0
 - [EC300 Series Edge Computer User Manual](EC312/Manuals/User%20manual/EC312_User%20manual_V1.0.md): EC312 User manual v1.0 — The EC300 series edge computers are Arm architecture-based industrial computing platforms designed for lightweight edge…
   - [GUI Conventions](EC312/Manuals/User%20manual/EC312_User%20manual_V1.0.md#gui-conventions)
@@ -216,6 +232,22 @@
 
 ## EC312-LoRaWAN
 
+- [DeviceSupervisor Agent User's Manual](EC312-LoRaWAN/Manuals/DSA%20manual/dsa%20user-manual.md): EC312-LoRaWAN DSA manual — DeviceSupervisor Agent (hereinafter referred to as DSA) is industrial edge gateway software that runs on InHand EC and I…
+  - [Graphic Conventions](EC312-LoRaWAN/Manuals/DSA%20manual/dsa%20user-manual.md#graphic-conventions)
+  - [How to Use This Manual](EC312-LoRaWAN/Manuals/DSA%20manual/dsa%20user-manual.md#how-to-use-this-manual)
+  - [Chapter 1 Product Introduction](EC312-LoRaWAN/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-1-product-introduction)
+  - [Chapter 2 Installation and Startup](EC312-LoRaWAN/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-2-installation-and-startup)
+  - [Chapter 3 Quick Start](EC312-LoRaWAN/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-3-quick-start)
+  - [Chapter 4 Core Functions](EC312-LoRaWAN/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-4-core-functions)
+  - [Chapter 5 Application Examples](EC312-LoRaWAN/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-5-application-examples)
+  - [Chapter 6 Developer Guide](EC312-LoRaWAN/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-6-developer-guide)
+  - [Appendix A Southbound Driver Reference](EC312-LoRaWAN/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-a-southbound-driver-reference)
+  - [Appendix B Northbound Protocol Conversion Services](EC312-LoRaWAN/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-b-northbound-protocol-conversion-services)
+  - [Appendix C Northbound Cloud Services](EC312-LoRaWAN/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-c-northbound-cloud-services)
+  - [Appendix D Exported Configuration File Reference](EC312-LoRaWAN/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-d-exported-configuration-file-reference)
+  - [Appendix E Troubleshooting](EC312-LoRaWAN/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-e-troubleshooting)
+  - [Appendix F Performance Test Data](EC312-LoRaWAN/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-f-performance-test-data)
+  - [FAQ Frequently Asked Questions](EC312-LoRaWAN/Manuals/DSA%20manual/dsa%20user-manual.md#faq-frequently-asked-questions)
 - [EC300-LoRaWAN Series LoRaWAN Gateway User Manual](EC312-LoRaWAN/Manuals/User%20manual/EC300-LoRaWAN%20User%20Manual_V1.0.md): EC312-LoRaWAN User manual v1.0 — The EC300-LoRaWAN is an Arm-based LoRaWAN gateway running Debian 11, pre-installed with IEOS, a management suite develop…
   - [Front Matter](EC312-LoRaWAN/Manuals/User%20manual/EC300-LoRaWAN%20User%20Manual_V1.0.md#front-matter)
   - [1 Getting to Know the Device](EC312-LoRaWAN/Manuals/User%20manual/EC300-LoRaWAN%20User%20Manual_V1.0.md#1-getting-to-know-the-device)
@@ -231,6 +263,22 @@
 
 ## EC3320
 
+- [DeviceSupervisor Agent User's Manual](EC3320/Manuals/DSA%20manual/dsa%20user-manual.md): EC3320 DSA manual — DeviceSupervisor Agent (hereinafter referred to as DSA) is industrial edge gateway software that runs on InHand EC and I…
+  - [Graphic Conventions](EC3320/Manuals/DSA%20manual/dsa%20user-manual.md#graphic-conventions)
+  - [How to Use This Manual](EC3320/Manuals/DSA%20manual/dsa%20user-manual.md#how-to-use-this-manual)
+  - [Chapter 1 Product Introduction](EC3320/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-1-product-introduction)
+  - [Chapter 2 Installation and Startup](EC3320/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-2-installation-and-startup)
+  - [Chapter 3 Quick Start](EC3320/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-3-quick-start)
+  - [Chapter 4 Core Functions](EC3320/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-4-core-functions)
+  - [Chapter 5 Application Examples](EC3320/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-5-application-examples)
+  - [Chapter 6 Developer Guide](EC3320/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-6-developer-guide)
+  - [Appendix A Southbound Driver Reference](EC3320/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-a-southbound-driver-reference)
+  - [Appendix B Northbound Protocol Conversion Services](EC3320/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-b-northbound-protocol-conversion-services)
+  - [Appendix C Northbound Cloud Services](EC3320/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-c-northbound-cloud-services)
+  - [Appendix D Exported Configuration File Reference](EC3320/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-d-exported-configuration-file-reference)
+  - [Appendix E Troubleshooting](EC3320/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-e-troubleshooting)
+  - [Appendix F Performance Test Data](EC3320/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-f-performance-test-data)
+  - [FAQ Frequently Asked Questions](EC3320/Manuals/DSA%20manual/dsa%20user-manual.md#faq-frequently-asked-questions)
 - [EC3000 Series AI Edge Computer User Manual](EC3320/Manuals/User%20manual/EC3320_User%20manual_V1.0.md): EC3320 User manual v1.0 — The EC3000 Series AI Edge Computer is an industrial computing platform based on the Rockchip RK3588 platform with Hailo-…
 - [DSA API Documentation V1.0](EC3320/Developer%20Documentation/FlexAPI/DSAAPIDocumentationV1.0.md): EC3320 FlexAPI v1.0
   - [1 fast function API reference](EC3320/Developer%20Documentation/FlexAPI/DSAAPIDocumentationV1.0.md#1-fast-function-api-reference)
@@ -273,6 +321,22 @@
 
 ## EC5350
 
+- [DeviceSupervisor Agent User's Manual](EC5350/Manuals/DSA%20manual/dsa%20user-manual.md): EC5350 DSA manual — DeviceSupervisor Agent (hereinafter referred to as DSA) is industrial edge gateway software that runs on InHand EC and I…
+  - [Graphic Conventions](EC5350/Manuals/DSA%20manual/dsa%20user-manual.md#graphic-conventions)
+  - [How to Use This Manual](EC5350/Manuals/DSA%20manual/dsa%20user-manual.md#how-to-use-this-manual)
+  - [Chapter 1 Product Introduction](EC5350/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-1-product-introduction)
+  - [Chapter 2 Installation and Startup](EC5350/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-2-installation-and-startup)
+  - [Chapter 3 Quick Start](EC5350/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-3-quick-start)
+  - [Chapter 4 Core Functions](EC5350/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-4-core-functions)
+  - [Chapter 5 Application Examples](EC5350/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-5-application-examples)
+  - [Chapter 6 Developer Guide](EC5350/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-6-developer-guide)
+  - [Appendix A Southbound Driver Reference](EC5350/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-a-southbound-driver-reference)
+  - [Appendix B Northbound Protocol Conversion Services](EC5350/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-b-northbound-protocol-conversion-services)
+  - [Appendix C Northbound Cloud Services](EC5350/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-c-northbound-cloud-services)
+  - [Appendix D Exported Configuration File Reference](EC5350/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-d-exported-configuration-file-reference)
+  - [Appendix E Troubleshooting](EC5350/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-e-troubleshooting)
+  - [Appendix F Performance Test Data](EC5350/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-f-performance-test-data)
+  - [FAQ Frequently Asked Questions](EC5350/Manuals/DSA%20manual/dsa%20user-manual.md#faq-frequently-asked-questions)
 - [EC5000 Series AI Edge Computer User Manual](EC5350/Manuals/User%20manual/EC5350_User%20manual_V1.0.md): EC5350 User manual v1.0 — The EC5000 series AI edge computer is pre-integrated with NVIDIA Jetson Orin NX or Orin Nano modules, making it suitable…
   - [Front Matter](EC5350/Manuals/User%20manual/EC5350_User%20manual_V1.0.md#front-matter)
   - [Chapter 1 Device Overview](EC5350/Manuals/User%20manual/EC5350_User%20manual_V1.0.md#chapter-1-device-overview)
@@ -316,6 +380,22 @@
 
 ## EC5550
 
+- [DeviceSupervisor Agent User's Manual](EC5550/Manuals/DSA%20manual/dsa%20user-manual.md): EC5550 DSA manual — DeviceSupervisor Agent (hereinafter referred to as DSA) is industrial edge gateway software that runs on InHand EC and I…
+  - [Graphic Conventions](EC5550/Manuals/DSA%20manual/dsa%20user-manual.md#graphic-conventions)
+  - [How to Use This Manual](EC5550/Manuals/DSA%20manual/dsa%20user-manual.md#how-to-use-this-manual)
+  - [Chapter 1 Product Introduction](EC5550/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-1-product-introduction)
+  - [Chapter 2 Installation and Startup](EC5550/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-2-installation-and-startup)
+  - [Chapter 3 Quick Start](EC5550/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-3-quick-start)
+  - [Chapter 4 Core Functions](EC5550/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-4-core-functions)
+  - [Chapter 5 Application Examples](EC5550/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-5-application-examples)
+  - [Chapter 6 Developer Guide](EC5550/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-6-developer-guide)
+  - [Appendix A Southbound Driver Reference](EC5550/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-a-southbound-driver-reference)
+  - [Appendix B Northbound Protocol Conversion Services](EC5550/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-b-northbound-protocol-conversion-services)
+  - [Appendix C Northbound Cloud Services](EC5550/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-c-northbound-cloud-services)
+  - [Appendix D Exported Configuration File Reference](EC5550/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-d-exported-configuration-file-reference)
+  - [Appendix E Troubleshooting](EC5550/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-e-troubleshooting)
+  - [Appendix F Performance Test Data](EC5550/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-f-performance-test-data)
+  - [FAQ Frequently Asked Questions](EC5550/Manuals/DSA%20manual/dsa%20user-manual.md#faq-frequently-asked-questions)
 - [EC5000 Series AI Edge Computer User Manual](EC5550/Manuals/User%20manual/EC5550_User%20manual_V1.0.md): EC5550 User manual v1.0 — The EC5000 series AI edge computer is pre-integrated with NVIDIA Jetson Orin NX or Orin Nano modules, making it suitable…
   - [Front Matter](EC5550/Manuals/User%20manual/EC5550_User%20manual_V1.0.md#front-matter)
   - [Chapter 1 Device Overview](EC5550/Manuals/User%20manual/EC5550_User%20manual_V1.0.md#chapter-1-device-overview)
@@ -360,6 +440,22 @@
 
 ## EC942
 
+- [DeviceSupervisor Agent User's Manual](EC942/Manuals/DSA%20manual/dsa%20user-manual.md): EC942 DSA manual — DeviceSupervisor Agent (hereinafter referred to as DSA) is industrial edge gateway software that runs on InHand EC and I…
+  - [Graphic Conventions](EC942/Manuals/DSA%20manual/dsa%20user-manual.md#graphic-conventions)
+  - [How to Use This Manual](EC942/Manuals/DSA%20manual/dsa%20user-manual.md#how-to-use-this-manual)
+  - [Chapter 1 Product Introduction](EC942/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-1-product-introduction)
+  - [Chapter 2 Installation and Startup](EC942/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-2-installation-and-startup)
+  - [Chapter 3 Quick Start](EC942/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-3-quick-start)
+  - [Chapter 4 Core Functions](EC942/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-4-core-functions)
+  - [Chapter 5 Application Examples](EC942/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-5-application-examples)
+  - [Chapter 6 Developer Guide](EC942/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-6-developer-guide)
+  - [Appendix A Southbound Driver Reference](EC942/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-a-southbound-driver-reference)
+  - [Appendix B Northbound Protocol Conversion Services](EC942/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-b-northbound-protocol-conversion-services)
+  - [Appendix C Northbound Cloud Services](EC942/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-c-northbound-cloud-services)
+  - [Appendix D Exported Configuration File Reference](EC942/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-d-exported-configuration-file-reference)
+  - [Appendix E Troubleshooting](EC942/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-e-troubleshooting)
+  - [Appendix F Performance Test Data](EC942/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-f-performance-test-data)
+  - [FAQ Frequently Asked Questions](EC942/Manuals/DSA%20manual/dsa%20user-manual.md#faq-frequently-asked-questions)
 - [Part One: Quick Installation (Visual Step-by-Step)](EC942/Manuals/Installation%20Guide/EC942%20Quick%20Start%20Guide_V1.0.md): EC942 Installation Guide v1.0 — EC942 Quick Start Guide
 - [EC942 Edge Computer User Manual](EC942/Manuals/User%20manual/EC942_User%20manual_V1.0.md): EC942 User manual v1.0 — The EC942 series edge computer is a lightweight AI-accelerated edge computing device developed by InHand Networks for in…
   - [Chapter 1 Understanding the Device](EC942/Manuals/User%20manual/EC942_User%20manual_V1.0.md#chapter-1-understanding-the-device)
@@ -404,6 +500,22 @@
 
 ## EC954
 
+- [DeviceSupervisor Agent User's Manual](EC954/Manuals/DSA%20manual/dsa%20user-manual.md): EC954 DSA manual — DeviceSupervisor Agent (hereinafter referred to as DSA) is industrial edge gateway software that runs on InHand EC and I…
+  - [Graphic Conventions](EC954/Manuals/DSA%20manual/dsa%20user-manual.md#graphic-conventions)
+  - [How to Use This Manual](EC954/Manuals/DSA%20manual/dsa%20user-manual.md#how-to-use-this-manual)
+  - [Chapter 1 Product Introduction](EC954/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-1-product-introduction)
+  - [Chapter 2 Installation and Startup](EC954/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-2-installation-and-startup)
+  - [Chapter 3 Quick Start](EC954/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-3-quick-start)
+  - [Chapter 4 Core Functions](EC954/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-4-core-functions)
+  - [Chapter 5 Application Examples](EC954/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-5-application-examples)
+  - [Chapter 6 Developer Guide](EC954/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-6-developer-guide)
+  - [Appendix A Southbound Driver Reference](EC954/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-a-southbound-driver-reference)
+  - [Appendix B Northbound Protocol Conversion Services](EC954/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-b-northbound-protocol-conversion-services)
+  - [Appendix C Northbound Cloud Services](EC954/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-c-northbound-cloud-services)
+  - [Appendix D Exported Configuration File Reference](EC954/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-d-exported-configuration-file-reference)
+  - [Appendix E Troubleshooting](EC954/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-e-troubleshooting)
+  - [Appendix F Performance Test Data](EC954/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-f-performance-test-data)
+  - [FAQ Frequently Asked Questions](EC954/Manuals/DSA%20manual/dsa%20user-manual.md#faq-frequently-asked-questions)
 - [EC954 Quick Start Guide](EC954/Manuals/Installation%20Guide/EC954%20Quick%20Start%20Guide_V1.0.md): EC954 Installation Guide v1.0
 - [EC954 Edge Computer User Manual](EC954/Manuals/User%20manual/EC954_User%20manual_V1.0.md): EC954 User manual v1.0 — EC954 is a high-performance multi-interface edge computer featuring AI computation up to 26 TOPS and supporting TensorRT…
   - [Front Matter](EC954/Manuals/User%20manual/EC954_User%20manual_V1.0.md#front-matter)
@@ -610,6 +722,22 @@
 
 ## IG502
 
+- [DeviceSupervisor Agent User's Manual](IG502/Manuals/DSA%20manual/dsa%20user-manual.md): IG502 DSA manual — DeviceSupervisor Agent (hereinafter referred to as DSA) is industrial edge gateway software that runs on InHand EC and I…
+  - [Graphic Conventions](IG502/Manuals/DSA%20manual/dsa%20user-manual.md#graphic-conventions)
+  - [How to Use This Manual](IG502/Manuals/DSA%20manual/dsa%20user-manual.md#how-to-use-this-manual)
+  - [Chapter 1 Product Introduction](IG502/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-1-product-introduction)
+  - [Chapter 2 Installation and Startup](IG502/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-2-installation-and-startup)
+  - [Chapter 3 Quick Start](IG502/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-3-quick-start)
+  - [Chapter 4 Core Functions](IG502/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-4-core-functions)
+  - [Chapter 5 Application Examples](IG502/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-5-application-examples)
+  - [Chapter 6 Developer Guide](IG502/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-6-developer-guide)
+  - [Appendix A Southbound Driver Reference](IG502/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-a-southbound-driver-reference)
+  - [Appendix B Northbound Protocol Conversion Services](IG502/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-b-northbound-protocol-conversion-services)
+  - [Appendix C Northbound Cloud Services](IG502/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-c-northbound-cloud-services)
+  - [Appendix D Exported Configuration File Reference](IG502/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-d-exported-configuration-file-reference)
+  - [Appendix E Troubleshooting](IG502/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-e-troubleshooting)
+  - [Appendix F Performance Test Data](IG502/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-f-performance-test-data)
+  - [FAQ Frequently Asked Questions](IG502/Manuals/DSA%20manual/dsa%20user-manual.md#faq-frequently-asked-questions)
 - [IG502 Quick Start Guide](IG502/Manuals/Installation%20Guide/InGateway502%20Quick%20Start%20Guide_V1.0.md): IG502 Installation Guide v1.0
 - [InGateway502 Edge Computing Gateway User Manual](IG502/Manuals/User%20manual/IG502_User%20manual_V1.0.md): IG502 User manual v1.0 — InGateway502 (IG502) is a cost-effective edge computing gateway designed by InHand Networks for industrial IoT applicati…
   - [Front Matter](IG502/Manuals/User%20manual/IG502_User%20manual_V1.0.md#front-matter)
@@ -645,6 +773,22 @@
 
 ## IG504
 
+- [DeviceSupervisor Agent User's Manual](IG504/Manuals/DSA%20manual/dsa%20user-manual.md): IG504 DSA manual — DeviceSupervisor Agent (hereinafter referred to as DSA) is industrial edge gateway software that runs on InHand EC and I…
+  - [Graphic Conventions](IG504/Manuals/DSA%20manual/dsa%20user-manual.md#graphic-conventions)
+  - [How to Use This Manual](IG504/Manuals/DSA%20manual/dsa%20user-manual.md#how-to-use-this-manual)
+  - [Chapter 1 Product Introduction](IG504/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-1-product-introduction)
+  - [Chapter 2 Installation and Startup](IG504/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-2-installation-and-startup)
+  - [Chapter 3 Quick Start](IG504/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-3-quick-start)
+  - [Chapter 4 Core Functions](IG504/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-4-core-functions)
+  - [Chapter 5 Application Examples](IG504/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-5-application-examples)
+  - [Chapter 6 Developer Guide](IG504/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-6-developer-guide)
+  - [Appendix A Southbound Driver Reference](IG504/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-a-southbound-driver-reference)
+  - [Appendix B Northbound Protocol Conversion Services](IG504/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-b-northbound-protocol-conversion-services)
+  - [Appendix C Northbound Cloud Services](IG504/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-c-northbound-cloud-services)
+  - [Appendix D Exported Configuration File Reference](IG504/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-d-exported-configuration-file-reference)
+  - [Appendix E Troubleshooting](IG504/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-e-troubleshooting)
+  - [Appendix F Performance Test Data](IG504/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-f-performance-test-data)
+  - [FAQ Frequently Asked Questions](IG504/Manuals/DSA%20manual/dsa%20user-manual.md#faq-frequently-asked-questions)
 - [InGateway502 Edge Computing Gateway User Manual](IG504/Manuals/User%20manual/IG504_User%20manual_V1.0.md): IG504 User manual v1.0 — InGateway502 (IG502) is a cost-effective edge computing gateway designed by InHand Networks for industrial IoT applicati…
   - [Front Matter](IG504/Manuals/User%20manual/IG504_User%20manual_V1.0.md#front-matter)
   - [Chapter 1 Knowing the Device](IG504/Manuals/User%20manual/IG504_User%20manual_V1.0.md#chapter-1-knowing-the-device)
@@ -663,6 +807,22 @@
 
 ## IG902
 
+- [DeviceSupervisor Agent User's Manual](IG902/Manuals/DSA%20manual/dsa%20user-manual.md): IG902 DSA manual — DeviceSupervisor Agent (hereinafter referred to as DSA) is industrial edge gateway software that runs on InHand EC and I…
+  - [Graphic Conventions](IG902/Manuals/DSA%20manual/dsa%20user-manual.md#graphic-conventions)
+  - [How to Use This Manual](IG902/Manuals/DSA%20manual/dsa%20user-manual.md#how-to-use-this-manual)
+  - [Chapter 1 Product Introduction](IG902/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-1-product-introduction)
+  - [Chapter 2 Installation and Startup](IG902/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-2-installation-and-startup)
+  - [Chapter 3 Quick Start](IG902/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-3-quick-start)
+  - [Chapter 4 Core Functions](IG902/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-4-core-functions)
+  - [Chapter 5 Application Examples](IG902/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-5-application-examples)
+  - [Chapter 6 Developer Guide](IG902/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-6-developer-guide)
+  - [Appendix A Southbound Driver Reference](IG902/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-a-southbound-driver-reference)
+  - [Appendix B Northbound Protocol Conversion Services](IG902/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-b-northbound-protocol-conversion-services)
+  - [Appendix C Northbound Cloud Services](IG902/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-c-northbound-cloud-services)
+  - [Appendix D Exported Configuration File Reference](IG902/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-d-exported-configuration-file-reference)
+  - [Appendix E Troubleshooting](IG902/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-e-troubleshooting)
+  - [Appendix F Performance Test Data](IG902/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-f-performance-test-data)
+  - [FAQ Frequently Asked Questions](IG902/Manuals/DSA%20manual/dsa%20user-manual.md#faq-frequently-asked-questions)
 - [Part 1: Quick Installation](IG902/Manuals/Installation%20Guide/InGateway902%20Quick%20Start%20Guide_V1.0.md): IG902 Installation Guide v1.0 — InGateway902 Quick Start Guide
 - [InGateway902 User Manual](IG902/Manuals/User%20manual/IG902_User%20manual_V1.0.md): IG902 User manual v1.0 — The InGateway902 (IG902) series is a new-generation 4G edge computing gateway developed by InHand Networks for the Indus…
   - [GUI Conventions](IG902/Manuals/User%20manual/IG902_User%20manual_V1.0.md#gui-conventions)
@@ -698,6 +858,22 @@
 
 ## IG925
 
+- [DeviceSupervisor Agent User's Manual](IG925/Manuals/DSA%20manual/dsa%20user-manual.md): IG925 DSA manual — DeviceSupervisor Agent (hereinafter referred to as DSA) is industrial edge gateway software that runs on InHand EC and I…
+  - [Graphic Conventions](IG925/Manuals/DSA%20manual/dsa%20user-manual.md#graphic-conventions)
+  - [How to Use This Manual](IG925/Manuals/DSA%20manual/dsa%20user-manual.md#how-to-use-this-manual)
+  - [Chapter 1 Product Introduction](IG925/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-1-product-introduction)
+  - [Chapter 2 Installation and Startup](IG925/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-2-installation-and-startup)
+  - [Chapter 3 Quick Start](IG925/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-3-quick-start)
+  - [Chapter 4 Core Functions](IG925/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-4-core-functions)
+  - [Chapter 5 Application Examples](IG925/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-5-application-examples)
+  - [Chapter 6 Developer Guide](IG925/Manuals/DSA%20manual/dsa%20user-manual.md#chapter-6-developer-guide)
+  - [Appendix A Southbound Driver Reference](IG925/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-a-southbound-driver-reference)
+  - [Appendix B Northbound Protocol Conversion Services](IG925/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-b-northbound-protocol-conversion-services)
+  - [Appendix C Northbound Cloud Services](IG925/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-c-northbound-cloud-services)
+  - [Appendix D Exported Configuration File Reference](IG925/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-d-exported-configuration-file-reference)
+  - [Appendix E Troubleshooting](IG925/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-e-troubleshooting)
+  - [Appendix F Performance Test Data](IG925/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-f-performance-test-data)
+  - [FAQ Frequently Asked Questions](IG925/Manuals/DSA%20manual/dsa%20user-manual.md#faq-frequently-asked-questions)
 - [IG925 Quick Start Guide](IG925/Manuals/Installation%20Guide/IG925%20Quick%20Start%20Guide_V1.0.md): IG925 Installation Guide v1.0
 - [InGateway925 Edge Computing Gateway User Manual](IG925/Manuals/User%20manual/IG925_User%20manual_V1.0.md): IG925 User manual v1.0 — InGateway925 (IG925) is a high-performance 5G edge computing gateway designed by InHand Networks for industrial IoT appl…
   - [Front Matter](IG925/Manuals/User%20manual/IG925_User%20manual_V1.0.md#front-matter)

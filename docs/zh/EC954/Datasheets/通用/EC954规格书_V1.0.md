@@ -1,4 +1,4 @@
-<div style="width: 100%;height: 100%;background: url('images/紧凑型InHand双设备展示.png'); background-size: 100% 100%;">
+<div style="width: 100%;height: 100%;background: url('images/最新的封面图带-T.jpg'); background-size: 100% 100%;">
   <div style="height:75%;">
     <div style="width:35%; padding: 40px 40px">
       <img src="images/logo.png" alt="logo" />

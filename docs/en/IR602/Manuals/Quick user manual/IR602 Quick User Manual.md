@@ -6,7 +6,7 @@ If any item is missing or damaged, contact InHand Networks sales or technical su
 |Item |Qty |Description|
 |---|---|---|
 |IR602| 1 |IR602 router unit|
-|Power adapter| 1 |DC 12 V power adapter (barrel connector)
+|Power adapter| 1 |DC 12 V power adapter (barrel connector)|
 |Ethernet cable| 1 | 1m Ethernet cable|
 |Mounting kit| 1 |Wall-mounting kit (1 set)|
 

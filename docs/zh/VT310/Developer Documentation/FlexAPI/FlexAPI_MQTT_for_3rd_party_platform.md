@@ -222,7 +222,7 @@ Users can use the following topics to actively get data on demand.
 
 | Topic for generic MQTT broker | properties  for Azure Iot Hub   (key:value) | Data direction | Description | Note |
 | :--- | :--- | :--- | --- | --- |
-| v1/{client\_id}/summary/refresh | vgroup:summary   cmd:refresh |  | Refresh Summary data request.   see [Summary Data](https://inhandnetworks.yuque.com/betu7s/dmb2wu/hql80db4qqn8ygoq#331-summary-data)**.** | Vehicle Gateway Only |
+| v1/{client\_id}/summary/refresh | vgroup:summary   cmd:refresh |  | Refresh Summary data request.   see [Summary Data](#331-summary-data)**.** | Vehicle Gateway Only |
 | v1/{client\_id}/summary/refresh/resp | group:summary   type:refresh |  | Refresh Summary data response. | Vehicle Gateway Only |
 | v1/{client\_id}/obd/refresh | group:obd   cmd:refresh | Cloud to Device | Refresh OBD data request.    see [OBD data](#311-obd-data). |  |
 | v1/{client\_id}/obd/refresh/resp | group:obd   type:refresh | Device to Cloud | Refresh OBD data response. |  |
@@ -238,11 +238,11 @@ Users can use the following topics to actively get data on demand.
 | v1/{client\_id}/cellular1/refresh/resp | group:cellular1   type:refresh | Device to Cloud | Refresh Cellular1 data response. |  |
 | v1/{client\_id}/sysinfo/refresh | group:sysinfo   cmd:refresh | Cloud to Device | Refresh system info request.   see [System Info](#316-sysinfo-data). |  |
 | v1/{client\_id}/sysinfo/refresh/resp | group:sysinfo   type:refresh | Device to Cloud | Refresh system info response. |  |
-| v1/{client\_id}/userdata/refresh |  |  | Refresh User data request.   see [User data](https://inhandnetworks.yuque.com/betu7s/dmb2wu/hql80db4qqn8ygoq#338-user-data). | Vehicle Gateway Only |
+| v1/{client\_id}/userdata/refresh |  |  | Refresh User data request.   see [User data](#338-user-data). | Vehicle Gateway Only |
 | v1/{client\_id}/userdata/refresh/resp |  |  | Refresh user data info response. | Vehicle Gateway Only |
-| v1/{client\_id}/app/refresh |  |  | Refresh APP data request.   see [APP settings](https://inhandnetworks.yuque.com/betu7s/dmb2wu/hql80db4qqn8ygoq#339-app-settings). | Vehicle Gateway Only |
+| v1/{client\_id}/app/refresh |  |  | Refresh APP data request.   see [APP settings](#339-app-settings). | Vehicle Gateway Only |
 | v1/{client\_id}/app/refresh/resp |  |  | Refresh APP data info response. | Vehicle Gateway Only |
-| v1/{client\_id}/1-wire/refresh |  |  | Refresh 1-wire data request.   see [1-wire data](https://inhandnetworks.yuque.com/betu7s/dmb2wu/hql80db4qqn8ygoq#3310-1-wire-data). | Vehicle Gateway Only |
+| v1/{client\_id}/1-wire/refresh |  |  | Refresh 1-wire data request.   see [1-wire data](#3310-1-wire-data). | Vehicle Gateway Only |
 | v1/{client\_id}/1-wire/refresh/resp |  |  | Refresh 1-wire data info response. | Vehicle Gateway Only |
 
 #### 2.2.2 Control Service
@@ -273,7 +273,7 @@ Users can use the following topics to notify APP to do something.
 
 | Topic | Allowed Operations | Description | Note |
 | :--- | :--- | :--- | :--- |
-| v1/{client\_id}/app/control | Publish | APP control request.    see [APP Control](https://inhandnetworks.yuque.com/betu7s/dmb2wu/hql80db4qqn8ygoq#342-app-control). | Vehicle Gateway Only |
+| v1/{client\_id}/app/control | Publish | APP control request.    see [APP Control](#342-app-control). | Vehicle Gateway Only |
 | v1/{client\_id}/app/control/resp | Subscribe | APP control response. | Vehicle Gateway Only |
 
 #### 2.2.3 Advanced Usage
@@ -304,7 +304,7 @@ Advanced users can use the following topics to define their interested groups an
 
 | Topic | Allowed Operations | Description | Note |
 | :--- | :--- | :--- | :--- |
-| v1/{client\_id}/group/set | Publish | Remove group request.   see [Remove custom group](https://inhandnetworks.yuque.com/betu7s/dmb2wu/hql80db4qqn8ygoq#413-remove-custom-group). | Vehicle Gateway Only |
+| v1/{client\_id}/group/set | Publish | Remove group request.   see [Remove custom group](#413-remove-custom-group). | Vehicle Gateway Only |
 | v1/{client\_id}/group/set/resp | Subscribe | Remove group response. | Vehicle Gateway Only |
 
 ##### 2.2.3.2 Timer Triggered Custom Group Data Get

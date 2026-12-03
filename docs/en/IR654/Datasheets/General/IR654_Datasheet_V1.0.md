@@ -176,7 +176,7 @@ When devices are spread across hundreds or thousands of sites, O&M cost becomes 
 | **Processor** | Cortex-A53 dual-core @ 1.3 GHz |
 | **Memory** | 512 MB DDR3 |
 | **Storage** | 128 MB SPI NAND Flash |
-| **5G Module** | 5G NR module, 3GPP Release 16 (module model TBD) |
+| **5G Module** | 5G NR module, 3GPP Release 16 |
 | **SIM Card Slots** | Tray-style slots, 2 × Nano-SIM |
 | **Ethernet Ports** | 1 × 2.5 Gbps + 3 × 10/100/1000 Mbps RJ45 independently managed switch ports, WAN/LAN/VLAN support, 1.5 kV network isolation transformer protection; per-port configuration of speed (Auto/10/100/1000/2500), mode (Access/Trunk), PVID/VID |
 | **Serial Ports** | 1 × RS232 + 1 × RS485 (15 kV ESD protection) |

@@ -167,7 +167,7 @@ If the PC fails to obtain an IP address automatically, configure it with a stati
 | Device Power-up | Observe the SYS indicator | Solid red: System booting / System operating normally |
 | Cellular Network Connection | Observe the cellular status LED | Solid green: Cellular connection established successfully |
 | Web UI Access | Enter 192.168.2.1 in the web browser | Login page opens normally |
-| PC IP Acquisition | Check PC network status | | IP address belongs to the 192.168.2.0 subnet |
+| PC IP Acquisition | Check PC network status | IP address belongs to the 192.168.2.0 subnet |
 
 
 # Chapter 3 Common Scenario Configurations

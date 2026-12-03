@@ -45,7 +45,7 @@
 | CPU | 4×Cortex-A76 + 4×Cortex-A55, up to 2.4GHz |
 | GPU | Mali-G610 MC4 |
 | NPU | Up to 6 TOPS (INT8), Hailo expansion up to 26 TOPS |
-| Memory / Storage | 8GB / 64GB eMMC |
+| Memory / Storage | 8GB LPDDR4X/ 64GB eMMC |
 | Data Acquisition | Modbus RTU/TCP, EtherNet/IP, OPC UA, DNP3.0, BACnet, CNC |
 | Cellular Network | 5G NR / 4G Cat.6 (model-dependent) |
 | Network Features | Dual-SIM backup, multi-level link detection, auto-redial |
@@ -99,7 +99,7 @@
 | CPU | Quad Cortex-A76 + Quad Cortex-A55, up to 2.4GHz |
 | GPU |  Quad-core Mali-G610 MC4 high-performance GPU |
 | NPU | Up to 6 TOPS (INT8)<br/>Support INT4/INT8/lNT16 mixed operations and framework switching of TensorFlow / MXNet / PyTorch / Caffe |
-| RAM | 8GB |
+| RAM | 8GB LPDDR4X|
 | FLASH | 64GB eMMC |
 | <span style="color: green;">**Connectivity & Interfaces**</span> |  |
 | Ethernet Ports | 3×10/100/1000 Mbps GE |

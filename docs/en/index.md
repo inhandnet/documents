@@ -97,6 +97,14 @@ hide:
     </div>
     <div class="pm-card">
       <div class="pm-card__body">
+        <div class="pm-card__title">DeviceSupervisor Agent</div>
+        <ul class="pm-card__links">
+        <li><a href="DeviceSupervisor%20Agent/Manuals/User%20manual/dsa%20user-manual.html" title="DeviceSupervisor Agent User&#x27;s Manual">User manual</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pm-card">
+      <div class="pm-card__body">
         <div class="pm-card__title">EAP600</div>
         <ul class="pm-card__links">
         <li><a href="EAP600/certifications.html" title="EAP600 Certifications">Certifications</a></li>
@@ -361,6 +369,23 @@ hide:
     </div>
     <div class="pm-card">
       <div class="pm-card__body">
+        <div class="pm-card__title">IG925</div>
+        <ul class="pm-card__links">
+        <li><a href="IG925/Manuals/Installation%20Guide/IG925%20Quick%20Start%20Guide_V1.0.html" title="IG925 Quick Start Guide">Installation Guide V1.0</a></li>
+        <li><a href="IG925/Manuals/User%20manual/IG925_User%20manual_V1.0.html" title="InGateway925 Edge Computing Gateway User Manual">User manual V1.0</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pm-card">
+      <div class="pm-card__body">
+        <div class="pm-card__title">InBOX710 Industrial Computer</div>
+        <ul class="pm-card__links">
+        <li><a href="InBOX710%20Industrial%20Computer/Manuals/User%20manual/inbox700-series-user-manual.html" title="InBOX700 Series (Debian) User Manual">User manual</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pm-card">
+      <div class="pm-card__body">
         <div class="pm-card__title">InCloudManager</div>
         <ul class="pm-card__links">
         <li><a href="InCloudManager/Manuals/User%20manual/InCloud%20Manager%20User%20Manual.html" title="**About the platform**">User manual</a></li>
@@ -372,6 +397,14 @@ hide:
         <div class="pm-card__title">InConnect</div>
         <ul class="pm-card__links">
         <li><a href="InConnect/Manuals/User%20manual/InConnect%20User%20Manual_V1.0.html" title="Declarations">User manual V1.0</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pm-card">
+      <div class="pm-card__body">
+        <div class="pm-card__title">InFMS Cloud</div>
+        <ul class="pm-card__links">
+        <li><a href="InFMS%20Cloud/Manuals/User%20manual/infms-cloud-user-manual.html" title="InFMS Cloud Platform User Manual">User manual</a></li>
         </ul>
       </div>
     </div>
@@ -715,6 +748,7 @@ hide:
         <li><a href="MDT600/certifications.html" title="MDT600 Certifications">Certifications</a></li>
         <li><a href="MDT600/drawings.html" title="MDT600 Drawings">Drawings</a></li>
         <li><a href="MDT600/Developer%20Documentation/FlexAPI/MDT600%20Standard%20Version%20Android%20User%20Manual.html" title="MDT600 FlexAPI">FlexAPI</a></li>
+        <li><a href="MDT600/Manuals/User%20manual/MDT600%20Standard%20Version%20Android%20User%20Manual.html" title="MDT600 Standard Version Android User Manual">User manual</a></li>
         </ul>
       </div>
     </div>
@@ -794,6 +828,7 @@ hide:
         <ul class="pm-card__links">
         <li><a href="ODU302/certifications.html" title="ODU302 Certifications">Certifications</a></li>
         <li><a href="ODU302/drawings.html" title="ODU302 Drawings">Drawings</a></li>
+        <li><a href="ODU302/Manuals/Quick%20user%20manual/ODU302%20Quick%20User%20Manual.html" title="ODU302 Quick user manual">Quick user manual</a></li>
         <li><a href="ODU302/Manuals/User%20manual/ODU302%20Product%20User%20Manual.html" title="Industrial Router ODU302 Product User Manual">User manual</a></li>
         </ul>
       </div>

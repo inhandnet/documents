@@ -36,6 +36,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import urllib.request
@@ -46,12 +47,15 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DOCS_DIR = REPO_ROOT / "docs"
 GITHUB_BLOB_BASE = "https://github.com/inhandnet/documents/blob/master/"
 
-# PLM published-files registry (source of official download links: doc_id)
+# PLM published-files registry (source of official download links: doc_id).
+# Keys come from env (POWERIS_ZH_KEY / POWERIS_EN_KEY) — CI injects them via
+# generate-llms.yml; local runs need them set, missing keys degrade the
+# generated links to GitHub blob URLs.
 PLM_SITES = {
-    "zh": ("https://poweris.inhand.online",
-           "16caeb02-2b12-4181-8253-203298038161"),
-    "en": ("https://poweris.inhandnetworks.com",
-           "b4ae9d11-dd4d-40e5-931f-3480e8c20c63"),
+    "zh": (os.environ.get("POWERIS_ZH_BASE", "https://poweris.inhand.online"),
+           os.environ.get("POWERIS_ZH_KEY", "")),
+    "en": (os.environ.get("POWERIS_EN_BASE", "https://poweris.inhandnetworks.com"),
+           os.environ.get("POWERIS_EN_KEY", "")),
 }
 DOWNLOAD_BASE = {
     "zh": "https://www.inhand.com.cn/download/",

@@ -21,10 +21,11 @@ from pathlib import Path
 import requests
 
 # Poweris API
+# Poweris API（key 走环境变量 / CI secrets，仓库里不再硬编码）
 POWERIS_ZH_BASE = os.environ.get("POWERIS_ZH_BASE", "https://poweris.inhand.online")
-POWERIS_ZH_KEY = os.environ.get("POWERIS_ZH_KEY", "16caeb02-2b12-4181-8253-203298038161")
+POWERIS_ZH_KEY = os.environ.get("POWERIS_ZH_KEY", "")
 POWERIS_EN_BASE = os.environ.get("POWERIS_EN_BASE", "https://poweris.inhandnetworks.com")
-POWERIS_EN_KEY = os.environ.get("POWERIS_EN_KEY", "b4ae9d11-dd4d-40e5-931f-3480e8c20c63")
+POWERIS_EN_KEY = os.environ.get("POWERIS_EN_KEY", "")
 
 # 下载页 URL 模板
 URL_TEMPLATES = {
@@ -52,8 +53,8 @@ TITLES = {
 
 # Udesk API
 UDESK_BASE = os.environ.get("UDESK_API_BASE", "https://knowledgeservice.s2.udesk.cn")
-UDESK_APP_ID = os.environ.get("UDESK_APP_ID", "9b1b1ba1-4ecf-4a79-70f9-9e0ee93d0252")
-UDESK_USER_ID = os.environ.get("UDESK_USER_ID", "10002618")
+UDESK_APP_ID = os.environ.get("UDESK_APP_ID", "")
+UDESK_USER_ID = os.environ.get("UDESK_USER_ID", "")
 UDESK_KB_ID_ZH = "14333"
 UDESK_KB_ID_EN = "14769"
 UDESK_CAT_ID = 82404

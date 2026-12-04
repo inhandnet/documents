@@ -49,6 +49,9 @@ jobs:
         run: python scripts/generate_eol_pages.py
 
       - name: Generate certification/drawing registry pages
+        env:
+          POWERIS_ZH_KEY: ${{ secrets.POWERIS_ZH_KEY }}
+          POWERIS_EN_KEY: ${{ secrets.POWERIS_EN_KEY }}
         run: python scripts/generate_asset_pages.py
 
       - name: Generate llms.txt

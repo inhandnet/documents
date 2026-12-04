@@ -44,7 +44,7 @@
 | Open Platform | Yocto/Linux with Debian 11 core root filesystem |
 | CPU/GPU | Quad-core Cortex-A55 @ 2.0GHz / Mali-G52 2EE |
 | NPU | RKNN 1.0 TOPS (up to 26 TOPS with Hailo-8) |
-| Memory/Storage | 4GB / 16GB eMMC |
+| Memory/Storage | 4GB (-D: expandable to 8GB) / 16GB eMMC (-D: expandable to 64GB) |
 | Data Acquisition | Modbus RTU/TCP, EtherNet/IP, OPC UA, DNP3.0, BACnet, CNC |
 | Cellular Network | LTE Cat.4 / 5G (model-dependent) |
 | Network Features | APN/VPDN, CHAP/PAP, ARP/Ethernet, static IP/DHCP |
@@ -85,8 +85,8 @@
 | CPU | Quad-core Cortex-A55 @ 2.0GHz |
 | GPU | Mali-G52 2EE |
 | NPU | RKNN 1.0 TOPS (up to 26 TOPS with Hailo-8 module) |
-| RAM | 4GB |
-| FLASH | 16GB eMMC |
+| RAM | 4GB (-D: expandable to 8GB) |
+| FLASH | 16GB eMMC (-D: expandable to 64GB) |
 | <span style="color: green;">**Connectivity & Interfaces**</span> |  |
 | Ethernet Ports | 4×10/100/1000 Mbps GE |
 | I/O Ports | 4×DI + 4×DO (isolated)|
@@ -160,10 +160,10 @@
 
 ## <span style="color: green;">Model Rule</span>
 
-**Model code:** EC954-\<WMNN\>-B-[XY]-[Z]
+**Model code:** EC954-\<WMNN\>-[X]-[XY]-[Z]
 
 \<WMNN\>: Cellular Type & Frequency Band (mandatory)  
-**Standard configuration (all models):** Memory/Storage 4GB/16GB · Ethernet/Serial 4×1000Mbps; 4×RS-232/485/422 + 4×RS-485 · Wi-Fi/BT/GPS/CAN/TPM & I/O included  
+[X]: RAM + eMMC combination (mandatory): B = 4GB + 16GB, D = 8GB + 64GB (optional)  
 [XY] (Optional): AI Expansion Module  
 [Z] (Optional): OS option
 

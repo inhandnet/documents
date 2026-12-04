@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""为每个产品目录生成 .nav.yml：
+"""为每个产品目录生成 .nav.yml（产品层 + Developer Documentation 层）：
 
 zh：分类目录仅显示层改名（目录名不变，PLM 注册路径 / 云存储路径不受影响）：
     Developer Documentation -> 开发文档
+    Developer Documentation/FlexAPI -> FlexAPI 文档
     Use Cases               -> 解决方案
 并保留原行为：Manuals 层拍平（中文子分类直接显示在产品下，如 用户手册/安装指南）。
 en：仅保留 Manuals 拍平，标题保持英文。
@@ -10,10 +11,12 @@ en：仅保留 Manuals 拍平，标题保持英文。
 只影响导航显示，页面 URL 不变。
 
 规则：
-  - 只处理含 Manuals/ 或 Developer Documentation/ 或 Use Cases/ 的产品目录；
+  - 产品层：含 Manuals/ 或 Developer Documentation/ 或 Use Cases/ 的产品目录；
     三者皆无的产品不写（awesome-nav 对空匹配的 glob 会报错）。
+  - Developer Documentation 层（仅 zh）：含 FlexAPI/ 子目录时生成，
+    把 FlexAPI 显示为「FlexAPI 文档」；没有 FlexAPI 的不写。
   - 已存在且不带 AUTO-GENERATED 标记的 .nav.yml 视为手工定制，跳过不动。
-  - 幂等：内容一致则不重写；构建时生成，产品层 .nav.yml 不进 git
+  - 幂等：内容一致则不重写；构建时生成，.nav.yml 不进 git
     （见 .gitignore，语言根的 docs/<lang>/.nav.yml 是手工维护的，不受影响）。
 
 用法：
@@ -34,9 +37,12 @@ ZH_RETITLES = {
     "Developer Documentation": "开发文档",
     "Use Cases": "解决方案",
 }
+ZH_DEVDOCS_RETITLES = {
+    "FlexAPI": "FlexAPI 文档",
+}
 
 
-def nav_content(lang: str, product: Path) -> str | None:
+def product_nav(lang: str, product: Path) -> str | None:
     entries: list[str] = []
     if (product / "Manuals").is_dir():
         # 拍平 Manuals：其子分类直接提升到产品层（维持既有行为）
@@ -54,8 +60,43 @@ def nav_content(lang: str, product: Path) -> str | None:
     )
 
 
+def devdocs_nav(lang: str, product: Path) -> str | None:
+    if lang != "zh":
+        return None
+    dd = product / "Developer Documentation"
+    if not dd.is_dir():
+        return None
+    entries: list[str] = []
+    for dirname, title in ZH_DEVDOCS_RETITLES.items():
+        if (dd / dirname).is_dir():
+            entries.append(f"  - {title}: {dirname}")
+    if not entries:
+        return None
+    entries.append('  - "*"')
+    return (
+        f"# {MARKER}; do not edit or commit.\n"
+        "nav:\n" + "\n".join(entries) + "\n"
+    )
+
+
+def write_generated(path: Path, content: str, stats: dict) -> None:
+    if path.exists():
+        current = path.read_text(encoding="utf-8")
+        if MARKER not in current:
+            print(f"custom      {path.relative_to(REPO_ROOT).as_posix()}")
+            stats["custom"] += 1
+            return
+        if current == content:
+            stats["uptodate"] += 1
+            return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content, encoding="utf-8", newline="\n")
+    print(f"wrote       {path.relative_to(REPO_ROOT).as_posix()}")
+    stats["wrote"] += 1
+
+
 def main() -> int:
-    wrote = skipped_custom = up_to_date = 0
+    stats = {"wrote": 0, "uptodate": 0, "custom": 0}
     for lang in LANGS:
         lang_root = REPO_ROOT / "docs" / lang
         if not lang_root.is_dir():
@@ -63,24 +104,14 @@ def main() -> int:
         for product in sorted(lang_root.iterdir(), key=lambda p: p.as_posix()):
             if not product.is_dir():
                 continue
-            content = nav_content(lang, product)
-            if content is None:
-                continue
-            nav_file = product / ".nav.yml"
-            if nav_file.exists():
-                current = nav_file.read_text(encoding="utf-8")
-                if MARKER not in current:
-                    print(f"custom      {nav_file.relative_to(REPO_ROOT).as_posix()}")
-                    skipped_custom += 1
-                    continue
-                if current == content:
-                    up_to_date += 1
-                    continue
-            nav_file.write_text(content, encoding="utf-8", newline="\n")
-            print(f"wrote       {nav_file.relative_to(REPO_ROOT).as_posix()}")
-            wrote += 1
-    print(f"nav files: {wrote} written, {up_to_date} up to date, "
-          f"{skipped_custom} custom (skipped)")
+            content = product_nav(lang, product)
+            if content is not None:
+                write_generated(product / ".nav.yml", content, stats)
+            dd_content = devdocs_nav(lang, product)
+            if dd_content is not None:
+                write_generated(product / "Developer Documentation" / ".nav.yml", dd_content, stats)
+    print(f"nav files: {stats['wrote']} written, {stats['uptodate']} up to date, "
+          f"{stats['custom']} custom (skipped)")
     return 0
 
 

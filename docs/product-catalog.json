@@ -101,23 +101,7 @@
       ],
       "public": true
     },
-    {
-      "id": "DEVELOP",
-      "kind": "software",
-      "display_names": {
-        "zh": "develop"
-      },
-      "aliases": [
-        "develop"
-      ],
-      "source_folders": [
-        "develop"
-      ],
-      "expected_languages": [
-        "zh"
-      ],
-      "public": false
-    },
+    
     {
       "id": "Device-Manager",
       "kind": "software",

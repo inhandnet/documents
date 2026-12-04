@@ -11,4 +11,4 @@ description: "EC5550 已获认证清单（CE），含证书原件文件链接"
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| CE | EC5550_CE_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/EC5550/Certification%20Documents/CE/EC5550_CE_Certificate.pdf) |
+| CE | EC5550_CE_Certificate.pdf | [查看](https://www.inhand.com.cn/download/EC5550_CE_Certificate.pdf?doc=6aca0e4c9a2af7535a140ca0) |

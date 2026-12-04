@@ -11,12 +11,12 @@ description: "IG902 已获认证清单（ANATEL、CE、FCC、IC、IEC62443、IMD
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| ANATEL | IG902_Anatel_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IG902/Certification%20Documents/ANATEL/IG902_Anatel_Certificate.pdf) |
-| CE | IG902-FQ58_CE_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IG902/Certification%20Documents/CE/IG902-FQ58_CE_Certificate.pdf) |
-| FCC | EC902-FQ39.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IG902/Certification%20Documents/FCC/EC902-FQ39.zip) |
-| IC | IG902-FQ39_IC_Certificate.PDF | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IG902/Certification%20Documents/IC/IG902-FQ39_IC_Certificate.PDF) |
-| IEC62443 | IG902_IEC62443-4-2_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IG902/Certification%20Documents/IEC62443/IG902_IEC62443-4-2_Certificate.pdf) |
-| IMDA | IG902_IMADA_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IG902/Certification%20Documents/IMDA/IG902_IMADA_Certificate.pdf) |
-| PTCRB | FQ39_PTCRB_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IG902/Certification%20Documents/PTCRB/FQ39_PTCRB_Certificate.pdf) |
-| RCM | IG902-FQ58_RCM_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IG902/Certification%20Documents/RCM/IG902-FQ58_RCM_Certificate.pdf) |
-| UKCA | IG902_UKCA_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IG902/Certification%20Documents/UKCA/IG902_UKCA_Certificate.pdf) |
+| ANATEL | IG902_Anatel_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IG902_Anatel_Certificate.pdf?doc=6b0fc104492bb004b5cae47d) |
+| CE | IG902-FQ58_CE_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IG902-FQ58_CE_Certificate.pdf?doc=6b0fc0cd492bb004b5cae476) |
+| FCC | EC902-FQ39.zip | [查看](https://www.inhand.com.cn/download/EC902-FQ39.zip?doc=6b0fc0f6492bb004b5cae479) |
+| IC | IG902-FQ39_IC_Certificate.PDF | [查看](https://www.inhand.com.cn/download/IG902-FQ39_IC_Certificate.PDF?doc=6b0fc106492bb004b5cae47e) |
+| IEC62443 | IG902_IEC62443-4-2_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IG902_IEC62443-4-2_Certificate.pdf?doc=6b0fc0d1492bb004b5cae478) |
+| IMDA | IG902_IMADA_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IG902_IMADA_Certificate.pdf?doc=6b0fc0b7492bb004b5cae475) |
+| PTCRB | FQ39_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/FQ39_PTCRB_Certificate.pdf?doc=6b0fc100492bb004b5cae47b) |
+| RCM | IG902-FQ58_RCM_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IG902-FQ58_RCM_Certificate.pdf?doc=6b0fc101492bb004b5cae47c) |
+| UKCA | IG902_UKCA_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IG902_UKCA_Certificate.pdf?doc=6b0fc0d0492bb004b5cae477) |

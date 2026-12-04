@@ -11,7 +11,7 @@ description: "VG710-M 结构图纸登记（2D、3D），含图纸原件文件链
 
 | 类型 | 文件 | 原件 |
 |---|---|---|
-| 2D | VG710-M_4G Version_V4.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/VG710-M/Drawings/2D/VG710-M_4G%20Version_V4.pdf) |
-| 2D | VG710-M_5G Version_V4.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/VG710-M/Drawings/2D/VG710-M_5G%20Version_V4.pdf) |
-| 3D | VG710-M-4G_3D_V4.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/VG710-M/Drawings/3D/VG710-M-4G_3D_V4.zip) |
-| 3D | VG710-M-5G_3D_V4.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/VG710-M/Drawings/3D/VG710-M-5G_3D_V4.zip) |
+| 2D | VG710-M_4G Version_V4.pdf | [查看](https://www.inhand.com.cn/download/VG710-M_4G%20Version_V4.pdf?doc=6af3ceed89f0676f3a7c6b54) |
+| 2D | VG710-M_5G Version_V4.pdf | [查看](https://www.inhand.com.cn/download/VG710-M_5G%20Version_V4.pdf?doc=6af3ceef89f0676f3a7c6b55) |
+| 3D | VG710-M-4G_3D_V4.zip | [查看](https://www.inhand.com.cn/download/VG710-M-4G_3D_V4.zip?doc=6af3d7cd89f0676f3a7c6b6f) |
+| 3D | VG710-M-5G_3D_V4.zip | [查看](https://www.inhand.com.cn/download/VG710-M-5G_3D_V4.zip?doc=6af3d7d089f0676f3a7c6b70) |

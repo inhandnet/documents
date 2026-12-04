@@ -11,8 +11,8 @@ description: "FWA12 已获认证清单（CE、EN18031、FCC、IC、PTCRB），�
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| CE | FWA12_CE_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/FWA12/Certification%20Documents/CE/FWA12_CE_Certificate.pdf) |
-| EN18031 | FWA12_EN18031_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/FWA12/Certification%20Documents/EN18031/FWA12_EN18031_Certificate.zip) |
-| FCC | FWA12-NANR_FCC_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/FWA12/Certification%20Documents/FCC/FWA12-NANR_FCC_Certificate.zip) |
-| IC | FWA12-NANR_IC_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/FWA12/Certification%20Documents/IC/FWA12-NANR_IC_Certificate.pdf) |
-| PTCRB | FWA12-NANR_PTCRB_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/FWA12/Certification%20Documents/PTCRB/FWA12-NANR_PTCRB_Certificate.pdf) |
+| CE | FWA12_CE_Certificate.pdf | [查看](https://www.inhand.com.cn/download/FWA12_CE_Certificate.pdf?doc=6ad71ad0431f584c116ff07c) |
+| EN18031 | FWA12_EN18031_Certificate.zip | [查看](https://www.inhand.com.cn/download/FWA12_EN18031_Certificate.zip?doc=6a719cdaffc8496ba2446909) |
+| FCC | FWA12-NANR_FCC_Certificate.zip | [查看](https://www.inhand.com.cn/download/FWA12-NANR_FCC_Certificate.zip?doc=6a719c54ffc8496ba24468f9) |
+| IC | FWA12-NANR_IC_Certificate.pdf | [查看](https://www.inhand.com.cn/download/FWA12-NANR_IC_Certificate.pdf?doc=6a719c56ffc8496ba24468fa) |
+| PTCRB | FWA12-NANR_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/FWA12-NANR_PTCRB_Certificate.pdf?doc=6a719c81ffc8496ba24468fd) |

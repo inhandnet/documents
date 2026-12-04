@@ -11,5 +11,5 @@ description: "EC954 已获认证清单（IC、PTCRB），含证书原件文件�
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| IC | FQ38_IC_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/EC954/Certification%20Documents/IC/FQ38_IC_Certificate.pdf) |
-| PTCRB | FQ38_PTCRB_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/EC954/Certification%20Documents/PTCRB/FQ38_PTCRB_Certificate.pdf) |
+| IC | FQ38_IC_Certificate.pdf | [查看](https://www.inhand.com.cn/download/FQ38_IC_Certificate.pdf?doc=6ac89b679a2af7535a140c35) |
+| PTCRB | FQ38_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/FQ38_PTCRB_Certificate.pdf?doc=6ac89b6a9a2af7535a140c36) |

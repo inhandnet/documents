@@ -11,7 +11,7 @@ description: "CR602 已获认证清单（EN18031、FCC、IC、PTCRB），含证�
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| EN18031 | CR602_EN18031_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/CR602/Certification%20Documents/EN18031/CR602_EN18031_Certificate.zip) |
-| FCC | CR602_FCC_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/CR602/Certification%20Documents/FCC/CR602_FCC_Certificate.zip) |
-| IC | CR602_IC_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/CR602/Certification%20Documents/IC/CR602_IC_Certificate.pdf) |
-| PTCRB | CR602_PTCRB_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/CR602/Certification%20Documents/PTCRB/CR602_PTCRB_Certificate.pdf) |
+| EN18031 | CR602_EN18031_Certificate.zip | [查看](https://www.inhand.com.cn/download/CR602_EN18031_Certificate.zip?doc=6b0fc3a5492bb004b5cae4ac) |
+| FCC | CR602_FCC_Certificate.zip | [查看](https://www.inhand.com.cn/download/CR602_FCC_Certificate.zip?doc=6b0fc3a7492bb004b5cae4ad) |
+| IC | CR602_IC_Certificate.pdf | [查看](https://www.inhand.com.cn/download/CR602_IC_Certificate.pdf?doc=6b0fc3ac492bb004b5cae4af) |
+| PTCRB | CR602_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/CR602_PTCRB_Certificate.pdf?doc=6b0fc3aa492bb004b5cae4ae) |

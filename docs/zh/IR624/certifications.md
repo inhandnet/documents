@@ -11,12 +11,12 @@ description: "IR624 已获认证清单（ANATEL、CE、E-Mark、ECER118、EN1803
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| ANATEL | IR624_ANATEL_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR624/Certification%20Documents/ANATEL/IR624_ANATEL_Certificate.pdf) |
-| CE | IR624_CE_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR624/Certification%20Documents/CE/IR624_CE_Certificate.pdf) |
-| E-Mark | IR624_E-Mark_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR624/Certification%20Documents/E-Mark/IR624_E-Mark_Certificate.pdf) |
-| ECER118 | IR624_ECE_R118_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR624/Certification%20Documents/ECER118/IR624_ECE_R118_Certificate.pdf) |
-| EN18031 | IR624_EN18031_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR624/Certification%20Documents/EN18031/IR624_EN18031_Certificate.zip) |
-| FCC | IR624_FCC_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR624/Certification%20Documents/FCC/IR624_FCC_Certificate.zip) |
-| IC | IR624_IC_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR624/Certification%20Documents/IC/IR624_IC_Certificate.pdf) |
-| PTCRB | IR624_PTCRB_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR624/Certification%20Documents/PTCRB/IR624_PTCRB_Certificate.pdf) |
-| SRRC | IR624_SRRC_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR624/Certification%20Documents/SRRC/IR624_SRRC_Certificate.pdf) |
+| ANATEL | IR624_ANATEL_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR624_ANATEL_Certificate.pdf?doc=6a719b35ffc8496ba24468bf) |
+| CE | IR624_CE_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR624_CE_Certificate.pdf?doc=6a719b37ffc8496ba24468c1) |
+| E-Mark | IR624_E-Mark_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR624_E-Mark_Certificate.pdf?doc=6a719b39ffc8496ba24468c4) |
+| ECER118 | IR624_ECE_R118_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR624_ECE_R118_Certificate.pdf?doc=6a719b49ffc8496ba24468ce) |
+| EN18031 | IR624_EN18031_Certificate.zip | [查看](https://www.inhand.com.cn/download/IR624_EN18031_Certificate.zip?doc=6a719b4cffc8496ba24468d0) |
+| FCC | IR624_FCC_Certificate.zip | [查看](https://www.inhand.com.cn/download/IR624_FCC_Certificate.zip?doc=6a719b4effc8496ba24468d1) |
+| IC | IR624_IC_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR624_IC_Certificate.pdf?doc=6a719b50ffc8496ba24468d3) |
+| PTCRB | IR624_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR624_PTCRB_Certificate.pdf?doc=6a719b58ffc8496ba24468d7) |
+| SRRC | IR624_SRRC_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR624_SRRC_Certificate.pdf?doc=6a719b5bffc8496ba24468d8) |

@@ -11,6 +11,6 @@ description: "ODU12 已获认证清单（FCC、IC、PTCRB），含证书原件�
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| FCC | ODU12_FCC_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ODU12/Certification%20Documents/FCC/ODU12_FCC_Certificate.zip) |
-| IC | ODU12_IC_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ODU12/Certification%20Documents/IC/ODU12_IC_Certificate.pdf) |
-| PTCRB | ODU12_PTCRB_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ODU12/Certification%20Documents/PTCRB/ODU12_PTCRB_Certificate.pdf) |
+| FCC | ODU12_FCC_Certificate.zip | [查看](https://www.inhand.com.cn/download/ODU12_FCC_Certificate.zip?doc=6ad71b06431f584c116ff080) |
+| IC | ODU12_IC_Certificate.pdf | [查看](https://www.inhand.com.cn/download/ODU12_IC_Certificate.pdf?doc=6ad71b08431f584c116ff081) |
+| PTCRB | ODU12_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/ODU12_PTCRB_Certificate.pdf?doc=6ad71b20431f584c116ff082) |

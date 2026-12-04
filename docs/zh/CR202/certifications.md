@@ -11,7 +11,7 @@ description: "CR202 已获认证清单（CE、FCC、PTCRB、UKCA），含证书�
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| CE | CR202_CE_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/CR202/Certification%20Documents/CE/CR202_CE_Certificate.zip) |
-| FCC | CR202_FCC_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/CR202/Certification%20Documents/FCC/CR202_FCC_Certificate.pdf) |
-| PTCRB | CR202_PTCRB_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/CR202/Certification%20Documents/PTCRB/CR202_PTCRB_Certificate.pdf) |
-| UKCA | CR202_UKCA_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/CR202/Certification%20Documents/UKCA/CR202_UKCA_Certificate.zip) |
+| CE | CR202_CE_Certificate.zip | [查看](https://www.inhand.com.cn/download/CR202_CE_Certificate.zip?doc=6b0fc12c492bb004b5cae47f) |
+| FCC | CR202_FCC_Certificate.pdf | [查看](https://www.inhand.com.cn/download/CR202_FCC_Certificate.pdf?doc=6b0fc131492bb004b5cae481) |
+| PTCRB | CR202_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/CR202_PTCRB_Certificate.pdf?doc=6b0fc133492bb004b5cae482) |
+| UKCA | CR202_UKCA_Certificate.zip | [查看](https://www.inhand.com.cn/download/CR202_UKCA_Certificate.zip?doc=6b0fc12f492bb004b5cae480) |

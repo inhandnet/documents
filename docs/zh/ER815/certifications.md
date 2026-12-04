@@ -11,7 +11,7 @@ description: "ER815 已获认证清单（EN18031、FCC、IC、PTCRB），含证�
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| EN18031 | ER815_EN18031_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ER815/Certification%20Documents/EN18031/ER815_EN18031_Certificate.zip) |
-| FCC | ER815-NRQ3_FCC_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ER815/Certification%20Documents/FCC/ER815-NRQ3_FCC_Certificate.zip) |
-| IC | ER815-NRQ3_IC_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ER815/Certification%20Documents/IC/ER815-NRQ3_IC_Certificate.pdf) |
-| PTCRB | ER815-NRQ3_PTCRB_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ER815/Certification%20Documents/PTCRB/ER815-NRQ3_PTCRB_Certificate.pdf) |
+| EN18031 | ER815_EN18031_Certificate.zip | [查看](https://www.inhand.com.cn/download/ER815_EN18031_Certificate.zip?doc=6a719c88ffc8496ba24468fe) |
+| FCC | ER815-NRQ3_FCC_Certificate.zip | [查看](https://www.inhand.com.cn/download/ER815-NRQ3_FCC_Certificate.zip?doc=6a719c8bffc8496ba24468ff) |
+| IC | ER815-NRQ3_IC_Certificate.pdf | [查看](https://www.inhand.com.cn/download/ER815-NRQ3_IC_Certificate.pdf?doc=6a719c8dffc8496ba2446900) |
+| PTCRB | ER815-NRQ3_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/ER815-NRQ3_PTCRB_Certificate.pdf?doc=6a719c8effc8496ba2446901) |

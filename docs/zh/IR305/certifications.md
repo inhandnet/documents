@@ -11,14 +11,14 @@ description: "IR305 已获认证清单（ANATEL、CE、E-Mark、ECER118、FCC、
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| ANATEL | IR305-FQ78_ANATEL_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR305/Certification%20Documents/ANATEL/IR305-FQ78_ANATEL_Certificate.pdf) |
-| CE | IR305_CE_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR305/Certification%20Documents/CE/IR305_CE_Certificate.pdf) |
-| E-Mark | IR305_E-mark_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR305/Certification%20Documents/E-Mark/IR305_E-mark_Certificate.pdf) |
-| ECER118 | IR305_ECE_R118_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR305/Certification%20Documents/ECER118/IR305_ECE_R118_Certificate.pdf) |
-| FCC | IR305-FF38_FCC_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR305/Certification%20Documents/FCC/IR305-FF38_FCC_Certificate.pdf) |
-| FCC | IR305-FQ39_FCC_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR305/Certification%20Documents/FCC/IR305-FQ39_FCC_Certificate.pdf) |
-| IC | IR305-FF38_IC_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR305/Certification%20Documents/IC/IR305-FF38_IC_Certificate.pdf) |
-| IC | IR305-FQ39_IC_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR305/Certification%20Documents/IC/IR305-FQ39_IC_Certificate.pdf) |
-| PTCRB | IR305-FF38_PTCRB_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR305/Certification%20Documents/PTCRB/IR305-FF38_PTCRB_Certificate.pdf) |
-| PTCRB | IR305-FQ39_PTCRB_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR305/Certification%20Documents/PTCRB/IR305-FQ39_PTCRB_Certificate.pdf) |
-| UKCA | IR305_UKCA_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR305/Certification%20Documents/UKCA/IR305_UKCA_Certificate.pdf) |
+| ANATEL | IR305-FQ78_ANATEL_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR305-FQ78_ANATEL_Certificate.pdf?doc=6a719ad0ffc8496ba24468a5) |
+| CE | IR305_CE_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR305_CE_Certificate.pdf?doc=6a719ae4ffc8496ba24468a7) |
+| E-Mark | IR305_E-mark_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR305_E-mark_Certificate.pdf?doc=6a719ae6ffc8496ba24468a8) |
+| ECER118 | IR305_ECE_R118_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR305_ECE_R118_Certificate.pdf?doc=6a719af2ffc8496ba24468aa) |
+| FCC | IR305-FF38_FCC_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR305-FF38_FCC_Certificate.pdf?doc=6a719b02ffc8496ba24468ae) |
+| FCC | IR305-FQ39_FCC_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR305-FQ39_FCC_Certificate.pdf?doc=6a719b04ffc8496ba24468af) |
+| IC | IR305-FF38_IC_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR305-FF38_IC_Certificate.pdf?doc=6a719b06ffc8496ba24468b0) |
+| IC | IR305-FQ39_IC_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR305-FQ39_IC_Certificate.pdf?doc=6a719b08ffc8496ba24468b2) |
+| PTCRB | IR305-FF38_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR305-FF38_PTCRB_Certificate.pdf?doc=6a719b1affc8496ba24468b7) |
+| PTCRB | IR305-FQ39_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR305-FQ39_PTCRB_Certificate.pdf?doc=6a719b1cffc8496ba24468b8) |
+| UKCA | IR305_UKCA_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR305_UKCA_Certificate.pdf?doc=6a719b37ffc8496ba24468c2) |

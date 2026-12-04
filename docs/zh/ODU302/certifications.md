@@ -11,6 +11,6 @@ description: "ODU302 已获认证清单（CE、FCC、IC），含证书原件文�
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| CE | ODU302_CE_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ODU302/Certification%20Documents/CE/ODU302_CE_Certificate.zip) |
-| FCC | ODU302_FCC_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ODU302/Certification%20Documents/FCC/ODU302_FCC_Certificate.pdf) |
-| IC | ODU302_IC_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ODU302/Certification%20Documents/IC/ODU302_IC_Certificate.pdf) |
+| CE | ODU302_CE_Certificate.zip | [查看](https://www.inhand.com.cn/download/ODU302_CE_Certificate.zip?doc=6ab4defd9a2af7535a1409a7) |
+| FCC | ODU302_FCC_Certificate.pdf | [查看](https://www.inhand.com.cn/download/ODU302_FCC_Certificate.pdf?doc=6ab4deff9a2af7535a1409a8) |
+| IC | ODU302_IC_Certificate.pdf | [查看](https://www.inhand.com.cn/download/ODU302_IC_Certificate.pdf?doc=6ab4df019a2af7535a1409a9) |

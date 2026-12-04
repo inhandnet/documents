@@ -11,10 +11,10 @@ description: "ES220 结构图纸登记（2D、3D），含图纸原件文件链�
 
 | 类型 | 文件 | 原件 |
 |---|---|---|
-| 2D | ES220-4P-1T_2D_drawing_V1.0.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ES220/Drawings/2D/ES220-4P-1T_2D_drawing_V1.0.pdf) |
-| 2D | ES220-5T_2D_Drawing_V1.0.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ES220/Drawings/2D/ES220-5T_2D_Drawing_V1.0.pdf) |
-| 2D | ES220-8P-1T_2D_Drawing_V1.0.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ES220/Drawings/2D/ES220-8P-1T_2D_Drawing_V1.0.pdf) |
-| 2D | ES220-8T_2D_Drawing_V1.0.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ES220/Drawings/2D/ES220-8T_2D_Drawing_V1.0.pdf) |
+| 2D | ES220-4P-1T_2D_drawing_V1.0.pdf | [查看](https://www.inhand.com.cn/download/ES220-4P-1T_2D_drawing_V1.0.pdf?doc=6ab4dd1e9a2af7535a14097a) |
+| 2D | ES220-5T_2D_Drawing_V1.0.pdf | [查看](https://www.inhand.com.cn/download/ES220-5T_2D_Drawing_V1.0.pdf?doc=6ab4dd209a2af7535a14097b) |
+| 2D | ES220-8P-1T_2D_Drawing_V1.0.pdf | [查看](https://www.inhand.com.cn/download/ES220-8P-1T_2D_Drawing_V1.0.pdf?doc=6ab4dd219a2af7535a14097c) |
+| 2D | ES220-8T_2D_Drawing_V1.0.pdf | [查看](https://www.inhand.com.cn/download/ES220-8T_2D_Drawing_V1.0.pdf?doc=6ab4dd239a2af7535a14097d) |
 | 3D | ES220-4P-1T_3D_Model_V1.0.stp | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ES220/Drawings/3D/ES220-4P-1T_3D_Model_V1.0.stp) |
 | 3D | ES220-5T_3D_Model_V1.0.stp | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ES220/Drawings/3D/ES220-5T_3D_Model_V1.0.stp) |
 | 3D | ES220-8P-1T_Model_V1.0.stp | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ES220/Drawings/3D/ES220-8P-1T_Model_V1.0.stp) |

@@ -11,16 +11,16 @@ description: "IG502 已获认证清单（ANATEL、C1D2、CE、FCC、IC、IEC6244
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| ANATEL | IG502_ANATEL-ENG-20240523-p2_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IG502/Certification%20Documents/ANATEL/IG502_ANATEL-ENG-20240523-p2_Certificate.pdf) |
-| ANATEL | IG502_ANATEL-ENG-20240523_Certificate (1).pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IG502/Certification%20Documents/ANATEL/IG502_ANATEL-ENG-20240523_Certificate%20%281%29.pdf) |
-| C1D2 | IG502-FQ88_C1D2_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IG502/Certification%20Documents/C1D2/IG502-FQ88_C1D2_Certificate.pdf) |
-| CE | FF53_CE_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IG502/Certification%20Documents/CE/FF53_CE_Certificate.pdf) |
-| CE | FQ58_CE_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IG502/Certification%20Documents/CE/FQ58_CE_Certificate.pdf) |
-| CE | FQ78_CE_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IG502/Certification%20Documents/CE/FQ78_CE_Certificate.pdf) |
-| FCC | IG502-V11_FCC_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IG502/Certification%20Documents/FCC/IG502-V11_FCC_Certificate.pdf) |
-| IC | IG502-V11_IC_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IG502/Certification%20Documents/IC/IG502-V11_IC_Certificate.pdf) |
-| IEC62443 | IG502_IEC62443-4-2_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IG502/Certification%20Documents/IEC62443/IG502_IEC62443-4-2_Certificate.pdf) |
-| PTCRB | IG502_PTCRB_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IG502/Certification%20Documents/PTCRB/IG502_PTCRB_Certificate.pdf) |
-| RCM | IG502-FQ78_RCM_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IG502/Certification%20Documents/RCM/IG502-FQ78_RCM_Certificate.pdf) |
-| UKCA | IG502_UKCA_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IG502/Certification%20Documents/UKCA/IG502_UKCA_Certificate.pdf) |
-| UL | IG502-FQ33_UL62368_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IG502/Certification%20Documents/UL/IG502-FQ33_UL62368_Certificate.pdf) |
+| ANATEL | IG502_ANATEL-ENG-20240523-p2_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IG502_ANATEL-ENG-20240523-p2_Certificate.pdf?doc=6a756de5ffc8496ba2446a04) |
+| ANATEL | IG502_ANATEL-ENG-20240523_Certificate (1).pdf | [查看](https://www.inhand.com.cn/download/IG502_ANATEL-ENG-20240523_Certificate%20%281%29.pdf?doc=6a756de7ffc8496ba2446a05) |
+| C1D2 | IG502-FQ88_C1D2_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IG502-FQ88_C1D2_Certificate.pdf?doc=6a756de9ffc8496ba2446a06) |
+| CE | FF53_CE_Certificate.pdf | [查看](https://www.inhand.com.cn/download/FF53_CE_Certificate.pdf?doc=6a756e03ffc8496ba2446a07) |
+| CE | FQ58_CE_Certificate.pdf | [查看](https://www.inhand.com.cn/download/FQ58_CE_Certificate.pdf?doc=6a756e05ffc8496ba2446a08) |
+| CE | FQ78_CE_Certificate.pdf | [查看](https://www.inhand.com.cn/download/FQ78_CE_Certificate.pdf?doc=6a756e08ffc8496ba2446a09) |
+| FCC | IG502-V11_FCC_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IG502-V11_FCC_Certificate.pdf?doc=6a756e0affc8496ba2446a0a) |
+| IC | IG502-V11_IC_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IG502-V11_IC_Certificate.pdf?doc=6a756e32ffc8496ba2446a0b) |
+| IEC62443 | IG502_IEC62443-4-2_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IG502_IEC62443-4-2_Certificate.pdf?doc=6acda5859a2af7535a140d2d) |
+| PTCRB | IG502_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IG502_PTCRB_Certificate.pdf?doc=6a756e3bffc8496ba2446a0e) |
+| RCM | IG502-FQ78_RCM_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IG502-FQ78_RCM_Certificate.pdf?doc=6a7adf6dc1c92763778b1f87) |
+| UKCA | IG502_UKCA_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IG502_UKCA_Certificate.pdf?doc=6a7adf11c1c92763778b1f86) |
+| UL | IG502-FQ33_UL62368_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IG502-FQ33_UL62368_Certificate.pdf?doc=6a756e43ffc8496ba2446a0f) |

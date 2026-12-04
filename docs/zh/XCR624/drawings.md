@@ -11,7 +11,7 @@ description: "XCR624 结构图纸登记（2D、3D），含图纸原件文件链�
 
 | 类型 | 文件 | 原件 |
 |---|---|---|
-| 2D | XCR624-Din_Rail_2D_Drawing_V1.0.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/XCR624/Drawings/2D/XCR624-Din_Rail_2D_Drawing_V1.0.pdf) |
+| 2D | XCR624-Din_Rail_2D_Drawing_V1.0.pdf | [查看](https://www.inhand.com.cn/download/XCR624-Din_Rail_2D_Drawing_V1.0.pdf?doc=6ab4df0c9a2af7535a1409ac) |
 | 3D | XCR624-Din_rail_Wall_Mount_3D_Model_V1.0.stp | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/XCR624/Drawings/3D/XCR624-Din_rail_Wall_Mount_3D_Model_V1.0.stp) |
 | 3D | XCR624-Rear_Wall_Mount_3D_Model_V1.0.stp | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/XCR624/Drawings/3D/XCR624-Rear_Wall_Mount_3D_Model_V1.0.stp) |
 | 3D | XCR624-Side_Wall_Mount_3D_Model_V1.0.stp | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/XCR624/Drawings/3D/XCR624-Side_Wall_Mount_3D_Model_V1.0.stp) |

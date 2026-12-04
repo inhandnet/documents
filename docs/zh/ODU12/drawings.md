@@ -11,5 +11,5 @@ description: "ODU12 结构图纸登记（2D、3D），含图纸原件文件链�
 
 | 类型 | 文件 | 原件 |
 |---|---|---|
-| 2D | ODU12-2D-Drawing_V1.0.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ODU12/Drawings/2D/ODU12-2D-Drawing_V1.0.pdf) |
+| 2D | ODU12-2D-Drawing_V1.0.pdf | [查看](https://www.inhand.com.cn/download/ODU12-2D-Drawing_V1.0.pdf?doc=6ab4debc9a2af7535a1409a5) |
 | 3D | ODU12_3D_Model_V1.0.stp | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ODU12/Drawings/3D/ODU12_3D_Model_V1.0.stp) |

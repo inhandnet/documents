@@ -11,10 +11,10 @@ description: "FWA02 已获认证清单（CE、EN18031、FCC、IC、PTCRB），�
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| CE | FWA02_CE_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/FWA02/Certification%20Documents/CE/FWA02_CE_Certificate.pdf) |
-| EN18031 | FWA02_EN18031_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/FWA02/Certification%20Documents/EN18031/FWA02_EN18031_Certificate.zip) |
-| FCC | FWA02-NATM_FCC_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/FWA02/Certification%20Documents/FCC/FWA02-NATM_FCC_Certificate.zip) |
-| FCC | FWA02-NAVA_FCC_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/FWA02/Certification%20Documents/FCC/FWA02-NAVA_FCC_Certificate.zip) |
-| IC | FWA02-NAVA_IC_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/FWA02/Certification%20Documents/IC/FWA02-NAVA_IC_Certificate.pdf) |
-| PTCRB | FWA02-NATM_PTCRB_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/FWA02/Certification%20Documents/PTCRB/FWA02-NATM_PTCRB_Certificate.pdf) |
-| PTCRB | FWA02-NAVA_PTCRB_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/FWA02/Certification%20Documents/PTCRB/FWA02-NAVA_PTCRB_Certificate.pdf) |
+| CE | FWA02_CE_Certificate.pdf | [查看](https://www.inhand.com.cn/download/FWA02_CE_Certificate.pdf?doc=6a719b80ffc8496ba24468de) |
+| EN18031 | FWA02_EN18031_Certificate.zip | [查看](https://www.inhand.com.cn/download/FWA02_EN18031_Certificate.zip?doc=6a719b84ffc8496ba24468df) |
+| FCC | FWA02-NATM_FCC_Certificate.zip | [查看](https://www.inhand.com.cn/download/FWA02-NATM_FCC_Certificate.zip?doc=6a719b86ffc8496ba24468e0) |
+| FCC | FWA02-NAVA_FCC_Certificate.zip | [查看](https://www.inhand.com.cn/download/FWA02-NAVA_FCC_Certificate.zip?doc=6a719c23ffc8496ba24468f3) |
+| IC | FWA02-NAVA_IC_Certificate.pdf | [查看](https://www.inhand.com.cn/download/FWA02-NAVA_IC_Certificate.pdf?doc=6a719bc5ffc8496ba24468e6) |
+| PTCRB | FWA02-NATM_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/FWA02-NATM_PTCRB_Certificate.pdf?doc=6a719bc8ffc8496ba24468e8) |
+| PTCRB | FWA02-NAVA_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/FWA02-NAVA_PTCRB_Certificate.pdf?doc=6a719bcaffc8496ba24468ea) |

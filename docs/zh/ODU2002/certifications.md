@@ -11,10 +11,10 @@ description: "ODU2002 已获认证清单（CE、EN18031、FCC、IC、PTCRB），
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| CE | ODU2002_CE_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ODU2002/Certification%20Documents/CE/ODU2002_CE_Certificate.pdf) |
-| EN18031 | ODU2002_EN18031_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ODU2002/Certification%20Documents/EN18031/ODU2002_EN18031_Certificate.zip) |
-| FCC | ODU2002-NATM_FCC_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ODU2002/Certification%20Documents/FCC/ODU2002-NATM_FCC_Certificate.zip) |
-| FCC | ODU2002-NAVA_FCC_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ODU2002/Certification%20Documents/FCC/ODU2002-NAVA_FCC_Certificate.zip) |
-| IC | ODU2002_IC_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ODU2002/Certification%20Documents/IC/ODU2002_IC_Certificate.pdf) |
-| PTCRB | ODU2002-NATM_PTCRB_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ODU2002/Certification%20Documents/PTCRB/ODU2002-NATM_PTCRB_Certificate.pdf) |
-| PTCRB | ODU2002-NAVA_PTCRB_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ODU2002/Certification%20Documents/PTCRB/ODU2002-NAVA_PTCRB_Certificate.pdf) |
+| CE | ODU2002_CE_Certificate.pdf | [查看](https://www.inhand.com.cn/download/ODU2002_CE_Certificate.pdf?doc=6a719b72ffc8496ba24468db) |
+| EN18031 | ODU2002_EN18031_Certificate.zip | [查看](https://www.inhand.com.cn/download/ODU2002_EN18031_Certificate.zip?doc=6a719b74ffc8496ba24468dc) |
+| FCC | ODU2002-NATM_FCC_Certificate.zip | [查看](https://www.inhand.com.cn/download/ODU2002-NATM_FCC_Certificate.zip?doc=6a719b76ffc8496ba24468dd) |
+| FCC | ODU2002-NAVA_FCC_Certificate.zip | [查看](https://www.inhand.com.cn/download/ODU2002-NAVA_FCC_Certificate.zip?doc=6a719b9effc8496ba24468e1) |
+| IC | ODU2002_IC_Certificate.pdf | [查看](https://www.inhand.com.cn/download/ODU2002_IC_Certificate.pdf?doc=6a719c3bffc8496ba24468f4) |
+| PTCRB | ODU2002-NATM_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/ODU2002-NATM_PTCRB_Certificate.pdf?doc=6a719bddffc8496ba24468ef) |
+| PTCRB | ODU2002-NAVA_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/ODU2002-NAVA_PTCRB_Certificate.pdf?doc=6a719bdfffc8496ba24468f1) |

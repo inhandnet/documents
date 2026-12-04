@@ -11,6 +11,6 @@ description: "EC942 已获认证清单（CE、FCC），含证书原件文件链�
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| CE | FQ58_CE_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/EC942/Certification%20Documents/CE/FQ58_CE_Certificate.pdf) |
-| FCC | EC942-FQ38_FCC_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/EC942/Certification%20Documents/FCC/EC942-FQ38_FCC_Certificate.zip) |
-| FCC | EC942-NRQ3_FCC_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/EC942/Certification%20Documents/FCC/EC942-NRQ3_FCC_Certificate.zip) |
+| CE | FQ58_CE_Certificate.pdf | [查看](https://www.inhand.com.cn/download/FQ58_CE_Certificate.pdf?doc=6b0fc35c492bb004b5cae49e) |
+| FCC | EC942-FQ38_FCC_Certificate.zip | [查看](https://www.inhand.com.cn/download/EC942-FQ38_FCC_Certificate.zip?doc=6b0fc35e492bb004b5cae49f) |
+| FCC | EC942-NRQ3_FCC_Certificate.zip | [查看](https://www.inhand.com.cn/download/EC942-NRQ3_FCC_Certificate.zip?doc=6b0fc360492bb004b5cae4a0) |

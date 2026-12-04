@@ -11,7 +11,7 @@ description: "IG974 已获认证清单（CE、FCC、PTCRB），含证书原件�
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| CE | FQ58_CE_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IG974/Certification%20Documents/CE/FQ58_CE_Certificate.pdf) |
-| FCC | FQ38_FCC-DTS_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IG974/Certification%20Documents/FCC/FQ38_FCC-DTS_Certificate.pdf) |
-| FCC | FQ38_FCC-NII_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IG974/Certification%20Documents/FCC/FQ38_FCC-NII_Certificate.pdf) |
-| PTCRB | FQ38_PTCRB_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IG974/Certification%20Documents/PTCRB/FQ38_PTCRB_Certificate.pdf) |
+| CE | FQ58_CE_Certificate.pdf | [查看](https://www.inhand.com.cn/download/FQ58_CE_Certificate.pdf?doc=6a740142ffc8496ba2446961) |
+| FCC | FQ38_FCC-DTS_Certificate.pdf | [查看](https://www.inhand.com.cn/download/FQ38_FCC-DTS_Certificate.pdf?doc=6a740144ffc8496ba2446962) |
+| FCC | FQ38_FCC-NII_Certificate.pdf | [查看](https://www.inhand.com.cn/download/FQ38_FCC-NII_Certificate.pdf?doc=6a740146ffc8496ba2446963) |
+| PTCRB | FQ38_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/FQ38_PTCRB_Certificate.pdf?doc=6a740148ffc8496ba2446964) |

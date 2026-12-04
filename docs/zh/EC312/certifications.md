@@ -11,14 +11,14 @@ description: "EC312 已获认证清单（CE、EN18031、FCC、IC、IEC62443、PT
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| CE | EC312_CE_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/EC312/Certification%20Documents/CE/EC312_CE_Certificate.pdf) |
-| EN18031 | EC312_EN18031-1F01V1_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/EC312/Certification%20Documents/EN18031/EC312_EN18031-1F01V1_Certificate.pdf) |
-| EN18031 | EC312_EN18031-1F02V1_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/EC312/Certification%20Documents/EN18031/EC312_EN18031-1F02V1_Certificate.pdf) |
-| FCC | FQ33_FCC_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/EC312/Certification%20Documents/FCC/FQ33_FCC_Certificate.zip) |
-| FCC | FQ39_FCC_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/EC312/Certification%20Documents/FCC/FQ39_FCC_Certificate.zip) |
-| IC | FQ33_IC_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/EC312/Certification%20Documents/IC/FQ33_IC_Certificate.pdf) |
-| IC | FQ39_IC_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/EC312/Certification%20Documents/IC/FQ39_IC_Certificate.pdf) |
-| IEC62443 | EC312_IEC62443-4-2_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/EC312/Certification%20Documents/IEC62443/EC312_IEC62443-4-2_Certificate.pdf) |
-| PTCRB | FQ33_PTCRB_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/EC312/Certification%20Documents/PTCRB/FQ33_PTCRB_Certificate.pdf) |
-| PTCRB | FQ39_PTCRB_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/EC312/Certification%20Documents/PTCRB/FQ39_PTCRB_Certificate.pdf) |
-| UL | EC312_UL62368_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/EC312/Certification%20Documents/UL/EC312_UL62368_Certificate.pdf) |
+| CE | EC312_CE_Certificate.pdf | [查看](https://www.inhand.com.cn/download/EC312_CE_Certificate.pdf?doc=6ac89b039a2af7535a140c28) |
+| EN18031 | EC312_EN18031-1F01V1_Certificate.pdf | [查看](https://www.inhand.com.cn/download/EC312_EN18031-1F01V1_Certificate.pdf?doc=6ac89b059a2af7535a140c29) |
+| EN18031 | EC312_EN18031-1F02V1_Certificate.pdf | [查看](https://www.inhand.com.cn/download/EC312_EN18031-1F02V1_Certificate.pdf?doc=6ac89b1d9a2af7535a140c2a) |
+| FCC | FQ33_FCC_Certificate.zip | [查看](https://www.inhand.com.cn/download/FQ33_FCC_Certificate.zip?doc=6ac89b309a2af7535a140c2b) |
+| FCC | FQ39_FCC_Certificate.zip | [查看](https://www.inhand.com.cn/download/FQ39_FCC_Certificate.zip?doc=6ac89b329a2af7535a140c2c) |
+| IC | FQ33_IC_Certificate.pdf | [查看](https://www.inhand.com.cn/download/FQ33_IC_Certificate.pdf?doc=6ac89b389a2af7535a140c2d) |
+| IC | FQ39_IC_Certificate.pdf | [查看](https://www.inhand.com.cn/download/FQ39_IC_Certificate.pdf?doc=6ac89b3a9a2af7535a140c2e) |
+| IEC62443 | EC312_IEC62443-4-2_Certificate.pdf | [查看](https://www.inhand.com.cn/download/EC312_IEC62443-4-2_Certificate.pdf?doc=6acda5839a2af7535a140d2c) |
+| PTCRB | FQ33_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/FQ33_PTCRB_Certificate.pdf?doc=6ac89b3c9a2af7535a140c2f) |
+| PTCRB | FQ39_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/FQ39_PTCRB_Certificate.pdf?doc=6ac89b3e9a2af7535a140c30) |
+| UL | EC312_UL62368_Certificate.pdf | [查看](https://www.inhand.com.cn/download/EC312_UL62368_Certificate.pdf?doc=6ac89b4c9a2af7535a140c31) |

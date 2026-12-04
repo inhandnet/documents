@@ -11,5 +11,5 @@ description: "ES220 已获认证清单（FCC），含证书原件文件链接"
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| FCC | ES220-8P-1T_ES220-4P-1T_FCC_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ES220/Certification%20Documents/FCC/ES220-8P-1T_ES220-4P-1T_FCC_Certificate.zip) |
-| FCC | ES220-8T,ES220-5T_FCC_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ES220/Certification%20Documents/FCC/ES220-8T%2CES220-5T_FCC_Certificate.zip) |
+| FCC | ES220-8P-1T_ES220-4P-1T_FCC_Certificate.zip | [查看](https://www.inhand.com.cn/download/ES220-8P-1T_ES220-4P-1T_FCC_Certificate.zip?doc=6a719cb5ffc8496ba2446905) |
+| FCC | ES220-8T,ES220-5T_FCC_Certificate.zip | [查看](https://www.inhand.com.cn/download/ES220-8T%2CES220-5T_FCC_Certificate.zip?doc=6a719cf9ffc8496ba244690b) |

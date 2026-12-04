@@ -11,9 +11,9 @@ description: "IR615-S 已获认证清单（C1D2、E-Mark、FCC、PTCRB、UKCA、
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| C1D2 | IR615-S_C1D2_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR615-S/Certification%20Documents/C1D2/IR615-S_C1D2_Certificate.pdf) |
-| E-Mark | IR615-S_E-Mark_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR615-S/Certification%20Documents/E-Mark/IR615-S_E-Mark_Certificate.pdf) |
-| FCC | IR615-S-FQ38_FCC_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR615-S/Certification%20Documents/FCC/IR615-S-FQ38_FCC_Certificate.pdf) |
-| PTCRB | IR615-S-FQ38_PTCRB_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR615-S/Certification%20Documents/PTCRB/IR615-S-FQ38_PTCRB_Certificate.pdf) |
-| UKCA | IR615-S_UKCA_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR615-S/Certification%20Documents/UKCA/IR615-S_UKCA_Certificate.pdf) |
-| UL | IR615-S_UL60950_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR615-S/Certification%20Documents/UL/IR615-S_UL60950_Certificate.pdf) |
+| C1D2 | IR615-S_C1D2_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR615-S_C1D2_Certificate.pdf?doc=6b0fc388492bb004b5cae4a6) |
+| E-Mark | IR615-S_E-Mark_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR615-S_E-Mark_Certificate.pdf?doc=6b0fc386492bb004b5cae4a5) |
+| FCC | IR615-S-FQ38_FCC_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR615-S-FQ38_FCC_Certificate.pdf?doc=6b0fc39b492bb004b5cae4a8) |
+| PTCRB | IR615-S-FQ38_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR615-S-FQ38_PTCRB_Certificate.pdf?doc=6b0fc39d492bb004b5cae4a9) |
+| UKCA | IR615-S_UKCA_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR615-S_UKCA_Certificate.pdf?doc=6b0fc384492bb004b5cae4a4) |
+| UL | IR615-S_UL60950_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR615-S_UL60950_Certificate.pdf?doc=6b0fc39a492bb004b5cae4a7) |

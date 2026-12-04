@@ -11,6 +11,6 @@ description: "CR202-Pro 已获认证清单（FCC、IC、PTCRB），含证书原�
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| FCC | CR202-Pro_FCC_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/CR202-Pro/Certification%20Documents/FCC/CR202-Pro_FCC_Certificate.zip) |
-| IC | CR202-Pro_IC_Certificate.PDF | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/CR202-Pro/Certification%20Documents/IC/CR202-Pro_IC_Certificate.PDF) |
-| PTCRB | CR202-Pro_PTCRB_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/CR202-Pro/Certification%20Documents/PTCRB/CR202-Pro_PTCRB_Certificate.pdf) |
+| FCC | CR202-Pro_FCC_Certificate.zip | [查看](https://www.inhand.com.cn/download/CR202-Pro_FCC_Certificate.zip?doc=6a719cfdffc8496ba244690d) |
+| IC | CR202-Pro_IC_Certificate.PDF | [查看](https://www.inhand.com.cn/download/CR202-Pro_IC_Certificate.PDF?doc=6a719cffffc8496ba244690f) |
+| PTCRB | CR202-Pro_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/CR202-Pro_PTCRB_Certificate.pdf?doc=6a719d01ffc8496ba2446910) |

@@ -11,4 +11,4 @@ description: "IG504 已获认证清单（IEC62443），含证书原件文件链�
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| IEC62443 | IG504_IEC62443-4-2_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IG504/Certification%20Documents/IEC62443/IG504_IEC62443-4-2_Certificate.pdf) |
+| IEC62443 | IG504_IEC62443-4-2_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IG504_IEC62443-4-2_Certificate.pdf?doc=6acda5869a2af7535a140d2e) |

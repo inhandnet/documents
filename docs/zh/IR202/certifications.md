@@ -11,10 +11,10 @@ description: "IR202 已获认证清单（CE、CTA、EN18031、FCC、IC、PTCRB�
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| CE | IR202_CE_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR202/Certification%20Documents/CE/IR202_CE_Certificate.pdf) |
-| CTA | IR202_CTA_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR202/Certification%20Documents/CTA/IR202_CTA_Certificate.pdf) |
-| EN18031 | IR202_EN18031_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR202/Certification%20Documents/EN18031/IR202_EN18031_Certificate.pdf) |
-| FCC | IR202_FCC_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR202/Certification%20Documents/FCC/IR202_FCC_Certificate.zip) |
-| IC | IR202_IC_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR202/Certification%20Documents/IC/IR202_IC_Certificate.pdf) |
-| PTCRB | IR202_PTCRB_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR202/Certification%20Documents/PTCRB/IR202_PTCRB_Certificate.pdf) |
-| SRRC | IR202_SRRC_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR202/Certification%20Documents/SRRC/IR202_SRRC_Certificate.pdf) |
+| CE | IR202_CE_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR202_CE_Certificate.pdf?doc=6b0fc333492bb004b5cae495) |
+| CTA | IR202_CTA_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR202_CTA_Certificate.pdf?doc=6b0fc33e492bb004b5cae497) |
+| EN18031 | IR202_EN18031_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR202_EN18031_Certificate.pdf?doc=6b0fc335492bb004b5cae496) |
+| FCC | IR202_FCC_Certificate.zip | [查看](https://www.inhand.com.cn/download/IR202_FCC_Certificate.zip?doc=6b0fc34c492bb004b5cae499) |
+| IC | IR202_IC_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR202_IC_Certificate.pdf?doc=6b0fc351492bb004b5cae49b) |
+| PTCRB | IR202_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR202_PTCRB_Certificate.pdf?doc=6b0fc34f492bb004b5cae49a) |
+| SRRC | IR202_SRRC_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR202_SRRC_Certificate.pdf?doc=6b0fc341492bb004b5cae498) |

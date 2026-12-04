@@ -11,4 +11,4 @@ description: "CR202-Lite 结构图纸登记（2D），含图纸原件文件链�
 
 | 类型 | 文件 | 原件 |
 |---|---|---|
-| 2D | CR202-Lite_2D_Drawing_V1.0.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/CR202-Lite/Drawings/2D/CR202-Lite_2D_Drawing_V1.0.pdf) |
+| 2D | CR202-Lite_2D_Drawing_V1.0.pdf | [查看](https://www.inhand.com.cn/download/CR202-Lite_2D_Drawing_V1.0.pdf?doc=6ab4dc8d9a2af7535a14096e) |

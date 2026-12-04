@@ -11,7 +11,7 @@ description: "IR925 结构图纸登记（2D、3D），含图纸原件文件链�
 
 | 类型 | 文件 | 原件 |
 |---|---|---|
-| 2D | IR925-Din_Rail_2D_Drawing_V1.0.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR925/Drawings/2D/IR925-Din_Rail_2D_Drawing_V1.0.pdf) |
-| 2D | IR925-Wall_Mount_2D_Drawing_V1.0.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR925/Drawings/2D/IR925-Wall_Mount_2D_Drawing_V1.0.pdf) |
+| 2D | IR925-Din_Rail_2D_Drawing_V1.0.pdf | [查看](https://www.inhand.com.cn/download/IR925-Din_Rail_2D_Drawing_V1.0.pdf?doc=6ab4de759a2af7535a1409a1) |
+| 2D | IR925-Wall_Mount_2D_Drawing_V1.0.pdf | [查看](https://www.inhand.com.cn/download/IR925-Wall_Mount_2D_Drawing_V1.0.pdf?doc=6ab4de779a2af7535a1409a2) |
 | 3D | IR925-Din_Rail_3D_Model_V1.0.stp | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR925/Drawings/3D/IR925-Din_Rail_3D_Model_V1.0.stp) |
 | 3D | IR925-Wall_Mount_3D_Model_V1.0.stp | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR925/Drawings/3D/IR925-Wall_Mount_3D_Model_V1.0.stp) |

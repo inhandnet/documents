@@ -11,4 +11,4 @@ description: "MDT600 已获认证清单（E-Mark），含证书原件文件链�
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| E-Mark | MDT600_E-Mark.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/MDT600/Certification%20Documents/E-Mark/MDT600_E-Mark.pdf) |
+| E-Mark | MDT600_E-Mark.pdf | [查看](https://www.inhand.com.cn/download/MDT600_E-Mark.pdf?doc=6b0fc559492bb004b5cae4b9) |

@@ -11,6 +11,6 @@ description: "VR624 结构图纸登记（2D、3D），含图纸原件文件链�
 
 | 类型 | 文件 | 原件 |
 |---|---|---|
-| 2D | SCAB110010  VR624 POWER IN cable.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/VR624/Drawings/2D/SCAB110010%20%20VR624%C2%A0POWER%C2%A0IN%C2%A0cable.pdf) |
-| 2D | VR624-XXNR_M12 PWR_V1.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/VR624/Drawings/2D/VR624-XXNR_M12%20PWR_V1.pdf) |
-| 3D | VR624-XXNR_M12 PWR_3D_V1.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/VR624/Drawings/3D/VR624-XXNR_M12%20PWR_3D_V1.zip) |
+| 2D | SCAB110010  VR624 POWER IN cable.pdf | [查看](https://www.inhand.com.cn/download/SCAB110010%20%20VR624%C2%A0POWER%C2%A0IN%C2%A0cable.pdf?doc=6af3cfaf89f0676f3a7c6b5a) |
+| 2D | VR624-XXNR_M12 PWR_V1.pdf | [查看](https://www.inhand.com.cn/download/VR624-XXNR_M12%20PWR_V1.pdf?doc=6af3cfb389f0676f3a7c6b5b) |
+| 3D | VR624-XXNR_M12 PWR_3D_V1.zip | [查看](https://www.inhand.com.cn/download/VR624-XXNR_M12%20PWR_3D_V1.zip?doc=6af3d38b89f0676f3a7c6b64) |

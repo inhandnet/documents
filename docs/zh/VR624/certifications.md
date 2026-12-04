@@ -11,6 +11,6 @@ description: "VR624 已获认证清单（CE、E-Mark、EN50155），含证书原
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| CE | VR624_CE.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/VR624/Certification%20Documents/CE/VR624_CE.pdf) |
-| E-Mark | VR624_E-Mark_E24.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/VR624/Certification%20Documents/E-Mark/VR624_E-Mark_E24.pdf) |
-| EN50155 | VR624_EN50155_EN50121_EMC.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/VR624/Certification%20Documents/EN50155/VR624_EN50155_EN50121_EMC.pdf) |
+| CE | VR624_CE.pdf | [查看](https://www.inhand.com.cn/download/VR624_CE.pdf?doc=6a8bfb3d9b8acf7a629c2442) |
+| E-Mark | VR624_E-Mark_E24.pdf | [查看](https://www.inhand.com.cn/download/VR624_E-Mark_E24.pdf?doc=6a8bfb409b8acf7a629c2443) |
+| EN50155 | VR624_EN50155_EN50121_EMC.pdf | [查看](https://www.inhand.com.cn/download/VR624_EN50155_EN50121_EMC.pdf?doc=6a8bfb439b8acf7a629c2444) |

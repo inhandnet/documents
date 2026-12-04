@@ -11,6 +11,6 @@ description: "MDT600 结构图纸登记（2D、3D），含图纸原件文件链�
 
 | 类型 | 文件 | 原件 |
 |---|---|---|
-| 2D | MDT600_蜂窝天线内置版本_V07.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/MDT600/Drawings/2D/MDT600_%E8%9C%82%E7%AA%9D%E5%A4%A9%E7%BA%BF%E5%86%85%E7%BD%AE%E7%89%88%E6%9C%AC_V07.pdf) |
-| 2D | MDT600_蜂窝天线外置版本_V07.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/MDT600/Drawings/2D/MDT600_%E8%9C%82%E7%AA%9D%E5%A4%A9%E7%BA%BF%E5%A4%96%E7%BD%AE%E7%89%88%E6%9C%AC_V07.pdf) |
-| 3D | MDT600_蜂窝天线外置版本_3D_V07.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/MDT600/Drawings/3D/MDT600_%E8%9C%82%E7%AA%9D%E5%A4%A9%E7%BA%BF%E5%A4%96%E7%BD%AE%E7%89%88%E6%9C%AC_3D_V07.zip) |
+| 2D | MDT600_蜂窝天线内置版本_V07.pdf | [查看](https://www.inhand.com.cn/download/MDT600_%E8%9C%82%E7%AA%9D%E5%A4%A9%E7%BA%BF%E5%86%85%E7%BD%AE%E7%89%88%E6%9C%AC_V07.pdf?doc=6b0fc552492bb004b5cae4b6) |
+| 2D | MDT600_蜂窝天线外置版本_V07.pdf | [查看](https://www.inhand.com.cn/download/MDT600_%E8%9C%82%E7%AA%9D%E5%A4%A9%E7%BA%BF%E5%A4%96%E7%BD%AE%E7%89%88%E6%9C%AC_V07.pdf?doc=6b0fc554492bb004b5cae4b7) |
+| 3D | MDT600_蜂窝天线外置版本_3D_V07.zip | [查看](https://www.inhand.com.cn/download/MDT600_%E8%9C%82%E7%AA%9D%E5%A4%A9%E7%BA%BF%E5%A4%96%E7%BD%AE%E7%89%88%E6%9C%AC_3D_V07.zip?doc=6b0fc557492bb004b5cae4b8) |

@@ -11,6 +11,6 @@ description: "IR602 已获认证清单（CE、FCC、IC），含证书原件文�
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| CE | IR602_CE_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR602/Certification%20Documents/CE/IR602_CE_Certificate.pdf) |
-| FCC | IR602_FCC_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR602/Certification%20Documents/FCC/IR602_FCC_Certificate.zip) |
-| IC | IR602_IC_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR602/Certification%20Documents/IC/IR602_IC_Certificate.pdf) |
+| CE | IR602_CE_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR602_CE_Certificate.pdf?doc=6b03e000c5b4770b478521c1) |
+| FCC | IR602_FCC_Certificate.zip | [查看](https://www.inhand.com.cn/download/IR602_FCC_Certificate.zip?doc=6ad71ad2431f584c116ff07d) |
+| IC | IR602_IC_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR602_IC_Certificate.pdf?doc=6ad71af1431f584c116ff07f) |

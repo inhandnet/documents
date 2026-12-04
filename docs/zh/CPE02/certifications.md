@@ -11,8 +11,8 @@ description: "CPE02 已获认证清单（CE、EN18031、FCC、IC、PTCRB），�
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| CE | CPE02_CE_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/CPE02/Certification%20Documents/CE/CPE02_CE_Certificate.pdf) |
-| EN18031 | CPE02_EN18031_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/CPE02/Certification%20Documents/EN18031/CPE02_EN18031_Certificate.zip) |
-| FCC | CPE02_FCC_grant.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/CPE02/Certification%20Documents/FCC/CPE02_FCC_grant.zip) |
-| IC | CPE02_IC_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/CPE02/Certification%20Documents/IC/CPE02_IC_Certificate.pdf) |
-| PTCRB | CPE02_PTCRB_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/CPE02/Certification%20Documents/PTCRB/CPE02_PTCRB_Certificate.pdf) |
+| CE | CPE02_CE_Certificate.pdf | [查看](https://www.inhand.com.cn/download/CPE02_CE_Certificate.pdf?doc=6a719c01ffc8496ba24468f2) |
+| EN18031 | CPE02_EN18031_Certificate.zip | [查看](https://www.inhand.com.cn/download/CPE02_EN18031_Certificate.zip?doc=6a719c47ffc8496ba24468f8) |
+| FCC | CPE02_FCC_grant.zip | [查看](https://www.inhand.com.cn/download/CPE02_FCC_grant.zip?doc=6a719c40ffc8496ba24468f5) |
+| IC | CPE02_IC_Certificate.pdf | [查看](https://www.inhand.com.cn/download/CPE02_IC_Certificate.pdf?doc=6a719c42ffc8496ba24468f6) |
+| PTCRB | CPE02_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/CPE02_PTCRB_Certificate.pdf?doc=6a719c44ffc8496ba24468f7) |

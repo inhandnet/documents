@@ -11,6 +11,6 @@ description: "CR202-Lite 已获认证清单（FCC、IC、PTCRB），含证书原
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| FCC | CR202-Lite_FCC_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/CR202-Lite/Certification%20Documents/FCC/CR202-Lite_FCC_Certificate.zip) |
-| IC | CR202-Lite_IC_Certificate.PDF | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/CR202-Lite/Certification%20Documents/IC/CR202-Lite_IC_Certificate.PDF) |
-| PTCRB | CR202_PTCRB_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/CR202-Lite/Certification%20Documents/PTCRB/CR202_PTCRB_Certificate.pdf) |
+| FCC | CR202-Lite_FCC_Certificate.zip | [查看](https://www.inhand.com.cn/download/CR202-Lite_FCC_Certificate.zip?doc=6a719cfbffc8496ba244690c) |
+| IC | CR202-Lite_IC_Certificate.PDF | [查看](https://www.inhand.com.cn/download/CR202-Lite_IC_Certificate.PDF?doc=6a719cfdffc8496ba244690e) |
+| PTCRB | CR202_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/CR202_PTCRB_Certificate.pdf?doc=6a719d32ffc8496ba2446911) |

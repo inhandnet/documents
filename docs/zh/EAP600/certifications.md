@@ -11,5 +11,5 @@ description: "EAP600 已获认证清单（CE、FCC），含证书原件文件链
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| CE | EAP600_CE_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/EAP600/Certification%20Documents/CE/EAP600_CE_Certificate.zip) |
-| FCC | EAP600_FCC_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/EAP600/Certification%20Documents/FCC/EAP600_FCC_Certificate.zip) |
+| CE | EAP600_CE_Certificate.zip | [查看](https://www.inhand.com.cn/download/EAP600_CE_Certificate.zip?doc=6a719cc2ffc8496ba2446906) |
+| FCC | EAP600_FCC_Certificate.zip | [查看](https://www.inhand.com.cn/download/EAP600_FCC_Certificate.zip?doc=6a719cc3ffc8496ba2446907) |

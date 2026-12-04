@@ -11,9 +11,9 @@ description: "EC3320 已获认证清单（CE、EN18031、FCC、IC、PTCRB），�
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| CE | EC3320-FQ09_CE_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/EC3320/Certification%20Documents/CE/EC3320-FQ09_CE_Certificate.pdf) |
-| EN18031 | EC3320_EN18031-1F01V1_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/EC3320/Certification%20Documents/EN18031/EC3320_EN18031-1F01V1_Certificate.pdf) |
-| EN18031 | EC3320_EN18031-1F02V1_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/EC3320/Certification%20Documents/EN18031/EC3320_EN18031-1F02V1_Certificate.pdf) |
-| FCC | EC3320-FQ09_FCC_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/EC3320/Certification%20Documents/FCC/EC3320-FQ09_FCC_Certificate.zip) |
-| IC | EC3320-FQ09_IC_Certificate.PDF | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/EC3320/Certification%20Documents/IC/EC3320-FQ09_IC_Certificate.PDF) |
-| PTCRB | EC3320-FQ09_PTCRB_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/EC3320/Certification%20Documents/PTCRB/EC3320-FQ09_PTCRB_Certificate.pdf) |
+| CE | EC3320-FQ09_CE_Certificate.pdf | [查看](https://www.inhand.com.cn/download/EC3320-FQ09_CE_Certificate.pdf?doc=6a756da8ffc8496ba24469fd) |
+| EN18031 | EC3320_EN18031-1F01V1_Certificate.pdf | [查看](https://www.inhand.com.cn/download/EC3320_EN18031-1F01V1_Certificate.pdf?doc=6a756dbcffc8496ba24469fe) |
+| EN18031 | EC3320_EN18031-1F02V1_Certificate.pdf | [查看](https://www.inhand.com.cn/download/EC3320_EN18031-1F02V1_Certificate.pdf?doc=6a756dbfffc8496ba24469ff) |
+| FCC | EC3320-FQ09_FCC_Certificate.zip | [查看](https://www.inhand.com.cn/download/EC3320-FQ09_FCC_Certificate.zip?doc=6a756dc2ffc8496ba2446a00) |
+| IC | EC3320-FQ09_IC_Certificate.PDF | [查看](https://www.inhand.com.cn/download/EC3320-FQ09_IC_Certificate.PDF?doc=6a756dc4ffc8496ba2446a01) |
+| PTCRB | EC3320-FQ09_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/EC3320-FQ09_PTCRB_Certificate.pdf?doc=6a756de1ffc8496ba2446a02) |

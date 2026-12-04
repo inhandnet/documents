@@ -11,4 +11,4 @@ description: "IG532 已获认证清单（IEC62443），含证书原件文件链�
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| IEC62443 | IG532_IEC62443-4-2_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IG532/Certification%20Documents/IEC62443/IG532_IEC62443-4-2_Certificate.pdf) |
+| IEC62443 | IG532_IEC62443-4-2_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IG532_IEC62443-4-2_Certificate.pdf?doc=6acda9619a2af7535a140d32) |

@@ -1255,22 +1255,6 @@
 - [XCR624 规格书 v1.0](XCR624/Datasheets/%E9%80%9A%E7%94%A8/XCR624%E8%A7%84%E6%A0%BC%E4%B9%A6_V1.0.md): XCR624 规格书 v1.0 — XCR624 系列产品是映翰通面向工业物联网场景自主研发的高性能5G信创路由器。产品基于国产化硬件平台打造，搭载国产CPU、国产基带芯片平台5G模组以及自主安全操作系统，实现芯片、模组、系统软件全链路自主可控，规避供应链断供、恶意后门植入等…
 - [XCR624 结构图纸](XCR624/drawings.md): XCR624 结构图纸登记（2D、3D），含图纸原件文件链接
 
-## develop
-
-- [FlexAPI_MQTT_for_3rd_party_platform](develop/VT/FlexAPI/FlexAPI_MQTT_for_3rd_party_platform.md): develop FlexAPI — We introduced FlexAPI for the fast evolving IoT applications, which highly value easy integration, openness, flexibility…
-  - [For VT300/VT200 and VG700/VG814 series](develop/VT/FlexAPI/FlexAPI_MQTT_for_3rd_party_platform.md#for-vt300vt200-and-vg700vg814-series)
-  - [1. Introduction](develop/VT/FlexAPI/FlexAPI_MQTT_for_3rd_party_platform.md#1-introduction)
-  - [2. FlexAPI Overview](develop/VT/FlexAPI/FlexAPI_MQTT_for_3rd_party_platform.md#2-flexapi-overview)
-  - [Payload is customized by the customer, usually written by the APP](develop/VT/FlexAPI/FlexAPI_MQTT_for_3rd_party_platform.md#payload-is-customized-by-the-customer-usually-written-by-the-app)
-- [FlexAPI_TCP_for_3rd_party_platform](develop/VT/FlexAPI/FlexAPI_TCP_for_3rd_party_platform.md): develop FlexAPI — We introduced FlexAPI for the fast evolving IoT applications, which highly value easy integration, openness, flexibility…
-  - [*For VT series*](develop/VT/FlexAPI/FlexAPI_TCP_for_3rd_party_platform.md#for-vt-series)
-  - [1. Introduction](develop/VT/FlexAPI/FlexAPI_TCP_for_3rd_party_platform.md#1-introduction)
-  - [2. FlexAPI Overview](develop/VT/FlexAPI/FlexAPI_TCP_for_3rd_party_platform.md#2-flexapi-overview)
-  - [3. Basic Usage](develop/VT/FlexAPI/FlexAPI_TCP_for_3rd_party_platform.md#3-basic-usage)
-  - [4. Advanced Usage](develop/VT/FlexAPI/FlexAPI_TCP_for_3rd_party_platform.md#4-advanced-usage)
-  - [5. Event Service](develop/VT/FlexAPI/FlexAPI_TCP_for_3rd_party_platform.md#5-event-service)
-  - [Appendix A. FlexAPI Supported Parameters](develop/VT/FlexAPI/FlexAPI_TCP_for_3rd_party_platform.md#appendix-a-flexapi-supported-parameters)
-
 ## 小星云管家
 
 - [小星云管家 规格书 v1.0](%E5%B0%8F%E6%98%9F%E4%BA%91%E7%AE%A1%E5%AE%B6/Datasheets/%E9%80%9A%E7%94%A8/%E5%B0%8F%E6%98%9F%E4%BA%91%E7%AE%A1%E5%AE%B6%E8%A7%84%E6%A0%BC%E4%B9%A6_V1.0.md): 小星云管家 规格书 v1.0

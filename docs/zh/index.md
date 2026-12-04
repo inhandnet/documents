@@ -75,15 +75,6 @@ hide:
     </div>
     <div class="pm-card">
       <div class="pm-card__body">
-        <div class="pm-card__title">develop</div>
-        <ul class="pm-card__links">
-        <li><a href="develop/VT/FlexAPI/FlexAPI_MQTT_for_3rd_party_platform.html" title="FlexAPI_MQTT_for_3rd_party_platform">FlexAPI_MQTT_for_3rd_party_platform</a></li>
-        <li><a href="develop/VT/FlexAPI/FlexAPI_TCP_for_3rd_party_platform.html" title="FlexAPI_TCP_for_3rd_party_platform">FlexAPI_TCP_for_3rd_party_platform</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="pm-card">
-      <div class="pm-card__body">
         <div class="pm-card__title">Device Manager</div>
         <ul class="pm-card__links">
         <li><a href="Device%20Manager/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/DeviceManager%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_%201.0.html" title="Device Manager用户手册">用户手册</a></li>

@@ -173,6 +173,13 @@ def normalize_path(file_path: Path) -> Optional[str]:
     if ext in {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".bmp", ".ico"}:
         return None
 
+    # Generated registry pages (scripts/generate_asset_pages.py): site-only
+    # pages, never registered in PLM. Their product-root path has only two
+    # segments, which PLM always rejects ("目录只有两种格式") — and the
+    # rejection path deletes the workspace file. Skip them entirely.
+    if len(parts) == 4 and parts[-1] in ("certifications.md", "drawings.md"):
+        return None
+
     # Datasheets directory: only PDF files go through validation/forbid
     if any(p.lower() == "datasheets" for p in parts) and ext != ".pdf":
         return None
@@ -256,6 +263,11 @@ def forbid_files(file_list: List[Path]) -> bool:
                 # Skip image files in any directory
                 ext = Path(parts[-1]).suffix.lower()
                 if ext in {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".bmp", ".ico"}:
+                    continue
+
+                # Generated registry pages: site-only pages, never registered
+                # in PLM — skip forbid as well
+                if len(parts) == 4 and parts[-1] in ("certifications.md", "drawings.md"):
                     continue
                 # Datasheets directory: only PDF files go through forbid
                 if any(p.lower() == "datasheets" for p in parts) and ext != ".pdf":

@@ -3112,21 +3112,7 @@
       ],
       "public": true
     },
-    {
-      "id": "InBOX-Computers",
-      "kind": "model",
-      "display_names": {
-        "en": "InBOX Computers"
-      },
-      "aliases": [],
-      "source_folders": [
-        "InBOX Computers"
-      ],
-      "expected_languages": [
-        "en"
-      ],
-      "public": true
-    },
+    
     {
       "id": "InFMS-Cloud",
       "kind": "model",

@@ -61,11 +61,10 @@ Inhand linux computers support SSH connections over Ethernet, and you can connec
 | ETH1 | 192.168.3.100 |
 | ETH2 | 192.168.4.100 |
 
-<u>NOTE                                                       </u>
+**NOTE**
 
 Before running the ssh command, make sure to configure the IP address of your laptop/ desktop Ethernet interface in the range ETH1 192.168.3.0/24, ETH2 192.168.4.0/24.
 
-<u>                                                                                </u>
 
 **Connect to the Inhand linux machine using SSH command line via ETH1.**
 
@@ -83,11 +82,10 @@ Before running the ssh command, make sure to configure the IP address of your la
 
 ![1749119260808-fa6885df-9927-40f0-958c-e2548b006482.png](./img/7FVBHB35v1gbWuzj/1749119260808-fa6885df-9927-40f0-958c-e2548b006482-721212.png)
 
-<u>NOTE                                                       </u>
+**NOTE**
 
 More SSH information can be found at [https://wiki.debian.org/SSH](https://wiki.debian.org/SSH)
 
-<u>                                                                                 </u>
 
 ### 2.2.User Management
 
@@ -99,7 +97,7 @@ You can use sudo -i (or sudo su) command switches to the root user . For securit
 
 ![1749119261457-f80f2922-91be-4555-95a3-92c790a2d6bb.png](./img/7FVBHB35v1gbWuzj/1749119261457-f80f2922-91be-4555-95a3-92c790a2d6bb-445353.png)
 
-<u>NOTE                                                       </u>
+**NOTE**
 
 When the ARM computer returns a permission denied message after executing the command, you need to use sudo to elevate the permissions.
 
@@ -107,7 +105,6 @@ You must use "sudo su –c" to run the command instead of using >, <, >>, <<, et
 
 For more sudo information, visit [https://wiki.debian.org/sudo](https://wiki.debian.org/sudo)
 
-<u>                                                                                </u>
 
 ### 2.2.2.Create and delete users
 
@@ -135,11 +132,10 @@ You can create and delete users using the _**useradd**_ and _**userdel**_ comman
 
 ![1749119262308-1b65f25d-1975-428c-966b-7543352d1942.png](./img/7FVBHB35v1gbWuzj/1749119262308-1b65f25d-1975-428c-966b-7543352d1942-471652.png)
 
-<u>NOTE                                                       </u>
+**NOTE**
 
 Before disabling the default user, please create other users and ensure that other users can access the ARM computer through SSH.
 
-<u>                                                                                 </u>
 
 ### 2.3.Network settings
 
@@ -147,11 +143,10 @@ Before disabling the default user, please create other users and ensure that oth
 
 After logging in for the first time, you can configure your ARM-based computer network settings to suit your application.
 
-<u>NOTE                                                      </u>
+**NOTE**
 
 After updating the network configuration, changes in the Ethernet IP address will cause the SSH connection to be interrupted and the SSH connection needs to be re-established.
 
-<u>                                                                                      </u>
 
 **Ethernet configuration file path.**
 
@@ -185,13 +180,12 @@ After updating the Ethernet configuration file, use the ***ifdown** _ and***ifup
 
 ![1749119263508-7c2cd6f0-5e27-4895-8a8d-f4695dff6034.png](./img/7FVBHB35v1gbWuzj/1749119263508-7c2cd6f0-5e27-4895-8a8d-f4695dff6034-435228.png)
 
-<u>NOTE                                                       </u>
+**NOTE**
 
 For more vim usage, please refer to [https://manpages.org/vim](https://manpages.org/vim)
 
 For more Ethernet configuration, please refer to [https://www.baeldung.com/linux/network-interface-configure](https://www.baeldung.com/linux/network-interface-configure)
 
-<u>                                                                                  </u>
 
 ### 2.4.System Management
 
@@ -236,13 +230,12 @@ Use the date MMDDhhmmYYYY command to set the system time:
 
 ![1749119264826-8a7ac266-3818-4ce1-ac11-d19c2ef09400.png](./img/7FVBHB35v1gbWuzj/1749119264826-8a7ac266-3818-4ce1-ac11-d19c2ef09400-656365.png)
 
-<u>NOTE                                                       </u>
+**NOTE**
 
 For more date and time information, please refer to [https://www.debian.org/doc/manuals/system-administrator/ch-sysadmin-time.html](https://www.debian.org/doc/manuals/system-administrator/ch-sysadmin-time.html)
 
 [https://wiki.debian.org/DateTime](https://wiki.debian.org/DateTime)
 
-<u>                                                                                             </u>
 
 ### 2.4.3.Adjust time zone
 
@@ -312,11 +305,10 @@ The following table lists other possible values for the TZ environment variable:
 
 The local time zone is stored in /etc/localtime and is used by the GNU Library for C (glibc) if no value is set for the TZ environment variable. This file is either a copy of the /usr/share/zoneinfo/ file or a symbolic link to it. ARM - based computers do not provide the /usr/share/zoneinfo/ file. You should find a suitable time zone information file and overwrite the original local time file in the ARM based machine.
 
-<u>NOTE                                                      </u>
+**NOTE**
 
 To change the time zone through localtime, please refer to [https://linuxize.com/post/how-to-set-or-change-timezone-in-linux/](https://linuxize.com/post/how-to-set-or-change-timezone-in-linux/)
 
-<u>                                                                               </u>
 
 ### 2.5.Determine disk space
 
@@ -412,13 +404,12 @@ To determine the amount of free disk space, use the _**df**_ command with the _*
 
 (9)Disconnect the power, remove the J16 short-circuit terminal and SD card, restore the upper cover and power on again
 
-<u>NOTE                                                       </u>
+**NOTE**
 
 Updating the system through the flash command will not clear user data and device manufacturer solidified information (such as device model/SN number/Ethernet MAC address, etc.)
 
 If you want to clear user data and device manufacturer firmware information, please use the flash -f command with caution.
 
-<u>                                                                                </u>
 
 ## 3.Peripheral configuration
 
@@ -440,13 +431,12 @@ The _**stty**_ command is used to view and modify serial terminal settings, as d
 
 ![1749119269554-f205ee93-542c-40ff-8707-a1e1bdd7d863.png](./img/7FVBHB35v1gbWuzj/1749119269554-f205ee93-542c-40ff-8707-a1e1bdd7d863-932272.png)
 
-<u>NOTE                                                       </u>
+**NOTE**
 
 For more ways to use stty, please refer to
 
 [http://www.gnu.org/software/coreutils/manual/coreutils.html](http://www.gnu.org/software/coreutils/manual/coreutils.html)
 
-<u>                                                                               </u>
 
 ### 3.2.USB and SD card
 
@@ -488,7 +478,7 @@ ARM-based computers offer a USB port for storage expansion . You can use the _**
 
 ![1749119271202-8248d665-e392-486d-a674-25a3974f9365.png](./img/7FVBHB35v1gbWuzj/1749119271202-8248d665-e392-486d-a674-25a3974f9365-589927.png)
 
-<u>NOTE                                                       </u>
+**NOTE**
 
 Before formatting the storage, make sure the storage is not mounted to the device.
 
@@ -504,7 +494,6 @@ For more information on how to use the mkfs command, please refer to
 
 [https://linuxsimply.com/mkfs-command-in-linux/](https://linuxsimply.com/mkfs-command-in-linux/)
 
-<u>                                                                               </u>
 
 ### 3.3.CAN bus
 
@@ -622,7 +611,7 @@ int main(void)
 
 SocketCAN information will be written to the paths / proc/sys/net/ipv4/conf/can*and /proc/sys/net/ipv4/neigh/can*
 
-<u>NOTE                                                       </u>
+**NOTE**
 
 Before configuring the CAN interface, please ensure that the CAN interface is in down state.
 
@@ -630,7 +619,6 @@ For more information on how to use the CAN bus, please refer to
 
 [https://www.kernel.org/doc/html/latest/networking/can.html](https://www.kernel.org/doc/html/latest/networking/can.html)
 
-<u>                                                                               </u>
 
 ### 3.4.Analog input detection
 
@@ -638,11 +626,10 @@ The analog input port on the ARM computer supports 4-20mA current signal detecti
 
 ![1749119271824-28a9299a-6cd8-40ee-9f39-e952c4631348.png](./img/7FVBHB35v1gbWuzj/1749119271824-28a9299a-6cd8-40ee-9f39-e952c4631348-400745.png)
 
-<u>NOTE                                                       </u>
+**NOTE**
 
 The unit of current value obtained by analog input detection is microampere.
 
-<u>                                                                               </u>
 
 ### 3.5.Digital input and output
 
@@ -671,11 +658,10 @@ ARM computers have multiple channels of digital input detection and digital outp
 
 ![1749119272433-e0b616a2-1e50-4ccc-a004-067165f7f3c6.png](./img/7FVBHB35v1gbWuzj/1749119272433-e0b616a2-1e50-4ccc-a004-067165f7f3c6-673313.png)
 
-<u>NOTE                                                       </u>
+**NOTE**
 
 Avoid **'Permission denied'** when **'sudo echo x >'**, because the redirection symbol ">" is also a _**bash**_ command. Sudo only allows the**echo **command to have **root permissions**, but **does not allow** the ">" command to also have root permissions, so _**bash** _ will think that this command does not have the permission to write information. At this time, you need to use ***sudo su -c***  command to handle it.
 
-<u>                                                                               </u>
 
 ### 3.6.User programmable keys
 
@@ -722,13 +708,12 @@ int main()
 }
 ```
 
-<u>NOTE                                                       </u>
+**NOTE**
 
 For more information on **how to use events**, please refer to
 
 [https://askubuntu.com/questions/826719/decoding-key-values-from-dev-input-eventx-in-c](https://askubuntu.com/questions/826719/decoding-key-values-from-dev-input-eventx-in-c)
 
-<u>                                                                               </u>
 
 ### 3.7.LED
 
@@ -744,7 +729,7 @@ There are multiple user-programmable LEDs on the ARM computer. You can use the _
 
 ![1749119272960-bdf605c1-666d-4f3b-bc3a-907b627f3eec.png](./img/7FVBHB35v1gbWuzj/1749119272960-bdf605c1-666d-4f3b-bc3a-907b627f3eec-940813.png)
 
-<u>NOTE                                                       </u>
+**NOTE**
 
 For more LED usage methods, please refer to
 
@@ -752,7 +737,6 @@ For more LED usage methods, please refer to
 
 [https://raspberrypi.stackexchange.com/questions/697/how-do-i-control-the-system-leds-using-my-software](https://raspberrypi.stackexchange.com/questions/697/how-do-i-control-the-system-leds-using-my-software)
 
-<u>                                                                               </u>
 
 ### 3.8.TPM
 
@@ -762,13 +746,12 @@ ARM computers provide **TPM2.0** hardware support and are pre-installed with the
 
 ![1749119273175-3ab27bb3-de71-43b4-9b50-244d98d46ea0.png](./img/7FVBHB35v1gbWuzj/1749119273175-3ab27bb3-de71-43b4-9b50-244d98d46ea0-040600.png)
 
-<u>NOTE                                                       </u>
+**NOTE**
 
 For more information on how to use tpm2-tools, please refer to
 
 [https://tpm2-tools.readthedocs.io/en/latest/](https://tpm2-tools.readthedocs.io/en/latest/)
 
-<u>                                                                               </u>
 
 ## 4.Wireless connections
 
@@ -785,11 +768,10 @@ In cellular control based on ARM computers, it is necessary to control the cellu
 | SIM card switch | /sys/class/gpio/gpio405/value | 1 | SIM card 2 | |
 | | | 0 | SIM card 1 | ✔ |
 
-<u>NOTE                                                       </u>
+**NOTE**
 
 When using cellular, you need to confirm which card slot the current SIM card is in or which SIM card slot you want to use for dialing. You need to switch to the required SIM card before enabling cellular power, otherwise the cellular module will fail to check the card.
 
-<u>                                                                               </u>
 
 **Switch SIM to SIM card 1**
 
@@ -823,11 +805,10 @@ ARM-based computers support the PPPD dial-up function. PPPD dial-up scripts are 
 
 ![1749119274197-d247ce8c-3a00-4b46-8f93-5a0c78a62fc5.png](./img/7FVBHB35v1gbWuzj/1749119274197-d247ce8c-3a00-4b46-8f93-5a0c78a62fc5-232242.png)
 
-<u>NOTE                                                       </u>
+**NOTE**
 
 The PPPD dial-up script configured by the device by default is the most basic dial-up implementation and does not configure APN and other information. If you need to configure APN or use richer module functions, you need to change /etc/ppp/peers/quectel-ppp-ttyUSB* script
 
-<u>                                                                               </u>
 
 ### 4.2.Wi-Fi settings
 
@@ -879,13 +860,12 @@ ARM computers support Wi-Fi configuration, and you can use the wpa_supplicant to
 
 ![1749119276800-1c8602fd-f8f5-4d1b-a7c5-717e89727392.png](./img/7FVBHB35v1gbWuzj/1749119276800-1c8602fd-f8f5-4d1b-a7c5-717e89727392-969356.png)
 
-<u>NOTE                                                       </u>
+**NOTE**
 
 For more information on how to use wpa_supplicant, please refer to
 
 [https://wiki.archlinux.org/title/Wpa_supplicant](https://wiki.archlinux.org/title/Wpa_supplicant)
 
-<u>                                                                                 </u>
 
 ## 5.Safety
 
@@ -935,7 +915,7 @@ The reset button mechanism relies on the **reset_monitor.service**. This service
 
 After the reset_monitor.service service is started, the system can be reset by pressing the reset button. When pressed for more than 10 seconds, the warn LED will light up. After pressing for more than 20s, the warn LED will turn off. Release the reset button when the warn LED is on, and the ARM computer will automatically restart and reset the system.
 
-<u>NOTE                                                       </u>
+**NOTE**
 
 System reset is an important function for ARM computers. After system reset, ARM computers will be restored to the default state. At this time, all user data and configurations will be lost.
 
@@ -943,7 +923,6 @@ Before performing a system reset on an ARM computer, please ensure that critical
 
 After the system is reset, the reset_monitor service will be deleted from the auto-start list. If you want to reset the system through the reset button again, please reconfigure it according to the reset button mechanism mentioned above.
 
-<u>                                                                                 </u>
 
 ### 6.2.Update
 
@@ -969,7 +948,7 @@ Next, you can use ***sudo apt-get install <packages name>*** to download and ins
 
 ![1749119278677-c7689437-4c7b-4d06-bd46-b51778d30aad.png](./img/7FVBHB35v1gbWuzj/1749119278677-c7689437-4c7b-4d06-bd46-b51778d30aad-113733.png)
 
-<u>NOTE                                                       </u>
+**NOTE**
 
 For more information on how to use the apt command, please refer to
 
@@ -987,7 +966,6 @@ dependency problems - leaving unconfigured
 
 At this time, you need to install the dependent software according to the prompts and try
 
-<u>                                                                                 </u>
 
 ### 6.2.2.ARM computer version update
 
@@ -1017,11 +995,10 @@ At this time, you need to install the dependent software according to the prompt
 
 (7)After the update is complete, you can use the ***sudo ecversion*** command to check the current ARM computer version
 
-<u>NOTE                                                       </u>
+**NOTE**
 
 When a removable USB memory and an SD card are connected at the same time, the ARM computer will determine whether there is an updateable image in the two memories. If there is an updateable image in both memories, the image in the removable USB memory will be started by default for update.
 
-<u>                                                                                 </u>
 
 ## 7.Programming instructions
 
@@ -1071,7 +1048,7 @@ Use vim to compile the hello.c file locally and use gcc to compile it into a hel
 
 ![1749119280955-31ec9f98-2907-4b05-b88d-33c4994e1acf.png](./img/7FVBHB35v1gbWuzj/1749119280955-31ec9f98-2907-4b05-b88d-33c4994e1acf-063081.png)
 
-<u>NOTE                                                       </u>
+**NOTE**
 
 Please refer to the compilation method based on make and makefile.
 
@@ -1081,4 +1058,3 @@ For Linux development based on C language, please refer to
 
 [https://linuxconfig.org/c-development-on-linux-introduction-i](https://linuxconfig.org/c-development-on-linux-introduction-i)
 
-<u>                                                                                 </u>

@@ -12,4 +12,4 @@ description: "ER615 结构图纸登记（2D、3D），含图纸原件文件链�
 | 类型 | 文件 | 原件 |
 |---|---|---|
 | 2D | ER615-4G_2D_drawing_V1.0.pdf | [查看](https://www.inhand.com.cn/download/ER615-4G_2D_drawing_V1.0.pdf?doc=6ab4dcd39a2af7535a140974) |
-| 3D | ER615-4G_3D_Model_V1.0.stp | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ER615/Drawings/3D/ER615-4G_3D_Model_V1.0.stp) |
+| 3D | ER615-4G_3D_Model_V1.0.stp | [查看](https://www.inhand.com.cn/download/ER615-4G_3D_Model_V1.0.stp?doc=6ab4dcd79a2af7535a140975) |

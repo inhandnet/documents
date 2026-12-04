@@ -12,4 +12,4 @@ description: "IR615-S 结构图纸登记（2D、3D），含图纸原件文件链
 | 类型 | 文件 | 原件 |
 |---|---|---|
 | 2D | IR615-Din_Rail_2D_Drawing_V1.0.pdf | [查看](https://www.inhand.com.cn/download/IR615-Din_Rail_2D_Drawing_V1.0.pdf?doc=6b0fc37e492bb004b5cae4a2) |
-| 3D | IR615-Din_Rail_3D_Model_V1.0.stp | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR615-S/Drawings/3D/IR615-Din_Rail_3D_Model_V1.0.stp) |
+| 3D | IR615-Din_Rail_3D_Model_V1.0.stp | [查看](https://www.inhand.com.cn/download/IR615-Din_Rail_3D_Model_V1.0.stp?doc=6b0fc381492bb004b5cae4a3) |

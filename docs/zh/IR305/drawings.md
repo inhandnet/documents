@@ -13,5 +13,5 @@ description: "IR305 结构图纸登记（2D、3D），含图纸原件文件链�
 |---|---|---|
 | 2D | IR305-Din_Rail_2D_Drawing_V1.0.pdf | [查看](https://www.inhand.com.cn/download/IR305-Din_Rail_2D_Drawing_V1.0.pdf?doc=6ab4dd519a2af7535a14098b) |
 | 2D | IR305-Wall_Mount_2D_Drawing_V1.0.pdf | [查看](https://www.inhand.com.cn/download/IR305-Wall_Mount_2D_Drawing_V1.0.pdf?doc=6ab4dd539a2af7535a14098d) |
-| 3D | IR305-Din_Rail_3D_Model_V1.0.stp | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR305/Drawings/3D/IR305-Din_Rail_3D_Model_V1.0.stp) |
-| 3D | IR305-Wall_Mount_3D_Model_V1.0.stp | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR305/Drawings/3D/IR305-Wall_Mount_3D_Model_V1.0.stp) |
+| 3D | IR305-Din_Rail_3D_Model_V1.0.stp | [查看](https://www.inhand.com.cn/download/IR305-Din_Rail_3D_Model_V1.0.stp?doc=6ab4dd569a2af7535a14098e) |
+| 3D | IR305-Wall_Mount_3D_Model_V1.0.stp | [查看](https://www.inhand.com.cn/download/IR305-Wall_Mount_3D_Model_V1.0.stp?doc=6ab4dd599a2af7535a14098f) |

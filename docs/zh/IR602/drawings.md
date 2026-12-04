@@ -13,5 +13,5 @@ description: "IR602 结构图纸登记（2D、3D），含图纸原件文件链�
 |---|---|---|
 | 2D | IR602_Din_Rail_2D_Drawing_V1.0.pdf | [查看](https://www.inhand.com.cn/download/IR602_Din_Rail_2D_Drawing_V1.0.pdf?doc=6ab4dda79a2af7535a140995) |
 | 2D | IR602_Wall_Mount_2D_Drawing_V1.0.pdf | [查看](https://www.inhand.com.cn/download/IR602_Wall_Mount_2D_Drawing_V1.0.pdf?doc=6ab4dda99a2af7535a140996) |
-| 3D | IR602_Din_Rail_3D_Model_V1.0.stp | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR602/Drawings/3D/IR602_Din_Rail_3D_Model_V1.0.stp) |
+| 3D | IR602_Din_Rail_3D_Model_V1.0.stp | [查看](https://www.inhand.com.cn/download/IR602_Din_Rail_3D_Model_V1.0.stp?doc=6ab4ddad9a2af7535a140997) |
 | 3D | IR602_Wall_Mount_3D_Model_V1.0.stp | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR602/Drawings/3D/IR602_Wall_Mount_3D_Model_V1.0.stp) |

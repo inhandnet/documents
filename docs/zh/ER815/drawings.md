@@ -12,4 +12,4 @@ description: "ER815 结构图纸登记（2D、3D），含图纸原件文件链�
 | 类型 | 文件 | 原件 |
 |---|---|---|
 | 2D | ER815_2D_Drawing_V1.0.pdf | [查看](https://www.inhand.com.cn/download/ER815_2D_Drawing_V1.0.pdf?doc=6ab4dd189a2af7535a140978) |
-| 3D | ER815_3D_Model_V1.0.stp | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ER815/Drawings/3D/ER815_3D_Model_V1.0.stp) |
+| 3D | ER815_3D_Model_V1.0.stp | [查看](https://www.inhand.com.cn/download/ER815_3D_Model_V1.0.stp?doc=6ab4dd1c9a2af7535a140979) |

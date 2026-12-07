@@ -33,6 +33,26 @@
 - [CR602 规格书 v1.1](CR602/Datasheets/%E9%80%9A%E7%94%A8/CR602%E8%A7%84%E6%A0%BC%E4%B9%A6_V1.1.md): CR602 规格书 v1.1 — CR602是一款创新的5G紧凑型蜂窝路由器，专为商铺门店、小企业办公、临时工作、户外出行、家庭娱乐场景设计的高性能移动网络接入设备。产品将先进的5G蜂窝连接技术、Wi-Fi 7无线技术、大容量电池等丰富功能集成于紧凑的外壳内，为用户提供随时…
 - [CR602 认证证书](CR602/certifications.md): CR602 已获认证清单（EN18031、FCC、IC、PTCRB），含证书原件文件链接
 
+## Core3399
+
+- [Core3399 规格书 v1.0](Core3399/Datasheets/%E9%80%9A%E7%94%A8/Core3399%E6%A0%B8%E5%BF%83%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6_V1.0.md): Core3399 规格书 v1.0 — 高性能六核核心板，为智能显示与边缘计算赋能
+
+## Core3566
+
+- [Core3566 规格书 v1.0](Core3566/Datasheets/%E9%80%9A%E7%94%A8/Core3566%E6%A0%B8%E5%BF%83%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6_V1.0.md): Core3566 规格书 v1.0 — 高性价比 AIoT 核心板，为智能终端赋能
+
+## Core3568
+
+- [Core3568 规格书 v1.0](Core3568/Datasheets/%E9%80%9A%E7%94%A8/Core3568%E6%A0%B8%E5%BF%83%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6_V1.0.md): Core3568 规格书 v1.0 — Core3568 是一款基于瑞芯微 RK3568J 工业级处理器的高性价比核心板，适应宽温工业环境。集成四核 Cortex-A55 架构（常规模式 1.4GHz），内置 1 TOPS NPU、Mali-G52 GPU 与 4K 视频编解码单…
+
+## Core3576
+
+- [Core3576 规格书 v1.0](Core3576/Datasheets/%E9%80%9A%E7%94%A8/Core3576%E6%A0%B8%E5%BF%83%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6_V1.0.md): Core3576 规格书 v1.0 — 高性能 AI 边缘计算核心板，为智能视觉与多屏显示赋能
+
+## Core3588
+
+- [Core3588 规格书 v1.0](Core3588/Datasheets/%E9%80%9A%E7%94%A8/Core3588%E6%A0%B8%E5%BF%83%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6_V1.0.md): Core3588 规格书 v1.0 — Core3588 是一款基于瑞芯微 RK3588 旗舰级处理器的高性能 AI 核心板。采用 8nm 先进工艺，集成 4 × Cortex-A76（最高 2.4GHz）+ 4 × Cortex-A55（最高 1.8GHz）八核架构，内置 6…
+
 ## Device Manager
 
 - [Device Manager用户手册](Device%20Manager/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/DeviceManager%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_%201.0.md): Device Manager 用户手册
@@ -1141,6 +1161,10 @@
 - [ODU302 规格书 v1.3](ODU302/Datasheets/%E9%80%9A%E7%94%A8/ODU302%E8%A7%84%E6%A0%BC%E4%B9%A6_V1.3.md): ODU302 规格书 v1.3 — ODU302 是一款为简化户外联网部署而设计的户外蜂窝路由器。传统户外联网需要组合普通路由器、外置天线、馈线与防水箱，配件种类多、安装走线环节多、故障排查与维护难度较高。ODU302 集成 4G 蜂窝、内置全向天线与 IP65 防护外壳，单…
 - [ODU302 结构图纸](ODU302/drawings.md): ODU302 结构图纸登记（2D、3D），含图纸原件文件链接
 - [ODU302 认证证书](ODU302/certifications.md): ODU302 已获认证清单（CE、FCC、IC），含证书原件文件链接
+
+## RC3320
+
+- [RC3320 规格书 v1.0](RC3320/Datasheets/%E9%80%9A%E7%94%A8/RC3320_%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BE%B9%E7%BC%98AI%E5%8D%95%E6%9D%BF%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%84%E6%A0%BC%E4%B9%A6_V1.0.md): RC3320 规格书 v1.0 — RC3320 机器人边缘 AI 单板计算机
 
 ## SG300
 

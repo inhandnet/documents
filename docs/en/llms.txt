@@ -105,6 +105,26 @@
 - [CR602 Certifications](CR602/certifications.md): CR602 certification list (EN18031, FCC, IC, PTCRB) with links to the original certificate files
 - [CR602 Drawings](CR602/drawings.md): CR602 mechanical drawings (2D, 3D) with links to the original drawing files
 
+## Core3399
+
+- [Core3399 Datasheet v1.0](Core3399/Datasheets/General/Core3399_Datasheet_V1.0.md): Core3399 Datasheet v1.0 — High-Performance Hexa-Core SoM for Smart Display &amp; Edge Computing
+
+## Core3566
+
+- [Core3566 Datasheet v1.0](Core3566/Datasheets/General/Core3566_Datasheet_V1.0.md): Core3566 Datasheet v1.0 — Cost-Effective AIoT System on Module for Smart Terminals
+
+## Core3568
+
+- [Core3568 Datasheet v1.0](Core3568/Datasheets/General/Core3568_Datasheet_V1.0.md): Core3568 Datasheet v1.0 — Cost-Effective Industrial-Grade SoM for Intelligent IoT
+
+## Core3576
+
+- [Core3576 Datasheet v1.0](Core3576/Datasheets/General/Core3576_Datasheet_V1.0.md): Core3576 Datasheet v1.0 — High-Performance AI Edge Computing SoM for Smart Vision &amp; Multi-Display
+
+## Core3588
+
+- [Core3588 Datasheet v1.0](Core3588/Datasheets/General/Core3588_Datasheet_V1.0.md): Core3588 Datasheet v1.0 — Flagship AI System on Module for Edge Intelligence
+
 ## Device Manager
 
 - [Declarations](Device%20Manager/Manuals/User%20manual/Device%20Manager%20User%20Manual_V1.0.md): Device Manager User manual v1.0
@@ -1395,6 +1415,10 @@
 - [ODU302 Datasheet v1.4](ODU302/Datasheets/General/ODU302_Datasheet_V1.4.md): ODU302 Datasheet v1.4 — Flexible Deployment, Reliable Connectivity
 - [ODU302 Certifications](ODU302/certifications.md): ODU302 certification list (CE, FCC, IC) with links to the original certificate files
 - [ODU302 Drawings](ODU302/drawings.md): ODU302 mechanical drawings (2D, 3D) with links to the original drawing files
+
+## RC3320
+
+- [RC3320 Datasheet v1.0](RC3320/Datasheets/General/RC3320_Datasheet_V1.0.md): RC3320 Datasheet v1.0 — Edge AI Computing Platform for Robotics Development
 
 ## VG710
 

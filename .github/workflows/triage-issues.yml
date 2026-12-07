@@ -1,0 +1,99 @@
+name: Auto-triage issues
+
+# 新建 Issue 自动分诊 + 只读协作者评论指令关单：
+#   1. issues: opened      → 调 DeepSeek 对照 product-catalog.json 识别型号和归类
+#                            （补资料 / 修Bug），打标签并按 ISSUE_OWNERS_JSON 指派 Assignee
+#   2. issue_comment       → 授权的只读账号回复 `/wontfix 原因：...` 可自动关闭工单
+#   3. workflow_dispatch   → 支持手动补标单条 Issue，或一键补标全部存量 open issues
+#
+# 仓库配置（Settings → Secrets and variables → Actions）：
+#   Secrets（已有）  : LLM_API_KEY（可选 LLM_API_URL / LLM_MODEL）
+#   Variables（推荐）: ISSUE_OWNERS_JSON（产品系列/型号 -> GitHub 用户名映射 JSON）
+
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "运行模式：single（单条）/ backfill（补标全部未分诊 open issues）"
+        type: choice
+        options: ["backfill", "single"]
+        default: "backfill"
+      issue_number:
+        description: "单条模式时填写 Issue 编号（如 73）"
+        type: string
+        required: false
+        default: ""
+      force:
+        description: "强制重跑已分诊过的 Issue"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  triage:
+    if: github.event_name == 'issues' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run issue triage
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LLM_API_URL: ${{ secrets.LLM_API_URL || 'https://llm-tg3jkhnwwk1q7xif.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/chat/completions' }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL || 'deepseek-v4-flash' }}
+          ISSUE_OWNERS_JSON: ${{ secrets.ISSUE_OWNERS_JSON || vars.ISSUE_OWNERS_JSON }}
+        run: |
+          if [ "${{ github.event_name }}" = "issues" ]; then
+            python scripts/triage_issue.py --issue "${{ github.event.issue.number }}"
+          elif [ "${{ inputs.mode }}" = "single" ]; then
+            if [ -z "${{ inputs.issue_number }}" ]; then
+              echo "单条模式必须填写 issue_number"
+              exit 1
+            fi
+            FORCE_FLAG=""
+            if [ "${{ inputs.force }}" = "true" ]; then FORCE_FLAG="--force"; fi
+            python scripts/triage_issue.py --issue "${{ inputs.issue_number }}" $FORCE_FLAG
+          else
+            FORCE_FLAG=""
+            if [ "${{ inputs.force }}" = "true" ]; then FORCE_FLAG="--force"; fi
+            python scripts/triage_issue.py --backfill $FORCE_FLAG
+          fi
+
+  comment-command:
+    if: >
+      github.event_name == 'issue_comment' &&
+      !github.event.issue.pull_request &&
+      (startsWith(github.event.comment.body, '/wontfix') || startsWith(github.event.comment.body, '/reopen'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Handle comment command
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_OWNERS_JSON: ${{ secrets.ISSUE_OWNERS_JSON || vars.ISSUE_OWNERS_JSON }}
+        run: python scripts/triage_issue.py --handle-comment

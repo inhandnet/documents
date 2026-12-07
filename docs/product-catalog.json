@@ -3111,6 +3111,108 @@
         "en"
       ],
       "public": true
+    },
+    {
+      "id": "Core3399",
+      "kind": "model",
+      "display_names": {
+        "en": "Core3399",
+        "zh": "Core3399"
+      },
+      "aliases": [],
+      "source_folders": [
+        "Core3399"
+      ],
+      "expected_languages": [
+        "en",
+        "zh"
+      ],
+      "public": true
+    },
+    {
+      "id": "Core3566",
+      "kind": "model",
+      "display_names": {
+        "en": "Core3566",
+        "zh": "Core3566"
+      },
+      "aliases": [],
+      "source_folders": [
+        "Core3566"
+      ],
+      "expected_languages": [
+        "en",
+        "zh"
+      ],
+      "public": true
+    },
+    {
+      "id": "Core3568",
+      "kind": "model",
+      "display_names": {
+        "en": "Core3568",
+        "zh": "Core3568"
+      },
+      "aliases": [],
+      "source_folders": [
+        "Core3568"
+      ],
+      "expected_languages": [
+        "en",
+        "zh"
+      ],
+      "public": true
+    },
+    {
+      "id": "Core3576",
+      "kind": "model",
+      "display_names": {
+        "en": "Core3576",
+        "zh": "Core3576"
+      },
+      "aliases": [],
+      "source_folders": [
+        "Core3576"
+      ],
+      "expected_languages": [
+        "en",
+        "zh"
+      ],
+      "public": true
+    },
+    {
+      "id": "Core3588",
+      "kind": "model",
+      "display_names": {
+        "en": "Core3588",
+        "zh": "Core3588"
+      },
+      "aliases": [],
+      "source_folders": [
+        "Core3588"
+      ],
+      "expected_languages": [
+        "en",
+        "zh"
+      ],
+      "public": true
+    },
+    {
+      "id": "RC3320",
+      "kind": "model",
+      "display_names": {
+        "en": "RC3320",
+        "zh": "RC3320"
+      },
+      "aliases": [],
+      "source_folders": [
+        "RC3320"
+      ],
+      "expected_languages": [
+        "en",
+        "zh"
+      ],
+      "public": true
     }
   ]
 }

@@ -1,24 +1,21 @@
 #!/usr/bin/env python3
-"""GitHub Issues 自动分诊、打标、指派与评论指令处理脚本（纯标准库，零外部依赖）。
+"""GitHub Issues 自动分诊、打标与指派脚本（纯标准库，零外部依赖）。
 
 与 inhandnet/documents 现有标签体系对齐：
-  - 复用仓库已有的 `series:<系列>` 标签（#C5DEF5，如 series:ER / series:EC / series:IG 等），
-    不另造第二套 product:* 标签：
+  - 严格复用白名单 `series:<系列>` 标签（#C5DEF5，仓库已有 series:* ∪ ISSUE_OWNERS_JSON["series"]），
+    绝不为陌生词自动建标签，不另造第二套 product:* 标签：
       * 销售 Agent 提来已带 `series:*` 的单子直接沿用；
-      * 未带 `series:*`（如网站反馈推送）的单子由 DeepSeek 结合仓库实时 `series:*` 列表
-        与 docs/product-catalog.json 自动识别并补打。
+      * 未带 `series:*`（如网站反馈推送）的单子由 DeepSeek 结合白名单系列与 docs/product-catalog.json 识别补打。
   - 补充归类标签：`type:补资料`（产品经理）/ `type:修Bug`（技术支持代表），
     并把网站推送的 `type:doc-gap` / `type:doc-bug` 统一归一为中文标签。
-  - 补充状态标签：`status:待处理` / `status:wontfix`。
+  - 补充状态标签：`status:待处理`。
   - 根据 ISSUE_OWNERS_JSON（GitHub Variables/Secrets 注入，按 series 名称 1:1 映射，
     并支持 product_exact 单型号覆盖）自动指派 Assignee，绝不向公开日志打印映射表原文。
-  - 支持授权的只读协作者在评论区回复 `/wontfix 原因：...` 自动关闭工单，以及 `/reopen` 重开。
 
 用法：
   python scripts/triage_issue.py --issue 107
   python scripts/triage_issue.py --issue 107 --dry-run
   python scripts/triage_issue.py --backfill [--force] [--dry-run]
-  python scripts/triage_issue.py --handle-comment [--dry-run]
 """
 
 from __future__ import annotations
@@ -209,25 +206,28 @@ def normalize_product(raw_name: str, lookup: dict[str, str]) -> str:
     return s
 
 
-def normalize_series_name(raw: str, repo_series: list[str]) -> str:
-    """把系列名或型号名归一到仓库现有的 series:* 名称（优先复用仓库已有大小写）。"""
+def normalize_series_name(raw: str, allowed_series: list[str]) -> str:
+    """严格把系列名或型号名归一到白名单系列（仓库已有 series:* ∪ ISSUE_OWNERS_JSON["series"]）。
+
+    不在白名单里的陌生词一律返回空串，绝不自动创建无主/乱码标签。
+    """
     s = raw.strip()
     if s.lower().startswith("series:"):
         s = s[7:].strip()
-    if not s:
+    if not s or not allowed_series:
         return ""
 
-    # 1) 精确匹配仓库已有 series（忽略大小写和空格/连字符差异）
-    repo_ci = {x.lower(): x for x in repo_series}
-    repo_compact = {re.sub(r"[\s_\-]+", "", x.lower()): x for x in repo_series}
-    if s.lower() in repo_ci:
-        return repo_ci[s.lower()]
+    # 1) 精确匹配白名单 series（忽略大小写和空格/连字符差异）
+    allowed_ci = {x.lower(): x for x in allowed_series}
+    allowed_compact = {re.sub(r"[\s_\-]+", "", x.lower()): x for x in allowed_series}
+    if s.lower() in allowed_ci:
+        return allowed_ci[s.lower()]
     sc = re.sub(r"[\s_\-]+", "", s.lower())
-    if sc in repo_compact:
-        return repo_compact[sc]
+    if sc in allowed_compact:
+        return allowed_compact[sc]
 
-    # 2) 按已有 series 从长到短做前缀匹配（例如 ER815 -> ER，IG502-FQ58 -> IG，Mo 62A -> Mo）
-    for existing in sorted(repo_series, key=len, reverse=True):
+    # 2) 按白名单 series 从长到短做前缀匹配（例如 ER815 -> ER，IG502-FQ58 -> IG，Mo 62A -> Mo）
+    for existing in sorted(allowed_series, key=len, reverse=True):
         ec = re.sub(r"[\s_\-]+", "", existing.lower())
         if len(ec) >= 2 and sc.startswith(ec):
             # 确保前缀后不是连续英文字母（防止 EC 误匹配 ECloud，或 IR 误匹配 IRouter）
@@ -235,15 +235,18 @@ def normalize_series_name(raw: str, repo_series: list[str]) -> str:
             if not rest or rest[0].isdigit():
                 return existing
 
-    # 3) 查扩展提示表（如 InCloudManager -> InCloud Manager，ISM5010D -> ISM）
+    # 3) 查扩展别名提示表（如 小星云管家 -> InCloud Manager），但仅当目标系列在白名单中才放行
     for canonical, aliases in EXTRA_SERIES_HINTS:
+        target = allowed_ci.get(canonical.lower()) or allowed_compact.get(re.sub(r"[\s_\-]+", "", canonical.lower()))
+        if not target:
+            continue
         for a in aliases:
             ac = re.sub(r"[\s_\-]+", "", a.lower())
             if sc == ac or (len(ac) >= 2 and sc.startswith(ac) and (len(sc) == len(ac) or sc[len(ac)].isdigit())):
-                # 如果该系列在仓库里已有不同大小写，优先用仓库大小写
-                return repo_ci.get(canonical.lower(), canonical)
+                return target
 
-    return s
+    # 4) 严格白名单兜底：拒绝一切未知/陌生词，绝不乱建标签
+    return ""
 
 
 def extract_products_from_text(text: str, lookup: dict[str, str]) -> list[str]:
@@ -373,21 +376,6 @@ def resolve_assignees(
     return dedup[:10]
 
 
-def collect_authorized_users(owners: dict) -> set[str]:
-    """收集所有允许执行 /wontfix /reopen 评论指令的账号（小写集合）。"""
-    allowed: set[str] = set()
-    for key in ("wontfix_allowed", "bug_assignees", "fallback_assignees"):
-        for u in _as_user_list(owners.get(key)):
-            allowed.add(u.lower())
-    for map_key in ("series", "product_exact", "product_prefixes"):
-        mapping = owners.get(map_key) or {}
-        if isinstance(mapping, dict):
-            for v in mapping.values():
-                for u in _as_user_list(v):
-                    allowed.add(u.lower())
-    return allowed
-
-
 # ========== 规则兜底分类（无 LLM Key 或 LLM 异常时启用） ==========
 def fallback_classify(
     title: str,
@@ -433,9 +421,9 @@ def llm_classify(
     products_catalog: list[dict],
     lookup: dict[str, str],
 ) -> dict:
-    api_key = os.environ.get("LLM_API_KEY", "").strip()
-    api_url = os.environ.get("LLM_API_URL", DEFAULT_LLM_URL).strip() or DEFAULT_LLM_URL
-    model = os.environ.get("LLM_MODEL", DEFAULT_LLM_MODEL).strip() or DEFAULT_LLM_MODEL
+    api_key = (os.environ.get("DOC_LLM_API_KEY") or os.environ.get("LLM_API_KEY") or "").strip()
+    api_url = (os.environ.get("DOC_LLM_API_URL") or os.environ.get("LLM_API_URL") or DEFAULT_LLM_URL).strip() or DEFAULT_LLM_URL
+    model = (os.environ.get("DOC_LLM_MODEL") or os.environ.get("LLM_MODEL") or DEFAULT_LLM_MODEL).strip() or DEFAULT_LLM_MODEL
 
     if not api_key:
         print("[INFO] LLM_API_KEY not set; using rule fallback.")
@@ -447,9 +435,9 @@ def llm_classify(
     system_prompt = (
         "你是映翰通（InHand Networks）产品文档仓库的 Issue 自动分诊助手。"
         "请阅读 GitHub Issue 的标题和正文，完成三件事：\n"
-        "1. 识别涉及的【产品系列 series】：必须优先从给定【仓库现有系列列表】中精确选取（大小写保持一致）；"
+        "1. 识别涉及的【产品系列 series】：必须严格从给定【允许的系列列表】中精确选取（大小写保持一致）；"
         "   例如 ER815 -> ER，EC312/EC3320 -> EC，IG502-FQ58 -> IG，小星云管家 -> InCloud Manager，Mo 62A -> Mo。"
-        "   仅当明确属于列表外的新系列（如 ISM、FWA、ODU、CPE、InPAD、FV 等）时才返回新系列名；不涉及具体产品返回空数组。\n"
+        "   如果不属于列表中任何已知系列（或未提及具体产品），必须返回空数组 []，严禁编造列表外的新系列名。\n"
         "2. 识别具体【产品型号 products】（从标准产品目录归一，如 ER815、EC3320、IG502；未提具体型号返回空数组）。\n"
         "3. 判断【处理归类 categories】（可多选，取值只能是 \"补资料\" 和 \"修Bug\"）：\n"
         "   - \"补资料\"（产品经理负责）：缺少规格参数、缺少认证/证书/检测报告、缺少订购型号/后缀规则、缺少配件/物料号/装箱清单、需确认是否支持某协议/功能、缺少某语言文档。\n"
@@ -666,7 +654,7 @@ def triage_one(
         TRIAGE_MARKER in str(c.get("body") or "") for c in comments
     )
     if not has_marker:
-        series_txt = "、".join(f"`series:{s}`" for s in series_list) if series_list else "（未识别系列）"
+        series_txt = "、".join(f"`series:{s}`" for s in series_list) if series_list else "（未匹配到已知系列，已转兜底负责人核对）"
         cat_txt = " + ".join(f"`{c}`" for c in categories)
         reason_line = f"\n- **归类依据**：{ai_res['reason']}" if ai_res["reason"] else ""
         comment_body = (
@@ -674,110 +662,11 @@ def triage_one(
             f"### 自动分诊结果\n"
             f"- **归类**：{cat_txt}\n"
             f"- **产品系列**：{series_txt}{reason_line}\n\n"
-            f"> **处理说明**：修改完上游规格书/手册并同步入库后进入验收关闭；"
-            f"如经确认无法处理或不予修改，负责人可直接在下方回复 `/wontfix 原因：...` 自动关闭本工单。"
+            f"> **处理说明**：如分派有误可直接修改右侧 Assignees / Labels 转派；"
+            f"需修改文档的请在上游修改并同步入库后再关闭（请勿提前手关）；"
+            f"如经确认无法处理或不予修改，请留言写明原因并在底部选择 **Close as not planned**。"
         )
         gh_request("POST", f"/repos/{repo}/issues/{num}/comments", token, {"body": comment_body})
-
-
-# ========== 评论指令处理（/wontfix 原因 & /reopen） ==========
-def handle_comment_event(repo: str, token: str, owners: dict, dry_run: bool) -> int:
-    event_path = os.environ.get("GITHUB_EVENT_PATH", "")
-    if not event_path or not Path(event_path).is_file():
-        print("[ERROR] GITHUB_EVENT_PATH not found.")
-        return 1
-
-    with open(event_path, "r", encoding="utf-8") as f:
-        ev = json.load(f)
-
-    issue = ev.get("issue") or {}
-    comment = ev.get("comment") or {}
-    if not issue or not comment or "pull_request" in issue:
-        return 0
-
-    num = int(issue["number"])
-    user = comment.get("user") or {}
-    login = str(user.get("login") or "")
-    user_type = str(user.get("type") or "")
-    assoc = str(comment.get("author_association") or "")
-    body = str(comment.get("body") or "").strip()
-
-    if user_type == "Bot" or not body.startswith("/"):
-        return 0
-
-    first_line = body.splitlines()[0].strip()
-    m_wontfix = re.match(r"^/wontfix(?:\s+(.*))?$", first_line, re.IGNORECASE)
-    m_reopen = re.match(r"^/reopen(?:\s+(.*))?$", first_line, re.IGNORECASE)
-    if not m_wontfix and not m_reopen:
-        return 0
-
-    # 权限校验：仓库 OWNER / MEMBER，或在 ISSUE_OWNERS_JSON 名单内，或已被指派给该 Issue
-    authorized = collect_authorized_users(owners)
-    issue_assignees = {str(a["login"]).lower() for a in (issue.get("assignees") or []) if a.get("login")}
-    is_allowed = (
-        assoc in ("OWNER", "MEMBER")
-        or login.lower() in authorized
-        or login.lower() in issue_assignees
-    )
-
-    if not is_allowed:
-        print(f"[DENY] #{num}: unauthorized command user (assoc={assoc})")
-        if not dry_run:
-            gh_request("POST", f"/repos/{repo}/issues/{num}/comments", token, {
-                "body": f"@{login} 只有本工单负责人或授权产品经理/技术支持代表可以执行该指令。"
-            })
-        return 0
-
-    existing_labels = [str(lb["name"]) for lb in (issue.get("labels") or [])]
-
-    if m_wontfix:
-        reason = (m_wontfix.group(1) or "").strip()
-        if not reason and len(body.splitlines()) > 1:
-            reason = " ".join(l.strip() for l in body.splitlines()[1:] if l.strip())[:300]
-        if len(reason) < 2:
-            print(f"[WARN] #{num}: /wontfix missing reason")
-            if not dry_run:
-                gh_request("POST", f"/repos/{repo}/issues/{num}/comments", token, {
-                    "body": f"@{login} 执行 `/wontfix` 请附上简短原因，例如：`/wontfix 原因：该型号无此认证计划`。"
-                })
-            return 0
-
-        new_labels = [lb for lb in existing_labels if lb != "status:待处理"]
-        if "status:wontfix" not in new_labels:
-            new_labels.append("status:wontfix")
-
-        print(f"[WONTFIX] #{num}: closing as not_planned")
-        if dry_run:
-            return 0
-        ensure_label(repo, token, "status:wontfix", dry_run=False)
-        gh_request("PATCH", f"/repos/{repo}/issues/{num}", token, {
-            "state": "closed",
-            "state_reason": "not_planned",
-            "labels": new_labels,
-        })
-        gh_request("POST", f"/repos/{repo}/issues/{num}/comments", token, {
-            "body": f"已按 @{login} 的确认标记为 **不予修改（wontfix）** 并关闭本工单。\n\n- **说明**：{reason}"
-        })
-        return 0
-
-    if m_reopen:
-        new_labels = [lb for lb in existing_labels if lb not in ("status:wontfix", "wontfix")]
-        if "status:待处理" not in new_labels:
-            new_labels.append("status:待处理")
-        print(f"[REOPEN] #{num}: reopening issue")
-        if dry_run:
-            return 0
-        ensure_label(repo, token, "status:待处理", dry_run=False)
-        gh_request("PATCH", f"/repos/{repo}/issues/{num}", token, {
-            "state": "open",
-            "labels": new_labels,
-        })
-        gh_request("POST", f"/repos/{repo}/issues/{num}/comments", token, {
-            "body": f"已按 @{login} 的指令重新打开本工单。"
-        })
-        return 0
-
-    return 0
 
 
 # ========== 主入口 ==========
@@ -786,7 +675,6 @@ def main() -> int:
     ap.add_argument("--issue", type=int, help="单条 Issue 编号")
     ap.add_argument("--backfill", action="store_true", help="批量补标当前所有未分诊的 open issues")
     ap.add_argument("--force", action="store_true", help="强制重跑已分诊过的 Issue")
-    ap.add_argument("--handle-comment", action="store_true", help="处理 GITHUB_EVENT_PATH 中的评论指令")
     ap.add_argument("--dry-run", action="store_true", help="仅打印计划结果，不修改 GitHub")
     args = ap.parse_args()
 
@@ -798,12 +686,17 @@ def main() -> int:
 
     owners = load_owners()
 
-    if args.handle_comment:
-        return handle_comment_event(repo, token, owners, dry_run=args.dry_run)
-
     repo_series = fetch_repo_series(repo, token)
+    # 合并白名单：仓库已有 series:* ∪ ISSUE_OWNERS_JSON["series"]（优先保留仓库已有大小写）
+    allowed_ci = {x.lower(): x for x in repo_series}
+    for k in (owners.get("series") or {}).keys():
+        ks = str(k).strip()
+        if ks and ks.lower() not in allowed_ci:
+            allowed_ci[ks.lower()] = ks
+    allowed_series = sorted(allowed_ci.values(), key=lambda x: x.lower())
+
     products_catalog, lookup = load_catalog()
-    print(f"[INFO] Loaded {len(repo_series)} repo series labels, {len(products_catalog)} catalog products.")
+    print(f"[INFO] Loaded {len(allowed_series)} whitelisted series, {len(products_catalog)} catalog products.")
 
     if args.issue:
         code, issue = gh_request("GET", f"/repos/{repo}/issues/{args.issue}", token)
@@ -811,7 +704,7 @@ def main() -> int:
             print(f"[ERROR] Failed to fetch issue #{args.issue}: HTTP {code}", file=sys.stderr)
             return 1
         triage_one(
-            repo, token, issue, repo_series, products_catalog, lookup, owners,
+            repo, token, issue, allowed_series, products_catalog, lookup, owners,
             dry_run=args.dry_run, force=args.force,
         )
         return 0
@@ -832,7 +725,7 @@ def main() -> int:
                     continue
                 total += 1
                 triage_one(
-                    repo, token, it, repo_series, products_catalog, lookup, owners,
+                    repo, token, it, allowed_series, products_catalog, lookup, owners,
                     dry_run=args.dry_run, force=args.force,
                 )
             if len(items) < 100:

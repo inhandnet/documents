@@ -1,20 +1,17 @@
 name: Auto-triage issues
 
-# 新建 Issue 自动分诊 + 只读协作者评论指令关单：
-#   1. issues: opened      → 调 DeepSeek 对照 product-catalog.json 识别型号和归类
-#                            （补资料 / 修Bug），打标签并按 ISSUE_OWNERS_JSON 指派 Assignee
-#   2. issue_comment       → 授权的只读账号回复 `/wontfix 原因：...` 可自动关闭工单
-#   3. workflow_dispatch   → 支持手动补标单条 Issue，或一键补标全部存量 open issues
+# 新建 Issue 自动分诊（配合 Triage 分拣权限使用）：
+#   1. issues: opened      → 调 DeepSeek 对照仓库现有 series:* 列表与 product-catalog.json
+#                            识别产品系列与归类（补资料 / 修Bug），打标签并按 ISSUE_OWNERS_JSON 指派 Assignee
+#   2. workflow_dispatch   → 支持手动补标单条 Issue，或一键补标全部存量 open issues
 #
 # 仓库配置（Settings → Secrets and variables → Actions）：
 #   Secrets（已有）  : LLM_API_KEY（可选 LLM_API_URL / LLM_MODEL）
-#   Variables（推荐）: ISSUE_OWNERS_JSON（产品系列/型号 -> GitHub 用户名映射 JSON）
+#   Variables（推荐）: ISSUE_OWNERS_JSON（产品系列 -> GitHub 用户名映射 JSON）
 
 on:
   issues:
     types: [opened]
-  issue_comment:
-    types: [created]
   workflow_dispatch:
     inputs:
       mode:
@@ -38,7 +35,6 @@ permissions:
 
 jobs:
   triage:
-    if: github.event_name == 'issues' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -74,26 +70,3 @@ jobs:
             if [ "${{ inputs.force }}" = "true" ]; then FORCE_FLAG="--force"; fi
             python scripts/triage_issue.py --backfill $FORCE_FLAG
           fi
-
-  comment-command:
-    if: >
-      github.event_name == 'issue_comment' &&
-      !github.event.issue.pull_request &&
-      (startsWith(github.event.comment.body, '/wontfix') || startsWith(github.event.comment.body, '/reopen'))
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Handle comment command
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ISSUE_OWNERS_JSON: ${{ secrets.ISSUE_OWNERS_JSON || vars.ISSUE_OWNERS_JSON }}
-        run: python scripts/triage_issue.py --handle-comment

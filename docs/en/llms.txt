@@ -1052,6 +1052,10 @@
   - [Scenario 3: Configure Dynamic Domain Name (DDNS)](IR900/Manuals/User%20manual/IR900_User%20manual_V1.0.md#scenario-3-configure-dynamic-domain-name-ddns)
   - [Scenario 4: Import/Export Configuration](IR900/Manuals/User%20manual/IR900_User%20manual_V1.0.md#scenario-4-importexport-configuration)
 
+## IR924
+
+- [IR924 Datasheet v1.0](IR924/Datasheets/General/IR924_Datasheet_V1.0.md): IR924 Datasheet v1.0 — Private-Network Wide-Area Connectivity, Multi-Level Link Self-Healing, Hardware-Rooted Security
+
 ## IR925
 
 - [Industrial Router IR925 User manual](IR925/Manuals/User%20manual/IR925%20User%20manual.md): IR925 User manual — The IR925 series industrial cellular router is an IoT-dedicated device that integrates core technologies such as high-sp…

@@ -26,11 +26,23 @@ OUTPUT_DIR = BASE_DIR / "output" / "batch"
 
 
 def clean_text(text: str) -> str:
-    """清理单元格中的 HTML 标签、markdown 加粗等"""
+    """清理单元格中的 HTML 标签、markdown 加粗/斜体与反斜杠转义"""
     # 先把 <br> 类标签换成换行
     text = re.sub(r'<br\s*/?>', '\n', text, flags=re.IGNORECASE)
+    # 保护 Markdown 转义的 \< \> \*，避免被 HTML 标签或斜体正则误删后残留反斜杠
+    text = text.replace(r'\<', '\x00LT\x00').replace(r'\>', '\x00GT\x00').replace(r'\*', '\x00STAR\x00')
     text = re.sub(r'<[^>]+>', '', text)
-    text = text.replace('**', '').replace('*', '')
+    # 去掉 Markdown 加粗 **...** 与成对斜体 *...*（不误伤单个脚注星号如 SRRC*、802.1X* 或 2*2）
+    text = re.sub(r'\*\*(.+?)\*\*', r'\1', text)
+    text = text.replace('**', '')
+    text = re.sub(
+        r'(?:^|(?<=[\s(（\[【]))\*(?!\s)(.+?)(?<!\s)\*(?=$|[\s.,;:!?。，；：！？)）\]】])',
+        r'\1',
+        text,
+    )
+    # 还原字面符号，并清理其他常见 Markdown 反斜杠转义（\_ \- \[ \] \( \) \|）
+    text = text.replace('\x00STAR\x00', '*').replace('\x00LT\x00', '<').replace('\x00GT\x00', '>')
+    text = re.sub(r'\\([_\-\[\]\(\)|#`~+])', r'\1', text)
     text = text.replace('&nbsp;', ' ').replace('&amp;', '&').replace('&lt;', '<').replace('&gt;', '>').replace('&quot;', '"')
     text = text.replace('&#x003C;', '<').replace('&#x003E;', '>')
     return text.strip()

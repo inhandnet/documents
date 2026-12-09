@@ -144,7 +144,7 @@ hide:
         <li><a href="EC3320/Developer%20Documentation/FlexAPI/EC%E7%B3%BB%E5%88%97Linux%E8%BD%AF%E4%BB%B6%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8CV1.0.html" title="EC系列Linux软件用户手册V1.0">EC系列Linux软件用户手册V1.0</a></li>
         <li><a href="EC3320/Manuals/DSA%E6%89%8B%E5%86%8C/DSA%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.html" title="DSA 用户手册 V2.0">DSA手册 V1.0</a></li>
         <li><a href="EC3320/Manuals/%E5%AE%89%E8%A3%85%E6%8C%87%E5%8D%97/EC3000%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85%E6%89%8B%E5%86%8C_V1.0.html" title="EC3000 快速安装手册">安装指南 V1.0</a></li>
-        <li><a href="EC3320/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/EC3000%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.html" title="EC3000用户手册">用户手册 V1.0</a></li>
+        <li><a href="EC3320/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/EC3320%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.html" title="EC3320用户手册">用户手册 V1.0</a></li>
         <li><a href="EC3320/Use%20Cases/%E6%99%BA%E8%83%BD%E9%A9%BE%E9%A9%B6%E6%95%B0%E6%8D%AE%E4%B8%8A%E4%BA%91%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88/%E6%A1%88%E4%BE%8B%E6%89%8B%E5%86%8C.html" title="智能驾驶数据上云解决方案">智能驾驶数据上云解决方案</a></li>
         <li><a href="EC3320/Use%20Cases/%E6%99%BA%E8%83%BD%E9%A9%BE%E9%A9%B6%E6%95%B0%E6%8D%AE%E4%B8%8A%E4%BA%91%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88/%E9%85%8D%E7%BD%AE%E6%96%87%E6%A1%A3.html" title="智能驾驶数据上云方案EC3320配置指导手册">智能驾驶数据上云方案EC3320配置指导手册</a></li>
         <li><a href="EC3320/Use%20Cases/%E7%94%B5%E7%AB%99%E6%95%B0%E6%8D%AE%E9%87%87%E9%9B%86%E6%99%BA%E8%83%BD%E5%88%86%E6%9E%90%E6%A1%88%E4%BE%8B/%E6%A1%88%E4%BE%8B%E6%89%8B%E5%86%8C.html" title="电站数据采集智能分析解决方案">电站数据采集智能分析案例</a></li>

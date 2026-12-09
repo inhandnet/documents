@@ -28,7 +28,7 @@
 
 # <span style="color: green;">1. Product Overview</span>
 
-**The InHand ER815 is a versatile networking solution that connects stores and offices to the network through 5G/4G cellular or wired broadband, ensuring uninterrupted operations and productivity. Equipped with 2.5GbE port and 3000 Mbps Wi-Fi 6 LAN access, the ER815 supports network access for a wide range of digital terminals with excellent performance and high availability. Organizations can rely on the ER815 to achieve SD-WAN cross-branch access and remote maintenance of terminal devices.**
+**The InHand ER815 is a versatile networking solution that connects stores and offices to the network through 5G cellular or wired broadband, ensuring uninterrupted operations and productivity. Equipped with 2.5GbE port and 3000 Mbps Wi-Fi 6 LAN access, the ER815 supports network access for a wide range of digital terminals with excellent performance and high availability. Organizations can rely on the ER815 to achieve SD-WAN cross-branch access and remote maintenance of terminal devices.**
 
 
 **Features and Advantages:** 
@@ -44,14 +44,14 @@
 
 |Technical Item|Specification|
 | --- | --- |
-| Cellular | 5G/4G; SA up to 2.4 Gbps DL / 900 Mbps UL; NSA up to 3.4 Gbps DL / 550 Mbps UL; LTE up to 1.6 Gbps DL / 200 Mbps UL |
+| Cellular | 5G; SA up to 2.4 Gbps DL / 900 Mbps UL; NSA up to 3.4 Gbps DL / 550 Mbps UL |
 | SD-WAN / VPN | SD-WAN; IPsec, L2TP, VXLAN, GRE, OpenVPN* |
 | Network | IPv4/IPv6 |
 | Wi-Fi | Wi-Fi 6 (802.11ax), 2.4/5 GHz, 3000 Mbps; multi-SSID |
 | Throughput / Users | 1 Gbps; IPsec 300 Mbps; 150–200 users |
 | SIM | Dual Nano-SIM; eSIM optional |
 | Ethernet | WAN: 1 × 2.5G or 1 × 2.5G + 1 × GbE; LAN: 4 × GbE or 3 × GbE |
-| Antennas | 4G: SMA ×2; 5G: SMA ×4; Wi-Fi: RP-SMA ×2; ≤5 dBi |
+| Antennas | 5G: SMA ×4; Wi-Fi: RP-SMA ×2; ≤5 dBi |
 | Power | 12 V / 3 A; peak ≤18 W |
 | Dimensions | 210 × 140 × 35 mm (8.27 × 5.51 × 1.38 in); 1.25 kg (2.76 lb); |
 | EMC| EMC Level 2 |
@@ -97,11 +97,11 @@
 | RAM | 512 MB |
 | Flash | 8 GB |
 | <span style="color: green;">**Interfaces**</span> | |
-| Cellular | 5G SA: 2.4 Gbps DL / 900 Mbps UL; 5G NSA: 3.4 Gbps DL / 550 Mbps UL; LTE: 1.6 Gbps DL / 200 Mbps UL |
+| Cellular | 5G SA: 2.4 Gbps DL / 900 Mbps UL; 5G NSA: 3.4 Gbps DL / 550 Mbps UL |
 | Ethernet | WAN: 1 × 2.5G or 1 × 2.5G + 1 × GbE; LAN: 4 × GbE or 3 × GbE; WAN/LAN switching, dual WAN |
 | SIM Card | Dual Nano-SIM (eSIM optional) |
 | Reset | Pinhole reset button |
-| Antenna | 4G: SMA × 2, Wi-Fi: RP-SMA × 2; 5G: SMA × 4, Wi-Fi: RP-SMA × 2 |
+| Antenna | Wi-Fi: RP-SMA × 2; 5G: SMA × 4|
 | <span style="color: green;">**Wi-Fi**</span> | |
 | Standard | 802.11 a/b/g/n/ac/ax |
 | Max Rate | 3000 Mbps |
@@ -122,7 +122,7 @@
 | Storage Temperature | -40 °C ~ +85 °C (-40 °F ~ +185 °F) |
 | Humidity | 5–95 % RH (non-condensing) |
 | <span style="color: green;">**Certification**</span> | |
-| Certification | In Plan*: CE, FCC, IC, PTCRB, AT&T, Verizon, T-Mobile |
+| Certification | FCC, IC, PTCRB, AT&T, T-Mobile. In Plan*: CE, Verizon |
 | EMC | EMC level 2 |
 
 <div style="page-break-after: always;"></div>
@@ -136,7 +136,7 @@
 | Features | Unified device access, zero-touch remote deployment, bulk remote upgrades, configuration deployment, SD-WAN networking, Connector remote maintenance, two-factor authentication |
 | Dashboard | Device connectivity status, traffic statistics, cellular signal statistics, interface status, client statistics and analysis, uplink management |
 | <span style="color: green;">**Network Features**</span> | |
-| Access | 5G/4G, wired, Wi-Fi |
+| Access | 5G, wired, Wi-Fi |
 | Dialing | PPPoE, cellular auto redial, dual-SIM switching, APN configuration |
 | Intelligent Links | Real-time link detection |
 | IP Protocols | IPv4, IPv6 |
@@ -166,11 +166,11 @@
 
 ## <span style="color: green;">Model Code</span>
 
-**Model code:** ER815-\u003cWMNN\u003e-\u003cWLAN/NA\u003e
+**Model code:** ER815-\<WMNN\>-\<WLAN/NA\>
 
-\u003cWMNN\u003e: Cellular Type & Module
+\<WMNN\>: Cellular Type & Module
 
-\u003cWLAN/NA\u003e: WLAN = Wi-Fi; NA = no Wi-Fi
+\<WLAN/NA\>: WLAN = Wi-Fi; NA = no Wi-Fi
 
 ## <span style="color: green;">Product Models</span>
 
@@ -185,8 +185,6 @@
   <tr><td style="white-space: nowrap;">ER815-NRQ2-&lt;WLAN/NA&gt;</td><td>China</td><td>5G</td><td>5G NR n1/n3/n5/n8/n28A/n41/n77/n78/n79;<br> LTE-FDD B1/B3/B5/B8;<br> LTE-TDD B34/B38/B39/B40/B41;<br> WCDMA B1/B5/B8</td></tr>
   <tr><td style="white-space: nowrap;">ER815-NRQ3-&lt;WLAN/NA&gt;</td><td>Global</td><td>5G</td><td>5G NR n1/n2/n3/n5/n7/n8/n12/n13/n14/n18/n20/n25/n26/n28/n29/n30/n38/n40/n41/n48/n66/n70/n71/n75/n76/n77/n78/n79;<br> LTE-FDD B1/B2/B3/B4/B5/B7/B8/B12/B13/B14/B17/B18/B19/B20/B25/B26/B28/B29/B30/B32/B66/B71;<br> LTE-TDD B34/B38/B39/B40/B41/B42/B43/B48;<br> WCDMA B1/B2/B4/B5/B8/B19</td></tr>
   <tr><td style="white-space: nowrap;">ER815-NRQ4-&lt;WLAN/NA&gt;</td><td>EU &amp; APAC</td><td>5G</td><td>5G NR n1/n3/n5/n7/n8/n20/n28/n38/n40/n41/n66/n77/n78;<br> LTE-FDD B1/B3/B5/B7/B8/B20/B28/B66;<br> LTE-TDD B38/B40/B41;<br> WCDMA B1/B2/B5/B8</td></tr>
-  <tr><td style="white-space: nowrap;">ER815-LQ20-&lt;WLAN/NA&gt;</td><td>China</td><td>Cat.4</td><td>LTE-FDD B1/B3/B5/B8;<br> LTE-TDD B34/B38/B39/B40/B41;<br> WCDMA B1/B5/B8;<br> GSM B3/B8</td></tr>
-  <tr><td style="white-space: nowrap;">ER815-FQ58-&lt;WLAN/NA&gt;</td><td>EU &amp; APAC</td><td>Cat.4</td><td>LTE-FDD B1/B3/B5/B7/B8/B20/B28;<br> LTE-TDD B38/B40/B41;<br> WCDMA B1/B5/B8</td></tr>
   <tr><td style="white-space: nowrap;">ER815-EN00-&lt;WLAN/NA&gt;</td><td>—</td><td>No Module</td><td>No cellular module</td></tr>
 </table>
 

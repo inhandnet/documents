@@ -122,7 +122,7 @@
 | Storage Temperature | -10 °C ~ +70 °C (14 °F ~ +158 °F) | -10 °C ~ +70 °C (14 °F ~ +158 °F) | -10 °C ~ +70 °C (14 °F ~ +158 °F) | -10 °C ~ +70 °C (14 °F ~ +158 °F) |
 | Humidity | 10–90 % | 10–90 % | 10–90 % | 10–90 % |
 | <span style="color: green;">**Certification**</span> | | | | |
-| Certification | CE, FCC | CE, FCC | CE, FCC | CE, FCC |
+| Certification | In Plan:CE, FCC | In Plan:CE, FCC | CE, FCC | CE, FCC |
 | Warranty | 1 year | 1 year | 1 year | 1 year |
 
 

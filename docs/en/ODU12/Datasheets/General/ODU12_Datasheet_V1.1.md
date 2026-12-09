@@ -483,7 +483,7 @@ The ODU12 is powered by the InCloud Manager AI cloud management platform. Throug
 | Certification Type | North America Version | Europe Version |
 |----------|--------|--------|
 | **Mandatory** | FCC / IC / PTCRB | CE（pending） |
-| **Carrier** | Verizon / AT&T / T-Mobile(coming soon) |  |
+| **Carrier** | Verizon / AT&T（pending）/ T-Mobile |  |
 | **Environmental** | RoHS / REACH | RoHS / REACH |
 
 <div style="page-break-after: always;"></div>

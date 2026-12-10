@@ -3230,6 +3230,23 @@
         "zh"
       ],
       "public": true
+    },
+    {
+      "id": "Mo88S",
+      "kind": "model",
+      "display_names": {
+        "en": "Mo88S",
+        "zh": "Mo88S"
+      },
+      "aliases": [],
+      "source_folders": [
+        "Mo88S"
+      ],
+      "expected_languages": [
+        "en",
+        "zh"
+      ],
+      "public": true
     }
   ]
 }

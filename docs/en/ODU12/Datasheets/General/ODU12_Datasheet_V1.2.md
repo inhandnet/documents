@@ -72,8 +72,6 @@ The ODU12 is a true AI Agent-native router, designed for the digital workplace o
 
 **Agritourism / Farm Stays**
 
-
-
 ### <span style="color: green;">Enterprise Branch</span>
 
 **Enterprise Branch Offices:** Strong outdoor signal where indoor coverage is poor
@@ -189,7 +187,7 @@ AI Agent cloud management enables unified remote operations and maintenance:
 | **Wi-Fi** | Wi-Fi 7 (802.11be) dual-band BE5000 |
 | **5G Antennas** | 8 × integrated high-performance cellular antennas, 360° omnidirectional coverage |
 | **Wi-Fi Antennas** | 3 × integrated antennas (2.4 GHz × 2 + 5 GHz × 3) |
-| **GPS Antenna** | 1 × integrated GPS antenna |
+| **GPS Antenna** | 1 × integrated GPS antenna, only for ODU12-NANR |
 | **Power Supply** | IEEE 802.3at PoE powered (802.3af compatible) |
 | **Power Consumption** | ≤ 18 W |
 | **Reset Button** | 1 × Reset button |
@@ -388,7 +386,7 @@ The ODU12 is powered by the InCloud Manager AI cloud management platform. Throug
 ## <span style="color: green;">8.3 Location Services</span>
 
 - **Cell Tower Positioning:** Coarse positioning based on cellular base stations
-- **GPS Positioning:** High-precision GPS positioning (integrated GPS antenna)
+- **GPS Positioning:** High-precision GPS positioning (integrated GPS antenna), only for ODU12-NANR
 - **Location Tracking:** Cloud-based device location tracking
 
 # <span style="color: green;">9. System Management & Maintenance</span>
@@ -443,12 +441,15 @@ The ODU12 is powered by the InCloud Manager AI cloud management platform. Throug
   <colgroup>
     <col style="width:18%;">
     <col style="width:16%;">
-    <col style="width:66%;">
+    <col style="width:50%;">
+    <col style="width:16%;">
   </colgroup>
-  <tr><th>Model</th><th>Region</th><th>Cellular Bands</th></tr>
-  <tr><td style="white-space: nowrap;">ODU12-NANR</td><td>North America</td><td>5G Sub-6: n2/5/7/12/13/14/25/26/29/30/38/41/48/66/70/71/77/78<br/>LTE: B2/4/5/7/12(B17)/13/14/25/26/29/30/38/41/42/43/46/48/66/70/71</td></tr>
-  <tr><td style="white-space: nowrap;">ODU12-EUNR</td><td>Europe, APAC</td><td>5G Sub-6: n1/3/5/7/8/20/28/38/40/41/75/76/77/78<br/>LTE: B1/3/5/7/8/20/28/32/38/40/41/42/43/46(LAA)<br/>WCDMA: B1/5/8</td></tr>
+  <tr><th>Model</th><th>Region</th><th>Cellular Bands</th><th>GPS</th></tr>
+<tr><td style="white-space: nowrap;">ODU12-NANR</td><td>North America</td><td>5G Sub-6: n2/5/7/12/13/14/25/26/29/30/38/41/48/66/70/71/77/78<br/>LTE: B2/4/5/7/12(B17)/13/14/25/26/29/30/38/41/42/43/46/48/66/70/71</td><td>Supported</td></tr>
+  <tr><td style="white-space: nowrap;">ODU12-EUNR</td><td>Europe, APAC</td><td>5G Sub-6: n1/3/5/7/8/20/28/38/40/41/75/76/77/78<br/>LTE: B1/3/5/7/8/20/28/32/38/40/41/42/43/46(LAA)<br/>WCDMA: B1/5/8</td><td>Not Supported</td></tr>
 </table>
+
+
 
 ## <span style="color: green;">10.2 Package Contents</span>
 
@@ -483,7 +484,7 @@ The ODU12 is powered by the InCloud Manager AI cloud management platform. Throug
 | Certification Type | North America Version | Europe Version |
 |----------|--------|--------|
 | **Mandatory** | FCC / IC / PTCRB | CE（pending） |
-| **Carrier** | Verizon / AT&T（pending）/ T-Mobile |  |
+| **Carrier** | Verizon / AT&T / T-Mobile |  |
 | **Environmental** | RoHS / REACH | RoHS / REACH |
 
 <div style="page-break-after: always;"></div>

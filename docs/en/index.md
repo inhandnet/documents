@@ -796,6 +796,7 @@ hide:
       <div class="pm-card__body">
         <div class="pm-card__title">Mo 68A</div>
         <ul class="pm-card__links">
+        <li><a href="Mo%2068A/certifications.html" title="Mo 68A Certifications">Certifications</a></li>
         <li><a href="Mo%2068A/drawings.html" title="Mo 68A Drawings">Drawings</a></li>
         <li><a href="Mo%2068A/Manuals/Installation%20Guide/Mo%2068A_Hardware_Reference_Manual_V1.0.html" title="Mo 68A Hardware Reference Manual">Mo 68A Hardware Reference Manual</a></li>
         <li><a href="Mo%2068A/Manuals/Installation%20Guide/Mo%2068A_Quick_Start_Guide_V1.0.html" title="Mo 68A Quick Start Guide">Mo 68A Quick Start Guide</a></li>

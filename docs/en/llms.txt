@@ -1344,6 +1344,10 @@
 - [Mo 68A Certifications](Mo%2068A/certifications.md): Mo 68A certification list (CE, FCC, IC) with links to the original certificate files
 - [Mo 68A Drawings](Mo%2068A/drawings.md): Mo 68A mechanical drawings (2D) with links to the original drawing files
 
+## Mo88S
+
+- [Mo88S Datasheet v1.0](Mo88S/Datasheets/General/Mo88S_Datasheet_V1.0.md): Mo88S Datasheet v1.0 — Multi-camera Hardware Sync, Empowering Edge Vision
+
 ## OAP700
 
 - [OAP700 Quick user manual](OAP700/Manuals/Quick%20user%20manual/OAP700%20Quick%20User%20Manual.md): OAP700 Quick user manual

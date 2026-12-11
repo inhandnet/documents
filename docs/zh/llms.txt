@@ -53,6 +53,10 @@
 
 - [Core3588 规格书 v1.0](Core3588/Datasheets/%E9%80%9A%E7%94%A8/Core3588%E6%A0%B8%E5%BF%83%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6_V1.0.md): Core3588 规格书 v1.0 — Core3588 是一款基于瑞芯微 RK3588 旗舰级处理器的高性能 AI 核心板。采用 8nm 先进工艺，集成 4 × Cortex-A76（最高 2.4GHz）+ 4 × Cortex-A55（最高 1.8GHz）八核架构，内置 6…
 
+## Core62L31
+
+- [Core62L31 规格书 v1.0](Core62L31/Datasheets/%E9%80%9A%E7%94%A8/Core62L31%E6%A0%B8%E5%BF%83%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6_V1.0.md): Core62L31 规格书 v1.0
+
 ## Core6734
 
 - [Core6734 规格书 v1.0](Core6734/Datasheets/%E9%80%9A%E7%94%A8/Core6734%E6%A0%B8%E5%BF%83%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6_V1.0.md): Core6734 规格书 v1.0

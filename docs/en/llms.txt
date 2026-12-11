@@ -125,6 +125,10 @@
 
 - [Core3588 Datasheet v1.0](Core3588/Datasheets/General/Core3588_Datasheet_V1.0.md): Core3588 Datasheet v1.0 — Flagship AI System on Module for Edge Intelligence
 
+## Core62L31
+
+- [Core62L31 Datasheet v1.0](Core62L31/Datasheets/General/Core62L31_Datasheet_V1.0.md): Core62L31 Datasheet v1.0 — Low-Power, Cost-Effective SoM for Embedded Designs
+
 ## Core6734
 
 - [Core6734 Datasheet v1.0](Core6734/Datasheets/General/Core6734_Datasheet_V1.0.md): Core6734 Datasheet v1.0 — High-Performance Multi-Display SoM for Edge Computing

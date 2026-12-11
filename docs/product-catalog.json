@@ -3247,6 +3247,23 @@
         "zh"
       ],
       "public": true
+    },
+    {
+      "id": "Core6734",
+      "kind": "model",
+      "display_names": {
+        "en": "Core6734",
+        "zh": "Core6734"
+      },
+      "aliases": [],
+      "source_folders": [
+        "Core6734"
+      ],
+      "expected_languages": [
+        "en",
+        "zh"
+      ],
+      "public": true
     }
   ]
 }

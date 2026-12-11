@@ -32,7 +32,7 @@
 
 **产品特点：**
 - **系统配置:** 单核 Arm Cortex-A53 @ 1.25 GHz，可扩展双核；1 GB DDR4 / 8 GB eMMC 5.1，容量可升级
-- **显示:** 1 × MIPI DSI（4-lane）。框图经 DSI 转 LVDS 接显示
+- **显示:** 1 × MIPI DSI（4-lane），支持 DSI 转 LVDS
 - **工业接口:** 2 × RGMII/RMII、CAN-FD ×3、UART ×8、I²C ×4、SPI ×4、GPIO 20+
 - **扩展与安全:** USB 2.0 ×2、MMC ×2，ADC ×4；支持安全启动
 - **结构供电:** 45 mm × 40 mm，2 × HRS DF40（共 200 pin），3.3 V / 1 A
@@ -91,12 +91,12 @@
   <tbody>
     <tr><td colspan="2"><span style="color: green;"><strong>硬件平台</strong></span></td></tr>
     <tr><td style="white-space: nowrap;">SoC</td><td>TI AM62L31，BGA 封装</td></tr>
-    <tr><td style="white-space: nowrap;">CPU</td><td>单核 Arm Cortex-A53 @ 1.25 GHz，支持扩展为双核版本。封面特点卡写「双核 Cortex-A53 + Cortex-R5F」，与规格表及订购信息不一致，不列为标配</td></tr>
-    <tr><td style="white-space: nowrap;">内存</td><td>1 GB DDR4，支持升级。源稿未给出升级后的容量</td></tr>
-    <tr><td style="white-space: nowrap;">存储</td><td>8 GB eMMC 5.1，支持升级。源稿未给出升级后的容量</td></tr>
+    <tr><td style="white-space: nowrap;">CPU</td><td>单核 Arm Cortex-A53 @ 1.25 GHz，可选双核版本</td></tr>
+    <tr><td style="white-space: nowrap;">内存</td><td>1 GB DDR4，支持升级</td></tr>
+    <tr><td style="white-space: nowrap;">存储</td><td>8 GB eMMC 5.1，支持升级</td></tr>
     <tr><td colspan="2"><span style="color: green;"><strong>电源</strong></span></td></tr>
-    <tr><td style="white-space: nowrap;">电源输入</td><td>3.3 V / 1 A</td></tr>
-    <tr><td style="white-space: nowrap;">电源架构</td><td>框图 PMIC 为 TPS6521402</td></tr>
+    <tr><td style="white-space: nowrap;">电压</td><td>3.3 V / 1 A</td></tr>
+    <tr><td style="white-space: nowrap;">电源架构</td><td>TPS6521402</td></tr>
     <tr><td colspan="2"><span style="color: green;"><strong>安全</strong></span></td></tr>
     <tr><td style="white-space: nowrap;">安全启动</td><td>支持</td></tr>
     <tr><td colspan="2"><span style="color: green;"><strong>机械</strong></span></td></tr>
@@ -123,21 +123,21 @@
     </tr>
   </thead>
   <tbody>
-    <tr><td style="white-space: nowrap;">网络</td><td style="white-space: nowrap;">RGMII / RMII</td><td style="white-space: nowrap;">2</td><td>规格表为 2 × RGMII/RMII。框图经 FE PHY 与变压器接到 2 × RJ45 10/100M</td></tr>
-    <tr><td style="white-space: nowrap;">显示</td><td style="white-space: nowrap;">MIPI DSI</td><td style="white-space: nowrap;">1</td><td>4-lane。框图经 DSI-to-LVDS 接到 LVDS 连接器，LVDS 不是第二路原生显示</td></tr>
-    <tr><td style="white-space: nowrap;">高速接口</td><td style="white-space: nowrap;">USB 2.0</td><td style="white-space: nowrap;">2</td><td>框图接到 miniPCIe / 4G 模块位。规格表未将该模块列为标配</td></tr>
-    <tr><td style="white-space: nowrap;">存储</td><td style="white-space: nowrap;">MMC</td><td style="white-space: nowrap;">2</td><td>兼容 eMMC 5.1、SD 3.0 与 SDIO 3.0。板上 8 GB eMMC。框图将接口接到 SD 卡槽与 Wi-Fi / BT 模块</td></tr>
-    <tr><td style="white-space: nowrap;">现场总线</td><td style="white-space: nowrap;">CAN-FD</td><td style="white-space: nowrap;">3</td><td>框图为 MCAN ×3，接到 CAN 连接器 ×3</td></tr>
-    <tr><td style="white-space: nowrap;">低速接口</td><td style="white-space: nowrap;">UART</td><td style="white-space: nowrap;">8</td><td>框图接到 UART 连接器 ×8</td></tr>
-    <tr><td style="white-space: nowrap;">低速接口</td><td style="white-space: nowrap;">SPI</td><td style="white-space: nowrap;">4</td><td>框图接到 SPI 连接器 ×4</td></tr>
-    <tr><td style="white-space: nowrap;">低速接口</td><td style="white-space: nowrap;">I²C</td><td style="white-space: nowrap;">4</td><td>框图接到 I²C 连接器 ×4</td></tr>
-    <tr><td style="white-space: nowrap;">低速接口</td><td style="white-space: nowrap;">GPIO</td><td style="white-space: nowrap;">20+</td><td>框图接到 GPIO 连接器</td></tr>
-    <tr><td style="white-space: nowrap;">模拟</td><td style="white-space: nowrap;">ADC</td><td style="white-space: nowrap;">4</td><td>框图接到模拟输入 ×4</td></tr>
-    <tr><td style="white-space: nowrap;">音频</td><td style="white-space: nowrap;">McASP</td><td style="white-space: nowrap;">3</td><td>框图接到 Audio Codec</td></tr>
-    <tr><td style="white-space: nowrap;">控制</td><td style="white-space: nowrap;">ePWM</td><td style="white-space: nowrap;">3</td><td>框图接到 PWM 输出连接器 ×3</td></tr>
-    <tr><td style="white-space: nowrap;">控制</td><td style="white-space: nowrap;">eCAP</td><td style="white-space: nowrap;">3</td><td>框图接到捕获输入连接器 ×3</td></tr>
-    <tr><td style="white-space: nowrap;">控制</td><td style="white-space: nowrap;">eQEP</td><td style="white-space: nowrap;">3</td><td>框图接到编码器连接器 ×3</td></tr>
-    <tr><td style="white-space: nowrap;">扩展</td><td style="white-space: nowrap;">Wi-Fi / BT</td><td style="white-space: nowrap;">—</td><td>框图有模块位，接 SDIO。规格表未列为标配</td></tr>
+    <tr><td style="white-space: nowrap;">网络</td><td style="white-space: nowrap;">RGMII / RMII</td><td style="white-space: nowrap;">2</td><td>经 FE PHY 与网络变压器引出 2 × RJ45，10/100 Mb/s</td></tr>
+    <tr><td style="white-space: nowrap;">显示</td><td style="white-space: nowrap;">MIPI DSI</td><td style="white-space: nowrap;">1</td><td>4-lane，支持 DSI 转 LVDS</td></tr>
+    <tr><td style="white-space: nowrap;">高速接口</td><td style="white-space: nowrap;">USB 2.0</td><td style="white-space: nowrap;">2</td><td>可用于 miniPCIe 4G 模块</td></tr>
+    <tr><td style="white-space: nowrap;">存储</td><td style="white-space: nowrap;">MMC</td><td style="white-space: nowrap;">2</td><td>兼容 eMMC 5.1、SD 3.0 与 SDIO 3.0，可接 SD 卡和 Wi-Fi / BT 模块</td></tr>
+    <tr><td style="white-space: nowrap;">现场总线</td><td style="white-space: nowrap;">CAN-FD</td><td style="white-space: nowrap;">3</td><td>MCAN，引出至 CAN 连接器</td></tr>
+    <tr><td style="white-space: nowrap;">低速接口</td><td style="white-space: nowrap;">UART</td><td style="white-space: nowrap;">8</td><td>引出至 UART 连接器</td></tr>
+    <tr><td style="white-space: nowrap;">低速接口</td><td style="white-space: nowrap;">SPI</td><td style="white-space: nowrap;">4</td><td>引出至 SPI 连接器</td></tr>
+    <tr><td style="white-space: nowrap;">低速接口</td><td style="white-space: nowrap;">I²C</td><td style="white-space: nowrap;">4</td><td>引出至 I²C 连接器</td></tr>
+    <tr><td style="white-space: nowrap;">低速接口</td><td style="white-space: nowrap;">GPIO</td><td style="white-space: nowrap;">20+</td><td>引出至 GPIO 连接器</td></tr>
+    <tr><td style="white-space: nowrap;">模拟</td><td style="white-space: nowrap;">ADC</td><td style="white-space: nowrap;">4</td><td>模拟输入</td></tr>
+    <tr><td style="white-space: nowrap;">音频</td><td style="white-space: nowrap;">McASP</td><td style="white-space: nowrap;">3</td><td>可接音频编解码器</td></tr>
+    <tr><td style="white-space: nowrap;">控制</td><td style="white-space: nowrap;">ePWM</td><td style="white-space: nowrap;">3</td><td>PWM 输出</td></tr>
+    <tr><td style="white-space: nowrap;">控制</td><td style="white-space: nowrap;">eCAP</td><td style="white-space: nowrap;">3</td><td>捕获输入</td></tr>
+    <tr><td style="white-space: nowrap;">控制</td><td style="white-space: nowrap;">eQEP</td><td style="white-space: nowrap;">3</td><td>正交编码器输入</td></tr>
+    <tr><td style="white-space: nowrap;">扩展</td><td style="white-space: nowrap;">Wi-Fi / BT</td><td style="white-space: nowrap;">可选</td><td>经 SDIO 接入</td></tr>
   </tbody>
 </table>
 
@@ -157,7 +157,7 @@
   </thead>
   <tbody>
     <tr><td colspan="2"><span style="color: green;"><strong>操作系统</strong></span></td></tr>
-    <tr><td style="white-space: nowrap;">操作系统</td><td>TI Processor SDK Linux</td></tr>
+    <tr><td style="white-space: nowrap;">操作系统</td><td>Debian 13 Trixie</td></tr>
     <tr><td style="white-space: nowrap;">内核</td><td>6.18.38</td></tr>
   </tbody>
 </table>

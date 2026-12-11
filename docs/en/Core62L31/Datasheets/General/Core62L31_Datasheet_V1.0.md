@@ -32,7 +32,7 @@
 
 **Features:**
 - **System:** Single Arm Cortex-A53 at 1.25 GHz, with a dual-core version available; 1 GB DDR4 / 8 GB eMMC 5.1, capacity upgradeable
-- **Display:** 1 × MIPI DSI (4-lane). The block diagram converts DSI to LVDS for the display
+- **Display:** 1 × MIPI DSI (4-lane), with DSI-to-LVDS output
 - **Industrial Interfaces:** 2 × RGMII/RMII, CAN-FD ×3, UART ×8, I²C ×4, SPI ×4, GPIO 20+
 - **Expansion &amp; Security:** USB 2.0 ×2, MMC ×2, ADC ×4; secure boot supported
 - **Mechanical &amp; Power:** 45 mm × 40 mm, 2 × HRS DF40 (200 pins in total), 3.3 V / 1 A
@@ -99,12 +99,12 @@
   <tbody>
     <tr><td colspan="2"><span style="color: green;"><strong>Hardware Platform</strong></span></td></tr>
     <tr><td style="white-space: nowrap;">SoC</td><td>TI AM62L31, BGA package</td></tr>
-    <tr><td style="white-space: nowrap;">CPU</td><td>Single Arm Cortex-A53 at 1.25 GHz, with a dual-core version available. A cover feature card lists dual Cortex-A53 cores plus a Cortex-R5F. That does not match this table or the ordering information, and those items are not standard</td></tr>
-    <tr><td style="white-space: nowrap;">Memory</td><td>1 GB DDR4, upgradeable. The source draft does not state the upgraded capacity</td></tr>
-    <tr><td style="white-space: nowrap;">Storage</td><td>8 GB eMMC 5.1, upgradeable. The source draft does not state the upgraded capacity</td></tr>
+    <tr><td style="white-space: nowrap;">CPU</td><td>Single Arm Cortex-A53 at 1.25 GHz. A dual-core version is available</td></tr>
+    <tr><td style="white-space: nowrap;">Memory</td><td>1 GB DDR4, upgradeable</td></tr>
+    <tr><td style="white-space: nowrap;">Storage</td><td>8 GB eMMC 5.1, upgradeable</td></tr>
     <tr><td colspan="2"><span style="color: green;"><strong>Power</strong></span></td></tr>
-    <tr><td style="white-space: nowrap;">Power Input</td><td>3.3 V / 1 A</td></tr>
-    <tr><td style="white-space: nowrap;">Power Architecture</td><td>The block diagram shows PMIC TPS6521402</td></tr>
+    <tr><td style="white-space: nowrap;">Voltage</td><td>3.3 V / 1 A</td></tr>
+    <tr><td style="white-space: nowrap;">Power Architecture</td><td>TPS6521402</td></tr>
     <tr><td colspan="2"><span style="color: green;"><strong>Security</strong></span></td></tr>
     <tr><td style="white-space: nowrap;">Secure Boot</td><td>Supported</td></tr>
     <tr><td colspan="2"><span style="color: green;"><strong>Mechanical</strong></span></td></tr>
@@ -132,21 +132,21 @@
     </tr>
   </thead>
   <tbody>
-    <tr><td style="white-space: nowrap;">Network</td><td style="white-space: nowrap;">RGMII / RMII</td><td style="white-space: nowrap;">2</td><td>The specification table lists 2 × RGMII/RMII. The block diagram connects them through FE PHYs and transformers to 2 × RJ45 10/100M</td></tr>
-    <tr><td style="white-space: nowrap;">Display</td><td style="white-space: nowrap;">MIPI DSI</td><td style="white-space: nowrap;">1</td><td>4-lane. The block diagram converts DSI to LVDS for an LVDS connector. LVDS is not a second native display</td></tr>
-    <tr><td style="white-space: nowrap;">High-Speed</td><td style="white-space: nowrap;">USB 2.0</td><td style="white-space: nowrap;">2</td><td>The block diagram connects them to a miniPCIe / 4G module site. The specification table does not list that module as standard</td></tr>
-    <tr><td style="white-space: nowrap;">Storage</td><td style="white-space: nowrap;">MMC</td><td style="white-space: nowrap;">2</td><td>Compatible with eMMC 5.1, SD 3.0, and SDIO 3.0. 8 GB eMMC is on the module. The block diagram connects the interfaces to an SD slot and a Wi-Fi / BT module</td></tr>
-    <tr><td style="white-space: nowrap;">Fieldbus</td><td style="white-space: nowrap;">CAN-FD</td><td style="white-space: nowrap;">3</td><td>The block diagram shows MCAN ×3 to CAN connectors ×3</td></tr>
-    <tr><td style="white-space: nowrap;">Low-Speed</td><td style="white-space: nowrap;">UART</td><td style="white-space: nowrap;">8</td><td>Connected to UART connectors ×8 on the block diagram</td></tr>
-    <tr><td style="white-space: nowrap;">Low-Speed</td><td style="white-space: nowrap;">SPI</td><td style="white-space: nowrap;">4</td><td>Connected to SPI connectors ×4 on the block diagram</td></tr>
-    <tr><td style="white-space: nowrap;">Low-Speed</td><td style="white-space: nowrap;">I²C</td><td style="white-space: nowrap;">4</td><td>Connected to I²C connectors ×4 on the block diagram</td></tr>
-    <tr><td style="white-space: nowrap;">Low-Speed</td><td style="white-space: nowrap;">GPIO</td><td style="white-space: nowrap;">20+</td><td>Connected to a GPIO connector on the block diagram</td></tr>
-    <tr><td style="white-space: nowrap;">Analog</td><td style="white-space: nowrap;">ADC</td><td style="white-space: nowrap;">4</td><td>Connected to analog inputs ×4 on the block diagram</td></tr>
-    <tr><td style="white-space: nowrap;">Audio</td><td style="white-space: nowrap;">McASP</td><td style="white-space: nowrap;">3</td><td>Connected to an audio codec on the block diagram</td></tr>
-    <tr><td style="white-space: nowrap;">Control</td><td style="white-space: nowrap;">ePWM</td><td style="white-space: nowrap;">3</td><td>Connected to PWM output connectors ×3 on the block diagram</td></tr>
-    <tr><td style="white-space: nowrap;">Control</td><td style="white-space: nowrap;">eCAP</td><td style="white-space: nowrap;">3</td><td>Connected to capture-input connectors ×3 on the block diagram</td></tr>
-    <tr><td style="white-space: nowrap;">Control</td><td style="white-space: nowrap;">eQEP</td><td style="white-space: nowrap;">3</td><td>Connected to encoder connectors ×3 on the block diagram</td></tr>
-    <tr><td style="white-space: nowrap;">Expansion</td><td style="white-space: nowrap;">Wi-Fi / BT</td><td style="white-space: nowrap;">—</td><td>A module site on the block diagram uses SDIO. The specification table does not list it as standard</td></tr>
+    <tr><td style="white-space: nowrap;">Network</td><td style="white-space: nowrap;">RGMII / RMII</td><td style="white-space: nowrap;">2</td><td>2 × RJ45, 10/100 Mb/s, via FE PHY and Ethernet transformer</td></tr>
+    <tr><td style="white-space: nowrap;">Display</td><td style="white-space: nowrap;">MIPI DSI</td><td style="white-space: nowrap;">1</td><td>4-lane, with DSI-to-LVDS output</td></tr>
+    <tr><td style="white-space: nowrap;">High-Speed</td><td style="white-space: nowrap;">USB 2.0</td><td style="white-space: nowrap;">2</td><td>For a miniPCIe 4G module</td></tr>
+    <tr><td style="white-space: nowrap;">Storage</td><td style="white-space: nowrap;">MMC</td><td style="white-space: nowrap;">2</td><td>eMMC 5.1, SD 3.0, and SDIO 3.0. Supports an SD card and a Wi-Fi / BT module</td></tr>
+    <tr><td style="white-space: nowrap;">Fieldbus</td><td style="white-space: nowrap;">CAN-FD</td><td style="white-space: nowrap;">3</td><td>MCAN, brought out to CAN connectors</td></tr>
+    <tr><td style="white-space: nowrap;">Low-Speed</td><td style="white-space: nowrap;">UART</td><td style="white-space: nowrap;">8</td><td>Brought out to UART connectors</td></tr>
+    <tr><td style="white-space: nowrap;">Low-Speed</td><td style="white-space: nowrap;">SPI</td><td style="white-space: nowrap;">4</td><td>Brought out to SPI connectors</td></tr>
+    <tr><td style="white-space: nowrap;">Low-Speed</td><td style="white-space: nowrap;">I²C</td><td style="white-space: nowrap;">4</td><td>Brought out to I²C connectors</td></tr>
+    <tr><td style="white-space: nowrap;">Low-Speed</td><td style="white-space: nowrap;">GPIO</td><td style="white-space: nowrap;">20+</td><td>Brought out to a GPIO connector</td></tr>
+    <tr><td style="white-space: nowrap;">Analog</td><td style="white-space: nowrap;">ADC</td><td style="white-space: nowrap;">4</td><td>Analog inputs</td></tr>
+    <tr><td style="white-space: nowrap;">Audio</td><td style="white-space: nowrap;">McASP</td><td style="white-space: nowrap;">3</td><td>For an audio codec</td></tr>
+    <tr><td style="white-space: nowrap;">Control</td><td style="white-space: nowrap;">ePWM</td><td style="white-space: nowrap;">3</td><td>PWM outputs</td></tr>
+    <tr><td style="white-space: nowrap;">Control</td><td style="white-space: nowrap;">eCAP</td><td style="white-space: nowrap;">3</td><td>Capture inputs</td></tr>
+    <tr><td style="white-space: nowrap;">Control</td><td style="white-space: nowrap;">eQEP</td><td style="white-space: nowrap;">3</td><td>Quadrature encoder inputs</td></tr>
+    <tr><td style="white-space: nowrap;">Expansion</td><td style="white-space: nowrap;">Wi-Fi / BT</td><td style="white-space: nowrap;">Optional</td><td>Via SDIO</td></tr>
   </tbody>
 </table>
 
@@ -166,7 +166,7 @@
   </thead>
   <tbody>
     <tr><td colspan="2"><span style="color: green;"><strong>Operating System</strong></span></td></tr>
-    <tr><td style="white-space: nowrap;">Operating System</td><td>TI Processor SDK Linux</td></tr>
+    <tr><td style="white-space: nowrap;">Operating System</td><td>Debian 13 Trixie</td></tr>
     <tr><td style="white-space: nowrap;">Kernel</td><td>6.18.38</td></tr>
   </tbody>
 </table>

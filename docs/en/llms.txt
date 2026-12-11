@@ -176,7 +176,7 @@
   - [Appendix E Troubleshooting](DeviceSupervisor%20Agent/Manuals/User%20manual/dsa%20user-manual.md#appendix-e-troubleshooting)
   - [Appendix F Performance Test Data](DeviceSupervisor%20Agent/Manuals/User%20manual/dsa%20user-manual.md#appendix-f-performance-test-data)
   - [FAQ Frequently Asked Questions](DeviceSupervisor%20Agent/Manuals/User%20manual/dsa%20user-manual.md#faq-frequently-asked-questions)
-- [DeviceSupervisor™ Agent (DSA)](DeviceSupervisor%20Agent/Datasheets/General/DeviceSupervisor%20Agent_Datasheet_V1.0.md): DeviceSupervisor Agent Datasheet v1.0 — Software-Defined Acquisition, Intelligence-Driven Edge
+- [DeviceSupervisor™ Agent (DSA)](DeviceSupervisor%20Agent/Datasheets/General/DeviceSupervisor%20Agent_Datasheet_V1.0.md): DeviceSupervisor Agent Datasheet v1.0 — DSA delivers **low-latency data access management** and **intelligent analytics services**, enabling customers to quickl…
 
 ## EAP600
 

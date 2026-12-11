@@ -1,35 +1,7 @@
-<div style="width: 100%;height: 100%;background: url(img/DSA规格书封面.jpg); background-size: 100% 100%;">
-  <div style="height:60%;">
-    <div style="width:35%; padding: 40px 40px">
-      <img src="img/logo.png" alt="logo" />
-    </div>
-    <div style="font-size: 28px; font-weight: bold; color:#000;text-align: center; margin-top: 130px;">
-      Software-Defined Acquisition, Intelligence-Driven Edge
-    </div>
-  </div>
-  <div style="padding-left: 40px; padding-top: 90px;">
-    <div style="font-size: 40px; font-weight: bold; color:#000;margin-bottom: 30px;">
-      DeviceSupervisor™ Agent Industrial Edge Agent Software
-    </div>
-    <div style="text-align: center;">
-      <div style="display: flex; flex-wrap: wrap; gap: 16px; ">
-        <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· 80+ Acquisition Protocols</div>
-        <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Multi-Cloud Integration</div>
-      </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 16px;margin-top:16px">
-        <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Python Edge Intelligence</div>
-        <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px; ">· Zero-Code / Low-Code</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div style="page-break-after: always;"></div>
-
 # DeviceSupervisor™ Agent (DSA)
 ## Industrial Edge Agent Software · Product Datasheet
 
-**Version**: V1.0
+**Version**: V1.1
 **Based on Software Version**: DSA V3.1.10
 **Release Date**: September 2026
 **Vendor**: InHand Networks
@@ -49,7 +21,7 @@ DSA delivers **low-latency data access management** and **intelligent analytics 
 
 ### 1.1 Product Positioning
 
-> **"An integrated edge agent software that runs embedded within industrial-grade gateways and edge computers, with broad compatibility with mainstream industrial communication protocols, delivered through zero-code / low-code workflows."**
+> **"An integrated edge agent software that runs embedded within industrial-grade gateways, with deep native support for Chinese industrial protocols, delivered through zero-code / low-code workflows."**
 
 ### 1.2 Target Markets
 
@@ -80,7 +52,7 @@ DSA delivers **low-latency data access management** and **intelligent analytics 
 | 6 | **100ms High-Frequency Acquisition** | Per-controller and per-tag polling intervals; critical data acquired as fast as **100ms** |
 | 7 | **Massive Tag Scalability** | Up to **190,000 tags per gateway** (EC942 hardware); concurrent multi-device polling |
 | 8 | **Excel Bulk Configuration** | CSV/Excel bulk import/export of devices and tags; **device templates** for rapid deployment |
-| 9 | **Local Historical Storage + Alarm Engine** | Built-in SQLite time-series database; **5-level alarms** (Notice/Warning/Minor/Major/Critical); offline caching and store-and-forward retransmission after recovery |
+| 9 | **Local Historical Storage + Alarm Engine** | Built-in SQLite time-series database; **5-level alarms** (Notice/Warning/Minor/Major/Critical); power-loss data preservation |
 | 10 | **Real-Time Communication Diagnostics** | Southbound controllers support online viewing / downloading of communication messages for rapid on-site troubleshooting |
 
 ---
@@ -208,7 +180,7 @@ DSA follows a **layered modular architecture** consisting of five main modules:
 
 ## 5. Northbound Protocol Conversion List (10+)
 
-Expose acquired data via standard industrial protocols to upstream systems, such as SCADA, DCS, and HMI:
+Expose acquired data via standard industrial protocols to upstream systems (SCADA / DCS / HMI):
 
 | Northbound Protocol | Interface | Description |
 |---|---|---|
@@ -279,8 +251,6 @@ Expose acquired data via standard industrial protocols to upstream systems, such
 
 ### 8.1 Tag Configuration
 
-<img src="img/DSA_Add_Controller.png" alt="Add Controller" />
-
 | Feature | Description |
 |---|---|
 | **Controller Management** | Add / edit / copy / delete / disable / enable controllers |
@@ -312,18 +282,16 @@ Expose acquired data via standard industrial protocols to upstream systems, such
 |---|---|
 | **Alarm Levels** | 5 levels: Notice / Warning / Minor / Major / Critical |
 | **Comparison Operators** | `=`, `!=`, `>`, `≥`, `<`, `≤` |
-| **Logical Operators** | No logic / && (AND) / \|\| (OR) |
+| **Logical Operators** | No logic / && (AND) / || (OR) |
 | **Alarm Labels** | Group alarm items; MQTT reporting can select by label |
 | **Historical Alarms** | Historical alarm records including trigger / restoration time and values |
 | **CSV Import / Export** | Bulk alarm rule management |
 
 ---
 
-## 9. Data Storage & Offline Cache & Retransmission
+## 9. Data Storage & Failover
 
 ### 9.1 Storage Configuration
-
-> The parameters below configure offline caching and store-and-forward retransmission for cloud reporting.
 
 | Item | Parameter | Default |
 |---|---|---|
@@ -394,7 +362,7 @@ Measured DSA performance across InHand hardware platforms (single protocol, sing
 | Modbus RTU | 10s | **190,000** | 24–30% |
 | OPC UA | 10s | 80,000 | 30% |
 
-> **Performance Highlight**: A single EC942 supports ~190,000 tags — meets full-site data access needs of large sites; evaluate actual selection against project tag count, protocols, and refresh requirements.
+> **Performance Highlight**: A single EC942 supports ~190,000 tags — sufficient for a large substation or full factory site.
 
 ---
 
@@ -406,15 +374,15 @@ DSA is pre-installed on or available as an APP for the following InHand hardware
 
 | Model | Positioning | CPU | Memory | Typical Application |
 |---|---|---|---|---|
-| **IG502** | Entry 4G/5G industrial gateway | ARM Cortex-A8 | 512MB | Small equipment connectivity |
-| **IG902** | Mainstream 4G/5G industrial gateway | ARM Cortex-A8 | 512MB–1GB | PLC acquisition, protocol conversion |
+| **IG502** | Entry 4G/5G industrial gateway | ARM Cortex-A7 | 512MB | Small equipment connectivity |
+| **IG902** | Mainstream 4G/5G industrial gateway | ARM Cortex-A7 | 512MB–1GB | PLC acquisition, protocol conversion |
 
 ### 11.2 EC Series Edge Computers (APP Installation)
 
 | Model | Positioning | CPU | Memory | Typical Application |
 |---|---|---|---|---|
-| **EC312** | Entry-level edge computer | ARM Cortex-A53 | 1GB | Building automation / water utilities |
-| **EC942** | Flagship edge computer | ARM Cortex-A55 | 4GB/8GB | Large factories / substation edge |
+| **EC312** | Entry-level edge computer | ARM Cortex-A55 | 1–2GB | Building automation / water utilities |
+| **EC942** | Flagship edge computer | ARM Cortex-A72/A53 | 4–8GB | Large factories / substation edge |
 
 ---
 
@@ -423,7 +391,7 @@ DSA is pre-installed on or available as an APP for the following InHand hardware
 | Item | Requirement |
 |---|---|
 | **Operating System** | InHand custom Linux (kernel 5.x based) |
-| **CPU Architecture** | ARM Cortex-A8 / A53 / A55 |
+| **CPU Architecture** | ARM Cortex-A7 / A53 / A55 / A72 |
 | **Minimum RAM** | 256MB (IG series) / 512MB (EC series) |
 | **Minimum Storage** | 512MB Flash |
 | **Network** | Ethernet / 4G / 5G / Wi-Fi (per hardware) |
@@ -492,24 +460,8 @@ Please contact InHand Networks sales for pricing and ordering:
 Founded in 2001, InHand Networks is a leading global provider of Industrial IoT solutions, dedicated to driving digital transformation across industries. Our business spans **Enterprise Networking, Industrial & Building IoT, Digital Energy, Smart Commerce, and Intelligent Transportation**, with products and services deployed in 60+ countries including China, the United States, France, Germany, the United Kingdom, and Italy.
 
 **Headquarters**: Beijing, China
-**Overseas Offices**: USA, Singapore, Germany, Canada
+**Overseas Offices**: USA, UK, Germany, France, Italy
 **Website**: www.inhand.com
-
----
-
-## Appendix A: Differentiation Quick Reference vs. Competitors
-
-| Capability | **DSA** | Competitor with same capability |
-|---|:---:|:---:|
-| Chinese power protocols (DLT645/IEC61850) | ✅ Native | Kepware ✅ |
-| Chinese environmental protocols (HJ212) | ✅ **Industry Exclusive** | None |
-| 100ms high-frequency acquisition | ✅ | Kepware / Litmus ✅ |
-| Python scripting | ✅ | Robustel / EdgeLink ✅ |
-| Excel bulk configuration | ✅ | EdgeLink ✅ |
-| Hardware-embedded, zero integration | ✅ | Robustel / Advantech ✅ |
-| 5-level alarm engine | ✅ | Advantech ✅ |
-| Multi-cloud concurrent publishing | ✅ | Litmus ✅ |
-| Tag scale (EC942) | **190,000** | Hardware-dependent |
 
 ---
 

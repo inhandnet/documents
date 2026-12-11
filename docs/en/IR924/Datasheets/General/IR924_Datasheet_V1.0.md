@@ -5,7 +5,7 @@
       <img src="images/logo.png" alt="logo" />
     </div>
     <div style="font-size: 28px; font-weight: bold; color:#000;text-align: center; margin-bottom: 60px;">
-      Private-Network Wide-Area Connectivity, Multi-Level Link Self-Healing, Hardware-Rooted Security
+      Resilient LTE 450 Private‑Network Router for Critical Industrial Infrastructure
     </div>
   </div>
   <div style="padding-left: 40px;">
@@ -14,16 +14,18 @@
     </div>
     <div style="text-align: center;">
       <div style="display: flex; flex-wrap: wrap; gap: 16px; ">
-        <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· LTE 450 Cat.4</div>
-        <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Dual SIM</div>
+        <div style="width: 300px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· LTE 450 Cat.4</div>
+        <div style="width: 300px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Dual SIM</div>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 16px;margin-top:16px">
-      <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px; ">· TPM 2.0</div>
-      <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Multi-Protocol VPN</div>
+      <div style="width: 300px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px; ">· TPM 2.0</div>
+      <div style="width: 300px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Multi-Protocol VPN</div>
       </div>
     </div>
   </div>
 </div>
+
+
 
 
 

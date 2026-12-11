@@ -1054,7 +1054,7 @@
 
 ## IR924
 
-- [IR924 Datasheet v1.0](IR924/Datasheets/General/IR924_Datasheet_V1.0.md): IR924 Datasheet v1.0 — Private-Network Wide-Area Connectivity, Multi-Level Link Self-Healing, Hardware-Rooted Security
+- [IR924 Datasheet v1.0](IR924/Datasheets/General/IR924_Datasheet_V1.0.md): IR924 Datasheet v1.0 — Resilient LTE 450 Private‑Network Router for Critical Industrial Infrastructure
 
 ## IR925
 

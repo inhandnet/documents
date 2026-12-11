@@ -39,10 +39,10 @@ if _config_path.exists():
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 SPECS_PKG = REPO_ROOT / "auto-import" / "onboarding" / "specs-import"
 
-# LLM 配置（用于 AI 审查产品匹配）
-LLM_API_URL = os.environ.get("LLM_API_URL", "") or LOCAL_CONFIG.get("llm", {}).get("api_url", "")
-LLM_API_KEY = os.environ.get("LLM_API_KEY", "") or LOCAL_CONFIG.get("llm", {}).get("api_key", "")
-LLM_MODEL = os.environ.get("LLM_MODEL", "") or LOCAL_CONFIG.get("llm", {}).get("model", "deepseek-v4-flash")
+# LLM 配置（用于 AI 审查产品匹配；兼容 DOC_LLM_* 与 LLM_*）
+LLM_API_URL = os.environ.get("DOC_LLM_API_URL") or os.environ.get("LLM_API_URL") or LOCAL_CONFIG.get("llm", {}).get("api_url", "")
+LLM_API_KEY = os.environ.get("DOC_LLM_API_KEY") or os.environ.get("LLM_API_KEY") or LOCAL_CONFIG.get("llm", {}).get("api_key", "")
+LLM_MODEL = os.environ.get("DOC_LLM_MODEL") or os.environ.get("LLM_MODEL") or LOCAL_CONFIG.get("llm", {}).get("model", "deepseek-v4-flash")
 
 # 站点配置（从环境变量或 config.json 读取）
 _sites_config = LOCAL_CONFIG.get("sites", {})
@@ -67,6 +67,39 @@ POWERIS_ZH_BASE = os.environ.get("POWERIS_ZH_BASE", "")
 POWERIS_ZH_KEY = os.environ.get("POWERIS_ZH_KEY", "")
 POWERIS_EN_BASE = os.environ.get("POWERIS_EN_BASE", "")
 POWERIS_EN_KEY = os.environ.get("POWERIS_EN_KEY", "")
+
+# 规格组白名单：按产品目录（docs/{lang}/{产品}/Datasheets）→ 语言，只上传
+# 白名单内的属性组（组名精确匹配）。未列出的产品不受限。
+# 空集合 = 该产品暂不上传任何规格（小星云/DeviceLive 是营销型云平台介绍，
+# 许可证清单为 HTML 矩阵表，待解析支持后再加入白名单）。
+SPEC_GROUP_WHITELIST = {
+    "Device Manager": {
+        "zh": {"核心参数速览", "设备管理", "设备监控", "系统管理"},
+        "en": {"Device Management", "Device Monitoring", "System Management"},
+    },
+    "DeviceSupervisor Agent": {
+        "zh": {"模块说明", "PLC 协议（40+）", "北向协议转换清单（10+）",
+               "北向云服务清单", "QuickFunction API 参考", "内部 MQTT 消息总线",
+               "数据点组态", "数据类型支持", "IG502（入门级工业网关）",
+               "IG902（主流工业网关）", "IG532（高端工业网关）",
+               "EC312（入门级边缘计算机）", "EC942（旗舰级边缘计算机）",
+               "系统要求", "授权方式"},
+        "en": {"Module Descriptions", "PLC Protocols (40+)",
+               "Northbound Protocol Conversion List (10+)",
+               "Northbound Cloud Service List", "Three Trigger Modes",
+               "QuickFunction API Reference", "Internal MQTT Event Bus",
+               "Tag Configuration", "Data Type Support", "Alarm Engine",
+               "Storage Configuration", "IG502 (Entry-Level Industrial Gateway)",
+               "IG902 (Mainstream Industrial Gateway)",
+               "IG532 (High-End Industrial Gateway)",
+               "EC312 (Entry-Level Edge Computer)",
+               "EC942 (Flagship Edge Computer)", "System Requirements",
+               "Licensing Models"},
+    },
+    "小星云管家": {"zh": set(), "en": set()},
+    "InCloudManager": {"zh": set(), "en": set()},
+    "DeviceLive": {"zh": set(), "en": set()},
+}
 
 
 def log(msg):
@@ -486,6 +519,17 @@ def extract_specs(md_path: str) -> list:
     lang = "zh" if "/zh/" in md_path.replace("\\", "/") else "en"
     result = _merge_multicolumn_values(content, result, lang=lang)
     log(f"合并后 {len(result)} 个规格属性组")
+
+    # 规格组白名单过滤（营销型文档只保留指定组；空集合 = 不上传任何规格）
+    info = parse_path(md_path.replace("\\", "/"))
+    if info:
+        allowed = SPEC_GROUP_WHITELIST.get(info["product"], {}).get(info["site"])
+        if allowed is not None:
+            kept = [a for a in result if a.get("name") in allowed]
+            if len(kept) != len(result):
+                log(f"白名单过滤: {info['product']}/{info['site']} "
+                    f"{len(result)} -> {len(kept)} 组")
+            result = kept
     return result
 
 

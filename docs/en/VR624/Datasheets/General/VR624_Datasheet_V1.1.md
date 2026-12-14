@@ -345,25 +345,25 @@ VR624 integrates seamlessly with InHand Networks DeviceLive IoT device managemen
 <table>
   <tr>
     <th style="width: 160px; white-space: nowrap;">Model</th>
-    <th></th>
     <th style="width: 80px; white-space: nowrap;">Region</th>
+    <th>&lt;WMNN&gt;: Cellular Type &amp; Module</th>
   </tr>
   <tr>
     <td style="width: 160px; white-space: nowrap;"><strong>VR624-GLNR</strong></td>
-    <td><strong>5G NR NSA</strong> n1/2/3/5/7/8/12/13/14/18/20/25/26/28/29/30/38/40/41/<br/>48/66/70/71/75/76/77/78/79<br/><strong>5G NR SA</strong> n1/2/3/5/7/8/12/13/14/18/20/25/26/28/29/30/38/40/41/<br/>48/66/70/71/75/76/77/78/79<br/><strong>LTE-FDD</strong> B1/2/3/4/5/7/8/12/13/14/17/18/19/20/25/26/28/29/<br/>30/32/66/71<br/><strong>LTE-TDD</strong> B34/38/39/40/41/42/43/48<br/><strong>LTE LAA</strong> B46 <strong>WCDMA</strong> B1/2/4/5/8/19</td>
     <td style="white-space: nowrap;"><strong>Global</strong></td>
+    <td><strong>5G NR NSA</strong> n1/2/3/5/7/8/12/13/14/18/20/25/26/28/29/30/38/40/41/<br/>48/66/70/71/75/76/77/78/79<br/><strong>5G NR SA</strong> n1/2/3/5/7/8/12/13/14/18/20/25/26/28/29/30/38/40/41/<br/>48/66/70/71/75/76/77/78/79<br/><strong>LTE-FDD</strong> B1/2/3/4/5/7/8/12/13/14/17/18/19/20/25/26/28/29/<br/>30/32/66/71<br/><strong>LTE-TDD</strong> B34/38/39/40/41/42/43/48<br/><strong>LTE LAA</strong> B46<br/><strong>WCDMA</strong> B1/2/4/5/8/19</td>
   </tr>
   <tr>
     <td style="width: 160px; white-space: nowrap;"><strong>VR624-GLC6</strong></td>
-    <td><strong>LTE-FDD</strong> B1/2/3/4/5/7/8/12/13/14/17/18/19/20/25/26/28/29/30/32/66/71<br/><strong>LTE-TDD</strong> B34/38/39/40/41/42/43/46(LAA)/48(CBRS)<br/><strong>WCDMA</strong> B1/2/3/4/5/6/8/19</td>
     <td style="white-space: nowrap;"><strong>Global</strong></td>
+    <td><strong>LTE-FDD</strong> B1/2/3/4/5/7/8/12/13/14/17/18/19/20/25/26/28/29/30/32/66/71<br/><strong>LTE-TDD</strong> B34/38/39/40/41/42/43/46(LAA)/48(CBRS)<br/><strong>WCDMA</strong> B1/2/3/4/5/6/8/19</td>
   </tr>
 </table>
 
 ## <span style="color: #3eb044;">6.2 Package Contents</span>
 **Standard Package**
 
-- VR624 5G Vehicle Router × 1
+- VR624 Vehicle Router × 1
 - VR624 Power Cable × 1
 
 **Optional Accessories**
@@ -374,22 +374,25 @@ VR624 integrates seamlessly with InHand Networks DeviceLive IoT device managemen
 - DIN-rail mounting bracket
 - VR624 Customized Power Cable
 
-## <span style="color: #3eb044;">6.3 Certifications*</span>
+## <span style="color: #3eb044;">6.3 Certifications</span>
 | Certification Type |
 | :--- |
 | **CE** |
 | **E-Mark (ECE R10, R118)** |
-| **FCC** |
-| **PTCRB** |
-| **ITxPT** |
+| **FCC**<sup>*</sup> |
+| **PTCRB**<sup>*</sup> |
+| **ITxPT**<sup>*</sup> |
+| **EN 50155:2021, EN 50121-3-2:2016/A1:2019 EMC** |
+| **EN 50155:2021 Environmental Reliability** |
+| **EN 61373 Shock and Vibration** |
 
-The product is currently undergoing certification.
+<sup>*</sup> Certification in progress.
 
 
 # <span style="color: #3eb044;">7. Installation & Deployment</span>
 ## <span style="color: #3eb044;">7.1 Mounting Options</span>
 **Wall Mounting**
-- Standard wall-mounting bracket included
+- Wall mounting by default
 - Screw mounting for secure installation
 
 **DIN-Rail Mounting (Optional)**

@@ -1,4 +1,5 @@
 <div style="width: 100%;height: 100%;background: url(images/MDT600.jpg); background-size: 100% 100%;">
+
   <div style="height:75%;">
     <div style="width:35%; padding: 40px 40px">
       <img src="images/logo.png" alt="logo" />
@@ -28,7 +29,7 @@
 
 # <span style="color: green;">1. Product Overview</span>
 
-**The InHand MDT600 is a rugged, ITxPT-compliant multi-application driver terminal for connected public transport and commercial vehicles—central HMI for ITS and fleet systems.**
+**The InHand MDT600 is a rugged, ITxPT-aligned multi-application driver terminal for connected public transport and commercial vehicles—central HMI for ITS and fleet systems.**
 
 **Features and Advantages:**
 - **Multi-application fusion:** Dispatch, ticketing, navigation, and fleet apps on one device
@@ -39,7 +40,7 @@
 
 <div style="margin-top: 32px;"></div>
 
-## <span style="color: green;">Core Technical Specifications</span>
+## <span style="color: green;">1.1 Core Technical Specifications</span>
 
 |Technical Item|Specification|
 | --- | --- |
@@ -49,12 +50,12 @@
 | System / Standards | Android 14 / Linux; ITxPT-aligned |
 | AI / Display | 6 TOPS NPU; 10.1″ 1280×800 G+G touch |
 | CPU / Storage | A72+A53 up to 2.0 GHz; 8 GB RAM; 256 GB Storage|
-| Interfaces | M12 GbE; CAN/RS-232/485, DI/DO; USB-C; up to 8×AHD |
+| Interfaces | M12 GbE; CAN/RS-232/485, DI/DO; 2× USB-C; up to 8×AHD |
 | SIM | 2 × Nano-SIM; eSIM optional |
 | Power | 9–48 VDC |
 | Dimensions / Mount | 300 × 182 × 38 mm (11.81 × 7.17 × 1.5 in); VESA 75 × 75 mm (2.95 × 2.95 in) |
 | Environment / Protection | -30 °C ~ +70 °C (-22 °F ~ +158 °F) op.; -40 °C ~ +85 °C (-40 °F ~ +185 °F) stg.; IP65, IK08 |
-| Certification | CE, E-Mark, UKCA, FCC |
+| Certifications | CE (EMC), E-Mark (ECE R10, R118), UKCA, FCC, ITxPT<sup>*</sup>; EN 50155:2021, EN 50121-3-2, EN 61373 tested |
 
 <div style="margin-top: 32px;"></div>
 
@@ -103,11 +104,13 @@
 | GNSS | GPS L1 C/A / L5; Galileo E1 / E5a; BDS B1I / B2a; GLONASS L1 |
 | IMU | 6-axis gyroscope |
 | <span style="color: green;">**Display &amp; Interaction**</span> | |
-| Resolution | 1280 × 800 (16:9), 262K colors, ambient light sensor |
-| Viewing angle | 30°–150° (V/H) |
+| Resolution | 1280 × 800 (16:10, landscape), 16.7M colors, ambient light sensor |
+| Brightness | 450 cd/m² (typ.) |
+| Contrast ratio | 1000:1 (typ.) |
+| Viewing angle | 80° (L/R/T/B, CR ≥ 10) |
 | Display size | 10.1″, 60 Hz refresh |
 | Touch | G+G multi-touch |
-| Speaker | Built-in 8 Ω / 1 W (waterproof) |
+| Speaker | Built-in 8 Ω / 2 W (waterproof) |
 | Microphone | Built-in |
 | <span style="color: green;">**Interfaces &amp; Expansion**</span> | |
 | Ethernet | 1 × M12 X-coded 1000 Mbps |
@@ -115,7 +118,7 @@
 | Buttons | 4 × backlit |
 | NFC | ISO14443A/B, ISO15693; NFC Forum T1T/T2T/T4T/T5T |
 | Fingerprint | Capacitive module |
-| USB | 1 × USB Type-C |
+| USB | 1 × USB 3.0 Type-C, 1 × USB 2.0 Type-C for Debug |
 | Cameras | 1 × built-in 5 MP; 8 × external AHD via 26-pin interface |
 | Expansion | 1 × M.2 SATA SSD (up to 4 TB) |
 | SD | 1 × microSD (up to 256 GB) |
@@ -125,6 +128,7 @@
 | <span style="color: green;">**Mechanical &amp; Environment**</span> | |
 | Mounting | VESA 75 × 75 mm (2.95 × 2.95 in) |
 | Dimensions (W × D × H) | 300 × 182 × 38 mm (11.81 × 7.17 × 1.5 in) |
+| Weight | Approx. 1.51 kg |
 | Operating temperature | -30 °C ~ +70 °C (-22 °F ~ +158 °F) |
 | Storage temperature | -40 °C ~ +85 °C (-40 °F ~ +185 °F) |
 | Humidity | 95% RH @ 60 °C (non-condensing) |
@@ -134,8 +138,8 @@
 | Input | 9–48 VDC wide-range |
 | Power consumption | Maximum 25.94W, Normal 14.16W Standby 1.224W |
 | Connector | VIN+, VIN−, IGT on 26-pin multi-function interface |
-| Automotive / transport | EN 61373; EN 45545-2; ISO 16750-1/2; ECE R10; ECE R118 |
-| Certification | CE, E-Mark, UKCA, FCC |
+| Automotive / transport | EN 50155:2021 (EMC, DC power supply, temperature &amp; humidity)<br/>EN 50121-3-2:2016/A1:2019 (EMC)<br/>EN 61373:2010 (shock &amp; vibration)<br/>EN 45545-2<br/>ISO 16750-1/2 |
+| Certifications | CE (EMC Directive 2014/30/EU), E-Mark (ECE R10, R118), UKCA, FCC, ITxPT<sup>*</sup> |
 
 # <span style="color: green;">4. Software Specifications</span>
 
@@ -162,7 +166,7 @@
 
 # <span style="color: green;">5. Ordering Information</span>
 
-## <span style="color: green;">Model Code</span>
+## <span style="color: green;">5.1 Model Code</span>
 
 **Model code:** MDT600-\<W\>-\<M\>
 
@@ -170,7 +174,7 @@
 
 \<M\>: Storage tier (256 GB / 512 GB / 1 TB)
 
-## <span style="color: green;">Product Models</span>
+## <span style="color: green;">5.2 Product Models</span>
 
 <table style="width:100%; table-layout:fixed;font-size:11px;">
   <colgroup>
@@ -180,18 +184,57 @@
     <col style="width:30%;">
   </colgroup>
   <tr><th>Model</th><th>Region</th><th>&lt;W&gt;: Type &amp; Module</th><th>RAM &amp; Storage</th></tr>
-  <tr><td>MDT600-NRQ5</td><td>Global</td><td>Cellular 5G</td><td>8GB RAM, 256GB UFS</td></tr>
-  <tr><td>MDT600-NRQ5-ANT</td><td>Global</td><td>Cellular 5G (external antenna)</td><td>8GB RAM, 256GB UFS</td></tr>
-  <tr><td>MDT600-NRQ5-E-ANT</td><td>Global</td><td>Cellular 5G (external antenna)</td><td>4GB RAM, 64GB eMMC</td></tr>
-  <tr><td>MDT600-FQ09-ANT</td><td>Global</td><td>Cellular Cat.6 (external antenna)</td><td>8GB RAM, 256GB UFS</td></tr>
-  <tr><td>MDT600-FQ09-E-ANT</td><td>Global</td><td>Cellular Cat.6 (external antenna)</td><td>4GB RAM, 64GB eMMC</td></tr>
-  <tr><td>MDT600-EN00</td><td>Global</td><td>No cellular</td><td>8GB RAM, 256GB UFS</td></tr>
-  <tr><td>MDT600-EN00-E</td><td>Global</td><td>No cellular</td><td>4GB RAM, 64GB eMMC</td></tr>
+  <tr><td><strong>MDT600-NRQ5</strong></td><td>Global</td><td>Cellular 5G</td><td>8GB RAM, 256GB UFS</td></tr>
+  <tr><td><strong>MDT600-NRQ5-ANT</strong></td><td>Global</td><td>Cellular 5G (external antenna)</td><td>8GB RAM, 256GB UFS</td></tr>
+  <tr><td><strong>MDT600-NRQ5-E-ANT</strong></td><td>Global</td><td>Cellular 5G (external antenna)</td><td>4GB RAM, 64GB eMMC</td></tr>
+  <tr><td><strong>MDT600-FQ09-ANT</strong></td><td>Global</td><td>Cellular Cat.6 (external antenna)</td><td>8GB RAM, 256GB UFS</td></tr>
+  <tr><td><strong>MDT600-FQ09-E-ANT</strong></td><td>Global</td><td>Cellular Cat.6 (external antenna)</td><td>4GB RAM, 64GB eMMC</td></tr>
+  <tr><td><strong>MDT600-EN00</strong></td><td>Global</td><td>No cellular</td><td>8GB RAM, 256GB UFS</td></tr>
+  <tr><td><strong>MDT600-EN00-E</strong></td><td>Global</td><td>No cellular</td><td>4GB RAM, 64GB eMMC</td></tr>
+</table>
+Example:  MDT600-FQ09-512GB — 256 GB UFS by default, plus up to 512 GB M.2 SSD when configured.
+
+<div style="page-break-after: always;"></div>
+Cellular Bands
+
+<table style="width:100%; table-layout:fixed;font-size:11px;">
+  <colgroup>
+    <col style="width:18%;">
+    <col style="width:18%;">
+    <col style="width:64%;">
+  </colgroup>
+  <tr><th>Model</th><th>Cellular Type</th><th>Supported Bands</th></tr>
+  <tr>
+    <td rowspan="6"><strong>MDT600-NRQ5<br/>5G NR</strong></td>
+    <td><strong>5G NR NSA</strong></td>
+    <td>n1/2/3/5/7/8/12/13/14/18/20/25/26/28/29/30/38/40/41/48/66/70/71/75/76/77/78/79</td>
+  </tr>
+  <tr><td><strong>5G NR SA</strong></td><td>n1/2/3/5/7/8/12/13/14/18/20/25/26/28/29/30/38/40/41/48/66/70/71/75/76/77/78/79</td></tr>
+  <tr><td><strong>LTE-FDD</strong></td><td>B1/2/3/4/5/7/8/12/13/14/17/18/19/20/25/26/28/29/30/32/66/71</td></tr>
+  <tr><td><strong>LTE-TDD</strong></td><td>B34/38/39/40/41/42/43/48</td></tr>
+  <tr><td><strong>LTE LAA</strong></td><td>B46</td></tr>
+  <tr><td><strong>WCDMA</strong></td><td>B1/2/4/5/8/19</td></tr>
+  <tr>
+    <td rowspan="3"><strong>MDT600-FQ09<br/>LTE Cat.6</strong></td>
+    <td><strong>LTE-FDD</strong></td>
+    <td>B1/2/3/4/5/7/8/12/13/14/17/18/19/20/25/26/28/29/30/32/66/71</td>
+  </tr>
+  <tr><td><strong>LTE-TDD</strong></td><td>B34/38/39/40/41/42/43/46 (LAA)/48 (CBRS)</td></tr>
+  <tr><td><strong>WCDMA</strong></td><td>B1/2/3/4/5/6/8/19</td></tr>
 </table>
 
-**Example:** `MDT600-FQ09-512GB` — 256 GB UFS by default, plus up to 512 GB M.2 SSD when configured.
+**Note:** The band plan applies to every variant of the same cellular module: MDT600-NRQ5, MDT600-NRQ5-ANT, MDT600-NRQ5-E-ANT, MDT600-FQ09-ANT, MDT600-FQ09-E-ANT.
 
-## <span style="color: green;">Accessories</span>
+
+
+## <span style="color: green;">5.3 Package Contents</span>
+
+**Standard Package**
+
+- MDT600 Mobile Data Terminal × 1
+- MDT600 multi-function cable (SCAB250006) × 1
+
+## <span style="color: green;">5.4 Optional Accessories</span>
 
 <table style="width:100%; table-layout:fixed;">
   <colgroup>
@@ -214,4 +257,4 @@
 - **Website:** [InHand Networks](https://www.inhand.com)
 - **Copyright:** © InHand Networks. All rights reserved.
 
-**Note:** Features marked * are in progress or subject to certification/regional approval.
+**Note:** Items marked <sup>*</sup> are in progress or subject to certification/regional approval.

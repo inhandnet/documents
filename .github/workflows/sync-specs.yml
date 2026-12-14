@@ -1,15 +1,16 @@
-name: Sync Specs to WordPress
+name: Sync Specs & Standard Models to WordPress
 
-# 规格文档自动同步：当 Datasheets md 变更时，自动提取规格并更新 WordPress 产品属性
+# 规格与标准型号自动同步：当 Datasheets md 变更时，自动更新 WordPress 产品规格属性与标准型号列表
 #
-# 触发条件：push 到 master，且 docs/{zh|en}/**/Datasheets/**/*.md 有变更
+# 触发条件：
+#   1. push 到 master，且 docs/{zh|en}/**/Datasheets/**/*.md 有变更
+#   2. workflow_dispatch 手动触发（可指定单篇 md_path、dry_run、force）
 #
 # 需要的 Secrets（Settings → Secrets → Actions）：
-#   LLM_API_KEY             LLM API key（未使用，预留）
-#   WP_ZH_APP_PASSWORD      中文站 WP Application Password
-#   WP_EN_APP_PASSWORD      英文站 WP Application Password
-#   WP_ZH_URL               中文站 WordPress 地址
-#   WP_EN_URL               英文站 WordPress 地址
+#   LLM_API_KEY / LLM_API_URL / LLM_MODEL
+#   WP_ZH_URL / WP_ZH_USER / WP_ZH_APP_PASSWORD
+#   WP_EN_URL / WP_EN_USER / WP_EN_APP_PASSWORD
+#   POWERIS_ZH_BASE / POWERIS_ZH_KEY / POWERIS_EN_BASE / POWERIS_EN_KEY
 
 on:
   push:
@@ -20,10 +21,48 @@ on:
       - "docs/en/*/Datasheets/**/*.md"
       - "docs/en/*/Datasheets/General/**/*.md"
       - "docs/en/*/Datasheets/specifications/**/*.md"
+  workflow_dispatch:
+    inputs:
+      md_path:
+        description: "指定单个规格书路径（留空则按 git diff 自动检测）"
+        required: false
+        default: ""
+      dry_run:
+        description: "标准型号同步仅干跑校验，不写入线上"
+        type: boolean
+        required: false
+        default: false
+      force_models:
+        description: "标准型号强制覆盖（跳过无变化检测与行数骤降熔断）"
+        type: boolean
+        required: false
+        default: false
+      run_specs:
+        description: "是否同时执行规格属性同步（sync_specs.py）"
+        type: boolean
+        required: false
+        default: true
 
 jobs:
   sync:
     runs-on: ubuntu-latest
+    env:
+      LLM_API_URL: ${{ secrets.LLM_API_URL || 'https://llm-tg3jkhnwwk1q7xif.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/chat/completions' }}
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      LLM_MODEL: ${{ secrets.LLM_MODEL || 'deepseek-v4.1-flash' }}
+      WP_ZH_URL: ${{ secrets.WP_ZH_URL }}
+      WP_ZH_USER: ${{ secrets.WP_ZH_USER }}
+      WP_ZH_APP_PASSWORD: ${{ secrets.WP_ZH_APP_PASSWORD }}
+      WP_EN_URL: ${{ secrets.WP_EN_URL }}
+      WP_EN_USER: ${{ secrets.WP_EN_USER }}
+      WP_EN_APP_PASSWORD: ${{ secrets.WP_EN_APP_PASSWORD }}
+      POWERIS_ZH_BASE: ${{ secrets.POWERIS_ZH_BASE }}
+      POWERIS_ZH_KEY: ${{ secrets.POWERIS_ZH_KEY }}
+      POWERIS_EN_BASE: ${{ secrets.POWERIS_EN_BASE }}
+      POWERIS_EN_KEY: ${{ secrets.POWERIS_EN_KEY }}
+      GITHUB_EVENT_BEFORE: ${{ github.event.before }}
+      GITHUB_SHA: ${{ github.sha }}
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -40,21 +79,29 @@ jobs:
           python -m pip install --upgrade pip
           pip install requests
 
-      - name: Sync specs
-        env:
-          LLM_API_URL: ${{ secrets.LLM_API_URL || 'https://llm-tg3jkhnwwk1q7xif.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/chat/completions' }}
-          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-          LLM_MODEL: ${{ secrets.LLM_MODEL || 'deepseek-v4-flash' }}
-          WP_ZH_URL: ${{ secrets.WP_ZH_URL }}
-          WP_ZH_USER: ${{ secrets.WP_ZH_USER }}
-          WP_ZH_APP_PASSWORD: ${{ secrets.WP_ZH_APP_PASSWORD }}
-          WP_EN_URL: ${{ secrets.WP_EN_URL }}
-          WP_EN_USER: ${{ secrets.WP_EN_USER }}
-          WP_EN_APP_PASSWORD: ${{ secrets.WP_EN_APP_PASSWORD }}
-          POWERIS_ZH_BASE: ${{ secrets.POWERIS_ZH_BASE }}
-          POWERIS_ZH_KEY: ${{ secrets.POWERIS_ZH_KEY }}
-          POWERIS_EN_BASE: ${{ secrets.POWERIS_EN_BASE }}
-          POWERIS_EN_KEY: ${{ secrets.POWERIS_EN_KEY }}
-          GITHUB_EVENT_BEFORE: ${{ github.event.before }}
-          GITHUB_SHA: ${{ github.sha }}
-        run: python auto-import/scripts/sync_specs.py
+      - name: Sync specs (WooCommerce attributes)
+        if: ${{ github.event_name == 'push' || inputs.run_specs }}
+        continue-on-error: true
+        run: |
+          ARGS=""
+          if [ -n "${{ inputs.md_path }}" ]; then
+            ARGS="$ARGS --md-path \"${{ inputs.md_path }}\""
+          fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          eval python auto-import/scripts/sync_specs.py $ARGS
+
+      - name: Sync standard models (AI clean + guard)
+        run: |
+          ARGS=""
+          if [ -n "${{ inputs.md_path }}" ]; then
+            ARGS="$ARGS --md-path \"${{ inputs.md_path }}\""
+          fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          if [ "${{ inputs.force_models }}" = "true" ]; then
+            ARGS="$ARGS --force"
+          fi
+          eval python auto-import/scripts/sync_standard_models.py $ARGS

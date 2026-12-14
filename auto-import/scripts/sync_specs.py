@@ -15,8 +15,12 @@
   python sync_specs.py --md-path docs/zh/CPE02/Datasheets/通用/CPE02规格书_V1.0.md  # 指定文件
 """
 
+from __future__ import annotations
+
 import argparse
 import base64
+import html as _html
+from html.parser import HTMLParser
 import json
 import os
 import re
@@ -25,6 +29,9 @@ import sys
 from pathlib import Path
 
 import requests
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 # 本地配置加载（优先环境变量，其次 config.json）
 LOCAL_CONFIG = {}
@@ -42,7 +49,7 @@ SPECS_PKG = REPO_ROOT / "auto-import" / "onboarding" / "specs-import"
 # LLM 配置（用于 AI 审查产品匹配；兼容 DOC_LLM_* 与 LLM_*）
 LLM_API_URL = os.environ.get("DOC_LLM_API_URL") or os.environ.get("LLM_API_URL") or LOCAL_CONFIG.get("llm", {}).get("api_url", "")
 LLM_API_KEY = os.environ.get("DOC_LLM_API_KEY") or os.environ.get("LLM_API_KEY") or LOCAL_CONFIG.get("llm", {}).get("api_key", "")
-LLM_MODEL = os.environ.get("DOC_LLM_MODEL") or os.environ.get("LLM_MODEL") or LOCAL_CONFIG.get("llm", {}).get("model", "deepseek-v4-flash")
+LLM_MODEL = os.environ.get("DOC_LLM_MODEL") or os.environ.get("LLM_MODEL") or LOCAL_CONFIG.get("llm", {}).get("model", "deepseek-v4.1-flash")
 
 # 站点配置（从环境变量或 config.json 读取）
 _sites_config = LOCAL_CONFIG.get("sites", {})
@@ -96,10 +103,35 @@ SPEC_GROUP_WHITELIST = {
                "EC942 (Flagship Edge Computer)", "System Requirements",
                "Licensing Models"},
     },
-    "小星云管家": {"zh": set(), "en": set()},
-    "InCloudManager": {"zh": set(), "en": set()},
-    "DeviceLive": {"zh": set(), "en": set()},
+    "小星云管家": {"zh": {"许可证清单"}, "en": {"License List"}},
+    "InCloudManager": {"zh": {"许可证清单"}, "en": {"License List"}},
+    "DeviceLive": {"zh": {"核心参数速览", "许可证清单"}, "en": {"License List"}},
 }
+
+# 标准硬件/软件技术组名关键词（命中则免 AI 审查直接放行，既提速又绝不误杀）
+SAFE_SPEC_GROUP_KW = (
+    "硬件", "接口", "电源", "供电", "机械", "物理", "环境", "认证", "蜂窝", "无线", "网络",
+    "路由", "vpn", "防火墙", "安全", "管理", "监控", "日志", "协议", "存储", "cpu", "内存",
+    "串口", "以太网", "wi-fi", "wifi", "gnss", "gps", "蓝牙", "can", "i/o", "io", "射频",
+    "许可证", "功能清单", "核心参数", "核心技术指标", "系统要求", "模块说明", "数据类型",
+    "hardware", "interface", "power", "mechanical", "physical", "environment", "certification",
+    "compliance", "cellular", "wireless", "network", "routing", "firewall", "security",
+    "management", "monitoring", "protocol", "storage", "memory", "ethernet", "serial",
+    "license", "licensing", "system requirement", "module description", "data type",
+    "alarm", "tag configuration", "mqtt", "api", "sim", "access capacity",
+)
+
+# 明确非规格硬黑名单（演示流程 / 痛点故事 / 竞品对比 / 修订记录 / 服务支持）
+HARD_DROP_GROUP_KW = (
+    "故障排查", "安全可控", "运维挑战", "门店断网", "月度巡检", "新店开业",
+    "平台价值与效率提升", "竞品对比", "修订记录", "版本历史", "服务与支持",
+    "store outage", "monthly inspection", "new store rollout", "revision history",
+    "services & support", "service & support", "competitor comparison",
+    "zero-touch deployment and o&m features",
+)
+
+_EMOJI_RE = re.compile(r"[✅❌⭐🔥🚀💡⚡✔✘👍🎯📌🔹🔸]+")
+_PRODUCT_CATALOG_CACHE = {}
 
 
 def log(msg):
@@ -144,36 +176,42 @@ def get_changed_datasheet_files() -> list:
             continue
         if parts[0] != "docs" or parts[1] not in ("zh", "en"):
             continue
-        # 检查是否在 Datasheets 目录下
+        # 检查是否在 Datasheets 目录下，且排除 README.md 与 images/ 副本
         if parts[3].lower() in DATASHEET_DIRS or "datasheet" in parts[3].lower():
-            if f.endswith(".md"):
+            fname = parts[-1].lower()
+            dir_segs = {seg.lower() for seg in parts[4:-1]}
+            if fname.endswith(".md") and fname != "readme.md" and "images" not in dir_segs:
                 datasheet_files.append(f)
 
     return datasheet_files
 
 
 def parse_path(file_path: str) -> dict:
-    """从 md 路径提取产品型号、语言和子目录
+    """从 md 路径提取产品型号、语言和子目录（兼容相对路径与绝对测试路径）
     例：docs/zh/CPE02/Datasheets/通用/CPE02规格书_V1.0.md
     → {'site': 'zh', 'product': 'CPE02', 'subdir': '通用', 'path': '...'}
     """
-    parts = file_path.split("/")
-    if len(parts) < 4 or parts[0] != "docs":
+    parts = file_path.replace("\\", "/").split("/")
+    docs_idx = -1
+    for idx, seg in enumerate(parts):
+        if seg == "docs" and idx + 2 < len(parts) and parts[idx + 1] in ("zh", "en"):
+            docs_idx = idx
+            break
+    if docs_idx < 0:
+        return None
+    rel = parts[docs_idx:]
+    if len(rel) < 4:
         return None
 
-    site = parts[1]
-    product = parts[2]
-    # 子目录名（Datasheets 下的一级目录，如 通用、General、Rail、Road）
-    subdir = parts[4] if len(parts) > 4 else ""
-
-    if site not in ("zh", "en"):
-        return None
-
+    site = rel[1]
+    product = rel[2]
+    subdir = rel[4] if len(rel) >= 6 else (rel[4] if len(rel) == 5 and not rel[4].lower().endswith(".md") else "")
     return {
         "site": site,
         "product": product,
         "subdir": subdir,
         "path": file_path,
+        "repo_path": "/".join(rel),
     }
 
 
@@ -210,7 +248,7 @@ def ai_review_match(product_name: str, candidates: list, md_content: str = None)
             "Content-Type": "application/json",
         }
         payload = {
-            "model": os.environ.get("LLM_MODEL", "deepseek-v4-flash"),
+            "model": LLM_MODEL,
             "messages": [{"role": "user", "content": prompt}],
             "max_tokens": 500,
         }
@@ -336,101 +374,150 @@ def find_product_via_poweris(dir_name: str, subdir: str = "", lang: str = "en") 
         return None
 
 
-def find_product_by_name(product_name: str, site: str, md_content: str = None, subdir: str = "") -> dict:
+def _get_wp_auth_and_url(site: str):
+    wp_url = (SITES[site].get("wp_url", "") or ("https://www.inhand.com.cn" if site == "zh" else "https://www.inhand.com/en")).rstrip("/")
+    env_pw_map = {"zh": "WP_ZH_APP_PASSWORD", "en": "WP_EN_APP_PASSWORD"}
+    pw = (
+        os.environ.get(env_pw_map[site], "")
+        or os.environ.get("WP_APP_PASSWORD", "")
+        or _sites_config.get(site, {}).get("wp_app_password", "")
+    ).strip()
+    wp_user = (
+        os.environ.get(f"WP_{site.upper()}_USER", "")
+        or os.environ.get("WP_USER", "")
+        or _sites_config.get(site, {}).get("wp_user", "")
+        or "admin"
+    ).strip()
+    return wp_url, wp_user, pw
+
+
+def _norm_prod_name(s: str) -> str:
+    return re.sub(r"[^a-z0-9\u4e00-\u9fff]+", "", (s or "").lower())
+
+
+def _get_all_wp_products(site: str) -> list:
+    """一次性拉取并缓存站点产品标题列表（绝不走正文全文搜索）。"""
+    if site in _PRODUCT_CATALOG_CACHE:
+        return _PRODUCT_CATALOG_CACHE[site]
+    wp_url, wp_user, pw = _get_wp_auth_and_url(site)
+    if not wp_url or not pw:
+        return []
+    headers = {"Authorization": basic_auth(wp_user, pw), "Accept": "application/json"}
+    items = []
+    page = 1
+    while True:
+        r = requests.get(
+            f"{wp_url}/wp-json/wp/v2/product",
+            headers=headers,
+            params={"per_page": 100, "page": page, "status": "publish,draft,private", "_fields": "id,title,slug,status"},
+            timeout=30,
+        )
+        if r.status_code == 400 and page > 1:
+            break
+        if r.status_code != 200:
+            log(f"拉取 WP 产品列表失败: HTTP {r.status_code}")
+            break
+        batch = r.json()
+        if not batch:
+            break
+        for p in batch:
+            items.append({
+                "id": p["id"],
+                "name": _html.unescape((p.get("title") or {}).get("rendered", "")).strip(),
+                "slug": p.get("slug", ""),
+                "status": p.get("status", ""),
+            })
+        total_pages = int(r.headers.get("X-WP-TotalPages", "1") or "1")
+        if page >= total_pages:
+            break
+        page += 1
+    _PRODUCT_CATALOG_CACHE[site] = items
+    return items
+
+
+def _pick_more_specific_subproduct(base_name: str, candidates: list, file_path: str, md_content: str):
+    """同目录多子产品消歧（如 VG710 / VG710-H / VG710-M）。"""
+    base_norm = _norm_prod_name(base_name)
+    specifics = [
+        c for c in candidates
+        if c.get("status") == "publish"
+        and _norm_prod_name(c["name"]).startswith(base_norm)
+        and _norm_prod_name(c["name"]) != base_norm
+    ]
+    if not specifics:
+        return None
+    fname = os.path.basename(file_path or "")
+    scored = []
+    for c in specifics:
+        cname = c["name"].strip()
+        pat = re.compile(r"(?<![A-Za-z0-9])" + re.escape(cname) + r"(?![A-Za-z0-9])", flags=re.IGNORECASE)
+        in_fname = 1 if pat.search(fname) else 0
+        in_body = len(pat.findall(md_content or ""))
+        if in_fname or in_body >= 2:
+            scored.append((in_fname, in_body, len(cname), c))
+    if len(scored) == 1:
+        log(f"按文档实际子型号精准命中: {base_name} → {scored[0][3]['name']} (ID={scored[0][3]['id']})")
+        return scored[0][3]
+    if len(scored) > 1:
+        scored.sort(key=lambda x: (x[0], x[1], x[2]), reverse=True)
+        if scored[0][0] > scored[1][0] or scored[0][1] >= scored[1][1] * 3:
+            log(f"按文档实际子型号显著命中: {base_name} → {scored[0][3]['name']} (ID={scored[0][3]['id']})")
+            return scored[0][3]
+    return None
+
+
+def find_product_by_name(product_name: str, site: str, md_content: str = None, subdir: str = "", file_path: str = "") -> dict:
     """搜索产品，返回 {id, name} 或 None。
 
     优先使用 poweris ext-mapping API 查询目录名对应的网站产品名，
-    然后用网站产品名搜索 WordPress。如果 poweris 查不到，回退到 WP 搜索 + LLM。
+    然后用纯产品标题列表匹配 + 同系列子产品消歧 + LLM 审查。
     """
-    # 第一步：通过 poweris API 查询目录名对应的网站产品名
     website_name = find_product_via_poweris(product_name, subdir, lang=site)
     if website_name:
         log(f"poweris 映射成功: {product_name} → {website_name}")
-        # 用网站产品名搜索 WordPress
-        product = search_wp_product(website_name, site)
+        product = search_wp_product(website_name, site, md_content=md_content, file_path=file_path, from_poweris=True)
         if product:
             return product
-        log(f"poweris 映射到 {website_name}，但 WP 未找到，尝试回退搜索...")
+        log(f"poweris 映射到 {website_name}，但 WP 未找到，尝试回退检索...")
 
-    # 第二步：回退到原有逻辑（WP 搜索 + LLM）
-    log(f"poweris 未映射，回退到 WP 搜索: {product_name}")
-    return search_wp_product(product_name, site, md_content)
+    if subdir and subdir.lower() not in ("general", "通用", "specifications", "specs"):
+        sub_prod = search_wp_product(f"{product_name}-{subdir}", site, md_content=md_content, file_path=file_path)
+        if sub_prod:
+            return sub_prod
+
+    return search_wp_product(product_name, site, md_content=md_content, file_path=file_path)
 
 
-def search_wp_product(product_name: str, site: str, md_content: str = None) -> dict:
-    """在 WordPress 中搜索产品，返回 {id, name} 或 None"""
-    wp_url = SITES[site].get("wp_url", "")
-    if not wp_url:
-        log(f"警告：{site} 站点 WP_URL 未配置")
+def search_wp_product(product_name: str, site: str, md_content: str = None, file_path: str = "", from_poweris: bool = False) -> dict:
+    """仅在已缓存的 WP 产品列表标题/Slug 中检索，彻底避免 WP 正文全文搜索误命中。"""
+    catalog = _get_all_wp_products(site)
+    if not catalog:
+        return None
+    q_norm = _norm_prod_name(product_name)
+    if not q_norm:
         return None
 
-    # 从环境变量或 config.json 获取认证
-    env_map = {"zh": "WP_ZH_APP_PASSWORD", "en": "WP_EN_APP_PASSWORD"}
-    pw = os.environ.get(env_map[site], "") or _sites_config.get(site, {}).get("wp_app_password", "")
-    if not pw:
-        log(f"警告：{env_map[site]} 未配置")
+    hits = [p for p in catalog if q_norm == _norm_prod_name(p["name"]) or q_norm == _norm_prod_name(p["slug"]) or q_norm in _norm_prod_name(p["name"]) or q_norm in _norm_prod_name(p["slug"])]
+    if not hits:
+        log(f"产品列表中无匹配: {product_name}")
         return None
 
-    wp_user = _sites_config.get(site, {}).get("wp_user", "admin")
-    auth = basic_auth(wp_user, pw)
-    headers = {"Authorization": auth, "Accept": "application/json"}
+    if not from_poweris and len(hits) > 1:
+        sub_hit = _pick_more_specific_subproduct(product_name, hits, file_path, md_content or "")
+        if sub_hit:
+            return {"id": sub_hit["id"], "name": sub_hit["name"]}
 
-    # 搜索产品（用路径型号作为关键词）
-    try:
-        # WC API status 参数只接受单个值，用 search 搜索所有状态
-        r = requests.get(
-            f"{wp_url}/wp-json/wc/v3/products",
-            headers=headers,
-            params={"search": product_name, "per_page": 20},
-            timeout=30,
-        )
-        if r.status_code != 200:
-            log(f"WP API 搜索失败: HTTP {r.status_code}")
-            return None
+    exact = [p for p in hits if _norm_prod_name(p["name"]) == q_norm or _norm_prod_name(p["slug"]) == q_norm]
+    if len(exact) == 1:
+        return {"id": exact[0]["id"], "name": exact[0]["name"]}
+    pub_exact = [p for p in exact if p.get("status") == "publish"]
+    if len(pub_exact) == 1:
+        return {"id": pub_exact[0]["id"], "name": pub_exact[0]["name"]}
 
-        products = r.json()
-        if not products:
-            log(f"未搜索到产品：{product_name}")
-        else:
-            # 精确匹配（不区分大小写）→ 直接用
-            name_lower = product_name.lower()
-            exact = [p for p in products if p["name"].lower() == name_lower]
-            if len(exact) == 1:
-                return {"id": exact[0]["id"], "name": exact[0]["name"]}
-
-            # 有搜索结果但不是精确匹配 → AI 审查
-            log(f"搜索到 {len(products)} 个产品但无精确匹配，调 AI 审查...")
-            candidates = [{"id": p["id"], "name": p["name"]} for p in products]
-            result = ai_review_match(product_name, candidates, md_content)
-            if result:
-                return result
-
-        # 没搜到或 AI 审查无结果 → 读 md 内容，LLM 分析型号
-        if md_content and LLM_API_URL and LLM_API_KEY:
-            log(f"字符串匹配失败，调 LLM 从 md 内容分析型号...")
-            models = ai_extract_product_models(md_content)
-            if models:
-                log(f"LLM 分析出型号: {models}")
-                # 用分析出的型号搜索 WP
-                for model in models:
-                    r2 = requests.get(
-                        f"{wp_url}/wp-json/wc/v3/products",
-                        headers=headers,
-                        params={"search": model, "per_page": 5},
-                        timeout=30,
-                    )
-                    if r2.status_code == 200:
-                        for p in r2.json():
-                            if p["name"].lower() == model.lower() or model.lower() in p["name"].lower():
-                                log(f"LLM 匹配成功: {p['name']} (ID={p['id']})")
-                                return {"id": p["id"], "name": p["name"]}
-
-        log(f"未匹配产品：{product_name}")
-        return None
-
-    except Exception as e:
-        log(f"WP API 搜索异常: {e}")
-        return None
+    pub_hits = [p for p in hits if p.get("status") == "publish"] or hits
+    log(f"命中 {len(pub_hits)} 个候选产品但无唯一精确匹配，调 AI 审查...")
+    res = ai_review_match(product_name, pub_hits, md_content)
+    return {"id": res["id"], "name": res["name"]} if res else None
 
 
 def _merge_multicolumn_values(content: str, attrs: list, lang: str = "zh") -> list:
@@ -477,17 +564,365 @@ def _merge_multicolumn_values(content: str, attrs: list, lang: str = "zh") -> li
     return attrs
 
 
-def extract_specs(md_path: str) -> list:
-    """从 md 文件提取规格属性（合并相同 slug 的属性组）"""
+class _RowspanHTMLTableParser(HTMLParser):
+    """将 HTML <table> 确定性展开为规整二维矩阵（完整处理 rowspan / colspan，零幻觉）。"""
+
+    def __init__(self):
+        super().__init__()
+        self.tables = []
+        self._in_table = 0
+        self._in_tr = False
+        self._in_cell = False
+        self._cur_rows = []
+        self._cur_row = []
+        self._cur_cell_buf = []
+        self._cur_span = (1, 1)
+
+    def handle_starttag(self, tag, attrs):
+        t = tag.lower()
+        ad = dict(attrs)
+        if t == "table":
+            if self._in_table == 0:
+                self._cur_rows = []
+            self._in_table += 1
+        elif t == "tr" and self._in_table == 1:
+            self._in_tr = True
+            self._cur_row = []
+        elif t in ("td", "th") and self._in_tr:
+            self._in_cell = True
+            self._cur_cell_buf = []
+            try:
+                rs = max(1, int(ad.get("rowspan") or 1))
+            except ValueError:
+                rs = 1
+            try:
+                cs = max(1, int(ad.get("colspan") or 1))
+            except ValueError:
+                cs = 1
+            self._cur_span = (rs, cs)
+        elif t == "br" and self._in_cell:
+            self._cur_cell_buf.append(" ")
+
+    def handle_endtag(self, tag):
+        t = tag.lower()
+        if t in ("td", "th") and self._in_cell:
+            text = _html.unescape("".join(self._cur_cell_buf))
+            text = re.sub(r"\s+", " ", text).strip()
+            self._cur_row.append((text, self._cur_span[0], self._cur_span[1]))
+            self._in_cell = False
+        elif t == "tr" and self._in_tr:
+            if self._cur_row:
+                self._cur_rows.append(self._cur_row)
+            self._in_tr = False
+        elif t == "table" and self._in_table > 0:
+            self._in_table -= 1
+            if self._in_table == 0 and self._cur_rows:
+                self.tables.append(self._expand_grid(self._cur_rows))
+
+    def handle_data(self, data):
+        if self._in_cell:
+            self._cur_cell_buf.append(data)
+
+    @staticmethod
+    def _expand_grid(raw_rows: list) -> list:
+        grid = []
+        occupied = {}  # (r, c) -> text
+        for r_idx, row in enumerate(raw_rows):
+            c_idx = 0
+            out_row = []
+            for text, rs, cs in row:
+                while (r_idx, c_idx) in occupied:
+                    out_row.append(occupied.pop((r_idx, c_idx)))
+                    c_idx += 1
+                for dc in range(cs):
+                    out_row.append(text)
+                    for dr in range(1, rs):
+                        occupied[(r_idx + dr, c_idx + dc)] = text
+                c_idx += cs
+            while (r_idx, c_idx) in occupied:
+                out_row.append(occupied.pop((r_idx, c_idx)))
+                c_idx += 1
+            grid.append(out_row)
+        max_c = max((len(r) for r in grid), default=0)
+        return [r + [""] * (max_c - len(r)) for r in grid]
+
+
+def _clean_text(s: str) -> str:
+    s = _html.unescape(str(s or ""))
+    s = s.replace("**", "").replace("__", "")
+    s = _EMOJI_RE.sub("", s)
+    return re.sub(r"[ \t\r\n]+", " ", s).strip()
+
+
+def _clean_spec_attrs(attrs: list) -> list:
+    """确定性清洗属性组名、属性名与属性值：还原 &amp;、去掉 ** 与无意义 emoji。"""
+    cleaned = []
+    for a in attrs:
+        gname = _clean_text(a.get("name", ""))
+        old_vals = a.get("optionValues") or {}
+        new_opts = []
+        new_vals = {}
+        seen = set()
+        for opt in a.get("options") or []:
+            c_opt = _clean_text(opt)
+            if not c_opt or c_opt in seen:
+                continue
+            seen.add(c_opt)
+            new_opts.append(c_opt)
+            raw_v = old_vals.get(opt, old_vals.get(c_opt, ""))
+            new_vals[c_opt] = _clean_text(raw_v)
+        if gname and new_opts:
+            item = dict(a)
+            item["name"] = gname
+            item["options"] = new_opts
+            item["optionValues"] = new_vals
+            cleaned.append(item)
+    return cleaned
+
+
+def _norm_license_symbol(val: str) -> str:
+    v = _clean_text(val)
+    if v in ("√", "✔", "Yes", "yes", "Y", "●"):
+        return "✓"
+    if v in ("×", "✘", "No", "no", "N", "-", "—", ""):
+        return "✗"
+    return v
+
+
+def _strip_product_prefix(ver_name: str, product_name: str) -> str:
+    """把 '小星云管家基础版' 简化为 '基础版'，'InCloud Manager Essential' 简化为 'Essential'，与线上格式一致。"""
+    v = _clean_text(ver_name)
+    for pref in (product_name, "小星云管家", "InCloud Manager", "InCloudManager", "DeviceLive", "白鹰能源管家", "Eagle Energy Manager"):
+        if pref and v.lower().startswith(pref.lower()) and len(v) > len(pref) + 1:
+            v = v[len(pref):].strip(" -—:：")
+            break
+    return v or _clean_text(ver_name)
+
+
+def _extract_html_license_groups(content: str, lang: str, product_name: str) -> list:
+    """专门扫描文档里的 HTML 许可证/功能矩阵表（支持 rowspan/colspan 展开），转成线上标准格式。"""
+    lines = content.splitlines()
+    # 按标题切段，找出标题含 许可证 / License 的章节
+    headings = []
+    for i, ln in enumerate(lines):
+        m = re.match(r"^(#{1,4})\s+(.+?)\s*$", ln)
+        if m:
+            clean_h = re.sub(r"<[^>]+>", "", m.group(2)).strip()
+            headings.append((i, len(m.group(1)), clean_h))
+
+    groups = []
+    for pos, (start_i, lvl, title) in enumerate(headings):
+        tl = title.lower()
+        if not ("许可证" in tl or "license" in tl):
+            continue
+        end_i = len(lines)
+        for nxt_i, nxt_lvl, _ in headings[pos + 1:]:
+            if nxt_lvl <= lvl:
+                end_i = nxt_i
+                break
+        sec = "\n".join(lines[start_i:end_i])
+        if "<table" not in sec.lower():
+            continue
+
+        parser = _RowspanHTMLTableParser()
+        parser.feed(sec)
+        for grid in parser.tables:
+            if len(grid) < 3 or len(grid[0]) < 3:
+                continue
+            headers = [_clean_text(h) for h in grid[0]]
+            # 判断是否为 4+ 列矩阵（模块 | 功能 | 版本1 | 版本2...）或 3 列（功能 | 版本1 | 版本2）
+            is_4col = len(headers) >= 4
+            ver_cols = headers[2:] if is_4col else headers[1:]
+            ver_labels = [_strip_product_prefix(v, product_name) for v in ver_cols]
+
+            options = []
+            opt_values = {}
+            for row in grid[1:]:
+                if all(not _clean_text(c) for c in row):
+                    continue
+                if is_4col:
+                    mod = _clean_text(row[0])
+                    feat = _clean_text(row[1])
+                    if not feat or feat == headers[1]:
+                        continue
+                    opt_name = f"{mod} - {feat}" if (mod and mod != feat) else feat
+                    vals = [_norm_license_symbol(c) for c in row[2:2 + len(ver_labels)]]
+                else:
+                    feat = _clean_text(row[0])
+                    if not feat or feat == headers[0]:
+                        continue
+                    opt_name = feat
+                    vals = [_norm_license_symbol(c) for c in row[1:1 + len(ver_labels)]]
+
+                if opt_name in opt_values:
+                    continue
+                options.append(opt_name)
+                opt_values[opt_name] = "\u3000".join(f"{vl}：{vv}" for vl, vv in zip(ver_labels, vals))
+
+            if options:
+                gname = "许可证清单" if lang == "zh" else "License List"
+                groups.append({
+                    "name": gname,
+                    "slug": "license-list",
+                    "options": options,
+                    "optionValues": opt_values,
+                    "visible": True,
+                    "variation": False,
+                    "position": 99,
+                })
+                log(f"HTML 许可证矩阵展开成功: {gname} ({len(options)} 项)")
+    return groups
+
+
+def ai_review_spec_groups(attrs: list, product_name: str, lang: str) -> list:
+    """DeepSeek 逐组语义审查关卡（1 篇文档打包 1 次调用，传完整键值对）。
+    标准硬件技术组直接免审；硬黑名单直接拦截；非常规组由 AI 判 KEEP / DROP。
+    """
+    if not attrs:
+        return []
+
+    kept = []
+    to_review = []
+    for a in attrs:
+        gname = a.get("name", "")
+        gl = gname.lower()
+        if any(hk in gl for hk in HARD_DROP_GROUP_KW):
+            log(f"硬黑名单拦截非规格组: [{gname}]")
+            continue
+        if any(sk in gl for sk in SAFE_SPEC_GROUP_KW):
+            kept.append(a)
+            continue
+        to_review.append(a)
+
+    if not to_review:
+        return kept
+    if not LLM_API_URL or not LLM_API_KEY:
+        log(f"未配置 LLM_API_KEY，保留 {len(to_review)} 个非常规组")
+        return kept + to_review
+
+    brief = []
+    for idx, a in enumerate(to_review):
+        opts = a.get("options") or []
+        vals = a.get("optionValues") or {}
+        samples = [f"{o}: {vals.get(o, '')}" for o in opts[:5]]
+        brief.append({"idx": idx, "group_name": a.get("name", ""), "total_items": len(opts), "samples": samples})
+
+    sys_prompt = (
+        "你是映翰通官网产品规格页审核专家。请对以下候选属性组逐一判断应 KEEP 还是 DROP：\n"
+        "- KEEP（保留）：产品硬件/软件技术规格、接口能力、功能/许可证清单、以及硬件产品的核心特性/优点/亮点/创新点（官网允许展示规格参数和部分硬件优点）。\n"
+        "- DROP（拦截）：模拟演示流程（如故障排查步骤、门店断网、月度巡检）、运维痛点/场景故事、竞品对比、文档修订记录、服务与支持联系方式、纯订购型号编码表。\n"
+        '仅返回严格 JSON: {"decisions":[{"idx":0,"action":"KEEP|DROP","reason":"15字内中文原因"}]}'
+    )
+    usr_prompt = json.dumps({"product": product_name, "lang": lang, "groups": brief}, ensure_ascii=False)
+    try:
+        r = requests.post(
+            LLM_API_URL,
+            headers={"Authorization": f"Bearer {LLM_API_KEY}", "Content-Type": "application/json"},
+            json={
+                "model": LLM_MODEL,
+                "temperature": 0.0,
+                "enable_thinking": False,
+                "max_tokens": 1000,
+                "messages": [
+                    {"role": "system", "content": sys_prompt},
+                    {"role": "user", "content": usr_prompt},
+                ],
+            },
+            timeout=45,
+        )
+        if r.status_code != 200:
+            log(f"AI 规格组审查 HTTP {r.status_code}，默认保留非常规组")
+            return kept + to_review
+        txt = (r.json().get("choices") or [{}])[0].get("message", {}).get("content", "").strip()
+        m = re.search(r"\{[\s\S]*\}", txt)
+        decisions = json.loads(m.group(0)).get("decisions", []) if m else []
+        dec_map = {int(d["idx"]): d for d in decisions if "idx" in d}
+        for idx, a in enumerate(to_review):
+            d = dec_map.get(idx)
+            if d and str(d.get("action", "")).upper() == "DROP":
+                log(f"AI 审查拦截非规格组: [{a['name']}] - {d.get('reason', '')}")
+            else:
+                kept.append(a)
+        return kept
+    except Exception as e:
+        log(f"AI 规格组审查异常({e})，默认保留非常规组")
+        return kept + to_review
+
+
+def _extract_whitelisted_md_groups(content: str, missing_names: set) -> list:
+    """当白名单明确要求某个章节（如『核心参数速览』），但 batch_extract.is_spec_table 启发式漏抽时，直接按标题精准补抽该节 Markdown 表。"""
+    if not missing_names:
+        return []
+    lines = content.splitlines()
+    headings = []
+    for i, ln in enumerate(lines):
+        m = re.match(r"^(#{1,4})\s+(.+?)\s*$", ln)
+        if m:
+            clean_h = re.sub(r"<[^>]+>", "", m.group(2)).strip()
+            clean_h = re.sub(r"^\d+(?:\.\d+)*\.?\s*", "", clean_h).strip()
+            headings.append((i, len(m.group(1)), clean_h))
+
+    extra = []
+    for pos, (start_i, lvl, title) in enumerate(headings):
+        if title not in missing_names:
+            continue
+        end_i = len(lines)
+        for nxt_i, nxt_lvl, _ in headings[pos + 1:]:
+            if nxt_lvl <= lvl:
+                end_i = nxt_i
+                break
+        sec_lines = lines[start_i + 1:end_i]
+        # 找第一张 2 列 Markdown 表格
+        options = []
+        opt_values = {}
+        i = 0
+        while i < len(sec_lines):
+            ln = sec_lines[i].strip()
+            if ln.startswith("|") and i + 1 < len(sec_lines) and set(sec_lines[i + 1].strip()) <= set("|-: "):
+                j = i + 2
+                while j < len(sec_lines) and sec_lines[j].strip().startswith("|"):
+                    cells = [c.strip() for c in sec_lines[j].strip().strip("|").split("|")]
+                    if len(cells) >= 2:
+                        k = _clean_text(cells[0])
+                        # 将 [text](url) 转为 text
+                        v_raw = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", cells[1])
+                        v = _clean_text(v_raw)
+                        if k and k not in opt_values:
+                            options.append(k)
+                            opt_values[k] = v
+                    j += 1
+                break
+            i += 1
+        if options:
+            slug = "core-params" if title == "核心参数速览" else f"spec-{abs(hash(title)) % 10**10}"
+            extra.append({
+                "name": title,
+                "slug": slug,
+                "options": options,
+                "optionValues": opt_values,
+                "visible": True,
+                "variation": False,
+                "position": 0,
+            })
+            log(f"白名单章节精准补抽成功: {title} ({len(options)} 项)")
+    return extra
+
+
+def extract_specs(md_path: str, enable_ai_review: bool = True) -> list:
+    """从 md 文件提取规格属性（含 HTML rowspan 许可证矩阵展开 + 格式清洗 + 白名单/AI 审查）"""
     file_path = Path(md_path)
     if not file_path.exists():
         log(f"文件不存在: {md_path}")
         return []
 
-    content = file_path.read_text(encoding="utf-8")
+    content = file_path.read_text(encoding="utf-8", errors="replace")
+    info = parse_path(md_path.replace("\\", "/"))
+    lang = info["site"] if info else ("zh" if "/zh/" in md_path.replace("\\", "/") else "en")
+    prod_name = info["product"] if info else ""
 
     # 动态导入 batch_extract
-    sys.path.insert(0, str(SPECS_PKG))
+    if str(SPECS_PKG) not in sys.path:
+        sys.path.insert(0, str(SPECS_PKG))
     from batch_extract import parse_tables
 
     raw_attrs = parse_tables(content)
@@ -498,9 +933,10 @@ def extract_specs(md_path: str) -> list:
     for a in raw_attrs:
         slug = a["slug"]
         if slug in merged:
-            # 合并 options 和 optionValues
             existing = merged[slug]
-            existing["options"] = list(set(existing["options"] + a.get("options", [])))
+            for opt in a.get("options", []):
+                if opt not in existing["options"]:
+                    existing["options"].append(opt)
             existing["optionValues"].update(a.get("optionValues", {}))
         else:
             merged[slug] = {
@@ -513,23 +949,38 @@ def extract_specs(md_path: str) -> list:
                 "position": a.get("position", 0),
             }
 
+    # 补充解析 HTML 许可证矩阵表（解决有 MD 表时跳过 HTML 表 + rowspan 错位问题）
+    html_lic = _extract_html_license_groups(content, lang=lang, product_name=prod_name)
+    for lg in html_lic:
+        merged[lg["slug"]] = lg
+
     result = list(merged.values())
 
-    # 后处理：多列表格融合（如 License 对比表：功能|基础版|高级版）
-    lang = "zh" if "/zh/" in md_path.replace("\\", "/") else "en"
+    # 后处理：Markdown 多列表格融合
     result = _merge_multicolumn_values(content, result, lang=lang)
-    log(f"合并后 {len(result)} 个规格属性组")
+    # 确定性格式清洗（&amp; / ** / emoji）
+    result = _clean_spec_attrs(result)
+    log(f"合并清洗后 {len(result)} 个规格属性组")
 
-    # 规格组白名单过滤（营销型文档只保留指定组；空集合 = 不上传任何规格）
-    info = parse_path(md_path.replace("\\", "/"))
+    # 规格组白名单过滤（已人工锁定白名单的云服务优先按白名单保留；若白名单章节被 is_spec_table 漏抽则自动补抽）
+    has_whitelist = False
     if info:
         allowed = SPEC_GROUP_WHITELIST.get(info["product"], {}).get(info["site"])
         if allowed is not None:
+            has_whitelist = True
+            existing_names = {a.get("name") for a in result}
+            missing = set(allowed) - existing_names
+            if missing:
+                result.extend(_extract_whitelisted_md_groups(content, missing))
             kept = [a for a in result if a.get("name") in allowed]
             if len(kept) != len(result):
-                log(f"白名单过滤: {info['product']}/{info['site']} "
-                    f"{len(result)} -> {len(kept)} 组")
+                log(f"白名单过滤: {info['product']}/{info['site']} {len(result)} -> {len(kept)} 组")
             result = kept
+
+    # 非白名单产品走硬黑名单 + DeepSeek 逐组语义审查关卡
+    if enable_ai_review and not has_whitelist:
+        result = ai_review_spec_groups(result, product_name=prod_name, lang=lang)
+
     return result
 
 
@@ -537,16 +988,11 @@ def get_existing_specs(product_id: int, site: str) -> dict:
     """获取产品现有规格属性，返回 {"groups": {slug: {name, options}},
     "values": {slug: {option_name: desc}}}。values 来自 _attr_desc_ meta。"""
     empty = {"groups": {}, "values": {}}
-    wp_url = SITES[site].get("wp_url", "")
-    if not wp_url:
+    wp_url, wp_user, pw = _get_wp_auth_and_url(site)
+    if not wp_url or not pw:
         return empty
 
-    env_map = {"zh": "WP_ZH_APP_PASSWORD", "en": "WP_EN_APP_PASSWORD"}
-    pw = os.environ.get(env_map[site], "") or _sites_config.get(site, {}).get("wp_app_password", "")
-    if not pw:
-        return empty
-
-    auth = basic_auth(_sites_config.get(site, {}).get("wp_user", "admin"), pw)
+    auth = basic_auth(wp_user, pw)
 
     try:
         r = requests.get(
@@ -682,23 +1128,33 @@ def has_specs_changed(new_attrs: list, existing: dict, existing_values: dict | N
     return False
 
 
-def upload_specs(product_id: int, attrs: list, site: str, force: bool = False):
-    """增量上传规格属性（对比现有规格，只在有变化时更新）。
+def upload_specs(product_id: int, attrs: list, site: str, force: bool = False, dry_run: bool = False):
+    """增量上传规格属性（对比现有规格，只在有变化时更新；含骤降 >50% 熔断保护）。
     失败重试 3 次，仍失败则抛出异常。
     """
     if not attrs:
         log("无规格属性可上传")
-        return
+        return "EMPTY"
 
     # 获取现有规格
     state = get_existing_specs(product_id, site)
     existing = state["groups"]
     log(f"现有规格: {len(existing)} 个属性组")
 
+    # 熔断保护：线上 >=4 个属性组且本次骤降超过 50%，拦下不覆盖
+    if not force and len(existing) >= 4 and len(attrs) < len(existing) * 0.5:
+        raise RuntimeError(
+            f"熔断拦截：规格属性组骤降超过 50%（线上 {len(existing)} 组 → 本次 {len(attrs)} 组），确需大幅删减请加 --force"
+        )
+
     # 对比
     if not force and not has_specs_changed(attrs, existing, state["values"]):
         log("规格无变化，跳过上传")
-        return
+        return "NO_CHANGE"
+
+    if dry_run:
+        log(f"[DRY-RUN] 拟更新产品 ID={product_id}: 线上 {len(existing)} 组 → 本次 {len(attrs)} 组 | 组名={[a['name'] for a in attrs]}")
+        return "DRY_RUN_UPDATE"
 
     log("检测到规格变化，开始上传...")
     # 保存临时 JSON
@@ -783,6 +1239,8 @@ def sync_file(file_path: str):
 def main():
     parser = argparse.ArgumentParser(description="规格文档自动同步到 WordPress")
     parser.add_argument("--md-path", help="指定单个 md 文件路径（跳过 git diff）")
+    parser.add_argument("--dry-run", action="store_true", help="干跑模式：只提取审查与线上对比，不写线上")
+    parser.add_argument("--force", action="store_true", help="强制上传（跳过无变化检测与骤降熔断）")
     args = parser.parse_args()
 
     log("=== 规格文档自动同步 ===")
@@ -796,7 +1254,7 @@ def main():
         log("没有变更的 Datasheets md 文件")
         return
 
-    log(f"检测到 {len(files)} 个变更文件:")
+    log(f"检测到 {len(files)} 个变更文件（dry_run={args.dry_run}, force={args.force}）:")
     for f in files:
         log(f"  - {f}")
 
@@ -812,7 +1270,14 @@ def main():
                 skipped += 1
                 continue
 
-            product = find_product_by_name(info["product"], info["site"])
+            md_content = ""
+            try:
+                md_content = Path(f).read_text(encoding="utf-8", errors="replace")
+            except Exception:
+                pass
+            product = find_product_by_name(
+                info["product"], info["site"], md_content=md_content, subdir=info.get("subdir", ""), file_path=f
+            )
             if not product:
                 skipped += 1
                 continue
@@ -822,7 +1287,7 @@ def main():
                 skipped += 1
                 continue
 
-            upload_specs(product["id"], attrs, info["site"])
+            upload_specs(product["id"], attrs, info["site"], force=args.force, dry_run=args.dry_run)
             success += 1
         except Exception as e:
             log(f"错误: {f} - {e}")
@@ -830,6 +1295,8 @@ def main():
 
     log(f"\n=== 同步完成 ===")
     log(f"成功: {success}, 失败: {failed}, 跳过: {skipped}")
+    if failed > 0:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

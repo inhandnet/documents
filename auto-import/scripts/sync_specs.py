@@ -520,14 +520,78 @@ def search_wp_product(product_name: str, site: str, md_content: str = None, file
     return {"id": res["id"], "name": res["name"]} if res else None
 
 
-def _merge_multicolumn_values(content: str, attrs: list, lang: str = "zh") -> list:
-    """后处理：检测多列表格（如 功能|基础版|高级版），将多列值融合到 optionValues。
+def _find_nearest_heading(lines: list, table_start_idx: int) -> str:
+    """向上回溯最近的 Markdown 标题，去掉编号前缀与 HTML 标签，用于匹配 attr['name']。"""
+    for k in range(table_start_idx - 1, max(-1, table_start_idx - 15), -1):
+        s = lines[k].strip()
+        if not s:
+            continue
+        m = re.match(r"^#{1,6}\s+(.+?)\s*$", s)
+        if m:
+            title = re.sub(r"<[^>]+>", "", m.group(1)).strip()
+            title = re.sub(r"^\d+(?:\.\d+)*\.?\s*", "", title).strip()
+            return title
+        # 如果遇到另一张表格，停止回溯
+        if s.startswith("|"):
+            break
+    return ""
 
-    规则：
-      - 各列值相同 → "列名1 & 列名2：共同值"
-      - 各列值不同 → "列名1：值1　列名2：值2"
+
+def _fix_grouped_3col_md_tables(content: str, attrs: list) -> list:
+    """修复 3 列分组型 Markdown 表格（如 | 类别 | 功能 | 说明 | 且第 1 列留空表示沿用上一类别）。
+    防止 batch_extract 把第 1 列当 key、第 2 列当 value 导致列错位与同名功能覆盖。
     """
     lines = content.split("\n")
+    cat_keywords = ("类别", "模块", "分类", "功能模块", "category", "module")
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        if line.strip().startswith("|") and i + 1 < len(lines) and set(lines[i + 1].strip()) <= set("|-: "):
+            header = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(header) == 3 and any(kw in header[0].lower() for kw in cat_keywords):
+                # 收集表格所有行
+                rows = []
+                j = i + 2
+                while j < len(lines) and lines[j].strip().startswith("|"):
+                    cells = [c.strip() for c in lines[j].strip().strip("|").split("|")]
+                    if len(cells) >= 3:
+                        rows.append(cells[:3])
+                    j += 1
+                # 存在空第 1 列续行，确认是分组型 3 列表格
+                if rows and any(r[0] == "" for r in rows):
+                    tbl_title = _find_nearest_heading(lines, i)
+                    options = []
+                    opt_values = {}
+                    cur_cat = ""
+                    for c0, c1, c2 in rows:
+                        if c0:
+                            cur_cat = _clean_text(c0)
+                        feat = _clean_text(c1)
+                        desc = _clean_text(c2)
+                        if not feat or not desc:
+                            continue
+                        opt_name = f"{cur_cat} - {feat}" if (cur_cat and cur_cat != feat) else feat
+                        if opt_name not in opt_values:
+                            options.append(opt_name)
+                            opt_values[opt_name] = desc
+                    if options and tbl_title:
+                        for attr in attrs:
+                            if attr.get("name", "").strip() == tbl_title:
+                                attr["options"] = options
+                                attr["optionValues"] = opt_values
+                                break
+                i = j
+                continue
+        i += 1
+    return attrs
+
+
+def _merge_multicolumn_values(content: str, attrs: list, lang: str = "zh") -> list:
+    """后处理：检测多列表格（如 功能|基础版|高级版 或 协议|轮询周期|标签数|CPU），
+    仅融合到当前表格所属的 attr['optionValues']，避免跨组同名选项相互覆盖。
+    """
+    lines = content.split("\n")
+    cat_keywords = ("类别", "模块", "分类", "功能模块", "category", "module")
     i = 0
     while i < len(lines):
         line = lines[i]
@@ -536,26 +600,42 @@ def _merge_multicolumn_values(content: str, attrs: list, lang: str = "zh") -> li
             header = [c.strip() for c in line.strip().strip("|").split("|")]
             # 3 列以上才需要融合（第 1 列是参数名，第 2 列起是值）
             if len(header) >= 3:
+                tbl_title = _find_nearest_heading(lines, i)
+                # 跳过由 _fix_grouped_3col_md_tables 专门处理的分组型 3 列表格
+                is_grouped_3col = (len(header) == 3 and any(kw in header[0].lower() for kw in cat_keywords))
                 col_names = header[1:]  # 值列的名称（如 基础版, 高级版）
+                # 精准定位当前表格对应的属性组（按标题匹配），找不到时才回退全量
+                target_attrs = [a for a in attrs if tbl_title and a.get("name", "").strip() == tbl_title]
+                if not target_attrs and not tbl_title:
+                    target_attrs = attrs
+
                 j = i + 2
+                row_acc = {}  # opt_name -> list[merged_val]（支持同表同名多行，如 Modbus TCP 1s & 10s）
+                has_blank_col0 = False
                 while j < len(lines) and lines[j].strip().startswith("|"):
                     cells = [c.strip() for c in lines[j].strip().strip("|").split("|")]
                     if len(cells) >= 2:
-                        opt_name = cells[0]
-                        values = cells[1:]
-                        unique_vals = set(values)
-                        if len(unique_vals) == 1:
-                            # 各列值相同 → "列名1 & 列名2：共同值"
-                            merged_val = f"{' & '.join(col_names)}：{values[0]}"
+                        if cells[0] == "":
+                            has_blank_col0 = True
                         else:
-                            # 值不同 → "列名1：值1　列名2：值2"
-                            merged_val = "　".join(
-                                f"{col}：{val}" for col, val in zip(col_names, values)
-                            )
-                        for attr in attrs:
-                            if opt_name in attr.get("optionValues", {}):
-                                attr["optionValues"][opt_name] = merged_val
+                            opt_name = cells[0]
+                            values = cells[1:]
+                            unique_vals = set(values)
+                            if len(unique_vals) == 1:
+                                merged_val = f"{' & '.join(col_names)}：{values[0]}"
+                            else:
+                                merged_val = "　".join(
+                                    f"{col}：{val}" for col, val in zip(col_names, values)
+                                )
+                            row_acc.setdefault(opt_name, []).append(merged_val)
                     j += 1
+
+                if not (is_grouped_3col and has_blank_col0):
+                    for opt_name, vals_list in row_acc.items():
+                        final_val = "；".join(vals_list)
+                        for attr in target_attrs:
+                            if opt_name in attr.get("optionValues", {}):
+                                attr["optionValues"][opt_name] = final_val
                 i = j
             else:
                 i += 1
@@ -956,7 +1036,8 @@ def extract_specs(md_path: str, enable_ai_review: bool = True) -> list:
 
     result = list(merged.values())
 
-    # 后处理：Markdown 多列表格融合
+    # 后处理：分组型 3 列 Markdown 表格展开（如 白鹰能源管家 功能清单） + 多列表格按组融合
+    result = _fix_grouped_3col_md_tables(content, result)
     result = _merge_multicolumn_values(content, result, lang=lang)
     # 确定性格式清洗（&amp; / ** / emoji）
     result = _clean_spec_attrs(result)

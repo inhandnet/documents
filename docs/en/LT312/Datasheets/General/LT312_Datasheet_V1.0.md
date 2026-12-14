@@ -158,7 +158,7 @@
     <col style="width:29%;">
   </colgroup>
   <tr><th>Model</th><th>Region</th><th>&lt;REGION&gt;</th><th>Serial Port</th></tr>
-  <tr><td>LT312-US915</td><td>North America</td><td>US915, Tx power: 22 dBm</td><td>1 x RS-232 + 1 x RS-485</td></tr>
+  <tr><td>LT312-AM915</td><td>North America</td><td>US915, Tx power: 22 dBm</td><td>1 x RS-232 + 1 x RS-485</td></tr>
   <tr><td>LT312-EU868</td><td>Europe</td><td>EU868, Tx power: 22 dBm</td><td>1 x RS-232 + 1 x RS-485</td></tr>
   <tr><td>LT312-CN470</td><td>China</td><td>CN470, Tx power: 22 dBm</td><td>1 x RS-232 + 1 x RS-485</td></tr>
   <tr><td>LT312-AS923</td><td>Asia-Pacific (except KR/IN)</td><td>AS923, Tx power: 22 dBm</td><td>1 x RS-232 + 1 x RS-485</td></tr>

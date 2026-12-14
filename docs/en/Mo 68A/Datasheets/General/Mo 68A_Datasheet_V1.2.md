@@ -171,10 +171,10 @@ Mo68A: Base Model
 
 ## <span style="color: green;">Product Models</span>
 
-| Base Model | -x | Memory | -y | MIPI Configuration |
-|---------|-------|-----------|-------|-----------|
-| Mo68A | 4G | 4 GB | DC | DSI on MIPI0, CSI on MIPI1 |
-| Mo68A | 8G | 8 GB | DC | DSI on MIPI0, CSI on MIPI1 |
+| Product Series | Full Model | Memory | MIPI Configuration |
+|---------|-------|-----------|-----------|
+| Mo68A | Mo68A-4G-DC | 4GB | DC: DSI on MIPI0, CSI on MIPI1 |
+| Mo68A | Mo68A-8G-DC | 8GB | DC: DSI on MIPI0, CSI on MIPI1 |
 
 **Example**<br/>
 Model: Mo68A-8G-DC<br/>

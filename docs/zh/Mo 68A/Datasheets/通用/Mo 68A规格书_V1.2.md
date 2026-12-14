@@ -170,10 +170,10 @@ Mo68A：基础型号
 
 ## <span style="color: green;">产品型号</span>
 
-| 基础型号 | -x | 内存 | -y | MIPI 配置 |
-|---------|-------|-----------|-------|-----------|
-| Mo68A | 4G | 4 GB | DC | MIPI0 支持 DSI，MIPI1 支持 CSI |
-| Mo68A | 8G | 8 GB | DC | MIPI0 支持 DSI，MIPI1 支持 CSI |
+| 产品系列 | 完整型号 | 内存 | MIPI 配置 |
+|---------|-------|-----------|-----------|
+| Mo68A | Mo68A-4G-DC | 4GB | DC：MIPI0 支持 DSI，MIPI1 支持 CSI |
+| Mo68A | Mo68A-8G-DC | 8GB | DC：MIPI0 支持 DSI，MIPI1 支持 CSI |
 
 **示例**<br/>
 型号：Mo68A-8G-DC<br/>

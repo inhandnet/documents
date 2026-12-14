@@ -95,7 +95,7 @@
     <tr><td style="white-space: nowrap;">内存</td><td>1 GB DDR4，支持升级</td></tr>
     <tr><td style="white-space: nowrap;">存储</td><td>8 GB eMMC 5.1，支持升级</td></tr>
     <tr><td colspan="2"><span style="color: green;"><strong>电源</strong></span></td></tr>
-    <tr><td style="white-space: nowrap;">电压</td><td>3.3 V / 1 A</td></tr>
+    <tr><td style="white-space: nowrap;">电压</td><td>3.3 V</td></tr>
     <tr><td style="white-space: nowrap;">电源架构</td><td>TPS6521402</td></tr>
     <tr><td colspan="2"><span style="color: green;"><strong>安全</strong></span></td></tr>
     <tr><td style="white-space: nowrap;">安全启动</td><td>支持</td></tr>

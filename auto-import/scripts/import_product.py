@@ -28,10 +28,10 @@ from pathlib import Path
 # 依赖
 import requests
 
-# LLM 配置（OpenAI 兼容格式，支持阿里云 DeepSeek 等）
-LLM_API_URL = os.environ.get("LLM_API_URL", "https://llm-tg3jkhnwwk1q7xif.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/chat/completions")
-LLM_API_KEY = os.environ.get("LLM_API_KEY", "")
-LLM_MODEL = os.environ.get("LLM_MODEL", "deepseek-v4-flash")
+# LLM 配置（OpenAI 兼容格式，支持阿里云 DeepSeek 等；兼容 DOC_LLM_* 与 LLM_*）
+LLM_API_URL = os.environ.get("DOC_LLM_API_URL") or os.environ.get("LLM_API_URL") or "https://llm-tg3jkhnwwk1q7xif.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/chat/completions"
+LLM_API_KEY = os.environ.get("DOC_LLM_API_KEY") or os.environ.get("LLM_API_KEY") or ""
+LLM_MODEL = os.environ.get("DOC_LLM_MODEL") or os.environ.get("LLM_MODEL") or "deepseek-v4.1-flash"
 
 # 项目根目录（自动导入产品/）
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -100,43 +100,66 @@ def extract_highlights_with_claude(md_content: str, product: str, site: str) -> 
         icon_list = json.load(f)
     icon_names = [i["name"] for i in icon_list]
 
-    lang_hint = "中文" if site == "zh" else "English"
-    title_example = f'"{product} 系列边缘网关"' if site == "zh" else f'"{product} Series Edge Gateway"'
-    section_example = "产品类型 / 核心场景，不超过 25 字" if site == "zh" else "Product Type / Core Scenario, ≤25 chars"
-    oneliner_example = "一句话卖点，不超过 30 字" if site == "zh" else "One-line pitch, ≤30 chars"
-    overview_hint = "200-400 字" if site == "zh" else "200-400 words"
-    card_title_hint = "4-8 字" if site == "zh" else "3-6 words"
-    card_desc_hint = "30-80 字" if site == "zh" else "30-80 words"
-
-    prompt = f"""你是一位专业的产品文案专家。请从下面的规格书 markdown 中提取以下信息，用于生成 WordPress 产品落地页。
+    if site == "zh":
+        prompt = f"""你是一位专业的工业物联网产品文案专家。请从下面的规格书 markdown 中提取以下信息，用于生成 WordPress 产品落地页。
 
 产品型号：{product}
-目标语言：{lang_hint}（所有文案必须使用此语言输出）
+目标语言：中文（所有文案必须使用中文输出，专业术语与型号保留英文）
 
-要求：
-1. productName：产品型号（如 IG532）
-2. title：产品标题（如 {title_example}）
-3. sectionTitle：分类/场景标题，格式"{section_example}"
-4. oneLiner：{oneliner_example}
-5. overview：产品概述段落（{overview_hint}）
-6. cards：5 张特性卡片，每张包含：
-   - title：特性标题（{card_title_hint}）
-   - desc：详细描述（{card_desc_hint}）
+严格长度与风格要求（对齐官网现有产品页视觉排版，务必遵守）：
+1. productName：产品型号（如 "{product}"）
+2. title：产品主标题（如 "{product} 工业级蜂窝路由器" 或 "{product} 多串口边缘网关"，8-18 字）
+3. sectionTitle：特性区副标题（产品定位/核心场景，14-24 字，如 "面向高带宽工业联网的云管理型 5G 工业路由器"）
+4. oneLiner：首屏 Banner 简介（70-100 字，1-2 句完整介绍：交代目标场景 + 核心硬件/网络能力 + 带来的价值，不要只写一句短口号，也严禁超过 105 字）
+5. cards：5 张特性卡片，每张包含：
+   - title：特性标题（4-10 字，精炼有力）
+   - desc：卡片描述（35-60 字，1-2 句话，紧凑展示关键参数与核心收益，严禁超过 65 字）
    - icon：从下方"可用图标"中选择一个最匹配的 SVG 文件名
    - 5 张卡片的 icon 必须互不相同
 
-可用图标（从中选择）：
-{json.dumps(icon_names, ensure_ascii=False, indent=2)}
+可用图标（必须严格从下列文件名中选择）：
+{json.dumps(icon_names, ensure_ascii=False)}
 
-选择图标时：
+选择图标原则：
 - 优先匹配标题或描述的关键词（如"多串口"→MultiDevice.svg，"协议"→Protocol.svg）
-- 5 张卡片覆盖不同维度（网络、计算、安全、可靠性、管理等）
+- 5 张卡片覆盖不同维度（网络接入、可靠性/冗余、接口/协议、安全、云管理/工业防护等）
 
-输出严格的 JSON 格式，不要包含 markdown 代码块标记：
-
-{{"productName": "...", "title": "...", "sectionTitle": "...", "oneLiner": "...", "overview": "...", "cards": [{{"icon": "...svg", "title": "...", "desc": "..."}}]}}
+只输出严格的 JSON，不要包含任何 markdown 代码块标记或多余说明：
+{{"productName": "...", "title": "...", "sectionTitle": "...", "oneLiner": "...", "cards": [{{"icon": "...svg", "title": "...", "desc": "..."}}]}}
 
 规格书内容：
+---
+{md_content}
+---
+"""
+    else:
+        prompt = f"""You are a senior industrial IoT product copywriter. Extract structured landing-page copy from the datasheet markdown below for WordPress.
+
+Product Model: {product}
+Target Language: English (all copy must be in natural, concise B2B English)
+
+Strict length & style guidelines (matched to live InHand product pages — follow closely):
+1. productName: Exact product model (e.g., "{product}")
+2. title: Hero product title (e.g., "{product} Industrial Cellular Router", 3-7 words)
+3. sectionTitle: Highlights section heading (5-9 words / 35-60 chars, e.g., "Secure, Resilient Connectivity for Critical Infrastructure")
+4. oneLiner: Hero banner summary (20-32 words / 150-220 chars, 1-2 complete sentences covering target scenarios, key capabilities, and management/reliability value — NOT a short 4-word tagline)
+5. cards: Exactly 5 feature cards, each with:
+   - title: Concise card heading (2-5 words, ≤35 chars)
+   - desc: Crisp card description (15-24 words / 105-160 chars, 1-2 short sentences highlighting concrete specs & benefits — NEVER exceed 26 words)
+   - icon: Best-matching SVG filename from the Available Icons list below
+   - All 5 icons must be unique
+
+Available Icons (choose exact filenames only):
+{json.dumps(icon_names, ensure_ascii=False)}
+
+Icon selection rules:
+- Match keywords in each card's title/description (e.g., serial/multi-port -> MultiDevice.svg, protocol -> Protocol.svg)
+- Cover 5 distinct dimensions (connectivity, redundancy/failover, interfaces/protocols, security, cloud management/industrial design)
+
+Output strict JSON only, with no markdown code fences or extra text:
+{{"productName": "...", "title": "...", "sectionTitle": "...", "oneLiner": "...", "cards": [{{"icon": "...svg", "title": "...", "desc": "..."}}]}}
+
+Datasheet content:
 ---
 {md_content}
 ---
@@ -146,7 +169,9 @@ def extract_highlights_with_claude(md_content: str, product: str, site: str) -> 
     payload = {
         "model": LLM_MODEL,
         "messages": [{"role": "user", "content": prompt}],
-        "max_tokens": 8192,
+        "max_tokens": 4096,
+        "temperature": 0.2,
+        "enable_thinking": False,
     }
     headers = {
         "Authorization": f"Bearer {llm_key}",
@@ -183,7 +208,7 @@ def extract_highlights_with_claude(md_content: str, product: str, site: str) -> 
             raise
 
     # 校验
-    required = ["productName", "title", "sectionTitle", "oneLiner", "overview", "cards"]
+    required = ["productName", "title", "sectionTitle", "oneLiner", "cards"]
     for k in required:
         if k not in result:
             raise RuntimeError(f"Claude 输出缺少字段: {k}")
@@ -334,7 +359,7 @@ def upload_specs(product_id: int, attrs: list, site: str):
         env = os.environ.copy()
         env["WP_SITE"] = site
         env["WP_URL"] = SITES[site]["wp_url"]
-        env["WP_USER"] = "admin"
+        env["WP_USER"] = os.environ.get(f"WP_{site.upper()}_USER", "admin")
         env["WP_APP_PASSWORD"] = os.environ.get(f"WP_{site.upper()}_APP_PASSWORD", "")
         env["PYTHONIOENCODING"] = "utf-8"  # 强制 Python 子进程用 UTF-8
         result = subprocess.run(

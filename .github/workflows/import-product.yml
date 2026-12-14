@@ -62,7 +62,7 @@ jobs:
         env:
           LLM_API_URL: ${{ secrets.LLM_API_URL || 'https://llm-tg3jkhnwwk1q7xif.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/chat/completions' }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-          LLM_MODEL: ${{ secrets.LLM_MODEL || 'deepseek-v4-flash' }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL || 'deepseek-v4.1-flash' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_RAW_BASE: ${{ secrets.GITHUB_RAW_BASE || 'https://raw.githubusercontent.com/inhandnet/documents/master/' }}
           WP_ZH_URL: ${{ secrets.WP_ZH_URL }}

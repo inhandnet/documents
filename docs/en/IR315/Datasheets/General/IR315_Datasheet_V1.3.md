@@ -404,7 +404,15 @@ Suitable for atmospheric monitoring, water quality monitoring, noise monitoring,
 | Maintenance Tools | Ping, traceroute, speed test, ARPING |
 
 <style>
-  h1[id="8-ordering-information"] + table { font-size: 10px; }
+  h1[id="8-ordering-information"] + table { font-size: 10px; table-layout: fixed; }
+  h1[id="8-ordering-information"] + table th,
+  h1[id="8-ordering-information"] + table td { padding-left: 6px; padding-right: 6px; }
+  h1[id="8-ordering-information"] + table th:nth-child(1) { width: 27%; }
+  h1[id="8-ordering-information"] + table th:nth-child(2) { width: 13%; }
+  h1[id="8-ordering-information"] + table th:nth-child(3) { width: 32%; }
+  h1[id="8-ordering-information"] + table th:nth-child(4) { width: 11.5%; }
+  h1[id="8-ordering-information"] + table th:nth-child(5) { width: 8%; }
+  h1[id="8-ordering-information"] + table th:nth-child(6) { width: 8.5%; }
 </style>
 
 # <span style="color: green;">8. Ordering Information</span>
@@ -418,7 +426,7 @@ Suitable for atmospheric monitoring, water quality monitoring, noise monitoring,
 | IR315-FQ68-<WLAN/NA>-<S/NA> | Latin America | Cat.4<br/>LTE FDD: B1/B2/B3/B4/B5/B7/B8/B28/B66<br/>LTE TDD: B40<br/>WCDMA: B1/B2/B4/B5/B8<br/>GSM: B2/B3/B5/B8 | WLAN: Wi-Fi<br/>NA: no Wi-Fi | S: Serial<br/>NA: IO | - |
 | IR315-FQ88-<WLAN/NA>-S | Japan | Cat.4<br/>LTE-FDD: B1/B3/B8/B18/B19/B26<br/>LTE-TDD: B41<br/>WCDMA: B1/B6/B8/B19 | WLAN: Wi-Fi<br/>NA: no Wi-Fi | S: Serial |  |
 | IR315-FQ38-<WLAN/NA>-<S/NA> | North America | Cat.4<br/>LTE-FDD: B2/B4/B5/B12/B13/B14/B66/B71<br/>WCDMA: B2/B4/B5 | WLAN: Wi-Fi<br/>NA: no Wi-Fi | S: Serial<br/>NA: IO | - |
-| IR315-FF39-<WLAN/NA>-<S/NA> | North America | Cat.6<br/>LTE-FDD: B2/B4/B5/B7/B12/B13/B14/B17/B25/B26/B29/B30/B66/B71<br/>LTE-TDD: B41/B42/B43/B46/B48<br/>WCDMA: B2/B4/B5WLAN: Wi-Fi<br/>NA: no Wi-Fi | WLAN: Wi-Fi<br/>NA: no Wi-Fi | S: Serial<br/>NA: IO | - |
+| IR315-FF39-<WLAN/NA>-<S/NA> | North America | Cat.6<br/>LTE-FDD: B2/B4/B5/B7/B12/B13/B14/B17/B25/B26/B29/B30/B66/B71<br/>LTE-TDD: B41/B42/B43/B46/B48<br/>WCDMA: B2/B4/B5 | WLAN: Wi-Fi<br/>NA: no Wi-Fi | S: Serial<br/>NA: IO | - |
 | IR315-FF39-WLAN-<S/NA>-G | North America | Cat.6<br/>LTE-FDD: B2/B4/B5/B7/B12/B13/B14/B17/B25/B26/B29/B30/B66/B71<br/>LTE-TDD: B41/B42/B43/B46/B48<br/>WCDMA: B2/B4/B5 | WLAN: Wi-Fi | S: Serial<br/>NA: IO | G: GNSS |
 |                             |                          |                                                              |                              |                      |         |
 

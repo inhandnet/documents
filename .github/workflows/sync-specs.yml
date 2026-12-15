@@ -80,6 +80,7 @@ jobs:
           pip install requests
 
       - name: Sync specs (WooCommerce attributes)
+        id: sync_specs
         if: ${{ github.event_name == 'push' || inputs.run_specs }}
         continue-on-error: true
         run: |
@@ -93,6 +94,8 @@ jobs:
           eval python auto-import/scripts/sync_specs.py $ARGS
 
       - name: Sync standard models (AI clean + guard)
+        id: sync_models
+        continue-on-error: true
         run: |
           ARGS=""
           if [ -n "${{ inputs.md_path }}" ]; then
@@ -105,3 +108,9 @@ jobs:
             ARGS="$ARGS --force"
           fi
           eval python auto-import/scripts/sync_standard_models.py $ARGS
+
+      - name: Check sync results
+        if: ${{ steps.sync_specs.outcome == 'failure' || steps.sync_models.outcome == 'failure' }}
+        run: |
+          echo "::error::同步步骤存在失败（sync_specs=${{ steps.sync_specs.outcome }}, sync_models=${{ steps.sync_models.outcome }}），请查看上方日志"
+          exit 1

@@ -484,11 +484,7 @@ def find_product_by_name(
         if q in seen_q:
             continue
         seen_q.add(q)
-        try:
-            prods = _wp_search_products(q, site)
-        except Exception as e:
-            log(f"检索产品列表 {q} 出错: {e}")
-            continue
+        prods = _wp_search_products(q, site)
 
         filtered = prods if from_poweris else [p for p in prods if _is_candidate_relevant(product_name, p)]
         for p in filtered:

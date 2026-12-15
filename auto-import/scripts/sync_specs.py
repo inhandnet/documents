@@ -415,8 +415,9 @@ def _get_all_wp_products(site: str) -> list:
         if r.status_code == 400 and page > 1:
             break
         if r.status_code != 200:
-            log(f"拉取 WP 产品列表失败: HTTP {r.status_code}")
-            break
+            raise RuntimeError(
+                f"拉取 WP 产品列表失败 ({site}) HTTP {r.status_code}: {r.text[:200]}"
+            )
         batch = r.json()
         if not batch:
             break

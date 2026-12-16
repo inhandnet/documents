@@ -55,7 +55,7 @@
 
 ## Core62L31
 
-- [Core62L31 规格书 v1.0](Core62L31/Datasheets/%E9%80%9A%E7%94%A8/Core62L31%E6%A0%B8%E5%BF%83%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6_V1.0.md): Core62L31 规格书 v1.0
+- [Core62L31 规格书 v1.0](Core62L31/Datasheets/%E9%80%9A%E7%94%A8/Core62L%E6%A0%B8%E5%BF%83%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6_V1.0.md): Core62L31 规格书 v1.0
 
 ## Core6734
 

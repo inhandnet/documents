@@ -75,7 +75,7 @@ hide:
         <ul class="pm-card__links">
         <li><a href="CR602/certifications.html" title="CR602 Certifications">Certifications</a></li>
         <li><a href="CR602/drawings.html" title="CR602 Drawings">Drawings</a></li>
-        <li><a href="CR602/Manuals/User%20manual/CR602_User%20manual_V1.0.html" title="CR602 User Manual">User manual V1.0</a></li>
+        <li><a href="CR602/Manuals/User%20manual/CR602_User%20manual.html" title="CR602 User Manual">User manual</a></li>
         </ul>
       </div>
     </div>

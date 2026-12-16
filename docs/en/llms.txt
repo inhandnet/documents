@@ -85,22 +85,22 @@
 
 ## CR602
 
-- [CR602 User Manual](CR602/Manuals/User%20manual/CR602_User%20manual_V1.0.md): CR602 User manual v1.0 — The CR602 is a cloud-managed 5G CPE that provides high-speed, secure, and user-friendly 5G network access for business e…
-  - [Front Matter](CR602/Manuals/User%20manual/CR602_User%20manual_V1.0.md#front-matter)
-  - [1.1 Overview](CR602/Manuals/User%20manual/CR602_User%20manual_V1.0.md#11-overview)
-  - [1.2 Indicator Description](CR602/Manuals/User%20manual/CR602_User%20manual_V1.0.md#12-indicator-description)
-  - [1.3 Restoring Factory Settings](CR602/Manuals/User%20manual/CR602_User%20manual_V1.0.md#13-restoring-factory-settings)
-  - [1.4 Default Settings](CR602/Manuals/User%20manual/CR602_User%20manual_V1.0.md#14-default-settings)
-  - [2.1 Pre-Installation Preparation](CR602/Manuals/User%20manual/CR602_User%20manual_V1.0.md#21-pre-installation-preparation)
-  - [2.2 Installation Guide](CR602/Manuals/User%20manual/CR602_User%20manual_V1.0.md#22-installation-guide)
-  - [2.3 Quick Check](CR602/Manuals/User%20manual/CR602_User%20manual_V1.0.md#23-quick-check)
-  - [Scenario 1: Cellular Network Access](CR602/Manuals/User%20manual/CR602_User%20manual_V1.0.md#scenario-1-cellular-network-access)
-  - [Scenario 2: Accessing the Web Management Interface](CR602/Manuals/User%20manual/CR602_User%20manual_V1.0.md#scenario-2-accessing-the-web-management-interface)
-  - [Scenario 3: Configuring Wi-Fi](CR602/Manuals/User%20manual/CR602_User%20manual_V1.0.md#scenario-3-configuring-wi-fi)
-  - [Scenario 4: Configuring VPN](CR602/Manuals/User%20manual/CR602_User%20manual_V1.0.md#scenario-4-configuring-vpn)
-  - [4.1 Dashboard](CR602/Manuals/User%20manual/CR602_User%20manual_V1.0.md#41-dashboard)
-  - [4.2 Status](CR602/Manuals/User%20manual/CR602_User%20manual_V1.0.md#42-status)
-  - [4.3 Internet](CR602/Manuals/User%20manual/CR602_User%20manual_V1.0.md#43-internet)
+- [CR602 User Manual](CR602/Manuals/User%20manual/CR602_User%20manual.md): CR602 User manual — The CR602 is a cloud-managed 5G CPE that provides high-speed, secure, and user-friendly 5G network access for business e…
+  - [Front Matter](CR602/Manuals/User%20manual/CR602_User%20manual.md#front-matter)
+  - [1.1 Overview](CR602/Manuals/User%20manual/CR602_User%20manual.md#11-overview)
+  - [1.2 Indicator Description](CR602/Manuals/User%20manual/CR602_User%20manual.md#12-indicator-description)
+  - [1.3 Restoring Factory Settings](CR602/Manuals/User%20manual/CR602_User%20manual.md#13-restoring-factory-settings)
+  - [1.4 Default Settings](CR602/Manuals/User%20manual/CR602_User%20manual.md#14-default-settings)
+  - [2.1 Pre-Installation Preparation](CR602/Manuals/User%20manual/CR602_User%20manual.md#21-pre-installation-preparation)
+  - [2.2 Installation Guide](CR602/Manuals/User%20manual/CR602_User%20manual.md#22-installation-guide)
+  - [2.3 Quick Check](CR602/Manuals/User%20manual/CR602_User%20manual.md#23-quick-check)
+  - [2.4 Power Off](CR602/Manuals/User%20manual/CR602_User%20manual.md#24-power-off)
+  - [Scenario 1: Cellular Network Access](CR602/Manuals/User%20manual/CR602_User%20manual.md#scenario-1-cellular-network-access)
+  - [Scenario 2: Accessing the Web Management Interface](CR602/Manuals/User%20manual/CR602_User%20manual.md#scenario-2-accessing-the-web-management-interface)
+  - [Scenario 3: Configuring Wi-Fi](CR602/Manuals/User%20manual/CR602_User%20manual.md#scenario-3-configuring-wi-fi)
+  - [Scenario 4: Configuring VPN](CR602/Manuals/User%20manual/CR602_User%20manual.md#scenario-4-configuring-vpn)
+  - [4.1 Dashboard](CR602/Manuals/User%20manual/CR602_User%20manual.md#41-dashboard)
+  - [4.2 Status](CR602/Manuals/User%20manual/CR602_User%20manual.md#42-status)
 - [CR602 Datasheet v1.3](CR602/Datasheets/General/CR602_Datasheet_V1.3.md): CR602 Datasheet v1.3 — High-Speed Connectivity, Smart on the Go
 - [CR602 Certifications](CR602/certifications.md): CR602 certification list (EN18031, FCC, IC, PTCRB) with links to the original certificate files
 - [CR602 Drawings](CR602/drawings.md): CR602 mechanical drawings (2D, 3D) with links to the original drawing files

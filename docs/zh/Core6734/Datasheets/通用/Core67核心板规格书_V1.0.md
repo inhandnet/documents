@@ -9,7 +9,7 @@
   </div>
   <div style="padding-left: 40px;">
     <div style="font-size: 40px; font-weight: bold; color:#000;margin-bottom: 30px;">
-      Core6734 核心板
+      Core67 核心板
     </div>
     <div style="text-align: center;">
       <div style="display: flex; flex-wrap: wrap; gap: 16px; ">
@@ -28,7 +28,7 @@
 
 # <span style="color: green;">1. 产品概述</span>
 
-**Core6734 是基于 TI AM6734 的高性能核心板，支持 LVDS、MIPI DSI 与 DPI 三路显示，适用于工业 HMI、多屏显示、工业控制与边缘计算网关。**
+**Core67 是基于 TI AM67 的高性能核心板，支持 LVDS、MIPI DSI 与 DPI 三路显示，适用于工业 HMI、多屏显示、工业控制与边缘计算网关。**
 
 **产品特点：**
 - **系统配置:** 4 × Cortex-A53（最高 1.4 GHz）与 3 × Cortex-R5F（最高 800 MHz），1 GB LPDDR4 / 8 GB eMMC，容量可升级
@@ -42,7 +42,7 @@
 
 <div style="display: flex; justify-content: center; margin: 12px 0;">
   <div style="width: 96%;">
-    <img src="images/block_diagram.png" alt="Core6734 原理框图" style="width: 100%;" />
+    <img src="images/block_diagram.png" alt="Core67 原理框图" style="width: 100%;" />
   </div>
 </div>
 
@@ -60,7 +60,7 @@
 
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 16px 0;">
   <div style="width: 60%;">
-    <img src="images/尺寸图.png" alt="Core6734 产品尺寸图" style="width: 100%;" />
+    <img src="images/尺寸图.png" alt="Core67 产品尺寸图" style="width: 100%;" />
   </div>
   <div style="width: 35%; font-size: 12px; line-height: 1.8;">
     <div>注意：</div>
@@ -86,7 +86,7 @@
   </thead>
   <tbody>
     <tr><td colspan="2"><span style="color: green;"><strong>硬件平台</strong></span></td></tr>
-    <tr><td style="white-space: nowrap;">处理器</td><td>TI AM6734（AMW，18 mm × 18 mm，594 ball）</td></tr>
+    <tr><td style="white-space: nowrap;">处理器</td><td>TI AM67（AMW，18 mm × 18 mm，594 ball）</td></tr>
     <tr><td style="white-space: nowrap;">CPU</td><td>4 × Arm Cortex-A53，最高 1.4 GHz。1.4 GHz 对应速度等级 K、VDD_CORE = 0.85 V；0.75 V 时最高 1.25 GHz</td></tr>
     <tr><td style="white-space: nowrap;">实时核</td><td>3 × Cortex-R5F，最高 800 MHz（MCU 域 ×1、MAIN 域 ×1、Device Manager ×1）。Device Manager 默认运行 TI 设备管理固件</td></tr>
     <tr><td style="white-space: nowrap;">内存</td><td>1 GB LPDDR4，32-bit，带 inline ECC。处理器最高支持 8 GB，可升级为 4 GB 或 8 GB</td></tr>
@@ -125,7 +125,7 @@
     <tr><td style="white-space: nowrap;">网络</td><td style="white-space: nowrap;">RGMII / RMII</td><td style="white-space: nowrap;">1</td><td>10/100/1000 Mb/s。框图经 RGMII1 连接交换芯片</td></tr>
     <tr><td style="white-space: nowrap;">网络</td><td style="white-space: nowrap;">SGMII</td><td style="white-space: nowrap;">1</td><td>1 Gb/s。与 PCIe、USB 3.1 Gen1 合用 2 条 SerDes，三者不能同时使用</td></tr>
     <tr><td style="white-space: nowrap;">网络</td><td style="white-space: nowrap;">RJ45</td><td style="white-space: nowrap;">—</td><td>源稿写 5 × 10/100 Mb/s，交换芯片标为 RTL8363NBI。该料号是 2+1 口千兆交换（2 个集成 PHY + 1 个 RGMII/RMII 扩展口），不能提供 5 路百兆。对外网口数量待按实际交换芯片改定，本规格不采用 5 × 10/100 Mb/s</td></tr>
-    <tr><td style="white-space: nowrap;">现场总线</td><td style="white-space: nowrap;">CAN-FD</td><td style="white-space: nowrap;">5</td><td>AM6734 片内 4 × MCAN（MCU ×2 + MAIN ×2）+ SPI 控制器 MCP2518FDT ×1。框图收发器为 TCAN1042 ×4，连接器为 ×5，收发器数量与连接器数量不一致，定稿前以原理图为准</td></tr>
+    <tr><td style="white-space: nowrap;">现场总线</td><td style="white-space: nowrap;">CAN-FD</td><td style="white-space: nowrap;">5</td><td>AM67 片内 4 × MCAN（MCU ×2 + MAIN ×2）+ SPI 控制器 MCP2518FDT ×1。框图收发器为 TCAN1042 ×4，连接器为 ×5，收发器数量与连接器数量不一致，定稿前以原理图为准</td></tr>
     <tr><td style="white-space: nowrap;">现场总线</td><td style="white-space: nowrap;">RS485</td><td style="white-space: nowrap;">8</td><td>8 路 UART（WAKEUP ×1 + MCU ×1 + SoC ×6）经 SN65HVD1176 ×8 引出。处理器共 9 路 UART</td></tr>
     <tr><td style="white-space: nowrap;">高速接口</td><td style="white-space: nowrap;">PCIe</td><td style="white-space: nowrap;">1 lane</td><td>Gen3（8 GT/s，可协商 Gen2/Gen1），接 M.2 M-key NVMe。与 USB 3.1 Gen1、SGMII 合用 SerDes</td></tr>
     <tr><td style="white-space: nowrap;">高速接口</td><td style="white-space: nowrap;">USB 2.0</td><td style="white-space: nowrap;">1</td><td>Host / Device / DRD。miniPCIe 4G 位预留，走 USB 2.0</td></tr>

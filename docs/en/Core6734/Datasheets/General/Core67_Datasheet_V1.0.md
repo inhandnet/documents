@@ -28,7 +28,7 @@
 
 # <span style="color: green;">1. Product Overview</span>
 
-**Core6734 is a high-performance system on module based on the TI AM6734. It provides three display outputs — LVDS, MIPI DSI, and DPI — for industrial HMI, multi-display terminals, industrial control, and edge computing gateways.**
+**Core67 is a high-performance system on module based on the TI AM67. It provides three display outputs — LVDS, MIPI DSI, and DPI — for industrial HMI, multi-display terminals, industrial control, and edge computing gateways.**
 
 **Features:**
 - **System:** 4 × Cortex-A53 (up to 1.4 GHz) and 3 × Cortex-R5F (up to 800 MHz); 1 GB LPDDR4 / 8 GB eMMC, capacity upgradeable
@@ -42,7 +42,7 @@
 
 <div style="display: flex; justify-content: center; margin: 12px 0;">
   <div style="width: 96%;">
-    <img src="images/block_diagram.png" alt="Core6734 Block Diagram" style="width: 100%;" />
+    <img src="images/block_diagram.png" alt="Core67 Block Diagram" style="width: 100%;" />
   </div>
 </div>
 
@@ -64,7 +64,7 @@
 
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 16px 0;">
   <div style="width: 60%;">
-    <img src="images/dimensions.png" alt="Core6734 Dimensions" style="width: 100%;" />
+    <img src="images/dimensions.png" alt="Core67 Dimensions" style="width: 100%;" />
   </div>
   <div style="width: 35%; font-size: 12px; line-height: 1.8;">
     <div>Notes:</div>
@@ -94,7 +94,7 @@
   </thead>
   <tbody>
     <tr><td colspan="2"><span style="color: green;"><strong>Hardware Platform</strong></span></td></tr>
-    <tr><td style="white-space: nowrap;">Processor</td><td>TI AM6734 (AMW, 18 mm × 18 mm, 594-ball)</td></tr>
+    <tr><td style="white-space: nowrap;">Processor</td><td>TI AM67 (AMW, 18 mm × 18 mm, 594-ball)</td></tr>
     <tr><td style="white-space: nowrap;">CPU</td><td>4 × Arm Cortex-A53, up to 1.4 GHz. 1.4 GHz applies to speed grade K at VDD_CORE = 0.85 V; up to 1.25 GHz at 0.75 V</td></tr>
     <tr><td style="white-space: nowrap;">Real-Time Cores</td><td>3 × Cortex-R5F, up to 800 MHz (MCU domain ×1, MAIN domain ×1, Device Manager ×1). The Device Manager runs TI device-management firmware by default</td></tr>
     <tr><td style="white-space: nowrap;">Memory</td><td>1 GB LPDDR4, 32-bit, with inline ECC. The processor supports up to 8 GB; memory can be upgraded to 4 GB or 8 GB</td></tr>
@@ -137,7 +137,7 @@
     <tr><td style="white-space: nowrap;">Network</td><td style="white-space: nowrap;">RGMII / RMII</td><td style="white-space: nowrap;">1</td><td>10/100/1000 Mb/s. The block diagram connects RGMII1 to a switch</td></tr>
     <tr><td style="white-space: nowrap;">Network</td><td style="white-space: nowrap;">SGMII</td><td style="white-space: nowrap;">1</td><td>1 Gb/s. Shares two SerDes lanes with PCIe and USB 3.1 Gen1; the three cannot be used at the same time</td></tr>
     <tr><td style="white-space: nowrap;">Network</td><td style="white-space: nowrap;">RJ45</td><td style="white-space: nowrap;">—</td><td>The source draft lists 5 × 10/100 Mb/s, with the switch marked RTL8363NBI. That part is a 2+1 Gigabit switch (2 integrated PHYs + 1 RGMII/RMII expansion port) and cannot provide five 100 Mb/s ports. The number of external Ethernet ports will be revised to match the actual switch. This datasheet does not use 5 × 10/100 Mb/s</td></tr>
-    <tr><td style="white-space: nowrap;">Fieldbus</td><td style="white-space: nowrap;">CAN-FD</td><td style="white-space: nowrap;">5</td><td>4 × MCAN on the AM6734 (MCU ×2 + MAIN ×2) plus 1 × SPI controller MCP2518FDT. The block diagram shows TCAN1042 ×4 transceivers and ×5 connectors. The transceiver count and the connector count do not match; the schematic prevails before release</td></tr>
+    <tr><td style="white-space: nowrap;">Fieldbus</td><td style="white-space: nowrap;">CAN-FD</td><td style="white-space: nowrap;">5</td><td>4 × MCAN on the AM67 (MCU ×2 + MAIN ×2) plus 1 × SPI controller MCP2518FDT. The block diagram shows TCAN1042 ×4 transceivers and ×5 connectors. The transceiver count and the connector count do not match; the schematic prevails before release</td></tr>
     <tr><td style="white-space: nowrap;">Fieldbus</td><td style="white-space: nowrap;">RS485</td><td style="white-space: nowrap;">8</td><td>8 UART channels (WAKEUP ×1 + MCU ×1 + SoC ×6) brought out through SN65HVD1176 ×8. The processor has 9 UARTs in total</td></tr>
     <tr><td style="white-space: nowrap;">High-Speed</td><td style="white-space: nowrap;">PCIe</td><td style="white-space: nowrap;">1 lane</td><td>Gen3 (8 GT/s, negotiable to Gen2/Gen1), for an M.2 M-key NVMe device. Shares SerDes with USB 3.1 Gen1 and SGMII</td></tr>
     <tr><td style="white-space: nowrap;">High-Speed</td><td style="white-space: nowrap;">USB 2.0</td><td style="white-space: nowrap;">1</td><td>Host / Device / DRD. A miniPCIe 4G socket is reserved and uses USB 2.0</td></tr>

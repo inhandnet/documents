@@ -208,6 +208,12 @@ After completing the installation, verify the following items:
 
 ---
 
+## 2.4 Power Off
+
+To power off the CR602, press and hold the **Power** button on the right side of the device for 5 seconds.
+
+<p align="center"><img src="./images/power_button.png" alt="Power Button"></p>
+
 # Chapter 3 Common Scenario Configuration
 
 ## Scenario 1: Cellular Network Access
@@ -1113,3 +1119,7 @@ Yes. The majority of configuration tasks can be completed locally. However, for 
 ## Question 5: Unable to resolve the issue using the above steps?
 
 Contact InHand Networks for technical support. Visit [www.inhand.com](http://www.inhand.com) for more information.
+
+## Question 6: How do I power off the CR602?
+
+Press and hold the **Power** button on the right side of the device for 5 seconds to power it off.

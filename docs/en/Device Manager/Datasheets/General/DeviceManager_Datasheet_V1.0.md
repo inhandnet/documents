@@ -28,7 +28,7 @@
 
 # <span style="color: green;">1. Product Overview</span>
 
-Device Manager is a next-generation IoT device management cloud platform independently developed and operated by InHand Networks. Through a visual user interface and simple workflows, the Device Manager platform enables users to conveniently manage and monitor InHand hardware devices such as routers and gateways, achieve rapid device integration, and perform one-click management of massive device fleets. Device Manager is provided only as a public cloud SaaS service (China: iot.inhand.com.cn; international: iot.inhandnetworks.com). On-premises or dedicated deployment is not offered, and customers do not need to provide their own servers. Cloud deployment provides an easy "use-and-go" experience, allowing users to focus on core business and empowering enterprise growth.
+Device Manager is a next-generation IoT device management cloud platform independently developed and operated by InHand Networks. Through a visual user interface and simple workflows, the Device Manager platform enables users to conveniently manage and monitor InHand hardware devices such as routers and gateways, achieve rapid device integration, and perform one-click management of massive device fleets. Device Manager provides a public cloud SaaS service by default (China: iot.inhand.com.cn; international: iot.inhandnetworks.com) and also supports on-premises/dedicated deployment. For specific server resource configurations and delivery plans, please contact sales. Cloud deployment provides an easy "use-and-go" experience, allowing users to focus on core business and empowering enterprise growth.
 
 ## <span style="color: green;">Core Value</span>
 

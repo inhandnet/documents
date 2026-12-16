@@ -210,9 +210,7 @@ After completing the installation, verify the following items:
 
 ## 2.4 Power Off
 
-To power off the CR602, press and hold the **Power** button on the right side of the device for 5 seconds.
-
-<p align="center"><img src="./images/power_button.png" alt="Power Button"></p>
+To power off the CR602, press and hold the ON/OFF button on the right side of the device for 5 seconds.
 
 # Chapter 3 Common Scenario Configuration
 
@@ -1122,4 +1120,4 @@ Contact InHand Networks for technical support. Visit [www.inhand.com](http://www
 
 ## Question 6: How do I power off the CR602?
 
-Press and hold the **Power** button on the right side of the device for 5 seconds to power it off.
+Press and hold the ON/OFF button on the right side of the device for 5 seconds to power it off.

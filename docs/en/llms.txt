@@ -131,7 +131,7 @@
 
 ## Core6734
 
-- [Core6734 Datasheet v1.0](Core6734/Datasheets/General/Core6734_Datasheet_V1.0.md): Core6734 Datasheet v1.0 — High-Performance Multi-Display SoM for Edge Computing
+- [Core6734 Datasheet v1.0](Core6734/Datasheets/General/Core67_Datasheet_V1.0.md): Core6734 Datasheet v1.0 — High-Performance Multi-Display SoM for Edge Computing
 
 ## Device Manager
 

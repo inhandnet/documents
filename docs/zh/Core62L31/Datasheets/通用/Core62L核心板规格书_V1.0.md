@@ -9,7 +9,7 @@
   </div>
   <div style="padding-left: 40px;">
     <div style="font-size: 40px; font-weight: bold; color:#000;margin-bottom: 30px;">
-      Core62L31 核心板
+      Core62L 核心板
     </div>
     <div style="text-align: center;">
       <div style="display: flex; flex-wrap: wrap; gap: 16px; ">
@@ -28,7 +28,7 @@
 
 # <span style="color: green;">1. 产品概述</span>
 
-**Core62L31 是基于 TI AM62L 系列的低功耗高性价比核心板，SoC 采用 BGA 封装，面向 HMI 人机交互、工业控制与边缘网关。**
+**Core62L 是基于 TI AM62L 系列的低功耗高性价比核心板，SoC 采用 BGA 封装，面向 HMI 人机交互、工业控制与边缘网关。**
 
 **产品特点：**
 - **系统配置:** 单核 Arm Cortex-A53 @ 1.25 GHz，可扩展双核；1 GB DDR4 / 8 GB eMMC 5.1，容量可升级
@@ -42,12 +42,12 @@
 
 <div style="display: flex; justify-content: center; margin: 12px 0;">
   <div style="width: 96%;">
-    <img src="images/block_diagram.png" alt="Core62L31 原理框图" style="width: 100%;" />
+    <img src="images/block_diagram.png" alt="Core62L 原理框图" style="width: 100%;" />
   </div>
 </div>
 
 <div style="font-size: 12px; line-height: 1.6;">
-  现场设备经 CAN-FD、UART、GPIO、ADC 接入 Core62L31，再经 RGMII 网络或 DSI 显示输出。
+  现场设备经 CAN-FD、UART、GPIO、ADC 接入 Core62L，再经 RGMII 网络或 DSI 显示输出。
 </div>
 
 ## <span style="color: green;">典型应用</span>
@@ -63,7 +63,7 @@
 
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 16px 0;">
   <div style="width: 58%;">
-    <img src="images/尺寸图.png" alt="Core62L31 产品尺寸图" style="width: 100%;" />
+    <img src="images/尺寸图.png" alt="Core62L 产品尺寸图" style="width: 100%;" />
   </div>
   <div style="width: 38%; font-size: 12px; line-height: 1.8;">
     <div>注意：</div>

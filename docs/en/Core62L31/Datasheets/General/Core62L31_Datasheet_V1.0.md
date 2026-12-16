@@ -9,7 +9,7 @@
   </div>
   <div style="padding-left: 40px;">
     <div style="font-size: 40px; font-weight: bold; color:#000;margin-bottom: 30px;">
-      Core62L31 System on Module
+      Core62L System on Module
     </div>
     <div style="text-align: center;">
       <div style="display: flex; flex-wrap: wrap; gap: 16px; ">
@@ -28,7 +28,7 @@
 
 # <span style="color: green;">1. Product Overview</span>
 
-**Core62L31 is a low-power, cost-effective system on module based on the TI AM62L family. The SoC uses a BGA package and targets HMI, industrial control, and edge gateways.**
+**Core62L is a low-power, cost-effective system on module based on the TI AM62L family. The SoC uses a BGA package and targets HMI, industrial control, and edge gateways.**
 
 **Features:**
 - **System:** Single Arm Cortex-A53 at 1.25 GHz, with a dual-core version available; 1 GB DDR4 / 8 GB eMMC 5.1, capacity upgradeable
@@ -42,12 +42,12 @@
 
 <div style="display: flex; justify-content: center; margin: 12px 0;">
   <div style="width: 96%;">
-    <img src="images/block_diagram.png" alt="Core62L31 Block Diagram" style="width: 100%;" />
+    <img src="images/block_diagram.png" alt="Core62L Block Diagram" style="width: 100%;" />
   </div>
 </div>
 
 <div style="font-size: 12px; line-height: 1.6;">
-  Field devices connect through CAN-FD, UART, GPIO, and ADC. Core62L31 then outputs over RGMII or DSI.
+  Field devices connect through CAN-FD, UART, GPIO, and ADC. Core62L then outputs over RGMII or DSI.
 </div>
 
 
@@ -67,7 +67,7 @@
 
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 16px 0;">
   <div style="width: 58%;">
-    <img src="images/dimensions.png" alt="Core62L31 Dimensions" style="width: 100%;" />
+    <img src="images/dimensions.png" alt="Core62L Dimensions" style="width: 100%;" />
   </div>
   <div style="width: 38%; font-size: 12px; line-height: 1.8;">
     <div>Notes:</div>

@@ -312,33 +312,17 @@ def render_pm_email(
 
 def render_admin_email(
     repo: str,
-    all_new: list[dict],
     unassigned_new: list[dict],
-    owner_hint: dict[int, str],
-    pm_notified_count: int,
     total_open: int,
     window_desc: str,
-    is_init: bool,
 ) -> tuple[str, str]:
     today = datetime.now(BJT).strftime("%Y-%m-%d")
-    if is_init:
-        subject = f"[文档工单-管理员总览] 存量初始化汇总：共 {len(all_new)} 条（未归属 {len(unassigned_new)} 条）— {today}"
-    else:
-        subject = f"[文档工单-管理员总览] {window_desc}新增 {len(all_new)} 条（未归属 {len(unassigned_new)} 条）— {today}"
-
-    unassigned_block = ""
-    if unassigned_new:
-        unassigned_block = (
-            f'<h3 style="color:#d93f0b;margin-top:18px">⚠️ 未匹配到产品经理邮箱的兜底工单（{len(unassigned_new)} 条）</h3>'
-            + render_issue_table(unassigned_new)
-        )
-
+    subject = f"[文档工单-待分配] {window_desc}有 {len(unassigned_new)} 条未匹配负责人的兜底工单 — {today}"
     body = f"""\
-<html><body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:14px;color:#1f2328;max-width:1020px">
-<p><b>documents 仓库工单汇总（管理员总览）</b>：{html_lib.escape(window_desc)}共 <b>{len(all_new)}</b> 条，已分发通知 <b>{pm_notified_count}</b> 位产品经理；当前仓库累计 open 工单 <b>{total_open}</b> 条。</p>
-{unassigned_block}
-<h3 style="margin-top:18px">全部工单清单（{len(all_new)} 条）</h3>
-{render_issue_table(all_new, show_owner_hint=owner_hint)}
+<html><body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:14px;color:#1f2328;max-width:960px">
+<p>您好，{html_lib.escape(window_desc)}共有 <b>{len(unassigned_new)}</b> 条文档工单未能匹配到对应的产品经理邮箱（未识别系列或该系列尚未配置负责人），请人工核对并补充 <code>series:*</code> 标签或更新分工表：</p>
+{render_issue_table(unassigned_new)}
+<p style="margin-top:12px;color:#656d76;font-size:12px">当前仓库累计 open 工单共 {total_open} 条。平时所有已正常归口的工单不会打扰您，仅出现未归属工单时才发此提醒。</p>
 </body></html>"""
     return subject, body
 
@@ -460,12 +444,11 @@ def main() -> int:
                 sorted(member_series_names[mid]), window_desc, is_init,
             )
             print(f"  [DRY-RUN PM] {mname}: {len(bucket)} issue(s) | total_open={len(member_open_ids[mid])} | subj={subj}")
-        if admin_emails:
-            subj_a, _ = render_admin_email(
-                repo, target_issues, unassigned, owner_hint,
-                len(member_buckets), len(all_open), window_desc, is_init,
-            )
-            print(f"  [DRY-RUN ADMIN] {len(admin_emails)} recipient(s) | subj={subj_a}")
+        if admin_emails and unassigned:
+            subj_a, _ = render_admin_email(repo, unassigned, len(all_open), window_desc)
+            print(f"  [DRY-RUN ADMIN] {len(admin_emails)} recipient(s) | unassigned={len(unassigned)} | subj={subj_a}")
+        else:
+            print("  [DRY-RUN ADMIN] skipped (0 unassigned issues)")
         return 0
 
     if not (host and user and password):
@@ -484,14 +467,13 @@ def main() -> int:
         send_mail(host, port, user, password, [info["email"]], subj, html_body)
         sent_pms += 1
 
-    if admin_emails:
-        subj_a, html_a = render_admin_email(
-            repo, target_issues, unassigned, owner_hint,
-            sent_pms, len(all_open), window_desc, is_init,
-        )
+    sent_admin = 0
+    if admin_emails and unassigned:
+        subj_a, html_a = render_admin_email(repo, unassigned, len(all_open), window_desc)
         send_mail(host, port, user, password, admin_emails, subj_a, html_a)
+        sent_admin = 1
 
-    print(f"[DONE] Sent digest emails: pm_emails={sent_pms}, admin_email={1 if admin_emails else 0}")
+    print(f"[DONE] Sent digest emails: pm_emails={sent_pms}, admin_email={sent_admin} (unassigned={len(unassigned)})")
     return 0
 
 

@@ -90,6 +90,13 @@ def fetch_open_issues(repo: str, token: str) -> list[dict]:
     return items
 
 
+def _is_valid_email(addr: str) -> bool:
+    s = addr.strip()
+    if not s or not s.isascii():
+        return False
+    return bool(re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", s))
+
+
 def parse_owners_config(raw: str, env_notify_to: str) -> tuple[dict[str, dict], dict[str, list[str]], list[str]]:
     """解析 ISSUE_OWNERS_JSON，返回:
       - members: key(member_id) -> {"name": str, "email": str}
@@ -116,12 +123,12 @@ def parse_owners_config(raw: str, env_notify_to: str) -> tuple[dict[str, dict], 
             key = str(name).strip()
             if not key:
                 continue
-            if isinstance(info, str) and "@" in info:
+            if isinstance(info, str) and _is_valid_email(info):
                 members[key] = {"name": key, "email": info.strip()}
             elif isinstance(info, dict):
                 em = str(info.get("email") or "").strip()
                 disp = str(info.get("name") or key).strip()
-                if em and "@" in em:
+                if _is_valid_email(em):
                     members[key] = {"name": disp, "email": em}
 
     # 2. 解析 series -> 成员列表（同时兼容直接写邮箱）
@@ -139,7 +146,7 @@ def parse_owners_config(raw: str, env_notify_to: str) -> tuple[dict[str, dict], 
                     continue
                 if vs in members:
                     resolved.append(vs)
-                elif "@" in vs:
+                elif _is_valid_email(vs):
                     members.setdefault(vs, {"name": vs.split("@")[0], "email": vs})
                     resolved.append(vs)
             if resolved:
@@ -150,11 +157,11 @@ def parse_owners_config(raw: str, env_notify_to: str) -> tuple[dict[str, dict], 
     if isinstance(raw_admins, str):
         raw_admins = [x.strip() for x in raw_admins.split(",") if x.strip()]
     for a in raw_admins:
-        if isinstance(a, str) and "@" in a:
+        if isinstance(a, str) and _is_valid_email(a):
             admin_emails.append(a.strip())
     if not admin_emails and env_notify_to.strip():
         for a in env_notify_to.split(","):
-            if "@" in a.strip():
+            if _is_valid_email(a):
                 admin_emails.append(a.strip())
     admin_emails = list(dict.fromkeys(admin_emails))
 

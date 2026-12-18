@@ -169,6 +169,13 @@ Optional OS suffix: -[X] (OS optional)
   <tr><td style="white-space: nowrap;">EC4600-FQ58-STD</td><td>EMEA</td><td>LTE Cat4<br/>LTE-FDD: B1/B3/B7/B8/B20/B28A<br/>LTE-TDD: B38/B40/B41<br/>WCDMA: B1/B8<br/>GSM: B3/B8</td><td>8 GB</td><td>128 GB</td><td>6 × 100 Mbps</td><td>2 × RS-232<br/>2 × RS-485</td></tr>
 </table>
 
+## <span style="color: green;">SKU Models and Packing List</span>
+
+| Product Series | Full Model | Standard package | Optional accessories |
+|---------|---------|---------|---------|
+| EC4600 | EC4600-DQ20-STD | EC4600 AI edge computer ×1, 4G antenna ×2, Wi-Fi antenna ×2, GPS antenna ×1 | Power supply ×1 |
+| EC4600 | EC4600-FQ58-STD | EC4600 AI edge computer ×1, 4G antenna ×2, Wi-Fi antenna ×2, GPS antenna ×1 | Power supply ×1 |
+
 # <span style="color: green;">6. Contact Us</span>
 
 - **Website:** [InHand Networks](https://www.inhand.com)

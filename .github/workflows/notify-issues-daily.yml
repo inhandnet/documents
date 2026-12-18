@@ -1,36 +1,85 @@
-name: Daily issues digest (paused)
+name: Workday 10:00 Issues Triage & Digest
 
-# 暂时关闭每日定时触发，改用 triage-issues.yml 按产品型号与归类自动打标/指派。
-# 如需临时手动发一次汇总，仍可通过 Actions 页面 workflow_dispatch 手动触发。
+# 工作日 10:00 定时任务（静默 AI 分类打标 + 按产品经理团队发 1 封 SMTP 汇总邮件）：
+#   1. 仅周一至周五北京时间 ~10:00 执行（cron 设在 UTC 01:45 = BJT 09:45 避开整点排队延迟）；
+#      周一自动回溯 72 小时合并周五下午与周末新增，周二~周五回溯 24 小时，非工作时间与周末零打扰。
+#   2. Step 1 静默打标（仅更新 Labels，不 Assign、不 @人、不评论，GitHub 零零散邮件）；
+#   3. Step 2 按私密配置 ISSUE_OWNERS_JSON 给每位产品经理发 1 封合并去重的 SMTP 汇总邮件，
+#      并附「一键查看我团队全部待处理工单」筛选链接；另发 1 封管理员总览/未归属兜底清单。
+#
+# 仓库私密配置（Settings → Secrets and variables → Actions → Secrets）：
+#   - LLM_API_KEY（可选 LLM_API_URL / LLM_MODEL，默认 deepseek-v4.1-flash）
+#   - ISSUE_OWNERS_JSON（产品系列 → PM 团队及公司邮箱 JSON，绝不公开）
+#   - SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASSWORD（可选 NOTIFY_TO 管理员兜底邮箱）
 
 on:
-  # schedule:
-  #   # UTC 01:00 = 北京时间 09:00
-  #   - cron: "0 1 * * *"
-  workflow_dispatch:   # 仅保留手动触发
+  schedule:
+    # UTC 01:45 (Mon-Fri) = 北京时间 09:45（避开整点排队，约 09:55–10:05 送达）
+    - cron: "45 1 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "汇总模式：daily（工作日增量）/ init-summary（存量初始化总览）"
+        type: choice
+        options: ["daily", "init-summary"]
+        default: "daily"
+      since_hours:
+        description: "自定义回溯小时数（0=自动：周一72h / 周二~五24h）"
+        type: string
+        required: false
+        default: "0"
+      dry_run:
+        description: "演练模式（只打印统计，不实际发信）"
+        type: boolean
+        default: true
 
 permissions:
   contents: read
-  issues: read
+  issues: write
 
 jobs:
-  digest:
+  triage-and-digest:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
 
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Send daily digest
+      - name: Step 1 - Silent AI label new issues
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LLM_API_URL: ${{ secrets.LLM_API_URL || 'https://llm-tg3jkhnwwk1q7xif.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/chat/completions' }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL || 'deepseek-v4.1-flash' }}
+        run: |
+          DRY_FLAG=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
+            DRY_FLAG="--dry-run"
+          fi
+          python scripts/triage_issue.py --backfill $DRY_FLAG
+
+      - name: Step 2 - Send workday 10:00 per-PM digest emails
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_OWNERS_JSON: ${{ secrets.ISSUE_OWNERS_JSON || vars.ISSUE_OWNERS_JSON }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
-          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT || '465' }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           NOTIFY_TO: ${{ secrets.NOTIFY_TO }}
-        run: python scripts/notify_issues_digest.py
+        run: |
+          MODE="daily"
+          SINCE="0"
+          DRY_FLAG=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            MODE="${{ inputs.mode }}"
+            SINCE="${{ inputs.since_hours }}"
+            if [ "${{ inputs.dry_run }}" = "true" ]; then DRY_FLAG="--dry-run"; fi
+          fi
+          python scripts/notify_issues_digest.py --mode "$MODE" --since-hours "$SINCE" $DRY_FLAG

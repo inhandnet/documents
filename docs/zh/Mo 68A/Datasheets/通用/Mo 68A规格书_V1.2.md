@@ -181,6 +181,13 @@ Mo68A：基础型号
 “-8G” 代表 8 GB 内存。<br/>
 “-DC” 代表 MIPI0 支持 DSI，MIPI1 支持 CSI。
 
+## <span style="color: green;">SKU 型号与包装清单</span>
+
+| 产品系列 | 完整型号 | 标准包装 | 可选配件 |
+|---------|---------|---------|---------|
+| Mo68A | Mo68A-4G-DC | 电源适配器 ×1、AC 插头 ×1、MicroSD 卡 ×1、USB 串口线 ×1、RTC 电池 ×1、显示转换线 ×1 | IMX219 相机 ×1 |
+| Mo68A | Mo68A-8G-DC | 电源适配器 ×1、AC 插头 ×1、MicroSD 卡 ×1、USB 串口线 ×1、RTC 电池 ×1、显示转换线 ×1 | IMX219 相机 ×1 |
+
 # <span style="color: green;">6. 联系我们</span>
 
 - **官网：** [映翰通官网](https://www.inhand.com.cn)

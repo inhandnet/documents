@@ -182,6 +182,13 @@ Model: Mo68A-8G-DC<br/>
 "-8G" means 8 GB memory.<br/>
 "-DC" means DSI on MIPI0, CSI on MIPI1.
 
+## <span style="color: green;">SKU Models and Packing List</span>
+
+| Product Series | Full Model | Standard package | Optional accessories |
+|---------|---------|---------|---------|
+| Mo68A | Mo68A-4G-DC | Power adapter ×1, AC power plug ×1, MicroSD card ×1, USB serial cable ×1, RTC battery ×1, display adapter cable ×1 | IMX219 camera ×1 |
+| Mo68A | Mo68A-8G-DC | Power adapter ×1, AC power plug ×1, MicroSD card ×1, USB serial cable ×1, RTC battery ×1, display adapter cable ×1 | IMX219 camera ×1 |
+
 # <span style="color: green;">6. Contact Us</span>
 
 - **Official Website:** [InHand Networks](https://www.inhand.com)

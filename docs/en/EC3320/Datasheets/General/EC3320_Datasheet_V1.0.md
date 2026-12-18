@@ -197,6 +197,16 @@
 | — | None |
 | H8 | Hailo-8, M.2 Key B+M 2280 |
 
+## <span style="color: green;">SKU Models and Packing List</span>
+
+| Product Series | Full Model | Standard package | Optional accessories |
+|---------|---------|---------|---------|
+| EC3320 | EC3320-FQ09 | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×2 | Power adapter, regional AC power cord, wall-mount kit |
+| EC3320 | EC3320-NRQ3 | Ethernet cable ×1, 5G antenna ×4, Wi-Fi antenna ×2 | Power adapter, regional AC power cord, wall-mount kit |
+| EC3320 | EC3320-EN00 | Ethernet cable ×1, Wi-Fi antenna ×2 | Power adapter, regional AC power cord, wall-mount kit |
+
+> Note: Each power supply consists of one power adapter and one AC power cord suitable for the local region.
+
 # <span style="color: green;">6. Contact Us</span>
 
 - **Website:** [InHand Networks](https://www.inhand.com)

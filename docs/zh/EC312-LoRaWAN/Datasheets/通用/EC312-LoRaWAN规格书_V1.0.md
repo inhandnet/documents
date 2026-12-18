@@ -1,5 +1,6 @@
-<div style="width: 100%;height: 100%;background: url(四图/EC300-lorawan.jpg); background-size: 100% 100%;">
-  <div style="height:75%;">
+<div style="width: 100%;height: 100%;position: relative;">
+  <img src="images/EC312封面图.jpg" alt="EC312 封面图" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0;" />
+  <div style="height:75%; position: relative; z-index: 1;">
     <div style="width:35%; padding: 40px 40px">
       <img src="images/logo.png" alt="logo" />
     </div>
@@ -7,7 +8,7 @@
       高安全、高性能、云管理的 LoRaWAN 边缘网关
     </div>
   </div>
-  <div style="padding-left: 40px;">
+  <div style="padding-left: 40px; position: relative; z-index: 1;">
     <div style="font-size: 40px; font-weight: bold; color:#000;margin-bottom: 30px;">
       EC312 系列 LoRaWAN 边缘网关
     </div>
@@ -190,6 +191,15 @@
   <tr><td style="white-space: nowrap;">EC312-H-FQ53-L915</td><td style="white-space: nowrap;">EMEA</td><td>CAT1<br/>FDD: B1/B3/B7/B8/B20/B28<br/>TDD: B38/B40/B41<br/>GSM: B2/B3/B5/B8</td><td>US915/AS923</td></tr>
   <tr><td style="white-space: nowrap;">EC312-H-LQA3-L470</td><td style="white-space: nowrap;">China</td><td>CAT1<br/>LTE-FDD: B1/B3/B5/B8<br/>LTE-TDD: B34/B38/B39/B40/B41</td><td>CN470</td></tr>
 </table>
+
+## <span style="color: green;">SKU 型号与包装清单</span>
+
+| 产品系列 | 完整型号 | 标准包装 | 可选配件 |
+|---------|---------|---------|---------|
+| EC312-LoRaWAN | EC312-H-FQ53-L868 | 网线 ×1、4G 天线 ×1、Wi-Fi 天线 ×1、GPS 天线（无源）×1、LoRaWAN 天线（868 MHz）×1 | 电源适配器、壁挂式挂耳安装套件 |
+| EC312-LoRaWAN | EC312-H-FQ33-L915 | 网线 ×1、4G 天线 ×2、Wi-Fi 天线 ×1、GPS 天线（无源）×1、LoRaWAN 天线（915 MHz）×1 | 电源适配器、壁挂式挂耳安装套件 |
+| EC312-LoRaWAN | EC312-H-FQ53-L915 | 网线 ×1、4G 天线 ×1、Wi-Fi 天线 ×1、GPS 天线（无源）×1、LoRaWAN 天线（915 MHz）×1 | 电源适配器、壁挂式挂耳安装套件 |
+| EC312-LoRaWAN | EC312-H-LQA3-L470 | 网线 ×1、4G 天线 ×1、Wi-Fi 天线 ×1、GPS 天线（无源）×1、LoRaWAN 天线（470 MHz）×1 | 电源适配器、壁挂式挂耳安装套件 |
 
 # <span style="color: green;">6. 联系我们</span>
 

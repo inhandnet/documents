@@ -177,6 +177,16 @@
   <tr><td style="white-space: nowrap;">EC5350-EN00</td><td>No Cellular</td><td>Orin Nano 8GB</td><td>No Cellular</td><td>8GB/128GB</td><td>2×1000Mbps; 2×RS232/RS485/RS422 configurable</td><td>NO</td></tr>
 </table>
 
+## <span style="color: green;">SKU Models and Packing List</span>
+
+| Product Series | Full Model | Standard package | Optional accessories |
+|---------|---------|---------|---------|
+| EC5350 | EC5350-NRQ3 | Ethernet cable ×1, 5G antenna ×4, Wi-Fi antenna ×2 | Power adapter, regional AC power cord, wall-mount kit |
+| EC5350 | EC5350-FQ09 | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×2 | Power adapter, regional AC power cord, wall-mount kit |
+| EC5350 | EC5350-EN00 | Ethernet cable ×1, Wi-Fi antenna ×2 | Power adapter, regional AC power cord, wall-mount kit |
+
+> Note: Each power supply consists of one power adapter and one AC power cord suitable for the local region.
+
 # <span style="color: green;">6. Contact Us</span>
 
 - **Website:** [InHand Networks](https://www.inhand.com)

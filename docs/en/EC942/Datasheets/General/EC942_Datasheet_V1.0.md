@@ -236,6 +236,25 @@ EC942-\<B/H\>-\<WMNN\>-\<B/C\>-[X]-T
   <div>Note: The EC942 supports TPM when it is equipped with Terminal Block serial ports (-T) and is the high-spec (-H) variant.</div>
 </div>
 
+## <span style="color: green;">SKU Models and Packing List</span>
+
+| Product Series | Full Model | Standard package | Optional accessories |
+|---------|---------|---------|---------|
+| EC942 | EC942-H-FQ38-B-T | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×2, GPS antenna (active) ×1 | Power adapter |
+| EC942 | EC942-H-FQ78-B-T | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×2, GPS antenna (active) ×1 | Power adapter |
+| EC942 | EC942-H-FQ58-B-T | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×2, GPS antenna (active) ×1 | Power adapter |
+| EC942 | EC942-H-LQA8-B-T | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×2, GPS antenna (active) ×1 | Power adapter |
+| EC942 | EC942-H-NRQ3-B-T | Ethernet cable ×1, 5G antenna ×4, Wi-Fi antenna ×2, GPS antenna (active) ×1 | Power adapter |
+| EC942 | EC942-H-NRQ1-B-T | Ethernet cable ×1, 5G antenna ×4, Wi-Fi antenna ×2, GPS antenna (active) ×1 | Power adapter |
+| EC942 | EC942-B-NRQ3-B-T | Ethernet cable ×1, 5G antenna ×4 | Power adapter |
+| EC942 | EC942-B-NRQ1-B-T | Ethernet cable ×1, 5G antenna ×4 | Power adapter |
+| EC942 | EC942-B-FQ58-B-T | Ethernet cable ×1, 4G antenna ×2 | Power adapter |
+| EC942 | EC942-B-FQ38-B-T | Ethernet cable ×1, 4G antenna ×2 | Power adapter |
+| EC942 | EC942-B-FQ78-B-T | Ethernet cable ×1, 4G antenna ×2 | Power adapter |
+| EC942 | EC942-B-LQA8-B-T | Ethernet cable ×1, 4G antenna ×2 | Power adapter |
+| EC942 | EC942-B-EN00-B-T | Ethernet cable ×1 | Power adapter |
+| EC942 | EC942-H-EN00-B-T | Ethernet cable ×1, Wi-Fi antenna ×2, GPS antenna (active) ×1 | Power adapter |
+
 # <span style="color: green;">6. Contact Us</span>
 
 - **Address:** 3650 Concorde Pkwy, Suite 200, Chantilly, VA 20151, USA

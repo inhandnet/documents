@@ -193,6 +193,15 @@
   <tr><td style="white-space: nowrap;">EC312-H-LQA3-L470</td><td>China</td><td>Cat.1<br/>LTE-FDD: B1/B3/B5/B8<br/>LTE-TDD: B34/B38/B39/B40/B41</td><td>CN470</td></tr>
 </table>
 
+## <span style="color: green;">SKU Models and Packing List</span>
+
+| Product Series | Full Model | Standard package | Optional accessories |
+|---------|---------|---------|---------|
+| EC312-LoRaWAN | EC312-H-FQ53-L868 | Ethernet cable ×1, 4G antenna ×1, Wi-Fi antenna ×1, GPS antenna (passive) ×1, LoRaWAN antenna (868 MHz) ×1 | Power adapter, wall-mount kit |
+| EC312-LoRaWAN | EC312-H-FQ33-L915 | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×1, GPS antenna (passive) ×1, LoRaWAN antenna (915 MHz) ×1 | Power adapter, wall-mount kit |
+| EC312-LoRaWAN | EC312-H-FQ53-L915 | Ethernet cable ×1, 4G antenna ×1, Wi-Fi antenna ×1, GPS antenna (passive) ×1, LoRaWAN antenna (915 MHz) ×1 | Power adapter, wall-mount kit |
+| EC312-LoRaWAN | EC312-H-LQA3-L470 | Ethernet cable ×1, 4G antenna ×1, Wi-Fi antenna ×1, GPS antenna (passive) ×1, LoRaWAN antenna (470 MHz) ×1 | Power adapter, wall-mount kit |
+
 # <span style="color: green;">6. Contact Us</span>
 
 - **Website:** [InHand Networks](https://www.inhand.com)

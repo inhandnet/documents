@@ -218,6 +218,24 @@
 | — | IEOS (default) |
 | D | Debian Linux OS |
 
+## <span style="color: green;">SKU Models and Packing List</span>
+
+| Product Series |  Full Model | Standard package | Optional accessories |
+|---------|---------|---------|---------|
+| EC312 | EC312-H-FQ33 | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×1, GPS antenna (passive) ×1 | Power adapter, wall-mount kit |
+| EC312 | EC312-H-FQ39 | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×1, GPS antenna (passive) ×1 | Power adapter, wall-mount kit |
+| EC312 | EC312-H-FQ73 | Ethernet cable ×1, 4G antenna ×1, Wi-Fi antenna ×1, GPS antenna (passive) ×1 | Power adapter, wall-mount kit |
+| EC312 | EC312-H-FQ53 | Ethernet cable ×1, 4G antenna ×1, Wi-Fi antenna ×1, GPS antenna (passive) ×1 | Power adapter, wall-mount kit |
+| EC312 | EC312-H-LQA3 | Ethernet cable ×1, 4G antenna ×1, Wi-Fi antenna ×1, GPS antenna (passive) ×1 | Power adapter, wall-mount kit |
+| EC312 | EC312-B-LQA3 | Ethernet cable ×1, 4G antenna ×1 | Power adapter, wall-mount kit |
+| EC312 | EC312-B-FQ53 | Ethernet cable ×1, 4G antenna ×1 | Power adapter, wall-mount kit |
+| EC312 | EC312-B-FQ73 | Ethernet cable ×1, 4G antenna ×1 | Power adapter, wall-mount kit |
+| EC312 | EC312-B-NRQ1 | Ethernet cable ×1, 4G antenna ×2 | Power adapter, wall-mount kit |
+| EC312 | EC312-B-FQ33 | Ethernet cable ×1, 4G antenna ×2 | Power adapter, wall-mount kit |
+| EC312 | EC312-B-FQ39 | Ethernet cable ×1, 4G antenna ×2 | Power adapter, wall-mount kit |
+| EC312 | EC312-H-EN00 | Ethernet cable ×1, Wi-Fi antenna ×1 | Power adapter, wall-mount kit |
+| EC312 | EC312-B-EN00 | Ethernet cable ×1 | Power adapter, wall-mount kit |
+
 # <span style="color: green;">6. Contact Us</span>
 
 - **Website:** [InHand Networks](https://www.inhand.com)

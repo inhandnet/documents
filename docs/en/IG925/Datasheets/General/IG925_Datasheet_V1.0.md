@@ -368,6 +368,12 @@ The IG925 can connect to InHand's DeviceLive device management and operations pl
 
 **Example:** IG925-GLNR-WLAN indicates an IG925 series industrial computing gateway with 5G/4G cellular network, Wi-Fi 6 with AP & Client modes, RS232 and RS485, digital I/O, and GPS.
 
+### <span style="color: green; page-break-after: avoid;">SKU Models and Packing List</span>
+
+| Product Series | Full Model | Standard package | Optional accessories |
+|---------|---------|---------|---------|
+| IG925 | IG925-GLNR-WLAN | Power adapter ×1, 5G antenna ×4, Wi-Fi antenna ×2, GNSS antenna ×1, Ethernet cable ×1 | DIN-rail mounting kit ×1 |
+
 ---
 
 ## <span style="color: green; page-break-after: avoid;">Contact Us</span>

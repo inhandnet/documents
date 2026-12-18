@@ -280,6 +280,32 @@
   <tr><td style="white-space: nowrap;">IG502-EN00-D485-IO-W-G</td><td>Global (No Cellular)</td><td>No cellular</td><td>D485</td><td>IO</td><td>W</td><td>G</td></tr>
 </table>
 
+## <span style="color: green;">SKU Models and Packing List</span>
+
+| Product Series | SKU / Full Model | Standard | Optional |
+|---------|---------|---------|---------|
+| IG502 | IG502-LQA8 | Ethernet cable ×1, 4G antenna ×1, power terminal ×1 | Power adapter, wall-mount kit |
+| IG502 | IG502-LFA3 | Ethernet cable ×1, 4G antenna ×1, power terminal ×1 | Power adapter, wall-mount kit |
+| IG502 | IG502-FF53 | Ethernet cable ×1, 4G antenna ×1, power terminal ×1 | Power adapter, wall-mount kit |
+| IG502 | IG502-FQ68 | Ethernet cable ×1, 4G antenna ×1, power terminal ×1 | Power adapter, wall-mount kit |
+| IG502 | IG502-LFA3-W-G | Ethernet cable ×1, 4G antenna ×1, Wi-Fi antenna ×1, GPS antenna ×1, power terminal ×1 | Power adapter, wall-mount kit |
+| IG502 | IG502-FQ68-IO-W-G | Ethernet cable ×1, 4G antenna ×1, Wi-Fi antenna ×1, GPS antenna ×1, power terminal ×1 | Power adapter, wall-mount kit |
+| IG502 | IG502-FF53-W-G | Ethernet cable ×1, 4G antenna ×1, Wi-Fi antenna ×1, GPS antenna ×1, power terminal ×1 | Power adapter, wall-mount kit |
+| IG502 | IG502-FQ58 | Ethernet cable ×1, 4G antenna ×2, power terminal ×1 | Power adapter, wall-mount kit |
+| IG502 | IG502-FQ78 | Ethernet cable ×1, 4G antenna ×2, power terminal ×1 | Power adapter, wall-mount kit |
+| IG502 | IG502-FQ33 | Ethernet cable ×1, 4G antenna ×2, power terminal ×1 | Power adapter, wall-mount kit |
+| IG502 | IG502-FQ88 | Ethernet cable ×1, 4G antenna ×2, power terminal ×1 | Power adapter, wall-mount kit |
+| IG502 | IG502-FQ08 | Ethernet cable ×1, 4G antenna ×2, power terminal ×1 | Power adapter, wall-mount kit |
+| IG502 | IG502-FQ58-W-G | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×1, GPS antenna ×1, power terminal ×1 | Power adapter, wall-mount kit |
+| IG502 | IG502-FQ78-W-G | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×1, GPS antenna ×1, power terminal ×1 | Power adapter, wall-mount kit |
+| IG502 | IG502-FQ33-W-G | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×1, GPS antenna ×1, power terminal ×1 | Power adapter, wall-mount kit |
+| IG502 | IG502-FQ88-W-G | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×1, GPS antenna ×1, power terminal ×1 | Power adapter, wall-mount kit |
+| IG502 | IG502-NRQ1 | Ethernet cable ×1, 5G antenna ×2, power terminal ×1 | Power adapter, wall-mount kit |
+| IG502 | IG502-NRQ1-W-G | Ethernet cable ×1, 5G antenna ×2, Wi-Fi antenna ×1, GPS antenna ×1, power terminal ×1 | Power adapter, wall-mount kit |
+| IG502 | IG502-EN00 | Ethernet cable ×1, power terminal ×1 | Power adapter, wall-mount kit |
+| IG502 | IG502-EN00-W-G | Ethernet cable ×1, Wi-Fi antenna ×1, GPS antenna ×1, power terminal ×1 | Power adapter, wall-mount kit |
+
+> Note: The power terminal is included as standard; if a power adapter is selected, there is no need to order the terminal separately. Power adapters come with the power terminal by default.
 
 # <span style="color: green;">6. Contact Us</span>
 

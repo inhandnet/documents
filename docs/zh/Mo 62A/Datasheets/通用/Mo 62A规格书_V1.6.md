@@ -177,6 +177,13 @@ MO62A：基础型号
 型号：MO62A-2G<br/>
 配备 2GB 内存的 Mo 62A 主板。
 
+## <span style="color: green;">SKU 型号与包装清单</span>
+
+| 产品系列 | 完整型号 | 标准包装 | 可选配件 |
+|---------|---------|---------|---------|
+| Mo 62A | MO62A-2G | 电源适配器 ×1、AC 插头 ×1、MicroSD 卡 ×1、USB 串口线 ×1、RTC 电池 ×1、Wi-Fi 天线 ×1、显示转换线 ×1 | IMX219 相机 ×1 |
+| Mo 62A | MO62A-4G | 电源适配器 ×1、AC 插头 ×1、MicroSD 卡 ×1、USB 串口线 ×1、RTC 电池 ×1、Wi-Fi 天线 ×1、显示转换线 ×1 | IMX219 相机 ×1 |
+
 # <span style="color: green;">6. 联系我们</span>
 
 - **官网：** [映翰通官网](https://www.inhand.com.cn)

@@ -262,6 +262,28 @@
 </table>
 
 
+## <span style="color: green;">SKU Models and Packing List</span>
+
+| Product Series | Full Model | Standard package | Optional accessories |
+|---------|---------|---------|---------|
+| IG902 | IG902-B-LQA8 | Ethernet cable ×1, 4G antenna ×2, Power terminal ×1 | Power adapter |
+| IG902 | IG902-B-FH20 | Ethernet cable ×1, 4G antenna ×2, Power terminal ×1 | Power adapter |
+| IG902 | IG902-B-FQ58 | Ethernet cable ×1, 4G antenna ×2, Power terminal ×1 | Power adapter |
+| IG902 | IG902-B-FQ88 | Ethernet cable ×1, 4G antenna ×2, Power terminal ×1 | Power adapter |
+| IG902 | IG902-B-FQ78 | Ethernet cable ×1, 4G antenna ×2, Power terminal ×1 | Power adapter |
+| IG902 | IG902-B-FQ98 | Ethernet cable ×1, 4G antenna ×2, Power terminal ×1 | Power adapter |
+| IG902 | IG902-H-LQA8-IO-W-G | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×1, GPS antenna (active) ×1, Power terminal ×1 | Power adapter |
+| IG902 | IG902-H-FH20-IO-W-G | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×1, GPS antenna (active) ×1, Power terminal ×1 | Power adapter |
+| IG902 | IG902-H-FQ58-IO-W-G | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×1, GPS antenna (active) ×1, Power terminal ×1 | Power adapter |
+| IG902 | IG902-H-FQ88-IO-W-G | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×1, GPS antenna (active) ×1, Power terminal ×1 | Power adapter |
+| IG902 | IG902-H-FQ78-IO-W-G | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×1, GPS antenna (active) ×1, Power terminal ×1 | Power adapter |
+| IG902 | IG902-H-FQ98-IO-W-G | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×1, GPS antenna (active) ×1, Power terminal ×1 | Power adapter |
+| IG902 | IG902-H-FQ39-IO-DW-G | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×1, GPS antenna (active) ×1, Power terminal ×1 | Power adapter |
+| IG902 | IG902-B-EN00 | Ethernet cable ×1, Power terminal ×1 | Power adapter |
+| IG902 | IG902-H-EN00-IO-W-G | Ethernet cable ×1, Wi-Fi antenna ×1, GPS antenna (active) ×1, Power terminal ×1 | Power adapter |
+
+> Note: The power terminal is included as standard; if a power adapter is selected, there is no need to order the terminal separately. Power adapters come with the power terminal by default.
+
 # <span style="color: green;">6. Contact Us</span>
 
 - **Website:** [InHand Networks](https://www.inhand.com)

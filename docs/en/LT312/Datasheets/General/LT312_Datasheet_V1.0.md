@@ -164,6 +164,17 @@
   <tr><td>LT312-AS923</td><td>Asia-Pacific (except KR/IN)</td><td>AS923, Tx power: 22 dBm</td><td>1 x RS-232 + 1 x RS-485</td></tr>
 </table>
 
+## <span style="color: green;">SKU Models and Packing List</span>
+
+| Product Series | Full Model | Standard package | Optional accessories |
+|---------|---------|---------|---------|
+| LT312 | LT312-AM915 | LoRaWAN antenna (blade or magnetic-mount) ×1, power adapter ×1, expansion screws ×5 | — |
+| LT312 | LT312-EU868 | LoRaWAN antenna (blade or magnetic-mount) ×1, power adapter ×1, expansion screws ×5 | — |
+| LT312 | LT312-CN470 | LoRaWAN antenna (blade or magnetic-mount) ×1, power adapter ×1, expansion screws ×5 | — |
+| LT312 | LT312-AS923 | LoRaWAN antenna (blade or magnetic-mount) ×1, power adapter ×1, expansion screws ×5 | — |
+
+> Note: The accessories are supplied with the device and do not have separate accessory part numbers.
+
 # <span style="color: green;">6. Contact Us</span>
 
 - **Website:** [InHand Networks](https://www.inhand.com)

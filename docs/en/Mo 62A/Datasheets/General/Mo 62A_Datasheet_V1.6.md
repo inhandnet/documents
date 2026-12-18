@@ -176,6 +176,13 @@ MO62A: Base Model
 Model: MO62A-2G<br/>
 Mo 62A board with 2GB memory.
 
+## <span style="color: green;">SKU Models and Packing List</span>
+
+| Product Series | Full Model | Standard package | Optional accessories |
+|---------|---------|---------|---------|
+| Mo 62A | MO62A-2G | Power adapter ×1, AC power plug ×1, MicroSD card ×1, USB serial cable ×1, RTC battery ×1, Wi-Fi antenna ×1, display adapter cable ×1 | IMX219 camera ×1 |
+| Mo 62A | MO62A-4G | Power adapter ×1, AC power plug ×1, MicroSD card ×1, USB serial cable ×1, RTC battery ×1, Wi-Fi antenna ×1, display adapter cable ×1 | IMX219 camera ×1 |
+
 # <span style="color: green;">6. Contact Us</span>
 
 - **Official Website:** [InHand Networks](https://www.inhand.com)

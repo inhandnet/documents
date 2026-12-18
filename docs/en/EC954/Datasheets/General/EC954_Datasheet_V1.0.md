@@ -201,6 +201,24 @@
 | — | IEOS (default) |
 | D | Debian Linux OS |
 
+## <span style="color: green;">SKU Models and Packing List</span>
+
+| Product Series | Full Model | Standard package | Optional accessories |
+|---------|---------|---------|---------|
+| EC954 | EC954-FQ38-B | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×2, GPS antenna (active) ×1 | Power adapter, wall-mount kit |
+| EC954 | EC954-FQ38-B-H8 | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×2, GPS antenna (active) ×1 | Power adapter, wall-mount kit |
+| EC954 | EC954-FQ38-D | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×2, GPS antenna (active) ×1 | Power adapter, wall-mount kit |
+| EC954 | EC954-FQ78-B-H8 | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×2, GPS antenna (active) ×1 | Power adapter, wall-mount kit |
+| EC954 | EC954-FQ78-B | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×2, GPS antenna (active) ×1 | Power adapter, wall-mount kit |
+| EC954 | EC954-FQ58-B | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×2, GPS antenna (active) ×1 | Power adapter, wall-mount kit |
+| EC954 | EC954-FQ58-B-H8 | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×2, GPS antenna (active) ×1 | Power adapter, wall-mount kit |
+| EC954 | EC954-FQ58-D | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×2, GPS antenna (active) ×1 | Power adapter, wall-mount kit |
+| EC954 | EC954-LQA8-B | Ethernet cable ×1, 4G antenna ×1, Wi-Fi antenna ×2, GPS antenna (active) ×1 | Power adapter, wall-mount kit |
+| EC954 | EC954-LQA8-B-H8 | Ethernet cable ×1, 4G antenna ×1, Wi-Fi antenna ×2, GPS antenna (active) ×1 | Power adapter, wall-mount kit |
+| EC954 | EC954-LQA8-D | Ethernet cable ×1, 4G antenna ×1, Wi-Fi antenna ×2, GPS antenna (active) ×1 | Power adapter, wall-mount kit |
+| EC954 | EC954-NRQ1-B | Ethernet cable ×1, 5G antenna ×4, Wi-Fi antenna ×2, GPS antenna (active) ×1 | Power adapter, wall-mount kit |
+| EC954 | EC954-EN00-B | Ethernet cable ×1, Wi-Fi antenna ×2, GPS antenna (active) ×1 | Power adapter, wall-mount kit |
+
 # <span style="color: green;">6. Contact Us</span>
 
 - **Website:** [InHand Networks](https://www.inhand.com)

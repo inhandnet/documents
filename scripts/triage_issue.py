@@ -1,20 +1,23 @@
 #!/usr/bin/env python3
-"""GitHub Issues 自动分诊、打标与指派脚本（纯标准库，零外部依赖）。
+"""GitHub Issues 静默自动分类与打标脚本（纯标准库，零外部依赖）。
 
-与 inhandnet/documents 现有标签体系对齐：
-  - 严格复用白名单 `series:<系列>` 标签（#C5DEF5，仓库已有 series:* ∪ ISSUE_OWNERS_JSON["series"]），
-    绝不为陌生词自动建标签，不另造第二套 product:* 标签：
-      * 销售 Agent 提来已带 `series:*` 的单子直接沿用；
-      * 未带 `series:*`（如网站反馈推送）的单子由 DeepSeek 结合白名单系列与 docs/product-catalog.json 识别补打。
-  - 补充归类标签：`type:补资料`（产品经理）/ `type:修Bug`（技术支持代表），
-    并把网站推送的 `type:doc-gap` / `type:doc-bug` 统一归一为中文标签。
-  - 补充状态标签：`status:待处理`。
-  - 根据 ISSUE_OWNERS_JSON（GitHub Variables/Secrets 注入，按 series 名称 1:1 映射，
-    并支持 product_exact 单型号覆盖）自动指派 Assignee，绝不向公开日志打印映射表原文。
+核心原则（2026-12 改版）：
+  1. 静默打标、不发 GitHub 零散邮件：
+     - 默认仅更新 Labels（`series:*` + `type:补资料`/`type:修Bug` + `status:待处理`）；
+     - 不自动 Assign、不 @提及、不发刷屏评论，避免 GitHub 触发非工作时间或逐条邮件轰炸，
+       也无需同事修改各自的 GitHub 全局通知设置。
+     - 统一由 `notify_issues_digest.py` 在工作日北京时间 10:00 按产品经理团队发 1 封 SMTP 汇总邮件。
+  2. 严格白名单 + 防「连坐」：
+     - 严格复用仓库已有 `series:*` 标签（绝不为陌生词自动建标签）；
+     - 区分「需要实际修改其文档的主责系列」与「正文顺带举例提及的系列」，避免一单挂 8~9 个无关系列。
+  3. 严格边界（宁缺毋滥）：
+     - `type:补资料`：文档里本来没写/缺失的内容；
+     - `type:修Bug`：现有文档里已经写了但写错/矛盾/放错目录/死链/笔误；
+     - 单纯「A文档写了、B文档没写」无矛盾时不打 `type:修Bug`；要求 AI 给出具体依据自证。
+     - 不再单独分派技术支持，所有工单统一按产品系列归口对应产品经理团队。
 
 用法：
-  python scripts/triage_issue.py --issue 107
-  python scripts/triage_issue.py --issue 107 --dry-run
+  python scripts/triage_issue.py --issue 107 [--force] [--dry-run]
   python scripts/triage_issue.py --backfill [--force] [--dry-run]
 """
 
@@ -36,44 +39,43 @@ CATALOG_PATH = REPO_ROOT / "docs" / "product-catalog.json"
 
 DEFAULT_REPO = "inhandnet/documents"
 DEFAULT_LLM_URL = "https://llm-tg3jkhnwwk1q7xif.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/chat/completions"
-DEFAULT_LLM_MODEL = "deepseek-v4-flash"
+DEFAULT_LLM_MODEL = "deepseek-v4.1-flash"
 
-# 跳过运维/系统告警类标签，不打扰产品经理与技术支持
+# 跳过运维/系统告警/人工标记免分诊类标签
 SKIP_LABELS = {"eol-sync", "ops-alert", "no-triage"}
 
-# 标签定义（名称 -> (颜色hex无#, 描述)）
+# 标准管理标签（名称 -> (颜色hex无#, 描述)）
 LABEL_SPECS = {
-    "type:补资料": ("1d76db", "需产品经理补充规格/认证/型号/配件等资料"),
-    "type:修Bug": ("d93f0b", "需技术支持修正目录错位/笔误/矛盾/链接等文档问题"),
-    "status:待处理": ("fbca04", "已分诊待跟进"),
+    "type:补资料": ("1d76db", "文档缺失规格参数/认证/订货信息/配件或语种版本，需补充"),
+    "type:修Bug": ("d93f0b", "现有文档存在数值写错/前后矛盾/放错目录/死链/笔误等问题，需修正"),
+    "status:待处理": ("fbca04", "已分类待产品经理团队跟进"),
     "status:wontfix": ("cfd3d7", "经确认无法处理或不予修改"),
 }
-SERIES_LABEL_COLOR = "C5DEF5"  # 与仓库现有 series:* 标签配色保持一致
-TRIAGE_MARKER = "<!-- auto-triage -->"
-
-# 兼容网站反馈（sf-push-github.php）预打的英文归类标签
-PRE_TYPE_MAP = {
-    "type:doc-gap": "补资料",
-    "type:补资料": "补资料",
-    "type:doc-bug": "修Bug",
-    "type:修Bug": "修Bug",
-}
 LEGACY_TYPE_LABELS = {"type:doc-gap", "type:doc-bug"}
+CAT_ORDER = {"补资料": 0, "修Bug": 1}
 
-# 产品型号 → 常见系列名映射兜底（当仓库尚无对应 series:* 时仍能归入合理系列）
+# 产品型号/中文别名 → 标准系列名映射提示（仅当目标系列存在于仓库白名单时放行）
 EXTRA_SERIES_HINTS = [
     ("InCloud Manager", ("InCloudManager", "InCloud Manager", "小星云管家", "XINGYUN-MANAGER")),
-    ("InConnect", ("InConnect", "InConnect-Service")),
+    ("Eagle", ("Eagle", "白鹰能源管家", "Eagle Energy Management")),
+    ("Device Manager", ("Device-Manager", "Device Manager", "Device Manger")),
     ("DeviceLive", ("DeviceLive",)),
-    ("Device Manager", ("Device-Manager", "Device Manager")),
-    ("InFMS Cloud", ("InFMS-Cloud", "InFMS Cloud")),
+    ("DeviceSupervisor", ("DeviceSupervisor", "DeviceSupervisor Agent", "DSA")),
+    ("InConnect", ("InConnect", "InConnect-Service")),
+    ("InFMS", ("InFMS", "InFMS Cloud", "InFMS-Cloud")),
+    ("AI Vending Cloud", ("AI Vending Cloud", "智能售货机云平台")),
+    ("InVision ADAS", ("InVision ADAS",)),
+    ("Smart Kit", ("Smart Kit",)),
+    ("xEnergy", ("xEnergy",)),
     ("InBOX", ("InBOX",)),
     ("InPAD", ("InPAD",)),
     ("InDTU", ("InDTU",)),
     ("InBOT", ("InBOT",)),
     ("InCam", ("InCam",)),
+    ("InLink", ("InLink",)),
     ("LoRaWAN", ("LoRaWAN-Terminals", "LoRaWAN")),
     ("Mo", ("MO62A", "MO68A", "Mo 62A", "Mo 68A")),
+    ("XCR", ("XCR",)),
     ("EAP", ("EAP",)),
     ("OAP", ("OAP",)),
     ("CPE", ("CPE",)),
@@ -81,6 +83,10 @@ EXTRA_SERIES_HINTS = [
     ("ODU", ("ODU",)),
     ("ISM", ("ISM",)),
     ("ISE", ("ISE",)),
+    ("IWOC", ("IWOC",)),
+    ("IWOM", ("IWOM",)),
+    ("IWOS", ("IWOS",)),
+    ("Core", ("Core",)),
     ("EC", ("EC",)),
     ("ER", ("ER",)),
     ("ES", ("ES",)),
@@ -91,7 +97,14 @@ EXTRA_SERIES_HINTS = [
     ("VR", ("VR",)),
     ("VT", ("VT",)),
     ("FV", ("FV",)),
+    ("FC", ("FC",)),
     ("MG", ("MG",)),
+    ("AE", ("AE",)),
+    ("LT", ("LT",)),
+    ("MDT", ("MDT",)),
+    ("RC", ("RC",)),
+    ("SGB", ("SGB",)),
+    ("SG", ("SG",)),
 ]
 
 
@@ -99,22 +112,25 @@ EXTRA_SERIES_HINTS = [
 def gh_request(method: str, path: str, token: str, payload: dict | None = None):
     url = f"https://api.github.com{path}"
     data = json.dumps(payload, ensure_ascii=False).encode("utf-8") if payload is not None else None
-    req = urllib.request.Request(url, data=data, method=method)
-    req.add_header("Accept", "application/vnd.github+json")
-    req.add_header("X-GitHub-Api-Version", "2022-11-28")
-    req.add_header("User-Agent", "inhand-documents-triage/2.0")
-    if token:
-        req.add_header("Authorization", f"Bearer {token}")
-    if data is not None:
-        req.add_header("Content-Type", "application/json; charset=utf-8")
     last_err: Exception | None = None
     for attempt in range(3):
+        req = urllib.request.Request(url, data=data, method=method)
+        req.add_header("Accept", "application/vnd.github+json")
+        req.add_header("X-GitHub-Api-Version", "2022-11-28")
+        req.add_header("User-Agent", "inhand-documents-triage/3.0")
+        if token:
+            req.add_header("Authorization", f"Bearer {token}")
+        if data is not None:
+            req.add_header("Content-Type", "application/json; charset=utf-8")
         try:
             with urllib.request.urlopen(req, timeout=30) as resp:
                 raw = resp.read().decode("utf-8", errors="replace")
                 return resp.status, (json.loads(raw) if raw.strip() else None)
         except urllib.error.HTTPError as e:
             raw = e.read().decode("utf-8", errors="replace")
+            if e.code in (429, 500, 502, 503, 504) and attempt < 2:
+                time.sleep(2 * (attempt + 1))
+                continue
             try:
                 parsed = json.loads(raw) if raw.strip() else raw
             except ValueError:
@@ -130,7 +146,7 @@ def gh_request(method: str, path: str, token: str, payload: dict | None = None):
 
 
 def fetch_repo_series(repo: str, token: str) -> list[str]:
-    """实时拉取仓库已存在的 series:* 标签，返回去掉前缀后的系列名列表（保持原大小写）。"""
+    """实时拉取仓库已存在的 series:* 标签，返回去掉前缀后的白名单系列列表。"""
     series_names: list[str] = []
     page = 1
     while True:
@@ -150,15 +166,9 @@ def fetch_repo_series(repo: str, token: str) -> list[str]:
 
 
 def ensure_label(repo: str, token: str, name: str, dry_run: bool) -> None:
-    if dry_run:
+    if dry_run or name not in LABEL_SPECS:
         return
-    if name in LABEL_SPECS:
-        color, desc = LABEL_SPECS[name]
-    elif name.startswith("series:"):
-        color, desc = SERIES_LABEL_COLOR, f"产品系列 {name.split(':', 1)[1]}"
-    else:
-        color, desc = "ededed", ""
-    # POST 若已存在会返回 422 already_exists，静默忽略即可
+    color, desc = LABEL_SPECS[name]
     gh_request("POST", f"/repos/{repo}/labels", token, {
         "name": name,
         "color": color,
@@ -166,9 +176,8 @@ def ensure_label(repo: str, token: str, name: str, dry_run: bool) -> None:
     })
 
 
-# ========== 产品目录加载与型号/系列归一 ==========
+# ========== 产品目录加载与系列白名单归一 ==========
 def load_catalog() -> tuple[list[dict], dict[str, str]]:
-    """返回 (products列表, lower(id/alias/display_name) -> canonical_id 映射表)。"""
     if not CATALOG_PATH.is_file():
         return [], {}
     with CATALOG_PATH.open("r", encoding="utf-8") as f:
@@ -188,36 +197,25 @@ def load_catalog() -> tuple[list[dict], dict[str, str]]:
     return products, lookup
 
 
-def normalize_product(raw_name: str, lookup: dict[str, str]) -> str:
-    s = raw_name.strip()
-    if not s:
-        return ""
-    sl = s.lower()
-    if sl in lookup:
-        return lookup[sl]
-    if "-" in s:
-        head = s.split("-", 1)[0].strip().lower()
-        if head in lookup:
-            return lookup[head]
-    compact = re.sub(r"[\s_\-]+", "", sl)
-    for k, pid in lookup.items():
-        if re.sub(r"[\s_\-]+", "", k) == compact:
-            return pid
-    return s
+def build_catalog_prompt_text(products: list[dict]) -> str:
+    lines = []
+    for p in products:
+        pid = str(p.get("id", "")).strip()
+        if not pid or pid in ("EOL-Products", "EOL Products"):
+            continue
+        aliases = [str(a).strip() for a in (p.get("aliases") or []) if a and str(a).strip() != pid]
+        lines.append(f"{pid}({','.join(aliases[:3])})" if aliases else pid)
+    return "; ".join(lines)
 
 
 def normalize_series_name(raw: str, allowed_series: list[str]) -> str:
-    """严格把系列名或型号名归一到白名单系列（仓库已有 series:* ∪ ISSUE_OWNERS_JSON["series"]）。
-
-    不在白名单里的陌生词一律返回空串，绝不自动创建无主/乱码标签。
-    """
+    """严格将系列/型号归一到仓库白名单系列；不在白名单一律返回空串，绝不乱建标签。"""
     s = raw.strip()
     if s.lower().startswith("series:"):
         s = s[7:].strip()
     if not s or not allowed_series:
         return ""
 
-    # 1) 精确匹配白名单 series（忽略大小写和空格/连字符差异）
     allowed_ci = {x.lower(): x for x in allowed_series}
     allowed_compact = {re.sub(r"[\s_\-]+", "", x.lower()): x for x in allowed_series}
     if s.lower() in allowed_ci:
@@ -226,16 +224,13 @@ def normalize_series_name(raw: str, allowed_series: list[str]) -> str:
     if sc in allowed_compact:
         return allowed_compact[sc]
 
-    # 2) 按白名单 series 从长到短做前缀匹配（例如 ER815 -> ER，IG502-FQ58 -> IG，Mo 62A -> Mo）
     for existing in sorted(allowed_series, key=len, reverse=True):
         ec = re.sub(r"[\s_\-]+", "", existing.lower())
         if len(ec) >= 2 and sc.startswith(ec):
-            # 确保前缀后不是连续英文字母（防止 EC 误匹配 ECloud，或 IR 误匹配 IRouter）
             rest = sc[len(ec):]
             if not rest or rest[0].isdigit():
                 return existing
 
-    # 3) 查扩展别名提示表（如 小星云管家 -> InCloud Manager），但仅当目标系列在白名单中才放行
     for canonical, aliases in EXTRA_SERIES_HINTS:
         target = allowed_ci.get(canonical.lower()) or allowed_compact.get(re.sub(r"[\s_\-]+", "", canonical.lower()))
         if not target:
@@ -245,7 +240,6 @@ def normalize_series_name(raw: str, allowed_series: list[str]) -> str:
             if sc == ac or (len(ac) >= 2 and sc.startswith(ac) and (len(sc) == len(ac) or sc[len(ac)].isdigit())):
                 return target
 
-    # 4) 严格白名单兜底：拒绝一切未知/陌生词，绝不乱建标签
     return ""
 
 
@@ -258,166 +252,51 @@ def extract_products_from_text(text: str, lookup: dict[str, str]) -> list[str]:
             pid = lookup[key]
             if pid not in found:
                 found.append(pid)
-            if len(found) >= 5:
+            if len(found) >= 6:
                 break
     return found
 
 
-def build_catalog_prompt_text(products: list[dict]) -> str:
-    lines = []
-    for p in products:
-        pid = p.get("id", "")
-        if not pid or pid in ("EOL-Products", "EOL Products"):
-            continue
-        aliases = [a for a in (p.get("aliases") or []) if a and a != pid]
-        lines.append(f"{pid} (别名: {', '.join(aliases[:4])})" if aliases else pid)
-    return "\n".join(lines)
-
-
-# ========== 负责人映射加载（严格不打印原文） ==========
-def load_owners() -> dict:
-    raw = os.environ.get("ISSUE_OWNERS_JSON", "").strip()
-    if not raw:
-        return {}
-    try:
-        data = json.loads(raw)
-        return data if isinstance(data, dict) else {}
-    except ValueError:
-        print("[WARN] ISSUE_OWNERS_JSON is not valid JSON; skipping auto-assign.")
-        return {}
-
-
-def _as_user_list(val) -> list[str]:
-    if isinstance(val, str):
-        return [u.strip().lstrip("@") for u in val.split(",") if u.strip()]
-    if isinstance(val, list):
-        return [str(u).strip().lstrip("@") for u in val if str(u).strip()]
-    return []
-
-
-def resolve_assignees(
-    series_list: list[str],
-    products: list[str],
-    categories: list[str],
-    owners: dict,
-) -> list[str]:
-    if not owners:
-        return []
-
-    chosen: list[str] = []
-    series_map = owners.get("series") or {}
-    product_exact = owners.get("product_exact") or {}
-    product_prefixes = owners.get("product_prefixes") or {}
-    bug_assignees = _as_user_list(owners.get("bug_assignees"))
-    fallback_assignees = _as_user_list(owners.get("fallback_assignees"))
-
-    series_ci = {re.sub(r"[\s_\-]+", "", str(k).lower()): _as_user_list(v) for k, v in series_map.items()}
-    exact_ci = {str(k).lower(): _as_user_list(v) for k, v in product_exact.items()}
-    prefixes_sorted = sorted(
-        [(str(k).lower(), _as_user_list(v)) for k, v in product_prefixes.items() if k],
-        key=lambda kv: len(kv[0]),
-        reverse=True,
-    )
-
-    if "补资料" in categories:
-        matched_any_pm = False
-
-        # ① 单型号精确覆盖优先（例如 EC5550 单独指派给 AI 产品经理）
-        exact_covered_series: set[str] = set()
-        for prod in products:
-            pl = prod.lower()
-            if pl in exact_ci and exact_ci[pl]:
-                chosen.extend(exact_ci[pl])
-                matched_any_pm = True
-                # 记录该型号对应的前缀，若仅此单型号则不再重复叠系列 PM
-                m_pref = re.match(r"^([a-z]+)", pl)
-                if m_pref:
-                    exact_covered_series.add(m_pref.group(1))
-
-        # ② 按仓库标准 series:* 名称匹配（主路由方式）
-        for ser in series_list:
-            sc = re.sub(r"[\s_\-]+", "", ser.lower())
-            if sc in exact_covered_series and len(products) == 1:
-                continue
-            if sc in series_ci and series_ci[sc]:
-                chosen.extend(series_ci[sc])
-                matched_any_pm = True
-
-        # ③ 向后兼容 product_prefixes（如果用户配了前缀映射）
-        if not matched_any_pm and prefixes_sorted:
-            for item in products + series_list:
-                il = item.lower()
-                for pref, users in prefixes_sorted:
-                    if il.startswith(pref) and users:
-                        chosen.extend(users)
-                        matched_any_pm = True
-                        break
-
-        if not matched_any_pm and fallback_assignees:
-            chosen.extend(fallback_assignees)
-
-    if "修Bug" in categories:
-        if bug_assignees:
-            chosen.extend(bug_assignees)
-        elif fallback_assignees and not chosen:
-            chosen.extend(fallback_assignees)
-
-    if not chosen and fallback_assignees:
-        chosen.extend(fallback_assignees)
-
-    # 去重保序，GitHub 单条 Issue 最多指派 10 人
-    dedup: list[str] = []
-    seen: set[str] = set()
-    for u in chosen:
-        ul = u.lower()
-        if ul not in seen:
-            seen.add(ul)
-            dedup.append(u)
-    return dedup[:10]
-
-
-# ========== 规则兜底分类（无 LLM Key 或 LLM 异常时启用） ==========
+# ========== 规则兜底（仅当无 LLM Key 或 API 异常时启用） ==========
 def fallback_classify(
     title: str,
     body: str,
-    repo_series: list[str],
+    existing_series: list[str],
+    allowed_series: list[str],
     lookup: dict[str, str],
 ) -> dict:
-    text = f"{title}\n{body}"
-    products = extract_products_from_text(text, lookup)
-    series_found: list[str] = []
-    for p in products:
-        s = normalize_series_name(p, repo_series)
-        if s and s not in series_found:
-            series_found.append(s)
-    # 若文本里直接提了系列名（如 "ER 系列"、"小星云管家"）
-    for s in repo_series:
-        if re.search(rf"(?<![A-Za-z0-9]){re.escape(s)}(?![A-Za-z0-9])", text, re.IGNORECASE):
-            if s not in series_found:
+    if existing_series:
+        series_found = list(existing_series)
+    else:
+        text = f"{title}\n{body}"
+        products = extract_products_from_text(text, lookup)
+        series_found = []
+        for p in products:
+            s = normalize_series_name(p, allowed_series)
+            if s and s not in series_found:
                 series_found.append(s)
+        for s in allowed_series:
+            if re.search(rf"(?<![A-Za-z0-9]){re.escape(s)}(?![A-Za-z0-9])", text, re.IGNORECASE):
+                if s not in series_found:
+                    series_found.append(s)
 
-    cats: list[str] = []
-    gap_kw = ("缺少", "缺失", "未写", "未说明", "补充", "补上", "订购型号", "订货", "认证", "证书", "检测报告", "配件", "物料号", "装箱清单", "规格书", "型号规则", "不含")
-    bug_kw = ("放进", "移走", "不一致", "矛盾", "笔误", "错别字", "错误", "死链", "404", "乱码", "显示异常", "排版", "重复", "bug")
-    if any(k in text for k in gap_kw):
-        cats.append("补资料")
-    if any(k in text.lower() for k in bug_kw):
-        cats.append("修Bug")
-    if not cats:
-        cats = ["补资料"]
+    title_l = title.lower()
+    strict_bug_kw = ("放错", "错放", "死链", "404", "乱码", "笔误", "错别字", "写错", "矛盾", "冲突")
+    cats = ["修Bug"] if any(k in title_l for k in strict_bug_kw) else ["补资料"]
     return {
         "series": series_found[:5],
-        "products": products[:5],
         "categories": cats,
-        "reason": "规则关键词兜底匹配（未调用 LLM）",
+        "reason": "规则兜底（未调用 LLM）",
+        "llm_ok": False,
     }
 
 
-# ========== 调用 DeepSeek / OpenAI 兼容接口分类 ==========
+# ========== DeepSeek 严格边界分类 ==========
 def llm_classify(
     title: str,
     body: str,
-    repo_series: list[str],
+    existing_series: list[str],
+    allowed_series: list[str],
     products_catalog: list[dict],
     lookup: dict[str, str],
 ) -> dict:
@@ -426,120 +305,131 @@ def llm_classify(
     model = (os.environ.get("DOC_LLM_MODEL") or os.environ.get("LLM_MODEL") or DEFAULT_LLM_MODEL).strip() or DEFAULT_LLM_MODEL
 
     if not api_key:
-        print("[INFO] LLM_API_KEY not set; using rule fallback.")
-        return fallback_classify(title, body, repo_series, lookup)
+        print("[INFO] LLM API key not set; using rule fallback.")
+        return fallback_classify(title, body, existing_series, allowed_series, lookup)
 
-    series_text = ", ".join(repo_series) if repo_series else "CR, EAP, EC, ER, ES, IG, InBOX, InCloud Manager, InConnect, InDTU, IR, ISE, Mo, VG, VR, VT"
+    series_text = ", ".join(allowed_series)
     catalog_text = build_catalog_prompt_text(products_catalog)
 
     system_prompt = (
-        "你是映翰通（InHand Networks）产品文档仓库的 Issue 自动分诊助手。"
-        "请阅读 GitHub Issue 的标题和正文，完成三件事：\n"
-        "1. 识别涉及的【产品系列 series】：必须严格从给定【允许的系列列表】中精确选取（大小写保持一致）；"
-        "   例如 ER815 -> ER，EC312/EC3320 -> EC，IG502-FQ58 -> IG，小星云管家 -> InCloud Manager，Mo 62A -> Mo。"
-        "   如果不属于列表中任何已知系列（或未提及具体产品），必须返回空数组 []，严禁编造列表外的新系列名。\n"
-        "2. 识别具体【产品型号 products】（从标准产品目录归一，如 ER815、EC3320、IG502；未提具体型号返回空数组）。\n"
-        "3. 判断【处理归类 categories】（可多选，取值只能是 \"补资料\" 和 \"修Bug\"）：\n"
-        "   - \"补资料\"（产品经理负责）：缺少规格参数、缺少认证/证书/检测报告、缺少订购型号/后缀规则、缺少配件/物料号/装箱清单、需确认是否支持某协议/功能、缺少某语言文档。\n"
-        "   - \"修Bug\"（技术支持代表负责）：文件放错产品目录、中英文说法/参数前后矛盾、笔误/错别字、死链/图裂/格式错乱、配置步骤错误。\n"
-        "   - 如果一条 Issue 同时包含两类问题（例如既缺参数，又有中英文说法不一致或放错目录），categories 同时返回 [\"补资料\", \"修Bug\"]。\n"
-        "严格只输出一个 JSON 对象，不要包含 markdown 代码块或多余文字：\n"
-        "{\"series\": [\"ER\"], \"products\": [\"ER815\"], \"categories\": [\"补资料\"], \"reason\": \"一句话归类依据（40字以内）\"}"
+        "你是映翰通（InHand Networks）产品文档仓库的 Issue 严格审校与打标助手。\n"
+        "请阅读 Issue 标题与正文，严格遵守以下两条原则，只输出 JSON：\n\n"
+        "【一、主责产品系列 primary_series（防连坐 + 严格白名单）】\n"
+        "1. 只列出**需要实际修改其文档（规格书/手册/认证等）的主责系列**，优先参考正文「## 源文件」列表。\n"
+        "2. 严禁把正文里只是举例子/背景顺带提及的系列塞进 primary_series（例如《小星云管家未列接入设备清单》里顺带举例 ER/ES/CR/FWA，只需改 InCloud Manager，不要连坐硬件系列）。\n"
+        "3. 必须严格从给定【允许的白名单系列】中精确选取（保持原大小写与空格），严禁编造白名单外的新系列名；"
+        "若无具体产品归属（如测试单/通用问题），返回空数组 []。\n\n"
+        "【二、问题归类 categories（宁缺毋滥，严格划清边界）】\n"
+        "取值只能是 \"补资料\"、\"修Bug\" 或两者皆有（也可为 \"跳过\" 用于明显测试单）：\n"
+        "1. \"补资料\"：仅当文档里**本来没写/缺少**内容时才打（缺参数值、缺认证/检测报告、缺订货号/配件、缺某语言版本、未说明是否支持某功能）。须填 gap_evidence。\n"
+        "2. \"修Bug\"：仅当现有文档里**已经写了但写错/自相矛盾/放错目录/死链/笔误**时才打（同一参数数值冲突、两处已有说法直接矛盾、文件放错型号目录、死链 404/图裂、明显笔误或错误步骤）。须填 bug_evidence。\n"
+        "3. **严禁误打**：\n"
+        "   - 单纯「A文档写了、B文档没写」或中英文区域型号详略不同，如果没有互相冲突的数值/结论，只打 \"补资料\"，**不打** \"修Bug\"！\n"
+        "   - 绝大多数工单只打 1 个标签；只有同一条 Issue 明确包含两件独立事项（既有缺失内容要补，又有已有内容写错/矛盾/放错要修）时，才允许同时打两个标签。\n\n"
+        "严格只输出一个 JSON 对象（不要 markdown 代码块）：\n"
+        "{\"primary_series\": [\"ER\"], \"categories\": [\"补资料\"], \"gap_evidence\": \"缺TLS/SSH版本说明\", \"bug_evidence\": \"\", \"reason\": \"一句话依据（35字以内）\"}"
     )
+
     user_prompt = (
-        f"【仓库现有系列列表（优先选用）】\n{series_text}\n\n"
-        f"【标准产品目录（用于辅助型号识别）】\n{catalog_text}\n\n"
-        f"【Issue 标题】\n{title}\n\n"
-        f"【Issue 正文（截断前 3000 字）】\n{(body or '')[:3000]}"
+        f"【允许的白名单系列（必须精确选用）】\n{series_text}\n\n"
+        f"【标准产品目录参考】\n{catalog_text}\n\n"
+        f"【Issue 标题】\n{title}\n"
+        f"【当前已有 series 标签（仅供参考，可能漏标或连坐过多）】\n{existing_series}\n\n"
+        f"【Issue 正文（前 3200 字）】\n{(body or '')[:3200]}"
     )
 
     payload = {
         "model": model,
-        "temperature": 0.1,
+        "temperature": 0.05,
         "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
         ],
     }
 
-    req = urllib.request.Request(
-        api_url,
-        data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
-        method="POST",
-    )
-    req.add_header("Content-Type", "application/json")
-    req.add_header("Authorization", f"Bearer {api_key}")
+    req_data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    parsed = None
+    last_exc: Exception | None = None
+    for attempt in range(3):
+        req = urllib.request.Request(api_url, data=req_data, method="POST")
+        req.add_header("Content-Type", "application/json")
+        req.add_header("Authorization", f"Bearer {api_key}")
+        try:
+            with urllib.request.urlopen(req, timeout=50) as resp:
+                resp_data = json.load(resp)
+            content = resp_data["choices"][0]["message"]["content"].strip()
+            content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.IGNORECASE).strip()
+            m = re.search(r"\{.*\}", content, re.DOTALL)
+            parsed = json.loads(m.group(0) if m else content)
+            break
+        except Exception as exc:  # noqa: BLE001
+            last_exc = exc
+            if attempt < 2:
+                time.sleep(2 * (attempt + 1))
 
-    try:
-        with urllib.request.urlopen(req, timeout=45) as resp:
-            resp_data = json.load(resp)
-        content = resp_data["choices"][0]["message"]["content"].strip()
-        content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.IGNORECASE).strip()
-        m = re.search(r"\{.*\}", content, re.DOTALL)
-        parsed = json.loads(m.group(0) if m else content)
-    except Exception as exc:  # noqa: BLE001
-        print(f"[WARN] LLM classify failed ({exc.__class__.__name__}: {exc}); falling back to rules.")
-        return fallback_classify(title, body, repo_series, lookup)
+    if parsed is None:
+        print(f"[WARN] LLM classify failed ({last_exc}); falling back to rules.")
+        return fallback_classify(title, body, existing_series, allowed_series, lookup)
 
-    raw_series = parsed.get("series") or []
+    raw_series = parsed.get("primary_series") or parsed.get("series") or []
     if isinstance(raw_series, str):
         raw_series = [raw_series]
     norm_series: list[str] = []
     for s in raw_series:
-        ns = normalize_series_name(str(s), repo_series)
+        ns = normalize_series_name(str(s), allowed_series)
         if ns and ns not in norm_series:
             norm_series.append(ns)
-
-    raw_products = parsed.get("products") or []
-    if isinstance(raw_products, str):
-        raw_products = [raw_products]
-    norm_products: list[str] = []
-    for p in raw_products:
-        np = normalize_product(str(p), lookup)
-        if np and np not in norm_products:
-            norm_products.append(np)
-
-    # 若 LLM 返回了型号但没填 series，由型号反推 series
-    if not norm_series and norm_products:
-        for p in norm_products:
-            ns = normalize_series_name(p, repo_series)
-            if ns and ns not in norm_series:
-                norm_series.append(ns)
 
     raw_cats = parsed.get("categories") or []
     if isinstance(raw_cats, str):
         raw_cats = [raw_cats]
-    valid_cats: list[str] = []
+    gap_ev = str(parsed.get("gap_evidence") or "").strip()
+    bug_ev = str(parsed.get("bug_evidence") or "").strip()
+
+    if "跳过" in raw_cats or "测试/非正式" in raw_cats:
+        return {
+            "series": [],
+            "categories": ["跳过"],
+            "reason": str(parsed.get("reason") or "测试/非正式工单").strip()[:80],
+            "llm_ok": True,
+        }
+
+    cats: list[str] = []
     for c in raw_cats:
         cs = str(c).strip()
-        if cs in ("补资料", "修Bug") and cs not in valid_cats:
-            valid_cats.append(cs)
-    if not valid_cats:
-        valid_cats = ["补资料"]
+        if cs in ("补资料", "修Bug") and cs not in cats:
+            cats.append(cs)
 
-    reason = str(parsed.get("reason") or "").strip()[:80]
+    # 证据自检：无有效证据时剔除对应标签，严防顺手乱打
+    if "修Bug" in cats and bug_ev in ("", "无", "无Bug", "无明显Bug", "暂无"):
+        cats = [c for c in cats if c != "修Bug"]
+    if "补资料" in cats and gap_ev in ("", "无", "无缺资料", "暂无"):
+        cats = [c for c in cats if c != "补资料"]
+    if not cats:
+        cats = ["补资料"]
+    cats.sort(key=lambda x: CAT_ORDER[x])
+
     return {
         "series": norm_series[:5],
-        "products": norm_products[:5],
-        "categories": valid_cats,
-        "reason": reason,
+        "categories": cats,
+        "reason": str(parsed.get("reason") or "").strip()[:80],
+        "llm_ok": True,
     }
 
 
-# ========== 单条 Issue 分诊执行 ==========
+# ========== 单条 Issue 静默打标 ==========
 def triage_one(
     repo: str,
     token: str,
     issue: dict,
-    repo_series: list[str],
+    allowed_series: list[str],
     products_catalog: list[dict],
     lookup: dict[str, str],
-    owners: dict,
     dry_run: bool,
     force: bool = False,
-) -> None:
+) -> bool:
     if "pull_request" in issue:
-        return
+        return False
     num = int(issue["number"])
     title = str(issue.get("title") or "")
     body = str(issue.get("body") or "")
@@ -547,58 +437,36 @@ def triage_one(
     existing_set = set(existing_labels)
 
     if existing_set & SKIP_LABELS:
-        print(f"[SKIP] #{num}: carries skip label ({existing_set & SKIP_LABELS})")
-        return
+        print(f"[SKIP] #{num}: skip label ({existing_set & SKIP_LABELS})")
+        return False
 
     already_triaged = ("type:补资料" in existing_set or "type:修Bug" in existing_set)
     if already_triaged and not force:
-        print(f"[SKIP] #{num}: already triaged")
-        return
+        return False
 
-    # 1) 读取已有 series:* / product:* / type:* 标签
-    pre_series: list[str] = []
-    pre_products: list[str] = []
-    pre_cats: list[str] = []
-    for lb in existing_labels:
-        if lb in PRE_TYPE_MAP and PRE_TYPE_MAP[lb] not in pre_cats:
-            pre_cats.append(PRE_TYPE_MAP[lb])
-        elif lb.startswith("series:") and len(lb) > 7:
-            s = normalize_series_name(lb[7:], repo_series)
-            if s and s not in pre_series:
-                pre_series.append(s)
-        elif lb.startswith("product:") and len(lb) > 8:
-            raw_p = lb[8:].strip()
-            np = normalize_product(raw_p, lookup)
-            if np and np not in pre_products:
-                pre_products.append(np)
-            ns = normalize_series_name(np or raw_p, repo_series)
-            if ns and ns not in pre_series:
-                pre_series.append(ns)
+    existing_series = [
+        normalize_series_name(lb[7:], allowed_series)
+        for lb in existing_labels
+        if lb.startswith("series:") and len(lb) > 7
+    ]
+    existing_series = [s for s in dict.fromkeys(existing_series) if s]
 
-    # 2) 调 DeepSeek 判断归类（补资料/修Bug）并补齐缺失的 series / products
-    ai_res = llm_classify(title, body, repo_series, products_catalog, lookup)
+    ai_res = llm_classify(title, body, existing_series, allowed_series, products_catalog, lookup)
+    if ai_res["categories"] == ["跳过"]:
+        print(f"[SKIP] #{num}: non-doc/test issue ({ai_res['reason']})")
+        return False
 
-    # 已有 series:*（如 sales-agent 已精准打好）直接沿用；没有时用 AI 识别结果补齐
-    series_list = list(pre_series) if pre_series else list(ai_res["series"])
-    series_list = series_list[:5]
+    # LLM 成功时采用 AI 审定主责系列（防连坐）；若 LLM 失败回退则保留原有效 series
+    series_list = ai_res["series"] if ai_res.get("llm_ok") else (existing_series or ai_res["series"])
+    categories = ai_res["categories"]
 
-    products = list(pre_products)
-    for p in ai_res["products"]:
-        if p not in products:
-            products.append(p)
-    products = products[:5]
-
-    categories = list(pre_cats)
-    for c in ai_res["categories"]:
-        if c not in categories:
-            categories.append(c)
-    if not categories:
-        categories = ["补资料"]
-
-    # 3) 组装最终标签（归一清理旧英文 type:doc-gap/doc-bug 与临时 product:*，统一对齐 series:* + type:补资料/修Bug）
+    # 仅保留非托管标签，用审定后的 series:* + type:* + status:待处理 替换（不再机械叠加旧 type:doc-gap）
     new_labels = [
         lb for lb in existing_labels
-        if lb not in LEGACY_TYPE_LABELS and not lb.startswith("product:")
+        if not lb.startswith("series:")
+        and not lb.startswith("product:")
+        and lb not in LEGACY_TYPE_LABELS
+        and lb not in ("type:补资料", "type:修Bug")
     ]
     for s in series_list:
         lb = f"series:{s}"
@@ -611,71 +479,32 @@ def triage_one(
     if "status:wontfix" not in existing_set and "wontfix" not in existing_set and "status:待处理" not in new_labels:
         new_labels.append("status:待处理")
 
-    # 4) 计算指派人（合并现有 assignee，不覆盖人工已指派的人）
-    existing_assignees = [str(a["login"]) for a in (issue.get("assignees") or []) if a.get("login")]
-    target_assignees = resolve_assignees(series_list, products, categories, owners)
-    final_assignees = list(existing_assignees)
-    for u in target_assignees:
-        if u.lower() not in {x.lower() for x in final_assignees}:
-            final_assignees.append(u)
-    final_assignees = final_assignees[:10]
-
     print(
-        f"[TRIAGE] #{num} | series={series_list} | products={products} | cats={categories} | "
-        f"labels={len(new_labels)} | assignees_count={len(final_assignees)} | reason={ai_res['reason']}"
+        f"[LABEL] #{num} | series={series_list} | cats={categories} | "
+        f"changed={set(new_labels) != existing_set} | reason={ai_res['reason']}"
     )
 
-    if dry_run:
-        print(f"  [DRY-RUN] labels={new_labels}")
-        return
+    if dry_run or set(new_labels) == existing_set:
+        return True
 
-    # 确保新增标签存在且配色规范
     for lb in new_labels:
-        if lb not in existing_set:
+        if lb in LABEL_SPECS and lb not in existing_set:
             ensure_label(repo, token, lb, dry_run=False)
 
-    # 更新标签
+    # 静默仅 PATCH labels：不 Assign、不评论，GitHub 零邮件打扰
     code, resp = gh_request("PATCH", f"/repos/{repo}/issues/{num}", token, {"labels": new_labels})
     if code >= 300:
         print(f"[ERROR] #{num}: failed to set labels (HTTP {code}): {resp}")
-        return
-
-    # 指派 Assignee（独立请求，避免个别未加协作者的账号导致整个标签更新失败）
-    if final_assignees and set(final_assignees) != set(existing_assignees):
-        code_a, resp_a = gh_request(
-            "POST", f"/repos/{repo}/issues/{num}/assignees", token, {"assignees": final_assignees}
-        )
-        if code_a >= 300:
-            print(f"[WARN] #{num}: failed to set assignees (HTTP {code_a}): {resp_a}")
-
-    # 仅首次自动分诊时留一条简洁说明评论（避免重复刷屏）
-    _, comments = gh_request("GET", f"/repos/{repo}/issues/{num}/comments?per_page=30", token)
-    has_marker = isinstance(comments, list) and any(
-        TRIAGE_MARKER in str(c.get("body") or "") for c in comments
-    )
-    if not has_marker:
-        series_txt = "、".join(f"`series:{s}`" for s in series_list) if series_list else "（未匹配到已知系列，已转兜底负责人核对）"
-        cat_txt = " + ".join(f"`{c}`" for c in categories)
-        reason_line = f"\n- **归类依据**：{ai_res['reason']}" if ai_res["reason"] else ""
-        comment_body = (
-            f"{TRIAGE_MARKER}\n"
-            f"### 自动分诊结果\n"
-            f"- **归类**：{cat_txt}\n"
-            f"- **产品系列**：{series_txt}{reason_line}\n\n"
-            f"> **处理说明**：如分派有误可直接修改右侧 Assignees / Labels 转派；"
-            f"需修改文档的请在上游修改并同步入库后再关闭（请勿提前手关）；"
-            f"如经确认无法处理或不予修改，请留言写明原因并在底部选择 **Close as not planned**。"
-        )
-        gh_request("POST", f"/repos/{repo}/issues/{num}/comments", token, {"body": comment_body})
+        return False
+    return True
 
 
-# ========== 主入口 ==========
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Auto-triage GitHub Issues aligned with series:* labels.")
+    ap = argparse.ArgumentParser(description="Silent AI auto-labeler for GitHub Issues.")
     ap.add_argument("--issue", type=int, help="单条 Issue 编号")
-    ap.add_argument("--backfill", action="store_true", help="批量补标当前所有未分诊的 open issues")
-    ap.add_argument("--force", action="store_true", help="强制重跑已分诊过的 Issue")
-    ap.add_argument("--dry-run", action="store_true", help="仅打印计划结果，不修改 GitHub")
+    ap.add_argument("--backfill", action="store_true", help="批量静默补标所有未分类的 open issues")
+    ap.add_argument("--force", action="store_true", help="强制重跑已分类过的 Issue")
+    ap.add_argument("--dry-run", action="store_true", help="仅打印计划，不修改 GitHub")
     args = ap.parse_args()
 
     repo = os.environ.get("GITHUB_REPOSITORY", DEFAULT_REPO).strip() or DEFAULT_REPO
@@ -684,17 +513,7 @@ def main() -> int:
         print("[ERROR] GITHUB_TOKEN is required.", file=sys.stderr)
         return 1
 
-    owners = load_owners()
-
-    repo_series = fetch_repo_series(repo, token)
-    # 合并白名单：仓库已有 series:* ∪ ISSUE_OWNERS_JSON["series"]（优先保留仓库已有大小写）
-    allowed_ci = {x.lower(): x for x in repo_series}
-    for k in (owners.get("series") or {}).keys():
-        ks = str(k).strip()
-        if ks and ks.lower() not in allowed_ci:
-            allowed_ci[ks.lower()] = ks
-    allowed_series = sorted(allowed_ci.values(), key=lambda x: x.lower())
-
+    allowed_series = fetch_repo_series(repo, token)
     products_catalog, lookup = load_catalog()
     print(f"[INFO] Loaded {len(allowed_series)} whitelisted series, {len(products_catalog)} catalog products.")
 
@@ -703,15 +522,13 @@ def main() -> int:
         if code != 200 or not isinstance(issue, dict):
             print(f"[ERROR] Failed to fetch issue #{args.issue}: HTTP {code}", file=sys.stderr)
             return 1
-        triage_one(
-            repo, token, issue, allowed_series, products_catalog, lookup, owners,
-            dry_run=args.dry_run, force=args.force,
-        )
+        triage_one(repo, token, issue, allowed_series, products_catalog, lookup, dry_run=args.dry_run, force=args.force)
         return 0
 
     if args.backfill:
         page = 1
-        total = 0
+        scanned = 0
+        triaged = 0
         while True:
             q = urllib.parse.urlencode({"state": "open", "per_page": 100, "page": page})
             code, items = gh_request("GET", f"/repos/{repo}/issues?{q}", token)
@@ -723,15 +540,13 @@ def main() -> int:
             for it in items:
                 if "pull_request" in it:
                     continue
-                total += 1
-                triage_one(
-                    repo, token, it, allowed_series, products_catalog, lookup, owners,
-                    dry_run=args.dry_run, force=args.force,
-                )
+                scanned += 1
+                if triage_one(repo, token, it, allowed_series, products_catalog, lookup, dry_run=args.dry_run, force=args.force):
+                    triaged += 1
             if len(items) < 100:
                 break
             page += 1
-        print(f"[DONE] Scanned {total} open issue(s).")
+        print(f"[DONE] Scanned {scanned} open issue(s), processed {triaged}.")
         return 0
 
     ap.print_help()

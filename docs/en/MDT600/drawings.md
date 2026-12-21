@@ -11,6 +11,7 @@ This page registers the mechanical drawings for MDT600. 2D drawings are PDF, 3D 
 
 | Type | File | Original |
 |---|---|---|
-| 2D | MDT600_Dimension Cellular External Antenna_V07.pdf | [View](https://github.com/inhandnet/documents/blob/master/docs/en/MDT600/Drawings/2D/MDT600_Dimension%20Cellular%20External%20Antenna_V07.pdf) |
-| 2D | MDT600_Dimension Internal Antenna_V07.pdf | [View](https://github.com/inhandnet/documents/blob/master/docs/en/MDT600/Drawings/2D/MDT600_Dimension%20Internal%20Antenna_V07.pdf) |
-| 3D | MDT600_Dimension Cellular External Antenna_3D_V07.zip | [View](https://github.com/inhandnet/documents/blob/master/docs/en/MDT600/Drawings/3D/MDT600_Dimension%20Cellular%20External%20Antenna_3D_V07.zip) |
+| 2D | MDT600_Dimension_Cellular_External_Antenna_V07.pdf | [View](https://github.com/inhandnet/documents/blob/master/docs/en/MDT600/Drawings/2D/MDT600_Dimension_Cellular_External_Antenna_V07.pdf) |
+| 2D | MDT600_Dimension_Cellular_Internal_Antenna_V07.pdf | [View](https://github.com/inhandnet/documents/blob/master/docs/en/MDT600/Drawings/2D/MDT600_Dimension_Cellular_Internal_Antenna_V07.pdf) |
+| 3D | MDT600_Dimension_Cellular_External_Antenna_3D_V07.zip | [View](https://github.com/inhandnet/documents/blob/master/docs/en/MDT600/Drawings/3D/MDT600_Dimension_Cellular_External_Antenna_3D_V07.zip) |
+| 3D | MDT600_Dimension_EN00_and_Cellular_Antenna_Internal_3D_V07.zip | [View](https://github.com/inhandnet/documents/blob/master/docs/en/MDT600/Drawings/3D/MDT600_Dimension_EN00_and_Cellular_Antenna_Internal_3D_V07.zip) |

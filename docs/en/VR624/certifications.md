@@ -15,4 +15,4 @@ This page registers the certification files for VR624. Originals are PDF / archi
 | E-Mark | VR624_E-Mark_E24.pdf | [View](https://github.com/inhandnet/documents/blob/master/docs/en/VR624/Certification%20Documents/E-Mark/VR624_E-Mark_E24.pdf) |
 | EN50155 | VR624_EN50155_EN50121_EMC.pdf | [View](https://github.com/inhandnet/documents/blob/master/docs/en/VR624/Certification%20Documents/EN50155/VR624_EN50155_EN50121_EMC.pdf) |
 | EN50155 | VR624_EN50155_Environmental-Reliability.pdf | [View](https://github.com/inhandnet/documents/blob/master/docs/en/VR624/Certification%20Documents/EN50155/VR624_EN50155_Environmental-Reliability.pdf) |
-| EN61373 | VR624_EN61373_ Shock-Vibration.pdf | [View](https://github.com/inhandnet/documents/blob/master/docs/en/VR624/Certification%20Documents/EN61373/VR624_EN61373_%C2%A0Shock-Vibration.pdf) |
+| EN61373 | VR624_EN61373_Shock-Vibration.pdf | [View](https://github.com/inhandnet/documents/blob/master/docs/en/VR624/Certification%20Documents/EN61373/VR624_EN61373_Shock-Vibration.pdf) |

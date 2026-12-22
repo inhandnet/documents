@@ -3281,6 +3281,40 @@
         "zh"
       ],
       "public": true
+    },
+    {
+      "id": "Core62L",
+      "kind": "model",
+      "display_names": {
+        "en": "Core62L",
+        "zh": "Core62L"
+      },
+      "aliases": [],
+      "source_folders": [
+        "Core62L"
+      ],
+      "expected_languages": [
+        "en",
+        "zh"
+      ],
+      "public": true
+    },
+    {
+      "id": "Core67",
+      "kind": "model",
+      "display_names": {
+        "en": "Core67",
+        "zh": "Core67"
+      },
+      "aliases": [],
+      "source_folders": [
+        "Core67"
+      ],
+      "expected_languages": [
+        "en",
+        "zh"
+      ],
+      "public": true
     }
   ]
 }

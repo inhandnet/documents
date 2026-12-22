@@ -1241,7 +1241,7 @@ Packet forward转发分为udp转发和mqtt转发。
 
 <p align="center"><strong>图 4-15 Packet forward</strong></p>
 
-**Region:**  LG312在不同地区有不同的型号，这里的区域由型号决定，不可配置，只做显示用。
+**Region:**  EC312-LoRaWAN在不同地区有不同的型号，这里的区域由型号决定，不可配置，只做显示用。
 
 **Frequency plan:**  频段信息，需要和终端节点，network server的频段信息保持一致。
 
@@ -1313,7 +1313,7 @@ Packet forward转发分为udp转发和mqtt转发。
 
 <p align="center"><strong>图 4-18 Build-in network server</strong></p>
 
-**Region:**  LG312在不同地区有不同的型号，这里的区域由型号决定，不可配置，只做显示用。
+**Region:**  EC312-LoRaWAN在不同地区有不同的型号，这里的区域由型号决定，不可配置，只做显示用。
 
 **Frequency plan:**  频段信息，需要和终端节点，network server的频段信息保持一致。
 
@@ -1339,13 +1339,13 @@ Packet forward转发分为udp转发和mqtt转发。
 
 **Enable Integration:**是否开启数据推送集成；开启后，从终端接收到的数据可以推送到mqtt broker.
 
-**Server Address:** mqtt broker的地址；LG312本地运行一个mqtt broker，默认推送到127.0.0.1，客户的程序在LG312上运行时可以订阅相关topic获取loRaWAN数据。
+**Server Address:** mqtt broker的地址；EC312-LoRaWAN本地运行一个mqtt broker，默认推送到127.0.0.1，客户的程序在EC312-LoRaWAN上运行时可以订阅相关topic获取loRaWAN数据。
 
 **Server Port：**mqtt borker的端口号；默认是9121
 
 \*\*Client ID：\*\*mqtt客户端的client id.
 
-\*\*Enable User Auth: \*\*是否开启用户认证，开启后需要输入用户名，密码；LG312上运行的mqtt broker已开启用户名密码认证。
+\*\*Enable User Auth: \*\*是否开启用户认证，开启后需要输入用户名，密码；EC312-LoRaWAN上运行的mqtt broker已开启用户名密码认证。
 
 \*\*Username：\*\*和mqtt broker建立连接时用于认证的用户名；连接本地mqtt broker的用户名是carrier
 

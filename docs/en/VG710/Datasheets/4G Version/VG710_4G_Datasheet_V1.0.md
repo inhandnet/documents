@@ -40,7 +40,7 @@
 - **Open edge architecture:** Python/C/C++/Docker with cloud integration APIs
 
 
-## <span style="color: green;">Core Technical Specifications</span>
+## <span style="color: green;">1.1 Core Technical Specifications</span>
 
 | Technical Indicator | Specification |
 |------|------|
@@ -98,7 +98,7 @@
 | Category / Parameter | Specification |
 |--------------------------|------|
 | <span style="color: green;">**Performance Metrics**</span> | |
-| CPU | ARM Cortex A7 |
+| CPU | Quad-core ARM Cortex-A7 |
 | Main Frequency | 717 MHz |
 | RAM | 1 GB / 512 MB DDR3 (model dependent) |
 | Storage | 8 GB eMMC |
@@ -197,56 +197,78 @@
 | Message Push | SMS, Email, App, digital output |
 
 
-
-
 <div style="page-break-after: always;"></div>
 
 
 # <span style="color: green;">5. Ordering Information</span>
 
-## <span style="color: green;">Model Rule</span>
+## <span style="color: green;">5.1 Model Rule</span>
 
 **Model code:** VG710-\<L/NA\>-\<WMNN\>
 
 \<WMNN\>: Cellular Type & Module
 
-## <span style="color: green;">Product Models</span>
+## <span style="color: green;">5.2 Product Models</span>
 
 <table style="width:100%; table-layout:fixed;font-size:11px;">
   <colgroup>
     <col style="width:16%;">
-    <col style="width:40%;">
+    <col style="width:22%;">
+    <col style="width:36%;">
     <col style="width:16%;">
     <col style="width:10%;">
-    <col style="width:18%;">
   </colgroup>
-  <tr><th>Model</th><th>Cellular Type</th><th>UE Category</th><th>RAM</th><th>Region</th></tr>
-  <tr><td>VG710-L-FQ09</td><td>LTE-FDD/LTE-TDD/WCDMA (global bands)</td><td>LTE Cat.6</td><td>1 GB</td><td>Global</td></tr>
-  <tr><td>VG710-L-FQ78</td><td>LTE-FDD/TDD + WCDMA + GSM/EDGE</td><td>LTE Cat.4</td><td>1 GB</td><td>Latin America, Australia, New Zealand</td></tr>
-  <tr><td>VG710-FQ09</td><td>LTE-FDD/LTE-TDD/WCDMA (global bands)</td><td>LTE Cat.6</td><td>512 MB</td><td>Global</td></tr>
-  <tr><td>VG710-FQ78</td><td>LTE-FDD/TDD + WCDMA + GSM/EDGE</td><td>LTE Cat.4</td><td>512 MB</td><td>Latin America, Australia, New Zealand</td></tr>
-  <tr><td>VG710-EN00</td><td>NONE</td><td>NONE</td><td>512 MB</td><td>Global</td></tr>
+  <tr><th>Model</th><th>Region</th><th>&lt;WMNN&gt;: Cellular Type &amp; Module</th><th>UE Category</th><th>RAM</th></tr>
+  <tr><td><strong>VG710-L-FQ09</strong></td><td><strong>Global</strong></td><td>
+    LTE-FDD B1/2/3/4/5/7/8/12/13/14/17/18/19/20/25<br/>/26/28/29/30/32/66/71 
+    <br/>LTE-TDD B34/38/39/40/41/42/43/46 (LAA)/48 (CBRS) 
+    <br/>WCDMA  B1/2/3/4/5/6/8/19 
+</td><td>LTE Cat.6</td><td>1 GB</td></tr>
+  <tr><td><strong>VG710-L-FQ78</strong></td><td><strong>Latin America, Australia, New Zealand</strong></td><td>
+    LTE-FDD Band1/2/3/4/5/7/8/28 <br/> 
+    LTE-TDD Band40<br/>WCDMA Band1/2/5/8 GSM/EDGE<br/>Band2/3/5/8
+</td><td>LTE Cat.4</td><td>1 GB</td></tr>
+  <tr><td><strong>VG710-FQ09</strong></td><td><strong>Global</strong></td><td>
+    LTE-FDD B1/2/3/4/5/7/8/12/13/14/17/18/19/20/25<br/>/26/28/29/30/32/66/71 
+    <br/>LTE-TDD B34/38/39/40/41/42/43/46 (LAA)/48 (CBRS) 
+    <br/>WCDMA  B1/2/3/4/5/6/8/19
+    </td><td>LTE Cat.6</td><td>512 MB</td></tr>
+  <tr><td><strong>VG710-FQ78</strong></td><td><strong>Latin America, Australia, New Zealand</strong></td><td>LTE-FDD Band1/2/3/4/5/7/8/28 <br/> 
+    LTE-TDD Band40<br/>WCDMA Band1/2/5/8 GSM/EDGE<br/>Band2/3/5/8</td><td>LTE Cat.4</td><td>512 MB</td></tr>
+  <tr><td><strong>VG710-EN00</strong></td><td><strong>Global</strong></td><td>NONE</td><td>NONE</td><td>512 MB</td></tr>
 </table>
 
-## <span style="color: green;">Antenna Options</span>
+
+## <span style="color: green;">5.3 Package Contents</span>
+
+**Standard Package:**
+
+- VG710 4G Vehicle Gateway × 1
+- Power Cable × 1
+
+Note: The standard package includes  the device and power cable. Other accessories such as antennas, Ethernet cables, and I/O cables must be ordered separately.
+
+## <span style="color: green;">5.4 Antenna Options</span>
 
 <table style="width:100%; table-layout:fixed;">
-  <colgroup>
-    <col style="width:30%;">
+    <colgroup>
     <col style="width:20%;">
+    <col style="width:16%;">
+    <col style="width:14%;">
     <col style="width:50%;">
   </colgroup>
-  <tr><th>Antenna</th><th>Order Code</th><th>Specifications</th></tr>
-  <tr><td>LTE 4G Antenna</td><td>AANT090025</td><td>LTE/GSM/CDMA multi-band antenna, SMA-J1.5 connector, RG-174, 2000±20 mm</td></tr>
-  <tr><td>GNSS Antenna</td><td>AANT040005</td><td>GPS/GALILEO/GLONASS GNSS antenna, dimensions 55.6 × 50.5 mm (2.19 × 1.99 in)</td></tr>
-  <tr><td>GNSS Antenna</td><td>AANT040006</td><td>GPS/GALILEO/GLONASS GNSS antenna, dimensions 50 × 38.5 mm (1.97 × 1.52 in)</td></tr>
-  <tr><td>Wi-Fi Antenna (Rubber Ducky)</td><td>AANT060016</td><td>2400–2500 MHz / 4900–5850 MHz, peak gain 5±0.5 dBi</td></tr>
-  <tr><td>Wi-Fi Antenna (Adhesive)</td><td>AANT060018</td><td>2400–2500 MHz / 4900–5850 MHz, peak gain ≤3 dBi, 2000±20 mm</td></tr>
-  <tr><td>Bluetooth Antenna (Rubber Ducky)</td><td>AANT060017</td><td>2.4 GHz, peak gain ≤2 dBi</td></tr>
+  <tr><th>Antenna</th><th>Order Code</th><th>Quantity</th><th>Specifications</th></tr>
+  <tr><td>LTE 4G Antenna</td><td>AANT090025</td><td>2</td><td>LTE/GSM/CDMA multi-band antenna, SMA-J1.5 connector, RG-174, 2000±20 mm</td></tr>
+  <tr><td>GNSS Antenna</td><td>AANT040006</td><td>1</td><td>GPS/GALILEO/GLONASS GNSS antenna, dimensions 50 × 38.5 mm (1.97 × 1.52 in)</td></tr>
+  <tr><td>Wi-Fi Antenna (Rubber Ducky)</td><td>AANT060016</td><td>2</td><td>2400–2500 MHz / 4900–5850 MHz, peak gain 5±0.5 dBi</td></tr>
+  <tr><td>Wi-Fi Antenna (Adhesive)</td><td>AANT060018</td><td>2</td><td>2400–2500 MHz / 4900–5850 MHz, peak gain ≤3 dBi, 2000±20 mm</td></tr>
+  <tr><td>Bluetooth Antenna (Rubber Ducky)</td><td>AANT060017</td><td>1</td><td>2.4 GHz, peak gain ≤2 dBi</td></tr>
 </table>
+**Note:** Wi-Fi antennas AANT060018 and AANT060016 are alternatives; select according to the application scenario. The Bluetooth antenna can be replaced by a Wi-Fi antenna.
 
 
-## <span style="color: green;">Cable Options</span>
+
+## <span style="color: green;">5.5 Cable Options</span>
 
 <table style="width:100%; table-layout:fixed;">
   <colgroup>
@@ -258,17 +280,9 @@
   <tr><td>Power Cable</td><td>SCAB000216</td><td>4PIN to open-end cable for field engineering; indoor test requires separate power adapter</td></tr>
   <tr><td>20 PIN Extension Cord</td><td>SCAB000219</td><td>20PIN extension cable for field engineering and testing</td></tr>
   <tr><td>OBD-II Power Cable</td><td>SCAB000235</td><td>20PIN + 4PIN power + OBD-II male + I/O open end + ignition wire</td></tr>
-  <tr><td>J1939 9PIN Power Cable</td><td>SCAB000234</td><td>20PIN + 4PIN power + J1939 9PIN female + I/O open end + ignition wire</td></tr>
-  <tr><td>J1939 6PIN Power Cable</td><td>SCAB000233</td><td>20PIN + 4PIN power + J1939 6PIN female + I/O open end + ignition wire</td></tr>
-  <tr><td>20 PIN to OBD-II</td><td>SCAB000215</td><td>A/B/C/D end cable set for field projects and testing</td></tr>
 </table>
 
-# <span style="color: green;">6. Contact Us</span>
-
-- **Website:** [InHand Networks](https://www.inhand.com)
-- **Copyright:** © InHand Networks. All rights reserved.
-
-# <span style="color: green;">7. 20PIN Definition</span>
+# <span style="color: green;">6. 20PIN Definition</span>
 
 <table style="width:88%;">
   <colgroup>
@@ -294,9 +308,15 @@
 - `7*`: `AI6/DI6/FWD`
 - `17*`: `AI5/DI5/WHEELTICK`
 
-## <span style="color: green;">Power Pin Definition (4 pins)</span>
+## <span style="color: green;">6.1 Power Pin Definition (4 pins)</span>
 
 - `V+`: Power positive  
 - `V-`: Power negative  
 - `Ignition Signal`: ACC/IGN input  
 - `NC`: Reserved (not connected)
+
+
+# <span style="color: green;">7. Contact Us</span>
+
+- **Website:** [InHand Networks](https://www.inhand.com)
+- **Copyright:** © InHand Networks. All rights reserved.

@@ -37,7 +37,7 @@
 - **Open edge platform:** Python/C/C++/Docker for rapid custom application development
 - **Cloud integration:** Ready for Azure, AWS, and fleet management platforms
 
-## <span style="color: green;">Core Technical Specifications</span>
+## <span style="color: green;">1.1 Core Technical Specifications</span>
 
 | Technical Indicator | Specification |
 |------|------|
@@ -86,7 +86,7 @@
 | Category / Parameter | Specification |
 |--------------------------|------|
 | <span style="color: green;">**Hardware Platform**</span> | |
-| CPU | ARM Cortex A7 |
+| CPU | Quad-core ARM Cortex-A7 |
 | Main Frequency | 717 MHz |
 | RAM | 1 GB DDR3 |
 | Storage | 8 GB eMMC |
@@ -178,29 +178,29 @@
 
 # <span style="color: green;">5. Ordering Information</span>
 
-## <span style="color: green;">Model Rule</span>
+## <span style="color: green;">5.1 Model Rule</span>
 
 **Model code:** VG710-\<M/NA\>-\<WMNN\>
 
 \<WMNN\>: Cellular Type & Module
 
-## <span style="color: green;">Product Models</span>
+## <span style="color: green;">5.2 Product Models</span>
 
 <table style="width:100%; table-layout:fixed;font-size:11px;">
   <colgroup>
     <col style="width:20%;">
+    <col style="width:15%;">
     <col style="width:47%;">
     <col style="width:18%;">
-    <col style="width:16%;">
   </colgroup>
-  <tr><th>Model</th><th>Cellular Type</th><th>UE Category</th><th>Region</th></tr>
-  <tr><td>VG710-M-NRQ5</td><td>5G SA/NSA; LTE-FDD; LTE-TDD; WCDMA (global multi-band)</td><td>5G</td><td>Global</td></tr>
-  <tr><td>VG710-M-FQ09</td><td>LTE-FDD; LTE-TDD; WCDMA (global multi-band)</td><td>LTE Cat.6</td><td>Global</td></tr>
-  <tr><td>VG710-M-FQ58</td><td>LTE-FDD B1/B3/B7/B8/B20/B28A; LTE-TDD B38/B40/B41; WCDMA B1/B8; GSM B3/B8</td><td>LTE Cat.4</td><td>EMEA / APAC</td></tr>
-  <tr><td>VG710-M-EN00</td><td>NONE</td><td>-</td><td>Global</td></tr>
+  <tr><th>Model</th><th>Region</th><th>Cellular Type</th><th>UE Category</th></tr>
+  <tr><td><strong>VG710-M-NRQ5</strong></td><td><strong>Global</strong></td><td>5G SA/NSA; LTE-FDD; LTE-TDD; WCDMA (global multi-band)</td><td>5G</td></tr>
+  <tr><td><strong>VG710-M-FQ09</strong></td><td><strong>Global</strong></td><td>LTE-FDD; LTE-TDD; WCDMA (global multi-band)</td><td>LTE Cat.6</td></tr>
+  <tr><td><strong>VG710-M-FQ58</strong></td><td><strong>EMEA / APAC</strong></td><td>LTE-FDD B1/B3/B7/B8/B20/B28A; LTE-TDD B38/B40/B41; WCDMA B1/B8; GSM B3/B8</td><td>LTE Cat.4</td></tr>
+  <tr><td><strong>VG710-M-EN00</strong></td><td><strong>Global</strong></td><td>NONE</td><td>-</td></tr>
 </table>
 
-## <span style="color: green;">Antenna Options</span>
+## <span style="color: green;">5.3 Antenna Options</span>
 
 <table style="width:100%; table-layout:fixed;">
   <colgroup>
@@ -219,19 +219,23 @@
 <div style="page-break-after: always;"></div>
 
 
-## <span style="color: green;">Cable Options</span>
+## <span style="color: green;">5.4 Cable Options</span>
 
 | Cable | Order Code | Specifications |
 |----------|----------|------|
 | VG710-M12 Version Power Cable | SCAB000564 | 8PIN power cable for VG710-M12, 2000 mm |
 | Network Cable M12 X to RJ45 | AETH050002 | M12 X-coded to RJ45 cable, 1000 mm |
 
-# <span style="color: green;">6. Contact Us</span>
+## <span style="color: green;">5.5 Package Contents</span>
 
-- **Website:** [InHand Networks](https://www.inhand.com)
-- **Copyright:** © InHand Networks. All rights reserved.
+**Standard Package:**
 
-# <span style="color: green;">7. Connector Pin Definition</span>
+- VG710-M12 Vehicle Gateway × 1
+- Power Cable × 1
+
+**Note:** The standard package includes only the device and power cable. Other accessories such as antennas, Ethernet cables, and I/O cables must be ordered separately.
+
+# <span style="color: green;">6. Connector Pin Definition</span>
 
 <div style="display: flex; align-items: end; flex-wrap: wrap; justify-content: space-between;row-gap: 16px;">
   <div style="width: 50%;">
@@ -244,3 +248,8 @@
   </div>
   </div>
 
+
+# <span style="color: green;">7. Contact Us</span>
+
+- **Website:** [InHand Networks](https://www.inhand.com)
+- **Copyright:** © InHand Networks. All rights reserved.

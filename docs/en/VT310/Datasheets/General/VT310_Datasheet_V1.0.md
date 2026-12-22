@@ -175,12 +175,12 @@
 <table style="width:100%; table-layout:fixed;">
   <colgroup>
     <col style="width:28%;">
-    <col style="width:47%;">
     <col style="width:25%;">
+    <col style="width:47%;">
   </colgroup>
-  <tr><th>Model</th><th>Cellular Type</th><th>Region</th></tr>
-  <tr><td>VT310-FQ58-B</td><td>LTE FDD: B1/B3/B5/B8;<br> LTE TDD: B34/B38/B39/B40/B41;<br> WCDMA: B1/B8; <br>GSM: 900/1800 MHz</td><td>China / India</td></tr>
-  <tr><td>VT310-FQ08-B</td><td>LTE-FDD: B1/B2/B3/B4/B5/B7/B8/B12/B13/B18/B19/B20/B25/B26/B28/66; <br>LTE-TDD: B34/38/39/40/41; <br>WCDMA: B1/2/4/5/6/8/19;<br> GSM/EDGE: B2/3/5/8</td><td>Global</td></tr>
+  <tr><th>Model</th><th>Region</th><th>Cellular Type</th></tr>
+  <tr><td>VT310-FQ58-B</td><td>China / India</td><td>LTE FDD: B1/B3/B5/B8;<br> LTE TDD: B34/B38/B39/B40/B41;<br> WCDMA: B1/B8; <br>GSM: 900/1800 MHz</td></tr>
+  <tr><td>VT310-FQ08-B</td><td>Global</td><td>LTE-FDD: B1/B2/B3/B4/B5/B7/B8/B12/B13/B18/B19/B20/B25/B26/B28/66; <br>LTE-TDD: B34/38/39/40/41; <br>WCDMA: B1/2/4/5/6/8/19;<br> GSM/EDGE: B2/3/5/8</td></tr>
 </table>
 
 

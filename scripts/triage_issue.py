@@ -468,9 +468,8 @@ def triage_one(
         print(f"[SKIP] #{num}: skip label ({existing_set & SKIP_LABELS})")
         return False
 
-    has_type = ("type:补资料" in existing_set or "type:修Bug" in existing_set)
     has_action = bool(existing_set & set(ACTION_LABELS))
-    already_triaged = (has_type and has_action)
+    already_triaged = has_action
     if already_triaged and not force:
         return False
 
@@ -498,7 +497,7 @@ def triage_one(
             "reason": ai_res.get("reason") or "",
         }
 
-    # 仅保留非托管标签，用审定后的 series:* + type:* + 动作标签 + status:待处理 替换
+    # 仅保留非托管标签，用审定后的 series:* + 唯一动作标签 + status:待处理 替换（不再叠加旧 type:补资料/type:修Bug）
     new_labels = [
         lb for lb in existing_labels
         if not lb.startswith("series:")
@@ -509,10 +508,6 @@ def triage_one(
     ]
     for s in series_list:
         lb = f"series:{s}"
-        if lb not in new_labels:
-            new_labels.append(lb)
-    for c in categories:
-        lb = f"type:{c}"
         if lb not in new_labels:
             new_labels.append(lb)
     if action in ACTION_LABELS and action not in new_labels:

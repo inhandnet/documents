@@ -53,9 +53,9 @@ ACTION_META = {
     "核实参数": {"bg": "#b45309", "fg": "#ffffff", "desc": "资料前后或中英文打架，请确认准数后修改"},
     "回复即可": {"bg": "#7057ff", "fg": "#ffffff", "desc": "无需改规格书，在评论区回复支持/不支持/对外口径即可关单"},
     "补充资料": {"bg": "#1d76db", "fg": "#ffffff", "desc": "缺常规参数、型号、证书或配置说明，按排期补充"},
-    "待关闭":   {"bg": "#6e7781", "fg": "#ffffff", "desc": "疑似重复、停产、误报、过细参数或内部信息，请管理员复核关闭"},
+    "待关闭":   {"bg": "#6e7781", "fg": "#ffffff", "desc": "疑似重复、停产、误报、过细参数或内部敏感信息，核实后留一句原因可直接关闭"},
 }
-PM_ACTION_ORDER = ("直接修改", "核实参数", "回复即可", "补充资料")
+PM_ACTION_ORDER = ("直接修改", "核实参数", "回复即可", "待关闭", "补充资料")
 
 
 def _gh_get_issues(repo: str, token: str, params: dict) -> list[dict]:
@@ -483,7 +483,7 @@ def render_pm_email(
 </p>
 {main_html}
 <p style="margin-top:16px;padding:10px 12px;background:#f6f8fa;border-left:4px solid #0969da;color:#57606a;font-size:12px">
-  <b>处理说明：</b>优先处理 <b style="color:#d93f0b">直接修改</b> 和 <b style="color:#b45309">核实参数</b>；标记为 <b style="color:#7057ff">回复即可</b> 的工单无需改规格书，在评论区回复一句对外口径后即可直接关单。周一~四仅在有新增时发快报，周五发 1 封本周盘点与存量速通推荐。
+  <b>处理说明：</b>优先处理 <b style="color:#d93f0b">直接修改</b> 和 <b style="color:#b45309">核实参数</b>；<b style="color:#7057ff">回复即可</b> 无需改规格书，评论区回一句对外口径即可关单；<b style="color:#6e7781">待关闭</b> 为疑似重复/停产/误报/过细参数或内部敏感信息，核实无误后留一句原因即可直接关闭。周一~四有新增时发快报，周五发本周盘点与存量速通推荐。
 </p>
 </body></html>"""
     return subject, body
@@ -666,13 +666,11 @@ def main() -> int:
         act = extract_issue_action(it, meta_map)
         cdt = _parse_created(it)
         in_week = bool(cdt and cdt >= week_start_utc)
-        if in_week and act != "待关闭":
+        if in_week:
             repo_week_new_ids.add(num)
         for s in extract_issue_series(it):
             for mid in series_to_members.get(_norm_series_key(s), []):
                 member_series_names[mid].add(s)
-                if act == "待关闭":
-                    continue
                 if num not in member_open_seen[mid]:
                     member_open_seen[mid].add(num)
                     member_open_issues[mid].append(it)
@@ -694,7 +692,7 @@ def main() -> int:
                 if in_week:
                     member_week_new_ids[mid].add(num)
 
-    # 昨日新增归组 + 拦截「待关闭」
+    # 昨日新增归组（「待关闭」也正常路由给对应 PM 随手确认关闭，不积压给管理员）
     member_buckets: dict[str, list[dict]] = defaultdict(list)
     member_seen_nums: dict[str, set[int]] = defaultdict(set)
     unassigned: list[dict] = []
@@ -702,10 +700,6 @@ def main() -> int:
 
     for it in target_issues:
         num = it["number"]
-        act = extract_issue_action(it, meta_map)
-        if act == "待关闭":
-            to_close.append(it)
-            continue
         matched_mids: list[str] = []
         for s in extract_issue_series(it):
             for mid in series_to_members.get(_norm_series_key(s), []):
@@ -745,10 +739,11 @@ def main() -> int:
         wk_nums = {i["number"] for i in member_week_open_list.get(mid, [])}
         cands = [
             i for i in member_open_issues.get(mid, [])
-            if i["number"] not in wk_nums and extract_issue_action(i, meta_map) in ("直接修改", "回复即可")
+            if i["number"] not in wk_nums and extract_issue_action(i, meta_map) in ("待关闭", "直接修改", "回复即可")
         ]
-        # 优先「回复即可」（1分钟能关）和「直接修改」
-        cands.sort(key=lambda i: (0 if extract_issue_action(i, meta_map) == "回复即可" else 1, -i["number"]))
+        # 优先「待关闭」「回复即可」（1分钟能关）和「直接修改」
+        order_w = {"待关闭": 0, "回复即可": 1, "直接修改": 2}
+        cands.sort(key=lambda i: (order_w.get(extract_issue_action(i, meta_map), 9), -i["number"]))
         return cands[:5]
 
     print(

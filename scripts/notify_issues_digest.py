@@ -58,11 +58,14 @@ ACTION_META = {
 PM_ACTION_ORDER = ("直接修改", "核实参数", "回复即可", "补充资料")
 
 
-def fetch_open_issues(repo: str, token: str) -> list[dict]:
+def _gh_get_issues(repo: str, token: str, params: dict) -> list[dict]:
     items: list[dict] = []
     page = 1
     while True:
-        q = urllib.parse.urlencode({"state": "open", "per_page": 100, "page": page, "sort": "created", "direction": "desc"})
+        p = dict(params)
+        p["per_page"] = 100
+        p["page"] = page
+        q = urllib.parse.urlencode(p)
         url = f"https://api.github.com/repos/{repo}/issues?{q}"
         req = urllib.request.Request(
             url,
@@ -70,7 +73,7 @@ def fetch_open_issues(repo: str, token: str) -> list[dict]:
                 "Authorization": f"Bearer {token}",
                 "Accept": "application/vnd.github+json",
                 "X-GitHub-Api-Version": "2022-11-28",
-                "User-Agent": "inhand-workday-digest/2.0",
+                "User-Agent": "inhand-workday-digest/3.0",
             },
         )
         batch = None
@@ -97,6 +100,27 @@ def fetch_open_issues(repo: str, token: str) -> list[dict]:
             break
         page += 1
     return items
+
+
+def fetch_open_issues(repo: str, token: str) -> list[dict]:
+    return _gh_get_issues(repo, token, {"state": "open", "sort": "created", "direction": "desc"})
+
+
+def fetch_closed_since(repo: str, token: str, since_utc: datetime) -> list[dict]:
+    since_iso = since_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+    raw = _gh_get_issues(repo, token, {"state": "closed", "since": since_iso, "sort": "updated", "direction": "desc"})
+    out = []
+    for it in raw:
+        closed_at = str(it.get("closed_at") or "")
+        if not closed_at:
+            continue
+        try:
+            cdt = datetime.fromisoformat(closed_at.replace("Z", "+00:00"))
+            if cdt >= since_utc:
+                out.append(it)
+        except Exception:
+            continue
+    return out
 
 
 def _is_valid_email(addr: str) -> bool:
@@ -224,16 +248,16 @@ def render_action_badge(action: str) -> str:
     )
 
 
-def build_filter_url(repo: str, series_list: list[str]) -> str:
+def build_filter_url(repo: str, series_list: list[str], extra_label: str = "") -> str:
+    extra = f' label:"{extra_label}"' if extra_label else ""
     if not series_list:
-        return f"https://github.com/{repo}/issues?q=is%3Aissue+is%3Aopen"
-    # GitHub Issues 支持 label:"series:A","series:B" 的 OR 筛选语法
+        q = f"is:issue is:open{extra}"
+        return f"https://github.com/{repo}/issues?{urllib.parse.urlencode({'q': q})}"
     parts = [f'"series:{s}"' if " " in s else f"series:{s}" for s in sorted(set(series_list), key=str.lower)]
-    q = f"is:issue is:open label:{','.join(parts)}"
-    # 防止超长 URL 截断（若超 1500 字符退回到 open 总表）
+    q = f"is:issue is:open label:{','.join(parts)}{extra}"
     encoded = urllib.parse.urlencode({"q": q})
     if len(encoded) > 1500:
-        return f"https://github.com/{repo}/issues?q=is%3Aissue+is%3Aopen"
+        return f"https://github.com/{repo}/issues?{urllib.parse.urlencode({'q': f'is:issue is:open{extra}'})}"
     return f"https://github.com/{repo}/issues?{encoded}"
 
 
@@ -310,6 +334,79 @@ def render_issue_table(
     )
 
 
+def _render_dashboard_card(
+    repo: str,
+    pm_series_names: list[str],
+    yesterday_cnt: int,
+    week_new_cnt: int,
+    week_closed_cnt: int,
+    total_open: int,
+    open_by_action: dict[str, int],
+    is_friday: bool,
+) -> str:
+    action_links = []
+    for act in PM_ACTION_ORDER:
+        cnt = open_by_action.get(act, 0)
+        info = ACTION_META[act]
+        u = html_lib.escape(build_filter_url(repo, pm_series_names, extra_label=act))
+        action_links.append(
+            f'<a href="{u}" style="text-decoration:none;color:{info["bg"]};font-weight:bold;white-space:nowrap">'
+            f'{html_lib.escape(act)} ({cnt})</a>'
+        )
+    action_bar = ' <span style="color:#d0d7de">|</span> '.join(action_links)
+    first_col_title = "本周新增" if is_friday else "昨日新增"
+    first_col_val = f"{week_new_cnt} 条" if is_friday else f"{yesterday_cnt} 条"
+    second_col_title = "本周已关闭" if is_friday else "本周进度"
+    second_col_val = (
+        f'<span style="color:#1f883d">{week_closed_cnt} 条</span>'
+        if is_friday
+        else f'新增 {week_new_cnt} / <span style="color:#1f883d">已关 {week_closed_cnt}</span>'
+    )
+    return f"""\
+<table cellpadding="10" cellspacing="0" style="border-collapse:collapse;width:100%;margin:12px 0;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px">
+  <tr>
+    <td style="width:22%;border-right:1px solid #d0d7de;vertical-align:top">
+      <div style="font-size:12px;color:#57606a">{first_col_title}</div>
+      <div style="font-size:20px;font-weight:bold;color:#1f2328;margin-top:4px">{first_col_val}</div>
+    </td>
+    <td style="width:26%;border-right:1px solid #d0d7de;vertical-align:top">
+      <div style="font-size:12px;color:#57606a">{second_col_title}</div>
+      <div style="font-size:18px;font-weight:bold;color:#1f2328;margin-top:4px">{second_col_val}</div>
+    </td>
+    <td style="vertical-align:top">
+      <div style="font-size:12px;color:#57606a">当前未解决总览（共 <b>{total_open}</b> 条，点击直达对应筛选）</div>
+      <div style="font-size:13px;margin-top:6px;line-height:1.8">{action_bar}</div>
+    </td>
+  </tr>
+</table>"""
+
+
+def _render_grouped_sections(issues: list[dict], meta_map: dict[str, dict] | None) -> str:
+    grouped: dict[str, list[dict]] = defaultdict(list)
+    for it in issues:
+        act = extract_issue_action(it, meta_map)
+        if act not in PM_ACTION_ORDER:
+            act = "补充资料"
+        grouped[act].append(it)
+    sections_html = []
+    for act in PM_ACTION_ORDER:
+        items = grouped.get(act)
+        if not items:
+            continue
+        info = ACTION_META[act]
+        sections_html.append(
+            f'<div style="margin-top:16px">'
+            f'<div style="margin-bottom:6px;font-size:14px">'
+            f'{render_action_badge(act)} '
+            f'<b>（{len(items)} 条）</b> '
+            f'<span style="color:#57606a;font-size:12px">— {html_lib.escape(info["desc"])}</span>'
+            f'</div>'
+            f'{render_issue_table(items, meta_map=meta_map, show_action_col=False)}'
+            f'</div>'
+        )
+    return "".join(sections_html)
+
+
 def render_pm_email(
     repo: str,
     member_name: str,
@@ -319,59 +416,74 @@ def render_pm_email(
     window_desc: str,
     is_init: bool,
     meta_map: dict[str, dict] | None = None,
+    week_new_cnt: int = 0,
+    week_closed_cnt: int = 0,
+    open_by_action: dict[str, int] | None = None,
+    is_friday: bool = False,
+    friday_week_open: list[dict] | None = None,
+    friday_quick_wins: list[dict] | None = None,
 ) -> tuple[str, str]:
     today = datetime.now(BJT).strftime("%Y-%m-%d")
-    grouped: dict[str, list[dict]] = defaultdict(list)
-    for it in new_issues:
-        act = extract_issue_action(it, meta_map)
-        if act not in PM_ACTION_ORDER:
-            act = "补充资料"
-        grouped[act].append(it)
+    open_by_action = open_by_action or {}
+    filter_url = html_lib.escape(build_filter_url(repo, pm_series_names))
 
-    summary_parts = [f"{act} {len(grouped[act])} 条" for act in PM_ACTION_ORDER if grouped[act]]
-    summary_str = "、".join(summary_parts) or f"共 {len(new_issues)} 条"
+    dashboard_html = _render_dashboard_card(
+        repo, pm_series_names, len(new_issues), week_new_cnt, week_closed_cnt,
+        total_open_for_pm, open_by_action, is_friday=is_friday,
+    )
 
     if is_init:
         subject = f"[文档工单] {member_name} 负责系列存量待处理总览（共 {len(new_issues)} 条）— {today}"
-        headline = f"<b>{html_lib.escape(member_name)}</b> 您好，以下为您负责产品系列当前的 <b>{len(new_issues)}</b> 条存量待处理文档工单（{summary_str}）："
+        headline = f"<b>{html_lib.escape(member_name)}</b> 您好，以下为您负责产品系列当前的 <b>{len(new_issues)}</b> 条存量待处理文档工单："
+        main_html = _render_grouped_sections(new_issues, meta_map)
+    elif is_friday:
+        subject = f"[文档工单-周五盘点] 本周新增 {week_new_cnt} / 已关 {week_closed_cnt}，名下待处理 {total_open_for_pm} 条 — {today}"
+        headline = (
+            f"<b>{html_lib.escape(member_name)}</b> 您好，本周产品文档工单盘点如下"
+            f"（本周新增 <b>{week_new_cnt}</b> 条、已关闭 <b>{week_closed_cnt}</b> 条，当前名下累计未解决 <b>{total_open_for_pm}</b> 条）："
+        )
+        blocks = []
+        wk_open = friday_week_open or []
+        if wk_open:
+            shown_wk = wk_open[:8]
+            more_hint = f'（仅展示最新 8 条，完整列表请点上方按钮查看）' if len(wk_open) > 8 else ""
+            blocks.append(
+                f'<h3 style="margin:18px 0 6px;font-size:15px">一、本周新增尚未关闭（{len(wk_open)} 条）'
+                f'<span style="font-weight:normal;font-size:12px;color:#57606a">{more_hint}</span></h3>'
+                + _render_grouped_sections(shown_wk, meta_map)
+            )
+        qw = friday_quick_wins or []
+        if qw:
+            blocks.append(
+                f'<h3 style="margin:20px 0 6px;font-size:15px">二、存量「速通单」推荐（{len(qw)} 条，1~2 分钟即可顺手清库存）</h3>'
+                f'<p style="margin:2px 0 8px;color:#57606a;font-size:12px">优先从存量中挑出「直接修改」与「回复即可」类工单，改完或评论区回一句对外口径即可直接关单：</p>'
+                + render_issue_table(qw, meta_map=meta_map, show_action_col=True)
+            )
+        if not blocks:
+            blocks.append(
+                '<p style="margin:14px 0;color:#57606a">本周新增已全部清零，其余历史存量工单可点击下方按钮按分类筛选跟进。</p>'
+            )
+        main_html = "".join(blocks)
     else:
         subject = f"[文档工单] {window_desc}新增待处理 {len(new_issues)} 条 — {today}"
         headline = (
             f"<b>{html_lib.escape(member_name)}</b> 您好，{html_lib.escape(window_desc)}您负责的产品系列共新增 "
-            f"<b>{len(new_issues)}</b> 条文档工单（{summary_str}）；"
-            f"当前名下累计未关闭工单共 <b>{total_open_for_pm}</b> 条。"
+            f"<b>{len(new_issues)}</b> 条文档工单："
         )
-
-    filter_url = html_lib.escape(build_filter_url(repo, pm_series_names))
-
-    sections_html = []
-    for act in PM_ACTION_ORDER:
-        items = grouped.get(act)
-        if not items:
-            continue
-        info = ACTION_META[act]
-        sections_html.append(
-            f'<div style="margin-top:18px">'
-            f'<div style="margin-bottom:6px;font-size:14px">'
-            f'{render_action_badge(act)} '
-            f'<b>（{len(items)} 条）</b> '
-            f'<span style="color:#57606a;font-size:12px">— {html_lib.escape(info["desc"])}</span>'
-            f'</div>'
-            f'{render_issue_table(items, meta_map=meta_map, show_action_col=False)}'
-            f'</div>'
-        )
+        main_html = _render_grouped_sections(new_issues, meta_map)
 
     body = f"""\
 <html><body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:14px;color:#1f2328;max-width:960px">
 <p>{headline}</p>
-<p style="margin:14px 0">
+{dashboard_html}
+<p style="margin:12px 0">
   <a href="{filter_url}" style="display:inline-block;padding:8px 16px;background:#1f883d;color:#ffffff;text-decoration:none;border-radius:6px;font-weight:bold">
     一键查看我团队全部待处理工单（{total_open_for_pm} 条）
   </a>
 </p>
-{''.join(sections_html)}
+{main_html}
 <p style="margin-top:16px;padding:10px 12px;background:#f6f8fa;border-left:4px solid #0969da;color:#57606a;font-size:12px">
-  <b>处理说明：</b>优先处理 <b style="color:#d93f0b">直接修改</b> 和 <b style="color:#b45309">核实参数</b>；标记为 <b style="color:#7057ff">回复即可</b> 的工单无需改规格书，在评论区回复一句对外口径后即可直接关单。本邮件仅在工作日 10:00 发送，每人每日最多 1 封。
+  <b>处理说明：</b>优先处理 <b style="color:#d93f0b">直接修改</b> 和 <b style="color:#b45309">核实参数</b>；标记为 <b style="color:#7057ff">回复即可</b> 的工单无需改规格书，在评论区回复一句对外口径后即可直接关单。周一~四仅在有新增时发快报，周五发 1 封本周盘点与存量速通推荐。
 </p>
 </body></html>"""
     return subject, body
@@ -384,34 +496,66 @@ def render_admin_email(
     total_open: int,
     window_desc: str,
     meta_map: dict[str, dict] | None = None,
+    is_friday: bool = False,
+    pm_progress_rows: list[dict] | None = None,
+    repo_week_new: int = 0,
+    repo_week_closed: int = 0,
 ) -> tuple[str, str]:
     today = datetime.now(BJT).strftime("%Y-%m-%d")
     parts = []
+    if is_friday:
+        parts.append(f"全员周进度（本周新增 {repo_week_new} / 已关 {repo_week_closed}）")
     if to_close_new:
         parts.append(f"待审关闭 {len(to_close_new)} 条")
     if unassigned_new:
         parts.append(f"未归属 {len(unassigned_new)} 条")
-    subject = f"[文档工单-管理员处理] {window_desc}有 {'、'.join(parts)} — {today}"
+    subject = f"[文档工单-管理员] {' ｜ '.join(parts)} — {today}"
 
     blocks = []
+    if is_friday and pm_progress_rows is not None:
+        trs = []
+        for row in pm_progress_rows:
+            trs.append(
+                f"<tr>"
+                f"<td><b>{html_lib.escape(row['name'])}</b></td>"
+                f'<td style="text-align:center;font-weight:bold">{row["open_total"]}</td>'
+                f'<td style="text-align:center">{row["week_new"]}</td>'
+                f'<td style="text-align:center;color:#1f883d;font-weight:bold">{row["week_closed"]}</td>'
+                f'<td style="text-align:center;color:#d93f0b">{row["直接修改"]}</td>'
+                f'<td style="text-align:center;color:#b45309">{row["核实参数"]}</td>'
+                f'<td style="text-align:center;color:#7057ff">{row["回复即可"]}</td>'
+                f'<td style="text-align:center;color:#1d76db">{row["补充资料"]}</td>'
+                f"</tr>"
+            )
+        blocks.append(
+            f'<h3 style="margin:14px 0 6px;font-size:15px">全员本周处理进度总览（仅发管理员，未抄送 PM）</h3>'
+            f'<p style="margin:4px 0 8px;color:#57606a;font-size:13px">仓库当前累计 open 共 <b>{total_open}</b> 条；本周全库新增 <b>{repo_week_new}</b> 条、已关闭 <b>{repo_week_closed}</b> 条（按成员名下归属统计，多人同系列会有共用计数）：</p>'
+            '<table border="1" cellpadding="7" cellspacing="0" '
+            'style="border-collapse:collapse;border-color:#d0d7de;width:100%;font-size:13px;line-height:1.5">'
+            '<tr style="background:#f6f8fa;color:#1f2328;text-align:center">'
+            '<th style="text-align:left">负责人</th><th>当前未解决</th><th>本周新增</th><th>本周已关</th>'
+            '<th>直接修改</th><th>核实参数</th><th>回复即可</th><th>补充资料</th></tr>'
+            + "".join(trs)
+            + "</table>"
+        )
     if to_close_new:
         blocks.append(
-            f'<h3 style="margin:14px 0 6px;font-size:15px">一、AI 拦截的「待关闭」工单（{len(to_close_new)} 条，未打扰 PM）</h3>'
+            f'<h3 style="margin:18px 0 6px;font-size:15px">AI 拦截的「待关闭」工单（{len(to_close_new)} 条，未打扰 PM）</h3>'
             f'<p style="margin:4px 0 8px;color:#57606a;font-size:13px">疑似重复、停产、误报、过细参数或内部敏感信息，请复核后直接关闭或改标流转：</p>'
             f'{render_issue_table(to_close_new, meta_map=meta_map, show_action_col=True)}'
         )
     if unassigned_new:
         blocks.append(
-            f'<h3 style="margin:18px 0 6px;font-size:15px">二、未匹配负责人的兜底工单（{len(unassigned_new)} 条）</h3>'
+            f'<h3 style="margin:18px 0 6px;font-size:15px">未匹配负责人的兜底工单（{len(unassigned_new)} 条）</h3>'
             f'<p style="margin:4px 0 8px;color:#57606a;font-size:13px">未识别系列或该系列尚未配置负责人，请人工补充 <code>series:*</code> 标签或更新分工表：</p>'
             f'{render_issue_table(unassigned_new, meta_map=meta_map, show_action_col=True)}'
         )
 
     body = f"""\
 <html><body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:14px;color:#1f2328;max-width:960px">
-<p>您好，{html_lib.escape(window_desc)}有以下需要管理员复核的工单：</p>
+<p>您好，以下是 {html_lib.escape(window_desc)} 的管理员文档工单汇总：</p>
 {''.join(blocks)}
-<p style="margin-top:14px;color:#656d76;font-size:12px">当前仓库累计 open 工单共 {total_open} 条。平时正常归口给 PM 的工单不会打扰您，仅出现「待关闭」或「未归属」工单时才发此提醒。</p>
+<p style="margin-top:14px;color:#656d76;font-size:12px">周一~四仅在出现「待关闭」或「未归属」工单时发此提醒；每周五 10:00 附带全员本周进度总览。</p>
 </body></html>"""
     return subject, body
 
@@ -437,7 +581,7 @@ def send_mail(host: str, port: int, user: str, password: str, to_addrs: list[str
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Workday 10:00 per-PM consolidated GitHub Issues SMTP digest.")
-    ap.add_argument("--mode", choices=("daily", "init-summary"), default="daily", help="daily=工作日增量汇总; init-summary=存量初始化总览")
+    ap.add_argument("--mode", choices=("daily", "friday-review", "init-summary"), default="daily", help="daily=工作日自动(周一~四快报/周五盘点); friday-review=强制周五盘点; init-summary=存量总览")
     ap.add_argument("--since-hours", type=int, default=0, help="手动指定回溯小时数（0 表示自动：周一 72h / 周二~五 24h）")
     ap.add_argument("--meta-in", default="", help="可选：读取 triage_issue.py --meta-out 产出的 JSON（含一句话待办）")
     ap.add_argument("--dry-run", action="store_true", help="仅演练统计，不实际发送邮件")
@@ -461,6 +605,8 @@ def main() -> int:
 
     now_bjt = datetime.now(BJT)
     is_init = (args.mode == "init-summary")
+    is_friday = (args.mode == "friday-review") or (args.mode == "daily" and now_bjt.weekday() == 4)
+
     if args.since_hours > 0:
         lookback_hours = args.since_hours
         window_desc = f"近 {lookback_hours} 小时"
@@ -472,43 +618,85 @@ def main() -> int:
         window_desc = "昨日"
 
     cutoff_utc = datetime.now(timezone.utc) - timedelta(hours=lookback_hours)
+    week_start_bjt = (now_bjt - timedelta(days=now_bjt.weekday())).replace(hour=0, minute=0, second=0, microsecond=0)
+    week_start_utc = week_start_bjt.astimezone(timezone.utc)
 
     all_open = fetch_open_issues(repo, token)
+    week_closed_issues = fetch_closed_since(repo, token, week_start_utc)
+
+    def _parse_created(it: dict) -> datetime | None:
+        try:
+            return datetime.fromisoformat(str(it["created_at"]).replace("Z", "+00:00"))
+        except Exception:
+            return None
+
     if is_init:
         target_issues = list(all_open)
         window_desc = "全部存量"
     else:
-        target_issues = []
-        for it in all_open:
-            try:
-                created_dt = datetime.fromisoformat(str(it["created_at"]).replace("Z", "+00:00"))
-                if created_dt >= cutoff_utc:
-                    target_issues.append(it)
-            except Exception:
-                continue
+        target_issues = [it for it in all_open if (dt := _parse_created(it)) and dt >= cutoff_utc]
 
-    print(f"[INFO] mode={args.mode} | open_total={len(all_open)} | target_issues={len(target_issues)} | lookback={lookback_hours}h")
-    if not target_issues:
-        print("[INFO] No issues in window; nothing to send.")
+    if is_friday:
+        window_desc = "本周"
+
+    print(
+        f"[INFO] mode={args.mode} | is_friday={is_friday} | open_total={len(all_open)} | "
+        f"target_new={len(target_issues)} | week_closed={len(week_closed_issues)} | lookback={lookback_hours}h"
+    )
+    if not is_friday and not target_issues:
+        print("[INFO] No new issues in window (non-Friday); nothing to send.")
         return 0
 
     owners_raw = os.environ.get("ISSUE_OWNERS_JSON", "")
     notify_to_env = os.environ.get("NOTIFY_TO", "")
     members, series_to_members, admin_emails = parse_owners_config(owners_raw, notify_to_env)
 
-    # 统计每位成员名下的原始系列名与全部 open 待办数
+    # 统计每位成员名下的系列、全部 open、按动作拆分、本周新增 open、本周已关
     member_series_names: dict[str, set[str]] = defaultdict(set)
-    member_open_ids: dict[str, set[int]] = defaultdict(set)
+    member_open_issues: dict[str, list[dict]] = defaultdict(list)
+    member_open_seen: dict[str, set[int]] = defaultdict(set)
+    member_open_by_action: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    member_week_new_ids: dict[str, set[int]] = defaultdict(set)
+    member_week_open_list: dict[str, list[dict]] = defaultdict(list)
+    member_week_closed_ids: dict[str, set[int]] = defaultdict(set)
+
+    repo_week_new_ids: set[int] = set()
     for it in all_open:
+        num = it["number"]
+        act = extract_issue_action(it, meta_map)
+        cdt = _parse_created(it)
+        in_week = bool(cdt and cdt >= week_start_utc)
+        if in_week and act != "待关闭":
+            repo_week_new_ids.add(num)
         for s in extract_issue_series(it):
             for mid in series_to_members.get(_norm_series_key(s), []):
                 member_series_names[mid].add(s)
-                member_open_ids[mid].add(it["number"])
+                if act == "待关闭":
+                    continue
+                if num not in member_open_seen[mid]:
+                    member_open_seen[mid].add(num)
+                    member_open_issues[mid].append(it)
+                    bucket_act = act if act in PM_ACTION_ORDER else "补充资料"
+                    member_open_by_action[mid][bucket_act] += 1
+                    if in_week:
+                        member_week_new_ids[mid].add(num)
+                        member_week_open_list[mid].append(it)
 
-    # 将本次目标工单按 PM 成员归组去重；标为「待关闭」的拦截到管理员兜底清单，不打扰 PM
+    for it in week_closed_issues:
+        num = it["number"]
+        cdt = _parse_created(it)
+        in_week = bool(cdt and cdt >= week_start_utc)
+        if in_week:
+            repo_week_new_ids.add(num)
+        for s in extract_issue_series(it):
+            for mid in series_to_members.get(_norm_series_key(s), []):
+                member_week_closed_ids[mid].add(num)
+                if in_week:
+                    member_week_new_ids[mid].add(num)
+
+    # 昨日新增归组 + 拦截「待关闭」
     member_buckets: dict[str, list[dict]] = defaultdict(list)
     member_seen_nums: dict[str, set[int]] = defaultdict(set)
-    owner_hint: dict[int, str] = {}
     unassigned: list[dict] = []
     to_close: list[dict] = []
 
@@ -518,42 +706,89 @@ def main() -> int:
         if act == "待关闭":
             to_close.append(it)
             continue
-        s_list = extract_issue_series(it)
         matched_mids: list[str] = []
-        for s in s_list:
+        for s in extract_issue_series(it):
             for mid in series_to_members.get(_norm_series_key(s), []):
                 if mid not in matched_mids:
                     matched_mids.append(mid)
         if not matched_mids:
             unassigned.append(it)
-            owner_hint[num] = "未配置负责人"
         else:
-            owner_hint[num] = "、".join(members[m]["name"] for m in matched_mids if m in members)
             for mid in matched_mids:
                 if num not in member_seen_nums[mid]:
                     member_seen_nums[mid].add(num)
                     member_buckets[mid].append(it)
 
-    print(f"[INFO] Matched PMs={len(member_buckets)}, to_close={len(to_close)}, unassigned={len(unassigned)}, admins={len(admin_emails)}")
+    # 确定本次要发信的 PM 列表：周一~四仅发有昨日新增者；周五发所有名下仍有 open 工单者
+    if is_friday:
+        target_mids = [mid for mid in members if member_open_issues.get(mid)]
+    else:
+        target_mids = list(member_buckets.keys())
+
+    # 周五管理员全员进度表数据
+    pm_progress_rows: list[dict] = []
+    if is_friday:
+        for mid, info in members.items():
+            pm_progress_rows.append({
+                "name": info["name"],
+                "open_total": len(member_open_issues.get(mid, [])),
+                "week_new": len(member_week_new_ids.get(mid, set())),
+                "week_closed": len(member_week_closed_ids.get(mid, set())),
+                "直接修改": member_open_by_action[mid].get("直接修改", 0),
+                "核实参数": member_open_by_action[mid].get("核实参数", 0),
+                "回复即可": member_open_by_action[mid].get("回复即可", 0),
+                "补充资料": member_open_by_action[mid].get("补充资料", 0),
+            })
+        pm_progress_rows.sort(key=lambda r: (-r["open_total"], -r["week_new"], r["name"]))
+
+    def _pick_quick_wins(mid: str) -> list[dict]:
+        wk_nums = {i["number"] for i in member_week_open_list.get(mid, [])}
+        cands = [
+            i for i in member_open_issues.get(mid, [])
+            if i["number"] not in wk_nums and extract_issue_action(i, meta_map) in ("直接修改", "回复即可")
+        ]
+        # 优先「回复即可」（1分钟能关）和「直接修改」
+        cands.sort(key=lambda i: (0 if extract_issue_action(i, meta_map) == "回复即可" else 1, -i["number"]))
+        return cands[:5]
+
+    print(
+        f"[INFO] Target PMs={len(target_mids)}, to_close={len(to_close)}, "
+        f"unassigned={len(unassigned)}, admins={len(admin_emails)}"
+    )
 
     host = os.environ.get("SMTP_HOST", "").strip()
     port = int(os.environ.get("SMTP_PORT", "465").strip() or "465")
     user = os.environ.get("SMTP_USER", "").strip()
     password = os.environ.get("SMTP_PASSWORD", "").strip()
+    need_admin = bool(admin_emails and (is_friday or unassigned or to_close))
 
     if args.dry_run:
-        for mid, bucket in member_buckets.items():
+        for mid in target_mids:
             mname = members[mid]["name"]
+            bucket = member_buckets.get(mid, [])
             subj, _ = render_pm_email(
-                repo, mname, bucket, len(member_open_ids[mid]),
+                repo, mname, bucket, len(member_open_issues[mid]),
                 sorted(member_series_names[mid]), window_desc, is_init, meta_map=meta_map,
+                week_new_cnt=len(member_week_new_ids[mid]),
+                week_closed_cnt=len(member_week_closed_ids[mid]),
+                open_by_action=dict(member_open_by_action[mid]),
+                is_friday=is_friday,
+                friday_week_open=member_week_open_list.get(mid, []),
+                friday_quick_wins=_pick_quick_wins(mid) if is_friday else [],
             )
-            print(f"  [DRY-RUN PM] {mname}: {len(bucket)} issue(s) | total_open={len(member_open_ids[mid])} | subj={subj}")
-        if admin_emails and (unassigned or to_close):
-            subj_a, _ = render_admin_email(repo, unassigned, to_close, len(all_open), window_desc, meta_map=meta_map)
-            print(f"  [DRY-RUN ADMIN] {len(admin_emails)} recipient(s) | to_close={len(to_close)} | unassigned={len(unassigned)} | subj={subj_a}")
+            print(
+                f"  [DRY-RUN PM] {mname}: new={len(bucket)} | wk_new={len(member_week_new_ids[mid])} | "
+                f"wk_closed={len(member_week_closed_ids[mid])} | open={len(member_open_issues[mid])} | subj={subj}"
+            )
+        if need_admin:
+            subj_a, _ = render_admin_email(
+                repo, unassigned, to_close, len(all_open), window_desc, meta_map=meta_map,
+                is_friday=is_friday, pm_progress_rows=pm_progress_rows if is_friday else None,
+                repo_week_new=len(repo_week_new_ids), repo_week_closed=len(week_closed_issues),
+            )
+            print(f"  [DRY-RUN ADMIN] {len(admin_emails)} recipient(s) | friday={is_friday} | to_close={len(to_close)} | unassigned={len(unassigned)} | subj={subj_a}")
         else:
-            print("  [DRY-RUN ADMIN] skipped (0 to_close & 0 unassigned issues)")
+            print("  [DRY-RUN ADMIN] skipped (non-Friday & 0 to_close & 0 unassigned)")
         return 0
 
     if not (host and user and password):
@@ -561,24 +796,37 @@ def main() -> int:
         return 0
 
     sent_pms = 0
-    for mid, bucket in member_buckets.items():
+    for mid in target_mids:
         info = members.get(mid)
         if not info or not info.get("email"):
             continue
         subj, html_body = render_pm_email(
-            repo, info["name"], bucket, len(member_open_ids[mid]),
+            repo, info["name"], member_buckets.get(mid, []), len(member_open_issues[mid]),
             sorted(member_series_names[mid]), window_desc, is_init, meta_map=meta_map,
+            week_new_cnt=len(member_week_new_ids[mid]),
+            week_closed_cnt=len(member_week_closed_ids[mid]),
+            open_by_action=dict(member_open_by_action[mid]),
+            is_friday=is_friday,
+            friday_week_open=member_week_open_list.get(mid, []),
+            friday_quick_wins=_pick_quick_wins(mid) if is_friday else [],
         )
         send_mail(host, port, user, password, [info["email"]], subj, html_body)
         sent_pms += 1
 
     sent_admin = 0
-    if admin_emails and (unassigned or to_close):
-        subj_a, html_a = render_admin_email(repo, unassigned, to_close, len(all_open), window_desc, meta_map=meta_map)
+    if need_admin:
+        subj_a, html_a = render_admin_email(
+            repo, unassigned, to_close, len(all_open), window_desc, meta_map=meta_map,
+            is_friday=is_friday, pm_progress_rows=pm_progress_rows if is_friday else None,
+            repo_week_new=len(repo_week_new_ids), repo_week_closed=len(week_closed_issues),
+        )
         send_mail(host, port, user, password, admin_emails, subj_a, html_a)
         sent_admin = 1
 
-    print(f"[DONE] Sent digest emails: pm_emails={sent_pms}, admin_email={sent_admin} (to_close={len(to_close)}, unassigned={len(unassigned)})")
+    print(
+        f"[DONE] Sent digest emails: pm_emails={sent_pms}, admin_email={sent_admin} "
+        f"(friday={is_friday}, to_close={len(to_close)}, unassigned={len(unassigned)})"
+    )
     return 0
 
 

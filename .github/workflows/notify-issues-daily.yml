@@ -19,9 +19,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "汇总模式：daily（工作日增量）/ init-summary（存量初始化总览）"
+        description: "汇总模式：daily（周一~四快报/周五自动盘点）/ friday-review（强制周五盘点）/ init-summary（存量总览）"
         type: choice
-        options: ["daily", "init-summary"]
+        options: ["daily", "friday-review", "init-summary"]
         default: "daily"
       since_hours:
         description: "自定义回溯小时数（0=自动：周一72h / 周二~五24h）"

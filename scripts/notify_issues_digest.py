@@ -48,6 +48,15 @@ BJT = timezone(timedelta(hours=8))
 DEFAULT_REPO = "inhandnet/documents"
 SKIP_LABELS = {"eol-sync", "ops-alert", "no-triage"}
 
+ACTION_META = {
+    "直接修改": {"bg": "#d93f0b", "fg": "#ffffff", "desc": "错处明确，直接修改文档即可"},
+    "核实参数": {"bg": "#b45309", "fg": "#ffffff", "desc": "资料前后或中英文打架，请确认准数后修改"},
+    "回复即可": {"bg": "#7057ff", "fg": "#ffffff", "desc": "无需改规格书，在评论区回复支持/不支持/对外口径即可关单"},
+    "补充资料": {"bg": "#1d76db", "fg": "#ffffff", "desc": "缺常规参数、型号、证书或配置说明，按排期补充"},
+    "待关闭":   {"bg": "#6e7781", "fg": "#ffffff", "desc": "疑似重复、停产、误报、过细参数或内部信息，请管理员复核关闭"},
+}
+PM_ACTION_ORDER = ("直接修改", "核实参数", "回复即可", "补充资料")
+
 
 def fetch_open_issues(repo: str, token: str) -> list[dict]:
     items: list[dict] = []
@@ -194,6 +203,27 @@ def extract_issue_types(issue: dict) -> list[str]:
     return out or ["待分类"]
 
 
+def extract_issue_action(issue: dict, meta_map: dict[str, dict] | None = None) -> str:
+    lbs = {str(lb.get("name") or "") for lb in (issue.get("labels") or [])}
+    for act in ("直接修改", "核实参数", "回复即可", "补充资料", "待关闭"):
+        if act in lbs:
+            return act
+    if meta_map:
+        m = meta_map.get(str(issue.get("number"))) or {}
+        act = str(m.get("action") or "").strip()
+        if act in ACTION_META:
+            return act
+    return "核实参数" if "修Bug" in extract_issue_types(issue) else "补充资料"
+
+
+def render_action_badge(action: str) -> str:
+    info = ACTION_META.get(action, {"bg": "#6e7781", "fg": "#ffffff"})
+    return (
+        f'<span style="display:inline-block;padding:2px 7px;border-radius:10px;'
+        f'background:{info["bg"]};color:{info["fg"]};font-size:12px;white-space:nowrap">{html_lib.escape(action)}</span>'
+    )
+
+
 def build_filter_url(repo: str, series_list: list[str]) -> str:
     if not series_list:
         return f"https://github.com/{repo}/issues?q=is%3Aissue+is%3Aopen"
@@ -231,7 +261,12 @@ def format_bjt(iso_str: str) -> str:
         return iso_str[:16].replace("T", " ")
 
 
-def render_issue_table(issues: list[dict], show_owner_hint: dict[int, str] | None = None) -> str:
+def render_issue_table(
+    issues: list[dict],
+    show_owner_hint: dict[int, str] | None = None,
+    meta_map: dict[str, dict] | None = None,
+    show_action_col: bool = True,
+) -> str:
     rows = []
     for it in issues:
         num = it["number"]
@@ -243,25 +278,32 @@ def render_issue_table(issues: list[dict], show_owner_hint: dict[int, str] | Non
             f'color:#1e40af;font-size:12px;margin:1px 2px;white-space:nowrap">{html_lib.escape(s)}</span>'
             for s in series_list
         ) or '<span style="color:#999">未归属</span>'
-        type_html = render_type_badges(extract_issue_types(it))
+        action = extract_issue_action(it, meta_map)
+        action_td = f'<td style="white-space:nowrap">{render_action_badge(action)}</td>' if show_action_col else ""
+        todo_txt = str(((meta_map or {}).get(str(num)) or {}).get("todo") or "").strip()
+        todo_html = (
+            f'<div style="margin-top:3px;color:#57606a;font-size:12px">👉 {html_lib.escape(todo_txt)}</div>'
+            if todo_txt else ""
+        )
         created = format_bjt(str(it.get("created_at") or ""))
         extra_td = f"<td>{html_lib.escape(show_owner_hint.get(num, '未配置'))}</td>" if show_owner_hint is not None else ""
         rows.append(
             f"<tr>"
             f'<td style="white-space:nowrap;text-align:center"><a href="{url}" style="color:#0969da;text-decoration:none;font-weight:bold">#{num}</a></td>'
-            f'<td style="white-space:nowrap">{type_html}</td>'
+            f"{action_td}"
             f"<td>{series_html}</td>"
-            f'<td><a href="{url}" style="color:#1f2328;text-decoration:none">{title}</a></td>'
+            f'<td><a href="{url}" style="color:#1f2328;text-decoration:none;font-weight:500">{title}</a>{todo_html}</td>'
             f"{extra_td}"
             f'<td style="white-space:nowrap;color:#656d76">{created}</td>'
             f"</tr>"
         )
+    action_th = "<th>处理方式</th>" if show_action_col else ""
     owner_th = "<th>归口团队</th>" if show_owner_hint is not None else ""
     return (
         '<table border="1" cellpadding="7" cellspacing="0" '
         'style="border-collapse:collapse;border-color:#d0d7de;width:100%;font-size:13px;line-height:1.5">'
         '<tr style="background:#f6f8fa;color:#1f2328;text-align:left">'
-        f"<th>#</th><th>归类</th><th>产品系列</th><th>工单标题（点击直达）</th>{owner_th}<th>创建时间</th>"
+        f"<th>#</th>{action_th}<th>产品系列</th><th>工单标题（点击直达）</th>{owner_th}<th>创建时间</th>"
         "</tr>"
         + "".join(rows)
         + "</table>"
@@ -276,24 +318,49 @@ def render_pm_email(
     pm_series_names: list[str],
     window_desc: str,
     is_init: bool,
+    meta_map: dict[str, dict] | None = None,
 ) -> tuple[str, str]:
     today = datetime.now(BJT).strftime("%Y-%m-%d")
-    bug_cnt = sum(1 for i in new_issues if "修Bug" in extract_issue_types(i))
-    gap_cnt = sum(1 for i in new_issues if "补资料" in extract_issue_types(i))
+    grouped: dict[str, list[dict]] = defaultdict(list)
+    for it in new_issues:
+        act = extract_issue_action(it, meta_map)
+        if act not in PM_ACTION_ORDER:
+            act = "补充资料"
+        grouped[act].append(it)
+
+    summary_parts = [f"{act} {len(grouped[act])} 条" for act in PM_ACTION_ORDER if grouped[act]]
+    summary_str = "、".join(summary_parts) or f"共 {len(new_issues)} 条"
 
     if is_init:
         subject = f"[文档工单] {member_name} 负责系列存量待处理总览（共 {len(new_issues)} 条）— {today}"
-        headline = f"<b>{html_lib.escape(member_name)}</b> 您好，以下为您负责产品系列当前的 <b>{len(new_issues)}</b> 条存量待处理文档工单（含补资料 {gap_cnt} 条、涉及修Bug {bug_cnt} 条）："
+        headline = f"<b>{html_lib.escape(member_name)}</b> 您好，以下为您负责产品系列当前的 <b>{len(new_issues)}</b> 条存量待处理文档工单（{summary_str}）："
     else:
         subject = f"[文档工单] {window_desc}新增待处理 {len(new_issues)} 条 — {today}"
         headline = (
             f"<b>{html_lib.escape(member_name)}</b> 您好，{html_lib.escape(window_desc)}您负责的产品系列共新增 "
-            f"<b>{len(new_issues)}</b> 条文档工单（含补资料 {gap_cnt} 条、涉及修Bug {bug_cnt} 条）；"
+            f"<b>{len(new_issues)}</b> 条文档工单（{summary_str}）；"
             f"当前名下累计未关闭工单共 <b>{total_open_for_pm}</b> 条。"
         )
 
     filter_url = html_lib.escape(build_filter_url(repo, pm_series_names))
-    table_html = render_issue_table(new_issues)
+
+    sections_html = []
+    for act in PM_ACTION_ORDER:
+        items = grouped.get(act)
+        if not items:
+            continue
+        info = ACTION_META[act]
+        sections_html.append(
+            f'<div style="margin-top:18px">'
+            f'<div style="margin-bottom:6px;font-size:14px">'
+            f'{render_action_badge(act)} '
+            f'<b>（{len(items)} 条）</b> '
+            f'<span style="color:#57606a;font-size:12px">— {html_lib.escape(info["desc"])}</span>'
+            f'</div>'
+            f'{render_issue_table(items, meta_map=meta_map, show_action_col=False)}'
+            f'</div>'
+        )
+
     body = f"""\
 <html><body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:14px;color:#1f2328;max-width:960px">
 <p>{headline}</p>
@@ -302,9 +369,9 @@ def render_pm_email(
     一键查看我团队全部待处理工单（{total_open_for_pm} 条）
   </a>
 </p>
-{table_html}
-<p style="margin-top:14px;padding:10px 12px;background:#f6f8fa;border-left:4px solid #0969da;color:#57606a;font-size:12px">
-  <b>协作说明：</b>所有工单统一按产品系列归口对应产品经理团队。标记为 <b style="color:#d93f0b">修Bug</b> 的文档错误/矛盾项，请由产品经理核实后自行转发对应技术支持协同修正；上游规格书/手册修改并同步入库后再关闭工单。本邮件仅在工作日 10:00 发送，每人每日最多 1 封。
+{''.join(sections_html)}
+<p style="margin-top:16px;padding:10px 12px;background:#f6f8fa;border-left:4px solid #0969da;color:#57606a;font-size:12px">
+  <b>处理说明：</b>优先处理 <b style="color:#d93f0b">直接修改</b> 和 <b style="color:#b45309">核实参数</b>；标记为 <b style="color:#7057ff">回复即可</b> 的工单无需改规格书，在评论区回复一句对外口径后即可直接关单。本邮件仅在工作日 10:00 发送，每人每日最多 1 封。
 </p>
 </body></html>"""
     return subject, body
@@ -313,16 +380,38 @@ def render_pm_email(
 def render_admin_email(
     repo: str,
     unassigned_new: list[dict],
+    to_close_new: list[dict],
     total_open: int,
     window_desc: str,
+    meta_map: dict[str, dict] | None = None,
 ) -> tuple[str, str]:
     today = datetime.now(BJT).strftime("%Y-%m-%d")
-    subject = f"[文档工单-待分配] {window_desc}有 {len(unassigned_new)} 条未匹配负责人的兜底工单 — {today}"
+    parts = []
+    if to_close_new:
+        parts.append(f"待审关闭 {len(to_close_new)} 条")
+    if unassigned_new:
+        parts.append(f"未归属 {len(unassigned_new)} 条")
+    subject = f"[文档工单-管理员处理] {window_desc}有 {'、'.join(parts)} — {today}"
+
+    blocks = []
+    if to_close_new:
+        blocks.append(
+            f'<h3 style="margin:14px 0 6px;font-size:15px">一、AI 拦截的「待关闭」工单（{len(to_close_new)} 条，未打扰 PM）</h3>'
+            f'<p style="margin:4px 0 8px;color:#57606a;font-size:13px">疑似重复、停产、误报、过细参数或内部敏感信息，请复核后直接关闭或改标流转：</p>'
+            f'{render_issue_table(to_close_new, meta_map=meta_map, show_action_col=True)}'
+        )
+    if unassigned_new:
+        blocks.append(
+            f'<h3 style="margin:18px 0 6px;font-size:15px">二、未匹配负责人的兜底工单（{len(unassigned_new)} 条）</h3>'
+            f'<p style="margin:4px 0 8px;color:#57606a;font-size:13px">未识别系列或该系列尚未配置负责人，请人工补充 <code>series:*</code> 标签或更新分工表：</p>'
+            f'{render_issue_table(unassigned_new, meta_map=meta_map, show_action_col=True)}'
+        )
+
     body = f"""\
 <html><body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:14px;color:#1f2328;max-width:960px">
-<p>您好，{html_lib.escape(window_desc)}共有 <b>{len(unassigned_new)}</b> 条文档工单未能匹配到对应的产品经理邮箱（未识别系列或该系列尚未配置负责人），请人工核对并补充 <code>series:*</code> 标签或更新分工表：</p>
-{render_issue_table(unassigned_new)}
-<p style="margin-top:12px;color:#656d76;font-size:12px">当前仓库累计 open 工单共 {total_open} 条。平时所有已正常归口的工单不会打扰您，仅出现未归属工单时才发此提醒。</p>
+<p>您好，{html_lib.escape(window_desc)}有以下需要管理员复核的工单：</p>
+{''.join(blocks)}
+<p style="margin-top:14px;color:#656d76;font-size:12px">当前仓库累计 open 工单共 {total_open} 条。平时正常归口给 PM 的工单不会打扰您，仅出现「待关闭」或「未归属」工单时才发此提醒。</p>
 </body></html>"""
     return subject, body
 
@@ -350,8 +439,19 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Workday 10:00 per-PM consolidated GitHub Issues SMTP digest.")
     ap.add_argument("--mode", choices=("daily", "init-summary"), default="daily", help="daily=工作日增量汇总; init-summary=存量初始化总览")
     ap.add_argument("--since-hours", type=int, default=0, help="手动指定回溯小时数（0 表示自动：周一 72h / 周二~五 24h）")
+    ap.add_argument("--meta-in", default="", help="可选：读取 triage_issue.py --meta-out 产出的 JSON（含一句话待办）")
     ap.add_argument("--dry-run", action="store_true", help="仅演练统计，不实际发送邮件")
     args = ap.parse_args()
+
+    meta_map: dict[str, dict] = {}
+    if args.meta_in and os.path.isfile(args.meta_in):
+        try:
+            with open(args.meta_in, "r", encoding="utf-8") as mf:
+                loaded_m = json.load(mf)
+                if isinstance(loaded_m, dict):
+                    meta_map = loaded_m
+        except Exception as exc:
+            print(f"[WARN] Failed to load meta-in {args.meta_in}: {exc}")
 
     repo = os.environ.get("GITHUB_REPOSITORY", DEFAULT_REPO).strip() or DEFAULT_REPO
     token = os.environ.get("GITHUB_TOKEN", "").strip()
@@ -405,14 +505,19 @@ def main() -> int:
                 member_series_names[mid].add(s)
                 member_open_ids[mid].add(it["number"])
 
-    # 将本次目标工单按 PM 成员归组去重
+    # 将本次目标工单按 PM 成员归组去重；标为「待关闭」的拦截到管理员兜底清单，不打扰 PM
     member_buckets: dict[str, list[dict]] = defaultdict(list)
     member_seen_nums: dict[str, set[int]] = defaultdict(set)
     owner_hint: dict[int, str] = {}
     unassigned: list[dict] = []
+    to_close: list[dict] = []
 
     for it in target_issues:
         num = it["number"]
+        act = extract_issue_action(it, meta_map)
+        if act == "待关闭":
+            to_close.append(it)
+            continue
         s_list = extract_issue_series(it)
         matched_mids: list[str] = []
         for s in s_list:
@@ -429,7 +534,7 @@ def main() -> int:
                     member_seen_nums[mid].add(num)
                     member_buckets[mid].append(it)
 
-    print(f"[INFO] Matched PMs={len(member_buckets)}, unassigned={len(unassigned)}, admins={len(admin_emails)}")
+    print(f"[INFO] Matched PMs={len(member_buckets)}, to_close={len(to_close)}, unassigned={len(unassigned)}, admins={len(admin_emails)}")
 
     host = os.environ.get("SMTP_HOST", "").strip()
     port = int(os.environ.get("SMTP_PORT", "465").strip() or "465")
@@ -441,14 +546,14 @@ def main() -> int:
             mname = members[mid]["name"]
             subj, _ = render_pm_email(
                 repo, mname, bucket, len(member_open_ids[mid]),
-                sorted(member_series_names[mid]), window_desc, is_init,
+                sorted(member_series_names[mid]), window_desc, is_init, meta_map=meta_map,
             )
             print(f"  [DRY-RUN PM] {mname}: {len(bucket)} issue(s) | total_open={len(member_open_ids[mid])} | subj={subj}")
-        if admin_emails and unassigned:
-            subj_a, _ = render_admin_email(repo, unassigned, len(all_open), window_desc)
-            print(f"  [DRY-RUN ADMIN] {len(admin_emails)} recipient(s) | unassigned={len(unassigned)} | subj={subj_a}")
+        if admin_emails and (unassigned or to_close):
+            subj_a, _ = render_admin_email(repo, unassigned, to_close, len(all_open), window_desc, meta_map=meta_map)
+            print(f"  [DRY-RUN ADMIN] {len(admin_emails)} recipient(s) | to_close={len(to_close)} | unassigned={len(unassigned)} | subj={subj_a}")
         else:
-            print("  [DRY-RUN ADMIN] skipped (0 unassigned issues)")
+            print("  [DRY-RUN ADMIN] skipped (0 to_close & 0 unassigned issues)")
         return 0
 
     if not (host and user and password):
@@ -462,18 +567,18 @@ def main() -> int:
             continue
         subj, html_body = render_pm_email(
             repo, info["name"], bucket, len(member_open_ids[mid]),
-            sorted(member_series_names[mid]), window_desc, is_init,
+            sorted(member_series_names[mid]), window_desc, is_init, meta_map=meta_map,
         )
         send_mail(host, port, user, password, [info["email"]], subj, html_body)
         sent_pms += 1
 
     sent_admin = 0
-    if admin_emails and unassigned:
-        subj_a, html_a = render_admin_email(repo, unassigned, len(all_open), window_desc)
+    if admin_emails and (unassigned or to_close):
+        subj_a, html_a = render_admin_email(repo, unassigned, to_close, len(all_open), window_desc, meta_map=meta_map)
         send_mail(host, port, user, password, admin_emails, subj_a, html_a)
         sent_admin = 1
 
-    print(f"[DONE] Sent digest emails: pm_emails={sent_pms}, admin_email={sent_admin} (unassigned={len(unassigned)})")
+    print(f"[DONE] Sent digest emails: pm_emails={sent_pms}, admin_email={sent_admin} (to_close={len(to_close)}, unassigned={len(unassigned)})")
     return 0
 
 

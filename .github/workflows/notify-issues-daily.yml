@@ -62,7 +62,7 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
             DRY_FLAG="--dry-run"
           fi
-          python scripts/triage_issue.py --backfill $DRY_FLAG
+          python scripts/triage_issue.py --backfill --meta-out /tmp/triage_meta.json $DRY_FLAG
 
       - name: Step 2 - Send workday 10:00 per-PM digest emails
         env:
@@ -82,4 +82,4 @@ jobs:
             SINCE="${{ inputs.since_hours }}"
             if [ "${{ inputs.dry_run }}" = "true" ]; then DRY_FLAG="--dry-run"; fi
           fi
-          python scripts/notify_issues_digest.py --mode "$MODE" --since-hours "$SINCE" $DRY_FLAG
+          python scripts/notify_issues_digest.py --mode "$MODE" --since-hours "$SINCE" --meta-in /tmp/triage_meta.json $DRY_FLAG

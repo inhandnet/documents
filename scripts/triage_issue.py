@@ -50,7 +50,13 @@ LABEL_SPECS = {
     "type:修Bug": ("d93f0b", "现有文档存在数值写错/前后矛盾/放错目录/死链/笔误等问题，需修正"),
     "status:待处理": ("fbca04", "已分类待产品经理团队跟进"),
     "status:wontfix": ("cfd3d7", "经确认无法处理或不予修改"),
+    "直接修改": ("d93f0b", "错处明确，现有资料即可定对错，直接修改文档"),
+    "核实参数": ("fbca04", "资料前后或中英文打架，需产品经理确认准数后修改"),
+    "补充资料": ("1d76db", "产品已具备但缺参数、型号、证书或配置说明，需补充文档"),
+    "回复即可": ("7057ff", "无需改规格书，在评论区回复支持/不支持/对外口径即可关单"),
+    "待关闭": ("cfd3d7", "疑似重复、停产、误报、过细参数或内部敏感信息，交管理员复核关闭"),
 }
+ACTION_LABELS = ("直接修改", "核实参数", "补充资料", "回复即可", "待关闭")
 LEGACY_TYPE_LABELS = {"type:doc-gap", "type:doc-bug"}
 CAT_ORDER = {"补资料": 0, "修Bug": 1}
 
@@ -282,10 +288,14 @@ def fallback_classify(
 
     title_l = title.lower()
     strict_bug_kw = ("放错", "错放", "死链", "404", "乱码", "笔误", "错别字", "写错", "矛盾", "冲突")
-    cats = ["修Bug"] if any(k in title_l for k in strict_bug_kw) else ["补资料"]
+    is_bug = any(k in title_l for k in strict_bug_kw)
+    cats = ["修Bug"] if is_bug else ["补资料"]
+    action = "核实参数" if any(k in title_l for k in ("矛盾", "冲突", "不一致")) else ("直接修改" if is_bug else "补充资料")
     return {
         "series": series_found[:5],
         "categories": cats,
+        "action": action,
+        "pm_todo": "",
         "reason": "规则兜底（未调用 LLM）",
         "llm_ok": False,
     }
@@ -326,8 +336,16 @@ def llm_classify(
         "3. **严禁误打**：\n"
         "   - 单纯「A文档写了、B文档没写」或中英文区域型号详略不同，如果没有互相冲突的数值/结论，只打 \"补资料\"，**不打** \"修Bug\"！\n"
         "   - 绝大多数工单只打 1 个标签；只有同一条 Issue 明确包含两件独立事项（既有缺失内容要补，又有已有内容写错/矛盾/放错要修）时，才允许同时打两个标签。\n\n"
+        "【三、处理动作 action（5 选 1，按产品经理要做的事分流）】\n"
+        "必须从以下 5 个中文值中精确选 1 个：\n"
+        "- \"直接修改\"：错处明确，现有资料就能定对错（如放错文件/目录、明显笔误、死链、官网对比表漏抄错写），照改即可。\n"
+        "- \"核实参数\"：资料前后或中英文说法打架，需要产品经理确认一个准数后再改。\n"
+        "- \"补充资料\"：产品确定具备该能力/型号/认证，但缺常规参数、型号表、证书或配置说明，需补充文档。\n"
+        "- \"回复即可\"：资料从没提过的冷门功能/认证/定制问法，无需改规格书，产品经理在评论区回复“支持/不支持/不公开”或一句对外口径即可关单。\n"
+        "- \"待关闭\"：明显重复、已停产型号、纯误报、单客标书过度微观的底层参数（5G 波形/SRS、标准频段拆频率、CPU 核数、铝合金牌号、满载细分功耗），或要求公开内部/供应链敏感信息（SoC 芯片型号、蜂窝模组厂商/型号、内部物料号、完整原始检测报告）。注意：若同一条里既混了挑刺、又确实包含明确的参数矛盾或放错文件，选 \"核实参数\" 或 \"直接修改\"，不要误判为 \"待关闭\"。\n\n"
+        "同时输出 pm_todo（不超过 32 字的一句话行动指引，直奔主题告诉 PM 要改什么或回什么）。\n\n"
         "严格只输出一个 JSON 对象（不要 markdown 代码块）：\n"
-        "{\"primary_series\": [\"ER\"], \"categories\": [\"补资料\"], \"gap_evidence\": \"缺TLS/SSH版本说明\", \"bug_evidence\": \"\", \"reason\": \"一句话依据（35字以内）\"}"
+        "{\"primary_series\": [\"ER\"], \"categories\": [\"补资料\"], \"action\": \"补充资料\", \"pm_todo\": \"核实并补充ER815最大VPN隧道数\", \"gap_evidence\": \"缺VPN隧道数说明\", \"bug_evidence\": \"\", \"reason\": \"一句话依据（35字以内）\"}"
     )
 
     user_prompt = (
@@ -390,6 +408,8 @@ def llm_classify(
         return {
             "series": [],
             "categories": ["跳过"],
+            "action": "待关闭",
+            "pm_todo": "测试/非正式工单，建议直接关闭",
             "reason": str(parsed.get("reason") or "测试/非正式工单").strip()[:80],
             "llm_ok": True,
         }
@@ -409,9 +429,16 @@ def llm_classify(
         cats = ["补资料"]
     cats.sort(key=lambda x: CAT_ORDER[x])
 
+    raw_action = str(parsed.get("action") or "").strip()
+    if raw_action not in ACTION_LABELS:
+        raw_action = "核实参数" if "修Bug" in cats else "补充资料"
+    pm_todo = str(parsed.get("pm_todo") or "").strip().replace("\n", " ")[:60]
+
     return {
         "series": norm_series[:5],
         "categories": cats,
+        "action": raw_action,
+        "pm_todo": pm_todo,
         "reason": str(parsed.get("reason") or "").strip()[:80],
         "llm_ok": True,
     }
@@ -427,6 +454,7 @@ def triage_one(
     lookup: dict[str, str],
     dry_run: bool,
     force: bool = False,
+    meta_map: dict | None = None,
 ) -> bool:
     if "pull_request" in issue:
         return False
@@ -440,7 +468,9 @@ def triage_one(
         print(f"[SKIP] #{num}: skip label ({existing_set & SKIP_LABELS})")
         return False
 
-    already_triaged = ("type:补资料" in existing_set or "type:修Bug" in existing_set)
+    has_type = ("type:补资料" in existing_set or "type:修Bug" in existing_set)
+    has_action = bool(existing_set & set(ACTION_LABELS))
+    already_triaged = (has_type and has_action)
     if already_triaged and not force:
         return False
 
@@ -459,14 +489,23 @@ def triage_one(
     # LLM 成功时采用 AI 审定主责系列（防连坐）；若 LLM 失败回退则保留原有效 series
     series_list = ai_res["series"] if ai_res.get("llm_ok") else (existing_series or ai_res["series"])
     categories = ai_res["categories"]
+    action = ai_res.get("action") or ("核实参数" if "修Bug" in categories else "补充资料")
 
-    # 仅保留非托管标签，用审定后的 series:* + type:* + status:待处理 替换（不再机械叠加旧 type:doc-gap）
+    if meta_map is not None:
+        meta_map[str(num)] = {
+            "action": action,
+            "todo": ai_res.get("pm_todo") or "",
+            "reason": ai_res.get("reason") or "",
+        }
+
+    # 仅保留非托管标签，用审定后的 series:* + type:* + 动作标签 + status:待处理 替换
     new_labels = [
         lb for lb in existing_labels
         if not lb.startswith("series:")
         and not lb.startswith("product:")
         and lb not in LEGACY_TYPE_LABELS
         and lb not in ("type:补资料", "type:修Bug")
+        and lb not in ACTION_LABELS
     ]
     for s in series_list:
         lb = f"series:{s}"
@@ -476,12 +515,14 @@ def triage_one(
         lb = f"type:{c}"
         if lb not in new_labels:
             new_labels.append(lb)
+    if action in ACTION_LABELS and action not in new_labels:
+        new_labels.append(action)
     if "status:wontfix" not in existing_set and "wontfix" not in existing_set and "status:待处理" not in new_labels:
         new_labels.append("status:待处理")
 
     print(
-        f"[LABEL] #{num} | series={series_list} | cats={categories} | "
-        f"changed={set(new_labels) != existing_set} | reason={ai_res['reason']}"
+        f"[LABEL] #{num} | series={series_list} | cats={categories} | action={action} | "
+        f"changed={set(new_labels) != existing_set} | todo={ai_res.get('pm_todo') or '-'}"
     )
 
     if dry_run or set(new_labels) == existing_set:
@@ -505,6 +546,7 @@ def main() -> int:
     ap.add_argument("--backfill", action="store_true", help="批量静默补标所有未分类的 open issues")
     ap.add_argument("--force", action="store_true", help="强制重跑已分类过的 Issue")
     ap.add_argument("--dry-run", action="store_true", help="仅打印计划，不修改 GitHub")
+    ap.add_argument("--meta-out", default="", help="可选：将本次 AI 提炼的动作与一句话指引写入 JSON 供邮件脚本读取")
     args = ap.parse_args()
 
     repo = os.environ.get("GITHUB_REPOSITORY", DEFAULT_REPO).strip() or DEFAULT_REPO
@@ -517,12 +559,32 @@ def main() -> int:
     products_catalog, lookup = load_catalog()
     print(f"[INFO] Loaded {len(allowed_series)} whitelisted series, {len(products_catalog)} catalog products.")
 
+    meta_map: dict[str, dict] = {}
+    if args.meta_out and os.path.isfile(args.meta_out):
+        try:
+            with open(args.meta_out, "r", encoding="utf-8") as mf:
+                loaded_m = json.load(mf)
+                if isinstance(loaded_m, dict):
+                    meta_map.update(loaded_m)
+        except Exception:
+            pass
+
+    def _save_meta() -> None:
+        if args.meta_out:
+            try:
+                Path(args.meta_out).parent.mkdir(parents=True, exist_ok=True)
+                with open(args.meta_out, "w", encoding="utf-8") as mf:
+                    json.dump(meta_map, mf, ensure_ascii=False, indent=2)
+            except Exception as exc:
+                print(f"[WARN] Failed to write meta-out {args.meta_out}: {exc}")
+
     if args.issue:
         code, issue = gh_request("GET", f"/repos/{repo}/issues/{args.issue}", token)
         if code != 200 or not isinstance(issue, dict):
             print(f"[ERROR] Failed to fetch issue #{args.issue}: HTTP {code}", file=sys.stderr)
             return 1
-        triage_one(repo, token, issue, allowed_series, products_catalog, lookup, dry_run=args.dry_run, force=args.force)
+        triage_one(repo, token, issue, allowed_series, products_catalog, lookup, dry_run=args.dry_run, force=args.force, meta_map=meta_map)
+        _save_meta()
         return 0
 
     if args.backfill:
@@ -541,11 +603,12 @@ def main() -> int:
                 if "pull_request" in it:
                     continue
                 scanned += 1
-                if triage_one(repo, token, it, allowed_series, products_catalog, lookup, dry_run=args.dry_run, force=args.force):
+                if triage_one(repo, token, it, allowed_series, products_catalog, lookup, dry_run=args.dry_run, force=args.force, meta_map=meta_map):
                     triaged += 1
             if len(items) < 100:
                 break
             page += 1
+        _save_meta()
         print(f"[DONE] Scanned {scanned} open issue(s), processed {triaged}.")
         return 0
 

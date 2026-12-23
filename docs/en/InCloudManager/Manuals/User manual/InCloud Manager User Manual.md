@@ -700,17 +700,107 @@ The device list supports individual device firmware upgrades or batch upgrades f
 
 ## **5.4 Remote Access**
 
-Users can select the target device in the **'Devices'** menu, click **'Remote Access',** and achieve remote access to the device's local interface.
+Remote Access lets you open a device's own management interface from InCloud Manager without going on site or joining the device's LAN:
 
-┃**Note:**  
+- **Device WebUI**: opens the device's web management page in a browser window, the same page you see when you visit the device's management address on the LAN.
+- **Device CLI**: opens a command-line session to the device, where you type device commands in a terminal on the web page.
 
-      ① Remote access functionality cannot be used when the device is offline.  
+Remote Access connects only to the device itself. To reach computers, cameras, and other endpoints behind the device, use Connector.
 
-      ② Remote access consumes data traffic, so please avoid using it for extended periods if it is not necessary.  
+### Prerequisites
 
-  
+- **The device is online**: the platform sets up the session through the connection between the device and the platform, so a session cannot be set up for an offline device.
+- **Model and firmware support**: whether WebUI and CLI are available depends on the product model and firmware version. If the model does not support them, the device details page does not show the entry and **Remote Access** on the device list is disabled. If the firmware is too old, the entry is disabled, and hovering over it shows "The current firmware of this device does not support this feature, please upgrade its version to {minVersion} or above." with the minimum version required. If the device has never been online and the platform does not know its firmware version, the tooltip reads "The device has not been online yet, so its firmware version is unknown and support for this feature cannot be determined. It will be shown automatically once the device comes online."
 
-![](images/img_0c477abb.png)  
+- **Role**: System administrator, Organization manager, and Device full access can use Remote Access.
+
+- **The device's login account**: what opens remotely is the device's own management interface, and you sign in with the device's local user name and password, not your InCloud Manager account.
+
+### Open the WebUI from the device list
+
+1. In the **Devices** list, select one online device. You can click **Online** first to show only online devices.
+2. Click **Remote Access** above the table.
+
+![Select an online device in the device list and click Remote Access](https://docs.inhandcloud.cn/assets/01-list-entry.BWU2g7aL.png)
+
+**Remote Access** on the device list opens only the WebUI. To open the CLI, go to the device details page, as described in the next section.
+
+**Remote Access** is available only when exactly one device is selected. If no device, several devices, or an offline device is selected, the button is disabled and hovering over it shows "Select one online device". If the device model does not support it or the firmware is too old, the tooltip gives the specific reason.
+
+### Open the WebUI or CLI from device details
+
+In the device list, click a device name to open its details page, click **Remote Access** at the upper right, and choose from the menu:
+
+1. **Device WebUI**: opens the device's web management page.
+2. **Device CLI**: opens a command-line session to the device.
+
+![The Remote Access menu on the device details page](https://docs.inhandcloud.cn/assets/02-detail-entry.nMZLDkX6.png)
+
+The menu lists only the methods that the device's model supports. If the model supports neither, the details page does not show the **Remote Access** button. When the device is offline, **Device WebUI** is disabled, and hovering over it shows "This action is disabled for the device is not online." **Device CLI** stays clickable when the device is offline; the window that opens shows "Only available when this device is online.", and you can still view past session records.
+
+### Use the Device WebUI
+
+After you click it, a "Remote Access {device name}" window opens. It first shows "Establishing a secure connection to this device...", and once the connection is up it shows the device's web management page. When the device's login page appears, sign in with the device's local user name and password. The language and content of the device's web page are determined by the device firmware.
+
+![The device web management page opened remotely](https://docs.inhandcloud.cn/assets/03-webui-session.BcoKWNV9.png)
+
+- Click the expand icon at the right of the title bar to go full screen, and click it again to exit full screen.
+
+- Closing the window ends this remote access, and the platform closes the connection to the device. Open it again when you need it.
+
+- If the window shows "Connection failed, please close this window and try again.", close the window and reopen it.
+
+- After the connection is closed (for example, when it reaches the time limit described below), the window shows "The connection has closed." Click **Reconnect** to set up a new connection.
+
+### Use the Device CLI
+
+After you click it, a "{device name} Console Session" window opens and the first session is created automatically. Once the connection is up, the terminal shows the device's command line, for example the device's login prompt. Sign in with the device's local user name and password before running commands.
+
+![The Device CLI session window](https://docs.inhandcloud.cn/assets/04-cli-session.XaDpqvKA.png)
+
+The numbers below match the callouts in the figure:
+
+1. **Session tab**: each session has one tab, named after its creation time. Click the × on a tab to close that session.
+2. **Create New Session**: opens another session in the same window. A window can hold at most 3 sessions at the same time; creating another shows "A device can create maximum 3 sessions."
+3. **View Session Records**: shows this device's past CLI sessions.
+4. **Created At and Duration**: the start time of the current session and how long it has been connected.
+5. **Download**: the download icon after "Click to download the current session content" downloads what is shown in the current session's terminal as a .txt file.
+6. **Full Screen**: shows the session window full screen; click it again to exit full screen.
+
+When a session is interrupted, the window shows "The connection has closed, do you want to reconnect?" with the options **Reconnect**, **Download Session Content**, and **Close Session**. If a session cannot be set up, the terminal area shows "Connection failed, please make sure that the Telnet service of this device is normal." After you confirm that the Telnet service on the device is working, click **Reconnect**.
+
+After you close all the tabs, the window shows "No Sessions"; click **Create New Session** next to it to open a new one. Closing the whole window ends all the sessions in it.
+
+### View session records
+
+Click **View Session Records** in the CLI session window. **Session Records** opens on the right and lists this device's CLI sessions from newest to oldest: **Created By**, **Created At**, **Ended At**, **Duration**, and **Data Usage** (the total traffic, plus the traffic in each of the two directions marked by the arrows). For a session still in progress, **Ended At** shows "-".
+
+![CLI session records](https://docs.inhandcloud.cn/assets/05-session-history.COsw5Pgh.png)
+
+Session records list only CLI sessions, not WebUI access, and show only sessions created in the last 30 days.
+
+## Session duration and automatic disconnection
+
+For security, each remote access connection stays open for at most 60 minutes and is then closed automatically. A connection that stays idle for a period is also closed automatically; the exact limits are in the tooltip next to the ⓘ icon beside the window title. After a connection is closed, reconnect as described above.
+
+Remote Access data travels over the device's uplink. When the device connects through a cellular network, a session consumes SIM data, so close the window when you are done.
+
+Each time a connection is set up successfully (opening the WebUI or clicking **Reconnect**, and opening, creating, or reconnecting a CLI session), the platform records a "Remote Access" operation in the Logs, with the content 'Remote access to device "device name"'.
+
+### If it does not open
+
+- **The button is disabled**: hover over the button or menu item to see the reason, then check it against [Prerequisites](#prerequisites).
+- **You cannot find Remote Access**: your current role does not have the Remote Access permission, or the device's model supports neither method.
+- **The window opens but the connection fails**: confirm that the device is still online, then close the window and try again. If it still fails, note the device model, firmware version, time, and the message shown in the window, and follow the FAQ.
+
+### Who can use Remote Access
+
+| Role | Remote Access on the device list | Remote Access on device details |
+|---|---|---|
+| System administrator, Organization manager, Device full access | Available | Available |
+| Device Limited Access | Not shown | Not shown |
+| Device read only | Not shown | Not shown |
+
 
 ## **5.5 Commands**  
 
@@ -977,13 +1067,55 @@ After the account is added, you must use the connector client to establish a VPN
 
 ![](images/img_577f585e.png)  
 
-### **6.1.5 View Connection Records**
+### **6.1.5 Replace an expiring client certificate**
+The configuration file of each account contains a client certificate. When the platform has certificate rotation turned on, it prepares a replacement certificate before the current one expires, and the Certificate Migration column of the account list shows the state (the column is empty when rotation is off):
 
-Both devices and accounts can view the history of connector, which can assist in analyzing business trends or identifying abnormal nodes. The recorded information includes historical connection status, duration of individual connections, total VPN traffic, and uplink and downlink traffic of a single connection.
+|Status|	Meaning|
+|---|---|
+|Preparing Certificate	|The platform is generating the replacement certificate.|
+|Update Pending	|The replacement certificate is ready and the old configuration still works. Hover to see when the old configuration expires.|
+|Overdue	|The old certificate has expired, but no client has connected with the new configuration yet.|
+|Migrated|	A client has already connected with the new configuration. Hover to see the time of the first connection.|
 
-To access the connector history, go to the connector network details and click on the **'Connection History'** option in the device list and account list operations column.  
+When the status is Update Pending, Overdue, or Migrated, selecting Download Client Configuration first opens the Download Replacement Configuration dialog. It says that the download is the new configuration and that the old configuration stays valid until it expires. When the status is Preparing Certificate, the current configuration is downloaded directly.
 
-![](images/img_fab57a83.png)  
+What to do when you see Update Pending: download the replacement configuration, send it to the user, import it again in the client, and connect once. When the status changes to Migrated, you are done. Handle an Overdue account as soon as possible: after it becomes overdue, the old configuration is kept for at most 7 more days. After that, the platform switches to the new certificate by force and the old configuration can no longer connect.
+
+When certificate rotation is on, the organization administrators also receive reminder emails 90, 30, and 7 days before a certificate expires. Device certificates are issued by the platform automatically and need no manual handling.
+
+
+### **6.1.6 View Connection history**
+
+On the Devices or Accounts tab, select the Connection History icon on a row to open the connection records. By default it shows the last 3 days (including today). You can change the date range at the top left. A single query covers at most 30 days, and the earliest date is 3 months ago.
+
+![alt text](images/Connection%20history.png)
+
+- **VPN Connectivity:** on the timeline, green is online and gray is offline.
+
+- **VPN Data Usage:** the data sent and received, by hour.
+
+- **Connection Log:** the start time, break time, duration, and data usage of each connection. For a connection that is still active, Connection Break shows "Still Online".
+
+Compare the times of disconnections with the device status and the situation on site to tell whether the device went offline, the network was interrupted, or the client disconnected on its own.
+
+
+### **6.1.7 Connector statistics**
+
+In the Connector network list, select Connector Statistic to see the totals for all Connector networks in the account:
+
+![alt text](images/Connector%20statistics.png)
+
+
+At the top are the totals for networks, devices, endpoints, and accounts.
+
+Select Last 3 Days, Last 7 Days, Last 30 Days, or a custom date range to see the total VPN data usage and total connection duration for that period, with the share of devices and accounts listed separately. Last Updated on the right is the time the statistics were last refreshed.
+
+VPN Data Usage Trend shows the data sent and received by day.
+
+Device TOP 10 and Account TOP 10 list the devices and accounts with the most traffic.
+Export at the top right exports the statistics to a file.
+
+
 
 ## **6.2 SD-WAN Overlay**
 
@@ -1311,40 +1443,165 @@ Click the Messages menu to receive messages from InCloud Manager, including prod
 
 # **12.Logs**
 
-On the page Logs, you can view Upgrade Logs, Activity Logs, Login Logs.  
+The **Logs** page in the left navigation bar has three tabs:
 
-![](images/img_7c246a1f.png)  
+- **Upgrade Logs**: the progress of firmware and cellular module upgrade tasks, and the upgrade record of each device.
 
-## **12.1 Upgrade Logs**
+- **Activity Logs**: who did what and when, for example adding or deleting a device, changing a configuration, rebooting a device, remote access, and changing users and roles.
 
-**1.Tasks**
+- **Login Logs**: the sign-in records of accounts, which you can use to investigate sign-ins you do not recognize.
 
-On the Tasks tab, you can view the statuses of upgrade tasks for devices on InCloud Manager and manually cancel upgrade tasks.
+This page is for organization managers and operations staff. Only system administrators and organization managers see the **Logs** menu; see [Who can view logs](#who-can-view-logs).
 
-1.  Click **Cancel** to cancel an ongoing or scheduled upgrade.  
-    
-2.  Click **Device** to view the upgrade records of a device.  
-    
+## 12.1 Activity logs
 
-**2.Records**
 
-On the Records tab, you can view the upgrade records of each device, including the device name, serial number, upgrade status, firmware version, tasks, task creation time, start time, and end time. You can also sort devices by upgrade type.
+Open **Logs** and switch to the **Activity Logs** tab. Records are listed from newest to oldest, 20 per page.
 
-| Upgrade Status | Description |
-| --- | --- |
-| **Pending** | Displays the devices waiting for upgrade. |
-| **Upgrading** | Displays the devices being upgraded. |
-| **Completed** | Displays the successfully upgraded devices. |
-| **Failed** | Displays the devices that cannot be upgraded. |
-| **Cancelled** | Displays the devices with upgrade tasks canceled. |
+![Activity log filters and export](https://docs.inhandcloud.cn/assets/01-operation-logs.DmzhaITX.png)
 
-## **12.2 Activity Logs**
+The filter and export controls on the page, numbered to match the callouts in the image:
 
-Click the **Activity Logs** tab to view the operations performed by all users on InCloud Manager.
+1. **Time range**: the last 7 days (including today) by default; see [Select a time range](#select-a-time-range).
+2. **User**: **All User** by default. Open the list to search by keyword, and select one user to see only that user's actions.
+3. **Device Name**: enter part of a device name. It is not case-sensitive and matches device records only.
+4. **Serial Number**: enter part of a serial number. It is not case-sensitive.
+5. **Export**: export the records as a CSV file; see [Export activity logs](#export-activity-logs).
 
-## **12.3 Login Logs**
+All conditions apply together. The list refreshes as soon as you change any of them and returns to the first page. The refresh icon at the upper right queries again with the current conditions; the gear icon chooses which columns to show.
 
-Click the **Login Logs** tab to view the login records of all users on InCloud Manager.
+### Find records by device
+
+To review the history of one device, for example who added or deleted it or who changed its configuration:
+
+- Search by **Device Name**: this matches the device name at the time the record was written. If a device was renamed, its old records keep the old name, so you must search for the old name to find them.
+
+- Search by **Serial Number**: if a device is deleted and added again, the platform treats it as a new device, but the serial number stays the same, so searching by serial number returns the records from before and after.
+
+For old records that a serial number search does not find, search by device name instead. Older device records originally did not carry a serial number. The platform has added the serial number to those records whose device is still on the platform; if the device was later deleted, its records from before the deletion have no serial number. The example in the image is such a case: searching by device name finds all the records of repeated deletions and additions of the same device, while searching by serial number finds only the two records after the most recent addition.
+
+### Select a time range
+
+Click the time range box. The shortcuts **Today**, **Last 3 Days**, **Last 7 Days**, and **Last 30 Days** are on the left, and you can pick a start date and an end date on the right.
+
+![Select a time range](https://docs.inhandcloud.cn/assets/02-date-range.B2YGz9SX.png)
+
+- The selected start date and end date are both included, counted in whole days.
+- You can select at most 60 days at a time. After you choose a start date, dates more than 60 days from it are grayed out. To look at a longer period, query in several passes.
+- The earliest date you can select is 10 years ago, and the latest is today.
+
+### Read a record
+
+| Column | Description |
+|---|---|
+| Time | When the action happened, shown in the time zone of your browser |
+| User | The user who performed the action, shown with that user's current name |
+| IP Address | The IP address the request came from when the action was performed |
+| Activity Type | The category of the action, for example **Add Device**, **Update Configuration**, **Reboot Device**, **Remote Access** |
+| Description | The object of the action, for example `Updated the configuration of device "Store-01"`. The object name is the name at the time of the action and is not updated if the object is renamed later |
+
+The list shows records of the organizations you are allowed to manage (your own organization and its sub-organizations). Actions taken with the same account in other InHand cloud services also appear in this list.
+
+### Which actions are recorded
+
+The table below lists the common **Activity Type** values in InCloud Manager:
+
+| Category | Activity types |
+|---|---|
+| Devices | Add Device, Delete Device, Update Information, Update Location, Export Device, Move Into Group, Move Out of Group, Change Group, Change Organization, Device Transferred |
+| Device actions | Reboot Device, Reset Device, Remote Access, Request Client |
+| Configuration | Update Configuration, Clear Configuration, Copy Configuration to Device, Copy Configuration to Group, Roll Back Configuration, Revoke Configuration |
+| Groups | Add Group, Delete Group, Update Group, and for groups also Update Configuration, Clear Configuration, Copy Configuration to Group, Reboot Device, Reset Device |
+| Networks | Add, Update, and Delete SD-WAN Overlay; Add SD-WAN Device; Remove SD-WAN Device; Add, Update, and Delete for Connector Network, Connector Device, Connector Endpoint, and Connector Account |
+| Alerts | Add Alert Rule, Update Alert Rule, Delete Alert Rule |
+| Users and roles | Add User, Delete User, Update User, Lock User, Unlock User, Assign Role, Remove Role, Change Password, Reset Password, Bind Phone, Unbind Phone, Set two-factor authentication, Disable two-factor authentication |
+| Organizations | Add Company, Update Company, Delete Company |
+| Licenses and orders | Assign License, Remove License, Assign Licenses, Extend License Duration, License Transferred, Co-terminate Licenses, Create Order, Payment Order |
+| API keys | Add, Update, Delete, Disable, Enable, and Regenerate API Key |
+
+Some commonly asked-about actions:
+
+- **Reboot and factory reset**: run from the device list, one record is written for each device that received the command; run from the group list, one record is written for each group. A record only shows who submitted the command and when, not whether the device carried it out. Factory reset appears as **Reset Device**.
+- **Remote access**: one **Remote Access** record is written for each successful connection.
+- **Firmware upgrades**: submitting or cancelling an upgrade is not recorded in the activity logs.
+- **Sign-in**: not recorded in the activity logs.
+- Actions that only view a page and do not change data are generally not recorded. **Export Device** and **Request Client** are the exceptions.
+
+### Export activity logs
+
+Hover over **Export** and choose:
+
+- **All**: exports the records of all users for the default last 7 days that the page shows when opened, regardless of the time range and filters currently selected.
+- **Export Filtered**: exports using the current time range, user, device name, and serial number.
+
+The exported file is named `Operation_Log.csv`. Its columns are the same as the columns on the page: Time, User, IP Address, Activity Type, and Description. Times match the page (browser time zone).
+
+## 12.2 Login logs
+
+
+Open **Logs** and switch to the **Login Logs** tab. Records are listed from newest to oldest and show the sign-ins of users in the organizations you are allowed to manage.
+
+![Login logs](https://docs.inhandcloud.cn/assets/03-login-logs.C14QBisD.png)
+
+- **Time range**: the last 7 days by default, with the same rules as the activity logs.
+
+- **User**: **All User** by default. Select one user to see only that user's sign-ins.
+
+- **Columns**: Time (browser time zone), User, IP Address, and Location. The location is derived from the IP address and shown as country-province-city. For a private address (such as `127.0.0.1` or `10.x.x.x`) or an IP address whose location cannot be found, it shows "-".
+
+When you see an IP address you do not recognize or a sign-in outside working hours, note the time, user, and IP address, ask that user to change their password, and consider turning on multi-factor authentication.
+
+### Which sign-ins are recorded
+
+- **Recorded**: a successful sign-in on the sign-in page, including sign-in through enterprise single sign-on (SSO). One record is written for each sign-in.
+
+- **Not recorded**:
+  - Failed sign-ins, such as a wrong password.
+  - Entering the platform with an existing browser session without entering the account and password again.
+
+When a user is deleted, the platform also deletes all login records of that user. Export anything you need to keep before deleting the user.
+
+### Export login logs
+
+Hover over **Export** and choose:
+
+- **All**: exports the sign-in records of all users for the last 7 days, regardless of the time range and user currently selected.
+- **Export Filtered**: exports using the current time range and user.
+
+The exported file is named `login_logs.csv` and has four columns: Time(UTC), User, IP Address, and Location. Note that the time is in UTC and differs from the local time shown on the page. The location is arranged as "city,province,country", and it shows "-" when any of the three parts is missing.
+
+## 12.3 Upgrade logs
+
+The **Upgrade Logs** tab has two sub-tabs, **Tasks** and **Records**. After you submit a batch upgrade in the device list, the page jumps to **Records** automatically and lists the devices of that task.
+
+![Upgrade task list](https://docs.inhandcloud.cn/assets/04-upgrade-tasks.DC9C95BK.png)
+
+<span id="review-upgrade-history"></span>
+
+<span id="review-tasks"></span>
+
+- **Tasks**: each submission (per product model) is one task. It shows Task ID, Status, Upgrade Package Type, Upgraded At, Target Version, Progress, and Created At. You can filter by status (**Scheduled**, **Upgrading**, **Completed**, **Cancelled**) and by task ID. Select the device icon in the **Actions** column to open **Records** and see only the devices of that task. Scheduled and upgrading tasks also have a cancel icon in the **Actions** column.
+
+- **Records**: each upgrade of each device is one record. It shows Device Name, Serial Number, Upgrade Package Type, Upgrade Status, Upgrade Version, Task ID, Created At, Started At, and Updated At. You can filter by status (**All Status**, **Pending**, **Upgrading**, **Completed**, **Failed**, **Cancelled**), device name, serial number, and task ID. **Updated At** is the end time of the record.
+
+Neither list has a time range filter; both list all upgrade tasks and records. For what each status means, how to cancel an upgrade, and what to do after a failure.
+
+Both sub-tabs can export a CSV file. Hover over **Export** and choose **All** or **Export Filtered**:
+
+- **Tasks** exports `upgrade_task_list.csv`, with Task ID, Status, Upgrade Package Type, Upgraded At(UTC), Target Version, Progress, and Created At(UTC).
+- **Records** exports `upgrade_records.csv`, with Device Name, Serial Number, Company, Upgrade Package Type, Upgrade Status, Upgrade Version, Task ID, Started At (UTC), and Updated At (UTC).
+
+The times in both files are UTC.
+
+## Who can view logs
+
+| Content | Roles that can view it |
+|---|---|
+| The **Logs** menu, upgrade logs, and activity logs | System administrator, Organization manager |
+| Login logs | System administrator, Organization manager |
+
+Users with Device full access, Device read only, or Device Limited Access do not see the **Logs** menu. After a Device full access user submits a batch upgrade in the device list, the page does not jump to the upgrade logs; check the result in the **Firmware Status** column of the device list. 
+
 
 # **13.Licenses**
 

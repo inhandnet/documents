@@ -68,7 +68,7 @@
 
 ## DeviceLive
 
-- [DeviceLive 用户手册](DeviceLive/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/DeviceLive%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.md): DeviceLive 用户手册
+- [DeviceLive 用户手册](DeviceLive/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/DeviceLive%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.md): DeviceLive 用户手册 — 如果您使用企业身份提供商（Identity Provider，IdP）统一管理企业账号，可以在平台中开启**单点登录**（Single Sign-On，SSO）。开启后，企业员工在 IdP 登录后即可直接免密进入平台，无需单独维护平台密码。
   - [第1章 产品简介](DeviceLive/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/DeviceLive%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.md#%E7%AC%AC1%E7%AB%A0-%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B)
   - [第2章 快速上手指南](DeviceLive/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/DeviceLive%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.md#%E7%AC%AC2%E7%AB%A0-%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B%E6%8C%87%E5%8D%97)
   - [第3章 登录与账号体系](DeviceLive/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/DeviceLive%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.md#%E7%AC%AC3%E7%AB%A0-%E7%99%BB%E5%BD%95%E4%B8%8E%E8%B4%A6%E5%8F%B7%E4%BD%93%E7%B3%BB)

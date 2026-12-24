@@ -140,22 +140,22 @@
 
 ## DeviceLive
 
-- [**About the Platform**](DeviceLive/Manuals/User%20manual/DeviceLive%20User%20Manual.md): DeviceLive User manual
+- [**About the Platform**](DeviceLive/Manuals/User%20manual/DeviceLive%20User%20Manual.md): DeviceLive User manual — If you manage your enterprise accounts with an enterprise Identity Provider (IdP), you can enable **Single Sign-On (SSO)…
   - [**2.1 Registration**](DeviceLive/Manuals/User%20manual/DeviceLive%20User%20Manual.md#21-registration)
   - [**2.2 Login**](DeviceLive/Manuals/User%20manual/DeviceLive%20User%20Manual.md#22-login)
+  - [**2.3 Single Sign-On (SSO)**](DeviceLive/Manuals/User%20manual/DeviceLive%20User%20Manual.md#23-single-sign-on-sso)
+  - [2.3.1 Overview](DeviceLive/Manuals/User%20manual/DeviceLive%20User%20Manual.md#231-overview)
+  - [2.3.2 Pre-requisites](DeviceLive/Manuals/User%20manual/DeviceLive%20User%20Manual.md#232-pre-requisites)
+  - [2.3.3 Generic configuration flow](DeviceLive/Manuals/User%20manual/DeviceLive%20User%20Manual.md#233-generic-configuration-flow)
+  - [2.3.4 Azure AD Example](DeviceLive/Manuals/User%20manual/DeviceLive%20User%20Manual.md#234-azure-ad-example)
+  - [2.3.5 Okta Example](DeviceLive/Manuals/User%20manual/DeviceLive%20User%20Manual.md#235-okta-example)
+  - [Verification](DeviceLive/Manuals/User%20manual/DeviceLive%20User%20Manual.md#verification)
   - [**3.1 Accounts**](DeviceLive/Manuals/User%20manual/DeviceLive%20User%20Manual.md#31-accounts)
   - [**3.2 My Profile**](DeviceLive/Manuals/User%20manual/DeviceLive%20User%20Manual.md#32-my-profile)
   - [**3.3 System Settings**](DeviceLive/Manuals/User%20manual/DeviceLive%20User%20Manual.md#33-system-settings)
   - [**3.4 Organizations**](DeviceLive/Manuals/User%20manual/DeviceLive%20User%20Manual.md#34-organizations)
   - [**3.5 Company Profile**](DeviceLive/Manuals/User%20manual/DeviceLive%20User%20Manual.md#35-company-profile)
   - [**3.6 External Users**](DeviceLive/Manuals/User%20manual/DeviceLive%20User%20Manual.md#36-external-users)
-  - [4.1 **Configuring an Internet Connection**](DeviceLive/Manuals/User%20manual/DeviceLive%20User%20Manual.md#41-configuring-an-internet-connection)
-  - [**4.2 Adding Devices to the Platform**](DeviceLive/Manuals/User%20manual/DeviceLive%20User%20Manual.md#42-adding-devices-to-the-platform)
-  - [**5****.1 Summary**](DeviceLive/Manuals/User%20manual/DeviceLive%20User%20Manual.md#51-summary)
-  - [**5.2 Data Usage**](DeviceLive/Manuals/User%20manual/DeviceLive%20User%20Manual.md#52-data-usage)
-  - [**5.3 Uplink**](DeviceLive/Manuals/User%20manual/DeviceLive%20User%20Manual.md#53-uplink)
-  - [**5.4 Map**](DeviceLive/Manuals/User%20manual/DeviceLive%20User%20Manual.md#54-map)
-  - [**6****.1 Device Management**](DeviceLive/Manuals/User%20manual/DeviceLive%20User%20Manual.md#61-device-management)
 - [DeviceLive Datasheet v1.0](DeviceLive/Datasheets/General/DeviceLive_Datasheet_V1.0.md): DeviceLive Datasheet v1.0 — IoT Device Management and Operations Platform
 
 ## DeviceSupervisor Agent

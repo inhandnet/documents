@@ -176,7 +176,7 @@ User A will receive an invitation email. After accepting the invitation, User A 
 3.  In the organization switch popup, select Organization A, and click "Switch" to successfully switch to Organization A for providing technical support.  
     ![](images/img_19407667.png)
 
-# **2\. Login to** DeviceLive 
+# **2.Login to DeviceLive ** 
 
 ## **2.1 Registration**
 
@@ -194,7 +194,100 @@ After login, go to the Security settings page to bind a mobile number. This allo
 
 ![](images/img_6470b6d5.png)  
 
-  
+## **2.3 Single Sign-On (SSO)**
+
+## 2.3.1 Overview
+
+If you manage your enterprise accounts with an enterprise Identity Provider (IdP), you can enable **Single Sign-On (SSO)** in the platform. Once enabled, employees who have signed in to the IdP can access the platform directly without a separate platform password.
+
+The platform's SSO is based on the standard **OpenID Connect (OIDC)** protocol and works with any OIDC-compliant identity provider, such as **Microsoft Entra ID (formerly Azure AD)** and **Okta**. This article first describes the generic configuration flow, then gives value-lookup examples for two typical IdPs: Azure AD and Okta.
+
+## 2.3.2 Pre-requisites
+
+- A platform **system administrator** account (to configure SSO and create sub-users on the platform side).
+- An enterprise Identity Provider (IdP) with an **administrator** account that can register applications, create users and assign them.
+- The enterprise employee account that will sign in via SSO (referred to as `test_sso@inhand.com` in the examples) already exists in the IdP.
+
+## 2.3.3 Generic configuration flow
+
+Configuration spans two sides: first get the **callback address** on the platform, register an application and assign users in the IdP, then fill the IdP application details back into the platform.
+
+### Step 1: Get the callback address on the platform
+
+1. Sign in to the platform with your system administrator account.
+2. In the navigation bar, go to **System Settings &gt; Single Sign-On**.
+3. Click **Add** and copy the **Callback address (Redirect URI)** from the pop-up. This address is used later for the redirect configuration of the IdP application.
+
+### Step 2: Register an application in the IdP
+
+Register an application in your identity provider and set its redirect URI to the **callback address** copied above. After registration, obtain the following from the IdP to fill back into the platform:
+
+- **Client ID**: the application (client) ID.
+- **Client Secret**: the application secret.
+- **Issuer**: the OIDC issuer URL of the IdP. The platform uses it to fetch the OIDC Discovery document (`<Issuer>/.well-known/openid-configuration`) and automatically locate the authorization, token and JWKS endpoints, so **Issuer is required and must be accurate**.
+
+For where to find these values in each IdP, see [Azure AD Example](#azure-ad-example) and [Okta Example](#okta-example) below.
+
+### Step 3: Fill the SSO information back into the platform
+
+Return to the add/edit dialog under **System Settings &gt; Single Sign-On** and fill in the fields below, then submit:
+
+| Field | Required | Description |
+| --- | --- | --- |
+| Callback address | Auto-generated | The address copied in Step 1. Read-only, used for the IdP application redirect configuration. |
+| Client ID | Required | The client ID of the IdP application. |
+| Client Secret | Required | The client secret of the IdP application. Note that some IdPs issue secrets with an expiry date; SSO stops working after the secret expires, so renew it in advance. |
+| Issuer | Required | The OIDC issuer URL of the IdP. The platform uses it to fetch Discovery and locate the endpoints. |
+| Account matching field | Optional | Located in the **Advanced** section of the dialog (collapsed by default). The claim used to match the IdP identity token (id_token) to a local platform account. When left empty, the platform uses the first non-empty claim in this order, regardless of IdP: `upn`, `preferred_username`, `email`. When set, only that claim is read, with no fallback if it is missing. Specify it (for example `email`) only when the default order selects a claim that is not the platform account email. |
+
+> **Note**: The Client Secret is a sensitive credential. Keep it safe and never expose it in plain text in screenshots, tickets or chats.
+
+### Step 4: Assign users in the IdP
+
+In the IdP, assign the users/groups that should sign in via SSO (such as `test_sso@inhand.com`) to the application registered above; otherwise those users cannot sign in via SSO.
+
+### Step 5: Create sub-users on the platform
+
+1. Go to the platform's **User Management** page.
+2. Click **Add** at the top right of the user list.
+3. Fill in an account already assigned in the IdP and submit, e.g. `test_sso@inhand.com`. The platform account must match the IdP account (the value hit by the account matching field) for SSO to resolve to this sub-user.
+
+## 2.3.4 Azure AD Example
+
+Using **Microsoft Entra ID (formerly Azure AD)** as an example, here is how to register an application and obtain the Client ID / Client Secret / Issuer.
+
+1. Sign in to the [Azure portal](https://portal.azure.com) with an administrator account, go to **Microsoft Entra ID**, and in the left menu click **App registrations &gt; New registration**.
+2. Enter an application name (e.g. `InCloud_SSO`), select the tenant type that will use the application, fill the platform callback address into **Redirect URI**, and click **Register**.
+
+3. On the application **Overview** page, obtain:
+   - **Application (client) ID** → the platform **Client ID**.
+   - **Directory (tenant) ID** → used to compose the **Issuer** in Step 5 (no separate Tenant ID field on the platform).
+4. In the left menu click **Certificates &amp; secrets &gt; Client secrets &gt; New client secret**, fill in a description and expiry, click **Add**, and copy the generated **Value** → the platform **Client Secret** (the value is shown only once at creation, so copy it promptly).
+
+5. **Issuer** is `https://login.microsoftonline.com/{tenantId}/v2.0`, where `{tenantId}` is the Directory (tenant) ID from Step 3.
+6. On the application Overview page click **Go to Enterprise applications &gt; Users and groups &gt; Add user/group**, select the user to assign (e.g. `test_sso@inhand.com`) and **Assign**.
+
+
+## 2.3.5 Okta Example
+
+Using **Okta** as an example, here is how to obtain the Client ID / Client Secret / Issuer.
+
+1. Sign in to the Okta admin console (`https://<your-domain>-admin.okta.com`) with an administrator account, and go to **Applications &gt; Applications &gt; Create App Integration**.
+2. Choose **OIDC - OpenID Connect** as the sign-in method and **Web Application** as the application type, then click **Next**.
+3. Fill the platform callback address into **Sign-in redirect URIs**, assign the users/groups that need access to the application, and click **Save**.
+
+4. On the application's **General** page, obtain:
+   - **Client ID** → the platform **Client ID**.
+   - **Client secret** → the platform **Client Secret**.
+5. **Issuer** is the Okta authorization server issuer URL: view it under **Security &gt; API &gt; Authorization Servers**. It is typically `https://<your-domain>.okta.com` (when using the Org Authorization Server) or `https://<your-domain>.okta.com/oauth2/<authServerId>` (when using a custom authorization server).
+
+## Verification
+
+1. Open the platform login page and click the **SSO login** entry.
+
+2. Enter the account email to sign in with (e.g. `test_sso@inhand.com`) and get redirected to the IdP.
+3. Select/enter the same account on the IdP side and complete sign-in. The browser redirects back to the platform and enters the console, which means SSO is configured successfully.
+
 
 # **3.****Organizations & Accounts**
 
@@ -237,7 +330,11 @@ Click on "**Invite**", enter organization and role information, copy the link to
 
 ### **3.1.2 User Roles**
 
-The system provides four roles: system administrator, organization manager, device full access, and device read only . The functional permissions of each role are as follows:
+DeviceLive implements role-based access control. Separation of duties is enforced to reduce the risk of privilege abuse by a single account. Four roles are predefined: system administrator, organization manager, device full access, and device read only. The operation scope of each role is listed in the table below.
+
+To ensure that operations remain traceable, DeviceLive allows only one role to be assigned to each account. Assign separate accounts by job function, do not share accounts, and rotate credentials periodically.
+
+The functional permissions of each role are as follows:
 
 | Role | Functionality Permission |
 | --- | --- |
@@ -386,8 +483,6 @@ If an external user with a registered email account in DeviceLive needs to joi
 
 ![](images/img_b3498aba.png)  
 
-  
-
 ┃**Note**：To ensure data security, it is important to carefully configure user roles and organizational relationships when creating external users. This helps control the access and operational permissions of external users within your organization.
 
 External users switching organizations should follow these steps:
@@ -395,15 +490,10 @@ External users switching organizations should follow these steps:
 1.  External users must first **accept the email invitation** and then log in to DeviceLive.
 2.  Click on the personal information at the top right corner of the page, then click "**Switch**".
 3.  In the organization switch dialog box, select the organization requiring assistance, and click "**Switch**" to successfully transition and provide technical support for the corresponding organization.  
-    
-
   
 ![](images/img_baed9381.png)  
 
   
-
-  
-
 ┃**Note**：①The permissions after switching to another organization are determined by the roles assigned by the invite initiator when adding external users.②If you need to switch back to your own institution, use the same entry point as above.  
 
 # **4.**Internet Connection  
@@ -458,13 +548,13 @@ Once the device is connected to the network, you can add it to the platform. Aft
 
 (3) Once added, the device will appear in the list of devices.  
 
-# **5\. Overview**  
+# **5. Overview**  
 
 DeviceLive offers an overview feature that allows you to easily monitor real-time information such as device status, data usage, uplink, and device distribution under your account.
 
 ![](images/img_2655f8f0.png)  
 
-## **5****.1 Summary**
+## **5.1 Summary**
 
 The **overview** page displays essential information including the number of devices, their online status, and upgrade status under the current account.
 
@@ -1635,7 +1725,7 @@ If you have already generated a license purchase/renewal order, you can:
 
 ![](images/img_8066d000.png)  
 
-4\. Click "**Generate Payment Link**" and "**C****opy**".  
+4\. Click "**Generate Payment Link**" and "**Copy**".  
 
 ![](images/img_0740dfb4.png)  
 
@@ -1652,3 +1742,22 @@ You need to email the order number on the platform together with your purchase o
 Prompt information is also included in the generated payment link.  
 
 ![](images/img_5703f775.png)
+
+
+**6. Users still cannot sign in via SSO after configuration is complete?**
+
+Please confirm the following in order:
+
+- The Client ID, Client Secret and Issuer entered in the platform are all correct.
+- The Client Secret is within its validity period (some IdP secrets expire).
+- The user has been assigned to the corresponding application in the IdP.
+- The platform sub-user account matches the IdP sign-in account (the value hit by the account matching field).
+
+**7. SSO stops working after a period of use?**
+
+This is usually because the Client Secret has expired, or the user's application assignment was removed in the IdP. Renew the secret / restore the assignment on the IdP side, and fill the new Client Secret back into the platform.
+
+**8. Can I still sign in with account and password after configuring SSO?**
+
+Yes. After SSO is configured, you can still sign in with the password you set on the platform. SSO is only an additional sign-in method.
+

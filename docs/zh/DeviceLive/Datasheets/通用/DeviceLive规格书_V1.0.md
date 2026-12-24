@@ -227,7 +227,7 @@ DeviceLive 与映翰通边缘硬件协同，形成现场到云端的端到端方
 | 产品形态 | 工业物联网设备管理运营云平台 |
 | 平台地址 | [device.inhandcloud.cn](https://device.inhandcloud.cn) |
 | 版本 | 基础版 / 高级版（终端远程维护与边缘计算管理仅高级版提供） |
-| 适配硬件 | 映翰通边缘路由器与边缘智能网关（见第 7 章） |
+| 适配硬件 |  CR602/IG502/IG532/IG902/IR624/IR602/IR925/EC系列/VG710/VG814/VR624 |
 
 # <span style="color: green;">9. 许可证清单</span>
 

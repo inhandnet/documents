@@ -18,7 +18,7 @@ The following symbols are used throughout this manual.
 
 <p align="center"><img src="images/img_cd72f35a.webp" alt="Graphical interface conventions"></p>
 
-<p align="center"><strong>Figure 0-1 Graphical Interface Conventions</strong></p>
+<p align="center"><strong>Figure 1 Graphical Interface Conventions</strong></p>
 
 | Symbol | Meaning | Example |
 |--------|---------|---------|
@@ -28,6 +28,7 @@ The following symbols are used throughout this manual.
 | `【 】` | Indicates a menu or page name | Enter the 【System Settings】page |
 
 ## Technical Support
+
 Email: support@inhandnetworks.com
 
 URL: www.inhand.com
@@ -44,7 +45,7 @@ URL: www.inhand.com
 
 | Task | Corresponding Chapter | Estimated Time |
 |------|----------------------|----------------|
-| Install the device and power it on | [Installation and First Use](#chapter-2-installation-and-first-use) | About 10 minutes |
+| Install the device and power it on | [Installation and First Use](#chapter-2-installation-and-first-time-use) | About 10 minutes |
 | Connect to the internet via cellular network | [Scenario 1: Cellular Networking](#scenario-1-cellular-networking) | About 5 minutes |
 | Connect to the internet via wired network | [Scenario 2: Wired Networking](#scenario-2-wired-networking) | About 5 minutes |
 | Connect to the internet via Wi-Fi STA | [Scenario 3: Wi-Fi STA Networking](#scenario-3-wi-fi-sta-networking) | About 5 minutes |
@@ -447,7 +448,7 @@ The WAN and Wi-Fi (STA) interfaces need to be manually added and can be deleted 
 
 <p align="center"><img src="images/img_323824e2.webp" alt="Wired connection configuration"></p>
 
-<p align="center"><strong>Figure 4-17 Wired Connection Configuration</strong></p>
+<p align="center"><strong>Figure 4-12 Wired Connection Configuration</strong></p>
 
 **DHCP**: The device's WAN interface has DHCP service enabled by default. Simply connect the WAN interface to the internet using an Ethernet cable, and it will automatically establish an internet connection.
 
@@ -455,13 +456,13 @@ The WAN and Wi-Fi (STA) interfaces need to be manually added and can be deleted 
 
 <p align="center"><img src="images/img_6ea3e776.webp" alt="Static IP configuration"></p>
 
-<p align="center"><strong>Figure 4-18 Static IP Configuration</strong></p>
+<p align="center"><strong>Figure 4-13 Static IP Configuration</strong></p>
 
 **PPPoE**: Users have the option to configure broadband dial-up. Once the configuration is complete, the router will establish an internet connection through the broadband dial-up.
 
 <p align="center"><img src="images/img_78b60d23.webp" alt="PPPoE configuration"></p>
 
-<p align="center"><strong>Figure 4-19 PPPoE Configuration</strong></p>
+<p align="center"><strong>Figure 4-14 PPPoE Configuration</strong></p>
 
 ### 4.3.2 Wireless Connection
 
@@ -469,7 +470,7 @@ The IR624 supports connecting as a client to an on-site AP's network. To do this
 
 <p align="center"><img src="images/img_ae0b0525.webp" alt="Wi-Fi STA configuration"></p>
 
-<p align="center"><strong>Figure 4-20 Wi-Fi STA Configuration</strong></p>
+<p align="center"><strong>Figure 4-15 Wi-Fi STA Configuration</strong></p>
 
 **Cautions:**
 1. Upon adding Wi-Fi (STA), the IR624 will automatically disable SSIDs in the same frequency band within the Wi-Fi settings, and the status field for those SSIDs cannot be modified.
@@ -484,7 +485,7 @@ To configure APN (Access Point Name) parameters, select the "Cellular" interface
 
 <p align="center"><img src="images/img_5332f4b8.webp" alt="Cellular APN configuration"></p>
 
-<p align="center"><strong>Figure 4-21 Cellular APN Configuration</strong></p>
+<p align="center"><strong>Figure 4-16 Cellular APN Configuration</strong></p>
 
 The IR624 also includes a traffic policy feature. Once the policy is enabled, the SIM card will take specific actions when the traffic reaches a threshold. Traffic usage statistics will reset at the beginning of the next month.
 
@@ -492,7 +493,7 @@ Select the "Cellular" interface in the 【Internet】 menu and click the "Policy
 
 <p align="center"><img src="images/img_634c6305.webp" alt="Cellular traffic policy"></p>
 
-<p align="center"><strong>Figure 4-22 Cellular Traffic Policy</strong></p>
+<p align="center"><strong>Figure 4-17 Cellular Traffic Policy</strong></p>
 
 | Action | Description |
 |--------|-------------|
@@ -511,7 +512,7 @@ The WAN and Wi-Fi (STA) interfaces can be added, edited, or removed in the **Int
 
 <p align="center"><img src="images/img_0511f827.webp" alt="Uplink table"></p>
 
-<p align="center"><strong>Figure 4-30 Uplink Table</strong></p>
+<p align="center"><strong>Figure 4-18 Uplink Table</strong></p>
 
 ### 4.3.5 Uplink Settings
 
@@ -519,7 +520,7 @@ Link detection settings and collaboration modes between different upstream inter
 
 <p align="center"><img src="images/img_60842b35.webp" alt="Uplink settings"></p>
 
-<p align="center"><strong>Figure 4-31 Uplink Settings</strong></p>
+<p align="center"><strong>Figure 4-19 Uplink Settings</strong></p>
 
 **Link Detection Switch:** The device has link detection functionality enabled by default. However, in certain specialized network environments where external communication is not possible, users may need to manually disable link detection. When link detection is turned off, latency, jitter, packet loss, signal strength, and other information for upstream interfaces will not be viewable in the 【Status】 menu.
 
@@ -536,13 +537,13 @@ The Local Network feature allows users to define local subnets, including the ad
 
 <p align="center"><img src="images/img_261ba688.webp" alt="Local Network list interface"></p>
 
-<p align="center"><strong>Figure 4-12 Local Network List</strong></p>
+<p align="center"><strong>Figure 4-20 Local Network List</strong></p>
 
 Click the "Add/Edit" button to add a new local network or edit an existing one.
 
 <p align="center"><img src="images/img_7bd880da.webp" alt="Local Network add or edit interface"></p>
 
-<p align="center"><strong>Figure 4-13 Local Network Add/Edit</strong></p>
+<p align="center"><strong>Figure 4-21 Local Network Add/Edit</strong></p>
 
 ### Parameter Description
 
@@ -569,13 +570,13 @@ The IR624 functions as an Access Point (AP) to provide multiple SSID wireless ne
 
 <p align="center"><img src="images/img_41078077.webp" alt="Wi-Fi list interface"></p>
 
-<p align="center"><strong>Figure 4-14 Wi-Fi List</strong></p>
+<p align="center"><strong>Figure 4-22 Wi-Fi List</strong></p>
 
 To add a new SSID or edit an existing one, navigate to 【Wi-Fi】→【Wi-Fi List】 and click the "Add/Edit" button.
 
 <p align="center"><img src="images/img_64dc595b.webp" alt="SSID add and edit interface"></p>
 
-<p align="center"><strong>Figure 4-15 SSID Add/Edit</strong></p>
+<p align="center"><strong>Figure 4-23 SSID Add/Edit</strong></p>
 
 **Notes:**
 
@@ -589,7 +590,7 @@ In scenarios such as hotels and restaurants that provide time-limited Wi-Fi acce
 
 <p align="center"><img src="images/img_a6d43bca.webp" alt="Wi-Fi portal configuration interface"></p>
 
-<p align="center"><strong>Figure 4-16 Wi-Fi Portal Configuration</strong></p>
+<p align="center"><strong>Figure 4-24 Wi-Fi Portal Configuration</strong></p>
 
 
 ## 4.6 VPN
@@ -604,11 +605,11 @@ To add a new IPSec VPN, navigate to **VPN > IPSec VPN** and click the "Add" butt
 
 <p align="center"><img src="images/img_905df0ee.webp" alt="IPSec VPN list interface"></p>
 
-<p align="center"><strong>Figure 4-32 IPSec VPN List</strong></p>
+<p align="center"><strong>Figure 4-25 IPSec VPN List</strong></p>
 
 <p align="center"><img src="images/img_7f9f47a1.webp" alt="IPSec VPN configuration interface"></p>
 
-<p align="center"><strong>Figure 4-33 IPSec VPN Configuration</strong></p>
+<p align="center"><strong>Figure 4-26 IPSec VPN Configuration</strong></p>
 
 Once configurations are completed at both ends, the tunnel can be established. The tunnel establishment status can be checked in the **Status > VPN** menu.
 
@@ -658,7 +659,7 @@ The IR624 can act as an L2TP client and establish a tunnel with a remote L2TP se
 
 <p align="center"><img src="images/img_8cd4158d.webp" alt="L2TP VPN client configuration interface"></p>
 
-<p align="center"><strong>Figure 4-34 L2TP VPN Client Configuration</strong></p>
+<p align="center"><strong>Figure 4-27 L2TP VPN Client Configuration</strong></p>
 
 The L2TP client parameters are described in the following table.
 
@@ -679,7 +680,7 @@ A typical L2TP server is usually deployed at the headquarters of an enterprise, 
 
 <p align="center"><img src="images/img_3d83a6d4.webp" alt="L2TP VPN server configuration interface"></p>
 
-<p align="center"><strong>Figure 4-35 L2TP VPN Server Configuration</strong></p>
+<p align="center"><strong>Figure 4-28 L2TP VPN Server Configuration</strong></p>
 
 The L2TP server parameters are described in the following table.
 
@@ -709,7 +710,7 @@ Traffic in/out control can be implemented based on interfaces through the **Secu
 
 <p align="center"><img src="images/img_99f97308.webp" alt="Inbound and outbound firewall rules configuration interface"></p>
 
-<p align="center"><strong>Figure 4-23 Inbound/Outbound Rules Configuration</strong></p>
+<p align="center"><strong>Figure 4-29 Inbound/Outbound Rules Configuration</strong></p>
 
 Furthermore, IT personnel can utilize outbound firewall rules to restrict certain users' access to external networks. Inbound and outbound rules share the same configurable content, with the only distinction being the default rules.
 
@@ -737,7 +738,7 @@ For example, when a user needs to access the service on port 1024 of the interna
 
 <p align="center"><img src="images/img_e902bb9d.webp" alt="Port forwarding configuration interface"></p>
 
-<p align="center"><strong>Figure 4-24 Port Forwarding Configuration</strong></p>
+<p align="center"><strong>Figure 4-30 Port Forwarding Configuration</strong></p>
 
 The parameters for port forwarding rules are described in the following table.
 
@@ -759,7 +760,7 @@ Multiple MAC addresses can be created in the list, address descriptions can be a
 
 <p align="center"><img src="images/img_0b839839.webp" alt="MAC address filtering configuration interface"></p>
 
-<p align="center"><strong>Figure 4-25 MAC Address Filtering Configuration</strong></p>
+<p align="center"><strong>Figure 4-31 MAC Address Filtering Configuration</strong></p>
 
 #### 4.7.1.4 NAT
 
@@ -767,7 +768,7 @@ NAT (Network Address Translation) is a technology used to use a private address 
 
 <p align="center"><img src="images/img_e41f5f12.webp" alt="NAT configuration interface"></p>
 
-<p align="center"><strong>Figure 4-26 NAT Configuration</strong></p>
+<p align="center"><strong>Figure 4-32 NAT Configuration</strong></p>
 
 The parameters for NAT rules are described in the following table.
 
@@ -802,7 +803,7 @@ Domain name filtering allows or disallows (whitelist/blacklist) the domain names
 
 <p align="center"><img src="images/img_2678eec6.webp" alt="Domain name filtering configuration interface"></p>
 
-<p align="center"><strong>Figure 4-27 Domain Name Filtering Configuration</strong></p>
+<p align="center"><strong>Figure 4-33 Domain Name Filtering Configuration</strong></p>
 
 ### 4.7.2 Policy-Based Routing
 
@@ -810,7 +811,7 @@ Policy routing is a feature that allows users to create policies based on their 
 
 <p align="center"><img src="images/img_580807d2.webp" alt="Policy-based routing configuration interface"></p>
 
-<p align="center"><strong>Figure 4-28 Policy-Based Routing Configuration</strong></p>
+<p align="center"><strong>Figure 4-34 Policy-Based Routing Configuration</strong></p>
 
 > **Note:**
 > The source address and destination address in a policy routing rule cannot both be set as "Any."
@@ -821,7 +822,7 @@ Traffic shaping is used to optimize the network based on each protocol, giving u
 
 <p align="center"><img src="images/img_bead4af8.webp" alt="Traffic shaping configuration interface"></p>
 
-<p align="center"><strong>Figure 4-29 Traffic Shaping Configuration</strong></p>
+<p align="center"><strong>Figure 4-35 Traffic Shaping Configuration</strong></p>
 
 Traffic shaping policies consist of a series of rules executed sequentially, similar to custom firewall rules. Each rule comprises two main components: the type of traffic to restrict or adjust and how to limit or adjust that traffic.
 
@@ -915,6 +916,87 @@ The Dynamic DNS parameters are described in the following table.
 | Username | The username registered with the service provider |
 | Password | The password set during registration |
 
+### 4.8.7 SMS Control
+
+Allows specified phone numbers to control the device by sending SMS messages with agreed content. The SMS text, action (currently reboot), authorization method, allowed numbers (from all numbers or from up to 10 specified numbers) and reply settings can be set, and up to 100 rules can be added. IMS must be enabled in the cellular configuration to use the SMS function.
+
+<p align="center"><img src="images/sms_control.png" alt="SMS Control"></p>
+<p align="center"><strong>Figure 4-43 SMS Control</strong></p>
+
+### 4.8.8 Passthrough Settings
+
+IP Passthrough assigns the address obtained by an uplink interface directly to a specified downstream device, so that the device communicates with the uplink address.
+
+
+<p align="center"><img src="images/Passthrough_Settings.png" alt="Passthrough Settings"></p>
+
+<p align="center"><strong>Figure 4-44 Passthrough Settings</strong></p>
+
+- IP Passthrough: The function switch.
+- Passthrough WAN: The uplink interface providing the address.
+- Passthrough LAN: The local network connecting the downstream device.
+- Passthrough MAC: The MAC address of the device receiving the passthrough address; if empty, the address is assigned to the first device that requests it.
+- Passthrough IP Mask, DHCP Server, Lease: The address parameters assigned to the downstream device.
+
+> **Note**:
+> - After IP Passthrough is enabled, only one client can access the Internet, and static routes, VPN, policy-based routing, fixed address assignment and cloud connection do not work.
+> - After the uplink address is passed through to the client, inbound rules must permit external access to the client.
+> - Passthrough changes the address assignment of the device; make sure the device can be managed in another way before the operation.
+
+### 4.8.9 AT Services
+
+The IR624 supports interaction with the built-in cellular communication module via AT commands, allowing you to query (e.g., signal strength, network status), configure (e.g., network mode, APN parameters), and control (e.g., module reboot, dial-up connection) the module.
+
+Users can access the configuration page under **Services > AT Services**.
+
+<p align="center"><img src="images/AT_service.png" alt="AT Services"></p>
+<p align="center"><strong>Figure 4-45 AT Services</strong></p>
+
+### 4.8.10 SNMP Configuration
+
+SNMP enables a higher-level network management system (NMS) to collect device status and alarms, including CPU usage, memory usage, temperature, and interface traffic. The device runs as an SNMP agent and communicates over UDP port 161; alarms are reported over UDP port 162. The IR624 currently supports queries of only a subset of status objects.
+
+Scenarios that require SNMP configuration:
+
+* The device is connected to an NMS platform (such as Zabbix, PRTG, or eSight) for status monitoring.
+
+* Port traffic and link status trends need to be monitored.
+
+* Alarms need to be actively reported to the NMS.
+
+* SNMP access is required for project delivery or compliance purposes.
+
+If the device is managed only through the local web interface or CLI and no data collection is required, leave SNMP disabled. SNMP is disabled by default at the factory.
+
+**Parameter Descriptions**
+
+| Parameter| Description and configuration requirements|
+| --------------------------- |------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SNMP V1\&V2c| Enables SNMPv1/v2c access. Both versions share the same community string and the same access permissions and cannot be configured separately.|
+| Community string (required) | The community string used for SNMPv1/v2c access. The same value must be configured on the NMS. It is transmitted in plaintext within SNMP messages, so do not use public or private. A strong password of at least 8 characters is recommended.|
+| SNMP V3| Enables SNMPv3 access. When this option is enabled, the following parameters are displayed, and each of them must match the NMS settings exactly:<br>User name<br>Authentication mode: MD5 / SHA / SHA-224 / SHA-256 / SHA-384 / SHA-512<br>Password<br>Encryption mode: DES / AES / AES-192 / AES-256<br>Encryption password |
+| Export MIB file| Exports the MIB file for import into the NMS platform, so that collected OIDs are displayed as readable names. Importing the file before data collection is recommended. |
+
+**Version Selection Guidance**
+
+| Network environment /Requirement| Recommended version | Key configuration points|
+|--------------------------------------------------------------------------------------- | ------------------- | ---------------------------------------------------------------------------------------------- |
+| Trusted intranet in the same equipment room and VLAN; read-only monitoring | V1\&V2c | Strong community string plus source IP restriction on the NMS side|
+| Existing platform supports only SNMPv2c| V1\&V2c| Source access must be restricted, and the credential rotation interval should be shortened|
+| Across subnets or equipment rooms, over VPN, or over the public network| V3| SHA-256 with AES-128 or higher|
+| Classified Protection Level 3 (MLPS) and the power, rail transit, and energy industries | V3| Operation auditing and periodic credential rotation are required |
+| Remote write operations or bulk configuration delivery| V3| Create separate write-only and read-write accounts, following the principle of least privilege |
+| Unified management of multi-vendor devices| V3 | Pay attention to algorithm compatibility|
+
+<p align="center"><img src="images/SNMP_Configuration.png" alt="SNMP Configuration"></p>
+<p align="center"><strong>Figure 4-46 SNMP Configuration</strong></p>
+
+### 4.8.11 IGMP Snooping
+
+IGMP (Internet Group Management Protocol) Snooping is a Layer 2 network technology that maintains multicast group membership by listening to IGMP messages between hosts and routers. This optimizes multicast traffic forwarding in the LAN, preventing unnecessary flooding of multicast packets across the entire network and thus saving bandwidth.
+
+<p align="center"><img src="images/igmp.png" alt="IGMP snooping"></p>
+<p align="center"><strong>Figure 4-47 IGMP snooping</strong></p>
 
 ## 4.9 Industrial Interface
 
@@ -922,7 +1004,7 @@ The IR624 supports RS232 and RS485 industrial serial port protocols, which can b
 
 <p align="center"><img src="images/img_1456a1ca.webp" alt="Industrial interface configuration"></p>
 
-<p align="center"><strong>Figure 4-43 Industrial Interface Configuration</strong></p>
+<p align="center"><strong>Figure 4-48 Industrial Interface Configuration</strong></p>
 
 
 ## 4.10 System
@@ -937,7 +1019,7 @@ The IR624 automatically connects to Device Live after establishing an internet c
 
 <p align="center"><img src="images/img_14bcea40.webp" alt="Cloud management configuration interface"></p>
 
-<p align="center"><strong>Figure 4-44 Cloud Management Configuration</strong></p>
+<p align="center"><strong>Figure 4-49 Cloud Management Configuration</strong></p>
 
 ### 4.10.2 Remote Access Control
 
@@ -945,7 +1027,7 @@ Whether to allow external access to the router's web configuration interface fro
 
 <p align="center"><img src="images/img_bb8c98a3.webp" alt="Remote access control configuration interface"></p>
 
-<p align="center"><strong>Figure 4-45 Remote Access Control Configuration</strong></p>
+<p align="center"><strong>Figure 4-50 Remote Access Control Configuration</strong></p>
 
 The remote access control parameters are described in the following table.
 
@@ -963,7 +1045,7 @@ The **System > Clock** function can be used to select the current time zone and 
 
 <p align="center"><img src="images/img_66c94bc9.webp" alt="System clock configuration interface"></p>
 
-<p align="center"><strong>Figure 4-46 System Clock Configuration</strong></p>
+<p align="center"><strong>Figure 4-51 System Clock Configuration</strong></p>
 
 ### 4.10.4 Device Option
 
@@ -971,7 +1053,7 @@ In the **System > Device Options** section, various device operations can be per
 
 <p align="center"><img src="images/img_64b0a7da.webp" alt="Device options interface"></p>
 
-<p align="center"><strong>Figure 4-47 Device Options</strong></p>
+<p align="center"><strong>Figure 4-52 Device Options</strong></p>
 
 **Cautions:**
 
@@ -986,7 +1068,7 @@ Device configurations can be exported to local storage in the **System > Configu
 
 <p align="center"><img src="images/img_16c48cf6.webp" alt="Configuration management interface"></p>
 
-<p align="center"><strong>Figure 4-48 Configuration Management</strong></p>
+<p align="center"><strong>Figure 4-53 Configuration Management</strong></p>
 
 ### 4.10.6 Device Alarms
 
@@ -996,13 +1078,13 @@ Alarm event types and email addresses for alarm notifications can be configured 
 
 <p align="center"><img src="images/img_4a05c655.webp" alt="Device alarms configuration interface"></p>
 
-<p align="center"><strong>Figure 4-49 Device Alarms Configuration</strong></p>
+<p align="center"><strong>Figure 4-54 Device Alarms Configuration</strong></p>
 
 After configuring the outgoing email server address, port, username, and password, the device will use this email account to send alarm notifications. The "Send Test Email" option can be used to verify whether the outgoing email configuration is correct.
 
 <p align="center"><img src="images/img_15077824.webp" alt="Email server configuration interface"></p>
 
-<p align="center"><strong>Figure 4-50 Email Server Configuration</strong></p>
+<p align="center"><strong>Figure 4-55 Email Server Configuration</strong></p>
 
 ### 4.10.7 Tools
 
@@ -1014,7 +1096,7 @@ This function is accessed via **System > Tools > Ping**.
 
 <p align="center"><img src="images/img_e3d8686a.webp" alt="Ping tool interface"></p>
 
-<p align="center"><strong>Figure 4-51 Ping Tool</strong></p>
+<p align="center"><strong>Figure 4-56 Ping Tool</strong></p>
 
 **Traceroute**
 
@@ -1024,7 +1106,7 @@ The target host's IP address can be entered in **System > Tools > Traceroute**, 
 
 <p align="center"><img src="images/img_4f457f4b.webp" alt="Traceroute tool interface"></p>
 
-<p align="center"><strong>Figure 4-52 Traceroute Tool</strong></p>
+<p align="center"><strong>Figure 4-57 Traceroute Tool</strong></p>
 
 **Packet Capture**
 
@@ -1034,7 +1116,7 @@ Packets passing through a specific interface can be captured in **System > Tools
 
 <p align="center"><img src="images/img_b2e152ac.webp" alt="Packet capture tool interface"></p>
 
-<p align="center"><strong>Figure 4-53 Packet Capture Tool</strong></p>
+<p align="center"><strong>Figure 4-58 Packet Capture Tool</strong></p>
 
 ### 4.10.8 Scheduled Reboot
 
@@ -1046,7 +1128,7 @@ In the case of monthly reboots, if the selected reboot day exceeds the actual nu
 
 <p align="center"><img src="images/img_34bfd2e1.webp" alt="Scheduled reboot configuration interface"></p>
 
-<p align="center"><strong>Figure 4-54 Scheduled Reboot Configuration</strong></p>
+<p align="center"><strong>Figure 4-59 Scheduled Reboot Configuration</strong></p>
 
 ### 4.10.9 Log Server
 
@@ -1056,7 +1138,7 @@ When the log file server function is enabled in the **System > Log Server** feat
 
 <p align="center"><img src="images/img_7bb4cf84.webp" alt="Log server configuration interface"></p>
 
-<p align="center"><strong>Figure 4-55 Log Server Configuration</strong></p>
+<p align="center"><strong>Figure 4-60 Log Server Configuration</strong></p>
 
 ### 4.10.10 Account Management
 
@@ -1064,7 +1146,7 @@ The username and password for logging in to the device's web page can be changed
 
 <p align="center"><img src="images/img_dd70171a.webp" alt="Account management interface"></p>
 
-<p align="center"><strong>Figure 4-56 Account Management</strong></p>
+<p align="center"><strong>Figure 4-61 Account Management</strong></p>
 
 ### 4.10.11 Other Settings
 
@@ -1076,7 +1158,7 @@ The logout time can be configured in **System > Other Settings > Web Login Manag
 
 <p align="center"><img src="images/img_0bbab8ee.webp" alt="Web login management configuration interface"></p>
 
-<p align="center"><strong>Figure 4-57 Web Login Management Configuration</strong></p>
+<p align="center"><strong>Figure 4-62 Web Login Management Configuration</strong></p>
 
 **Fast Forward**
 
@@ -1084,7 +1166,7 @@ The fast forward feature can be used to quickly forward packets, improving netwo
 
 <p align="center"><img src="images/img_1d4af54e.webp" alt="Fast forward configuration interface"></p>
 
-<p align="center"><strong>Figure 4-58 Fast Forward Configuration</strong></p>
+<p align="center"><strong>Figure 4-63 Fast Forward Configuration</strong></p>
 
 
 # Appendix A Troubleshooting
@@ -1259,7 +1341,7 @@ UL(MHz): 3300-3800, DL(MHz): 3300-3800, Power: 27.5dBm
 
 <p align="center"><img src="images/img_48335617.webp" alt="EU Declaration of Conformity"></p>
 
-<p align="center"><strong>Figure 6-1 EU Declaration of Conformity</strong></p>
+<p align="center"><strong>Figure C-1 EU Declaration of Conformity</strong></p>
 
 The operation temperature range of IR624: -20℃- +70℃.
 

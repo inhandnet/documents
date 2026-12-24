@@ -1,5 +1,6 @@
-<div style="width: 100%;height: 100%;background: url(images/EC312封面图.jpg); background-size: 100% 100%;">
-  <div style="height:75%;">
+<div style="width: 100%;height: 100%;position: relative;">
+  <img src="images/EC312封面图.jpg" alt="EC312 Cover Image" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0;" />
+  <div style="height:75%; position: relative; z-index: 1;">
     <div style="width:35%; padding: 40px 40px">
       <img src="images/logo.png" alt="logo" />
     </div>
@@ -7,7 +8,7 @@
       Embrace edge computing, Empower Industrial Digitalization
     </div>
   </div>
-  <div style="padding-left: 40px;">
+  <div style="padding-left: 40px; position: relative; z-index: 1;">
     <div style="font-size: 40px; font-weight: bold; color:#000; margin-top: 50px; margin-bottom: 30px;">
       EC312 Series Secure Edge Computer
     </div>
@@ -42,14 +43,14 @@
 | Technical Indicator | Specification |
 |------|---------------|
 | Open Platform | Debian 11 / Yocto, Docker-ready, multi-language development |
-| CPU | ARM Cortex-A53 @1.4GHz |
+| CPU | TI AM6231, single-core ARM Cortex-A53 @ 1.4 GHz |
 | Data Acquisition | Modbus RTU/TCP, EtherNet/IP, OPC UA, DNP3.0, BACnet, CNC |
 | Network Features | APN, VPDN, CHAP/PAP, ARP, DHCP, ICMP, DNS, TCP/UDP, static routing |
 | Security | IEC62443 certification, Secure Boot, TrustZone, firewall |
 | Cloud Management | DeviceLive, HTTP/HTTPS/SSH remote management |
 | Memory / Storage | 1GB DDR4 / 8GB eMMC |
 | Interfaces | 2×FE, 1×RS-232/485 + 1×RS-485, USB2.0 Type-A, Nano-SIM×2, microSD |
-| Cellular Network | LTE Cat.1 / Cat.6 (model-dependent) |
+| Cellular Network | 5G SA/NSA (China), LTE Cat.1/Cat.4 (model-dependent) |
 | Power Input | 9~48V DC (max 6W) |
 | Dimensions (W × D × H) | 145 × 106 × 36 mm (5.71 × 4.17 × 1.42 in) |
 | Protection Rating | IP30 |
@@ -85,7 +86,7 @@
 | Category/Parameter | Specification |
 |--------------------------|------|
 | <span style="color: green;">**Hardware Platform**</span> |  |
-| CPU | ARM Cortex-A53 @1.4GHz |
+| CPU | TI AM6231, single-core ARM Cortex-A53 @ 1.4 GHz |
 | RAM | 1GB DDR4 |
 | FLASH | 8GB eMMC |
 | <span style="color: green;">**Connectivity & Interfaces**</span> |  |
@@ -132,7 +133,7 @@
 | <span style="color: green;">**Operating System**</span> |  |
 | Operating System | Debian 11 (Kernel 5.10.168) / Yocto |
 | <span style="color: green;">**Network Features**</span> |  |
-| Network Type | LTE Cat.1 / LTE Cat.6 (North America region), Ethernet |
+| Network Type | 5G SA/NSA (China), LTE Cat.1/Cat.4, Ethernet |
 | Network Access | APN, VPDN |
 | Access Authentication | CHAP/PAP |
 | WAN Protocols | Static IP, DHCP |
@@ -191,13 +192,15 @@
     <col style="width:18%;">
   </colgroup>
   <tr><th>Model</th><th>&lt;B/H&gt;</th><th>Region</th><th>Cellular Bands</th><th>Ethernet/Serial</th></tr>
-  <tr><td style="white-space: nowrap;">EC312-B-LQA3</td><td>NO</td><td>China</td><td>Cat.1, FDD: B1/B3/B5/B8,<br> TDD: B34/B38/B39/B40/B41</td><td>2×10/100 Mbps, 1×RS-232/485 + 1×RS-485</td></tr>
-  <tr><td style="white-space: nowrap;">EC312-H-LQA3</td><td>YES</td><td>China</td><td>Cat.1, FDD: B1/B3/B5/B8,<br> TDD: B34/B38/B39/B40/B41</td><td>2×10/100 Mbps, 1×RS-232/485 + 1×RS-485</td></tr>
-  <tr><td style="white-space: nowrap;">EC312-B-FQ53</td><td>NO</td><td>EMEA &amp; APAC</td><td>Cat.1, FDD: B1/B3/B7/B8/B20/B28,<br> TDD: B38/B40/B41, GSM: B2/B3/B5/B8</td><td>2×10/100 Mbps, 1×RS-232/485 + 1×RS-485</td></tr>
-  <tr><td style="white-space: nowrap;">EC312-H-FQ53</td><td>YES</td><td>EMEA &amp; APAC</td><td>Cat.1, FDD: B1/B3/B7/B8/B20/B28, <br>TDD: B38/B40/B41, GSM: B2/B3/B5/B8</td><td>2×10/100 Mbps, 1×RS-232/485 + 1×RS-485</td></tr>
-  <tr><td style="white-space: nowrap;">EC312-H-FQ33</td><td>YES</td><td>North America</td><td>Cat.1, FDD: B2/B4/B5/B12/B13/B25/B26,<br> WCDMA: B2/B4/B5</td><td>2×10/100 Mbps, 1×RS-232/485 + 1×RS-485</td></tr>
-  <tr><td style="white-space: nowrap;">EC312-H-FQ39</td><td>YES</td><td>North America</td><td>Cat.6, FDD: B2/B4/B5/B7/B12/B13/B14/B17/B25/B26/B29/B30/B66/B71,<br> TDD: B41/B48</td><td>2×10/100 Mbps, 1×RS-232/485 + 1×RS-485</td></tr>
-  <tr><td style="white-space: nowrap;">EC312-H-FQ73</td><td>YES</td><td>Australia &amp; Latin America</td><td>Cat.1, FDD: B1/B2/B3/B4/B5/B7/B8/B28/B66,<br> TDD: B38/B40/B41, GSM: B2/B3/B5/B8</td><td>2×10/100 Mbps, 1×RS-232/485 + 1×RS-485</td></tr>
+  <tr><td style="white-space: nowrap;">EC312-B-NRQ1</td><td>NO</td><td>China</td><td>Quectel RG200U-CN;<br>5G NR NSA: n78/n79;<br>5G NR SA: n1/n3/n5/n8/n28/n41/n77/n78/n79;<br>LTE-FDD: B1/B3/B5/B8; LTE-TDD: B34/B38/B39/B40/B41; WCDMA: B1/B8</td><td>2×10/100 Mbps, 1×RS-232/485 + 1×RS-485</td></tr>
+  <tr><td style="white-space: nowrap;">EC312-H-NRQ1</td><td>YES</td><td>China</td><td>Quectel RG200U-CN;<br>5G NR NSA: n78/n79;<br>5G NR SA: n1/n3/n5/n8/n28/n41/n77/n78/n79;<br>LTE-FDD: B1/B3/B5/B8; LTE-TDD: B34/B38/B39/B40/B41; WCDMA: B1/B8</td><td>2×10/100 Mbps, 1×RS-232/485 + 1×RS-485</td></tr>
+  <tr><td style="white-space: nowrap;">EC312-B-LQA3</td><td>NO</td><td>China</td><td>Quectel EC200M-CN;<br>Cat.1, FDD: B1/B3/B5/B8,<br> TDD: B34/B38/B39/B40/B41</td><td>2×10/100 Mbps, 1×RS-232/485 + 1×RS-485</td></tr>
+  <tr><td style="white-space: nowrap;">EC312-H-LQA3</td><td>YES</td><td>China</td><td>Quectel EC200G-CN;<br>Cat.1, FDD: B1/B3/B5/B8,<br> TDD: B34/B38/B39/B40/B41</td><td>2×10/100 Mbps, 1×RS-232/485 + 1×RS-485</td></tr>
+  <tr><td style="white-space: nowrap;">EC312-B-FQ53</td><td>NO</td><td>EMEA &amp; APAC</td><td>Quectel EC200U-EU;<br>Cat.1, FDD: B1/B3/B7/B8/B20/B28,<br> TDD: B38/B40/B41, GSM: B2/B3/B5/B8</td><td>2×10/100 Mbps, 1×RS-232/485 + 1×RS-485</td></tr>
+  <tr><td style="white-space: nowrap;">EC312-H-FQ53</td><td>YES</td><td>EMEA &amp; APAC</td><td>Quectel EC200U-EU;<br>Cat.1, FDD: B1/B3/B7/B8/B20/B28, <br>TDD: B38/B40/B41, GSM: B2/B3/B5/B8</td><td>2×10/100 Mbps, 1×RS-232/485 + 1×RS-485</td></tr>
+  <tr><td style="white-space: nowrap;">EC312-H-FQ33</td><td>YES</td><td>North America</td><td>Quectel EG91NAXDGA;<br>Cat.1, FDD: B2/B4/B5/B12/B13/B25/B26,<br> WCDMA: B2/B4/B5</td><td>2×10/100 Mbps, 1×RS-232/485 + 1×RS-485</td></tr>
+  <tr><td style="white-space: nowrap;">EC312-B-FQ68</td><td>NO</td><td>Australia &amp; Latin America</td><td>Quectel EC200A-AU;<br>Cat.4, LTE-FDD: B1/B2/B3/B4/B5/B7/B8/B28/B66;<br>LTE-TDD: B40; WCDMA: B1/B2/B4/B5/B8; GSM: B2/B3/B5/B8</td><td>2×10/100 Mbps, 1×RS-232/485 + 1×RS-485</td></tr>
+  <tr><td style="white-space: nowrap;">EC312-H-FQ68</td><td>YES</td><td>Australia &amp; Latin America</td><td>Quectel EC200A-AU;<br>Cat.4, LTE-FDD: B1/B2/B3/B4/B5/B7/B8/B28/B66;<br>LTE-TDD: B40; WCDMA: B1/B2/B4/B5/B8; GSM: B2/B3/B5/B8</td><td>2×10/100 Mbps, 1×RS-232/485 + 1×RS-485</td></tr>
   <tr><td style="white-space: nowrap;">EC312-H-EN00</td><td>YES</td><td>No Cellular</td><td>No cellular</td><td>2×10/100 Mbps, 1×RS-232/485 + 1×RS-485</td></tr>
 </table>
 
@@ -223,16 +226,14 @@
 | Product Series |  Full Model | Standard package | Optional accessories |
 |---------|---------|---------|---------|
 | EC312 | EC312-H-FQ33 | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×1, GPS antenna (passive) ×1 | Power adapter, wall-mount kit |
-| EC312 | EC312-H-FQ39 | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×1, GPS antenna (passive) ×1 | Power adapter, wall-mount kit |
-| EC312 | EC312-H-FQ73 | Ethernet cable ×1, 4G antenna ×1, Wi-Fi antenna ×1, GPS antenna (passive) ×1 | Power adapter, wall-mount kit |
+| EC312 | EC312-H-FQ68 | Ethernet cable ×1, 4G antenna ×1, Wi-Fi antenna ×1, GPS antenna (passive) ×1 | Power adapter, wall-mount kit |
 | EC312 | EC312-H-FQ53 | Ethernet cable ×1, 4G antenna ×1, Wi-Fi antenna ×1, GPS antenna (passive) ×1 | Power adapter, wall-mount kit |
 | EC312 | EC312-H-LQA3 | Ethernet cable ×1, 4G antenna ×1, Wi-Fi antenna ×1, GPS antenna (passive) ×1 | Power adapter, wall-mount kit |
 | EC312 | EC312-B-LQA3 | Ethernet cable ×1, 4G antenna ×1 | Power adapter, wall-mount kit |
 | EC312 | EC312-B-FQ53 | Ethernet cable ×1, 4G antenna ×1 | Power adapter, wall-mount kit |
-| EC312 | EC312-B-FQ73 | Ethernet cable ×1, 4G antenna ×1 | Power adapter, wall-mount kit |
+| EC312 | EC312-B-FQ68 | Ethernet cable ×1, 4G antenna ×1 | Power adapter, wall-mount kit |
 | EC312 | EC312-B-NRQ1 | Ethernet cable ×1, 4G antenna ×2 | Power adapter, wall-mount kit |
 | EC312 | EC312-B-FQ33 | Ethernet cable ×1, 4G antenna ×2 | Power adapter, wall-mount kit |
-| EC312 | EC312-B-FQ39 | Ethernet cable ×1, 4G antenna ×2 | Power adapter, wall-mount kit |
 | EC312 | EC312-H-EN00 | Ethernet cable ×1, Wi-Fi antenna ×1 | Power adapter, wall-mount kit |
 | EC312 | EC312-B-EN00 | Ethernet cable ×1 | Power adapter, wall-mount kit |
 

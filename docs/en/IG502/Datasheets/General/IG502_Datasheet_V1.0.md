@@ -1,5 +1,6 @@
-<div style="width: 100%;height: 100%;background: url(images/IG502.jpg); background-size: 100% 100%;">
-  <div style="height:75%;">
+<div style="width: 100%;height: 100%;position: relative;">
+  <img src="images/IG502.jpg" alt="IG502 Cover Image" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0;" />
+  <div style="height:75%; position: relative; z-index: 1;">
     <div style="width:35%; padding: 40px 40px">
       <img src="images/logo.png" alt="logo" />
     </div>
@@ -7,7 +8,7 @@
       Embrace edge computing to empower industrial digitization
     </div>
   </div>
-  <div style="padding-left: 40px;">
+  <div style="padding-left: 40px; position: relative; z-index: 1;">
     <div style="font-size: 40px; font-weight: bold; color:#000;margin-bottom: 30px;">
       IG502 Series Cost-effective Edge Gateway
     </div>
@@ -33,7 +34,7 @@
 **Key features:**
 - **Flexible connectivity:** Supports cellular, Ethernet, Wi-Fi backup, and dual-SIM failover
 - **Industrial interfaces:** 2×FE, serial, USB, microSD, optional DI/DO and GPS/Wi-Fi/BLE
-- **Edge intelligence:** Python secondary development with built-in DSA service
+- **Edge intelligence:** TI AM3352, single-core ARM Cortex-A8 @ 600 MHz; Python secondary development with built-in DSA service
 - **Reliable design:** Hardware/software watchdog and multi-level link self-healing
 - **Cloud operations:** DeviceLive remote access, batch management, and DSA lifecycle control
 
@@ -45,7 +46,7 @@
 | Network Features | APN, VPDN, CHAP/PAP; Static IP/DHCP; ICMP, DNS, TCP/UDP, TCP Server, static routing |
 | Security | Multi-level user permissions, firewall, OpenVPN, IPsec VPN |
 | Cloud Management | DeviceLive remote access, batch operations, and remote upgrades |
-| Secondary Development | Python development environment |
+| Edge Computing | TI AM3352, single-core ARM Cortex-A8 @ 600 MHz; Python development and DSA no-code/low-code development |
 | Industrial Protocols | Modbus RTU/TCP, OPC UA, EtherNet/IP, IEC101/104, DNP3.0, etc. |
 | Dimensions (W × D × H) | 110 × 127 × 35 mm (4.33 × 5 × 1.38 in) |
 | Weight | 420 g (0.93 lb) |
@@ -145,7 +146,7 @@
 | Category/Parameter | Specification |
 |--------------------------|------|
 | <span style="color: green;">**CPU and Storage**</span> | |
-| CPU | ARM Cortex-A8 @600MHz |
+| CPU | TI AM3352, single-core ARM Cortex-A8 @ 600 MHz |
 | RAM | 512MB |
 | Flash | 8GB eMMC |
 | <span style="color: green;">**Connectivity and Interfaces**</span> | |
@@ -239,40 +240,37 @@
     <col style="width:10%;">
   </colgroup>
   <tr><th>Model</th><th>Region</th><th>&lt;WMNN&gt;</th><th>&lt;S&gt;</th><th>&lt;IO/NA&gt;</th><th>&lt;W/NA&gt;</th><th>&lt;G/NA&gt;</th></tr>
-  <tr><td style="white-space: nowrap;">IG502-LQA3</td><td>China</td><td>Cat.1; LTE-FDD B1/B3/B5/B8; LTE-TDD B34/B38/B39/B40/B41; GSM 900/1800</td><td>S</td><td>NA</td><td>NA</td><td>NA</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-LQA3-IO</td><td>China</td><td>Cat.1; LTE-FDD B1/B3/B5/B8; LTE-TDD B34/B38/B39/B40/B41; GSM 900/1800</td><td>S</td><td>IO</td><td>NA</td><td>NA</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-LQA3-W-G</td><td>China</td><td>Cat.1; LTE-FDD B1/B3/B5/B8; LTE-TDD B34/B38/B39/B40/B41; GSM 900/1800</td><td>S</td><td>NA</td><td>W</td><td>G</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-LQA3-IO-W-G</td><td>China</td><td>Cat.1; LTE-FDD B1/B3/B5/B8; LTE-TDD B34/B38/B39/B40/B41; GSM 900/1800</td><td>S</td><td>IO</td><td>W</td><td>G</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-LQA3-D485</td><td>China</td><td>Cat.1; LTE-FDD B1/B3/B5/B8; LTE-TDD B34/B38/B39/B40/B41; GSM 900/1800</td><td>D485</td><td>NA</td><td>NA</td><td>NA</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-LQA3-D485-IO</td><td>China</td><td>Cat.1; LTE-FDD B1/B3/B5/B8; LTE-TDD B34/B38/B39/B40/B41; GSM 900/1800</td><td>D485</td><td>IO</td><td>NA</td><td>NA</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-LQA3-D485-W-G</td><td>China</td><td>Cat.1; LTE-FDD B1/B3/B5/B8; LTE-TDD B34/B38/B39/B40/B41; GSM 900/1800</td><td>D485</td><td>NA</td><td>W</td><td>G</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-LQA3-D485-IO-W-G</td><td>China</td><td>Cat.1; LTE-FDD B1/B3/B5/B8; LTE-TDD B34/B38/B39/B40/B41; GSM 900/1800</td><td>D485</td><td>IO</td><td>W</td><td>G</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-NRQ1</td><td>China</td><td>5G NR NSA n41/n78/n79; SA n1/n28/n41/n77/n78/n79; LTE-FDD B1/B3/B5/B8; LTE-TDD B34/B38/B39/B40/B41; WCDMA B1/B5/B8</td><td>S</td><td>NA</td><td>NA</td><td>NA</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-NRQ1-D485</td><td>China</td><td>5G NR NSA n41/n78/n79; SA n1/n28/n41/n77/n78/n79; LTE-FDD B1/B3/B5/B8; LTE-TDD B34/B38/B39/B40/B41; WCDMA B1/B5/B8</td><td>D485</td><td>NA</td><td>NA</td><td>NA</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-FQ33</td><td>North America</td><td>Cat.1; LTE-FDD B2/B4/B5/B12/B13/B25/B26; WCDMA B2/B4/B5</td><td>S</td><td>NA</td><td>NA</td><td>NA</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-FQ33-IO</td><td>North America</td><td>Cat.1; LTE-FDD B2/B4/B5/B12/B13/B25/B26; WCDMA B2/B4/B5</td><td>S</td><td>IO</td><td>NA</td><td>NA</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-FQ33-W-G</td><td>North America</td><td>Cat.1; LTE-FDD B2/B4/B5/B12/B13/B25/B26; WCDMA B2/B4/B5</td><td>S</td><td>NA</td><td>W</td><td>G</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-FQ33-IO-W-G</td><td>North America</td><td>Cat.1; LTE-FDD B2/B4/B5/B12/B13/B25/B26; WCDMA B2/B4/B5</td><td>S</td><td>IO</td><td>W</td><td>G</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-FQ33-D485-IO-W-G</td><td>North America</td><td>Cat.1; LTE-FDD B2/B4/B5/B12/B13/B25/B26; WCDMA B2/B4/B5</td><td>D485</td><td>IO</td><td>W</td><td>G</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-FF53</td><td>EMEA</td><td>Cat.1; LTE-FDD B1/B3/B7/B8/B20/B28; GSM/GPRS/EDGE B3/B8</td><td>S</td><td>NA</td><td>NA</td><td>NA</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-FF53-IO</td><td>EMEA</td><td>Cat.1; LTE-FDD B1/B3/B7/B8/B20/B28; GSM/GPRS/EDGE B3/B8</td><td>S</td><td>IO</td><td>NA</td><td>NA</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-FF53-W-G</td><td>EMEA</td><td>Cat.1; LTE-FDD B1/B3/B7/B8/B20/B28; GSM/GPRS/EDGE B3/B8</td><td>S</td><td>NA</td><td>W</td><td>G</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-FF53-IO-W-G</td><td>EMEA</td><td>Cat.1; LTE-FDD B1/B3/B7/B8/B20/B28; GSM/GPRS/EDGE B3/B8</td><td>S</td><td>IO</td><td>W</td><td>G</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-FF53-D485-IO-W-G</td><td>EMEA</td><td>Cat.1; LTE-FDD B1/B3/B7/B8/B20/B28; GSM/GPRS/EDGE B3/B8</td><td>D485</td><td>IO</td><td>W</td><td>G</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-FQ58</td><td>EMEA&APAC</td><td>Cat.4; LTE-FDD B1/B3/B7/B8/B20/B28A; LTE-TDD B38/B40/B41; WCDMA B1/B8; GSM B3/B8</td><td>S</td><td>NA</td><td>NA</td><td>NA</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-FQ58-IO</td><td>EMEA&APAC</td><td>Cat.4; LTE-FDD B1/B3/B7/B8/B20/B28A; LTE-TDD B38/B40/B41; WCDMA B1/B8; GSM B3/B8</td><td>S</td><td>IO</td><td>NA</td><td>NA</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-FQ58-W-G</td><td>EMEA&APAC</td><td>Cat.4; LTE-FDD B1/B3/B7/B8/B20/B28A; LTE-TDD B38/B40/B41; WCDMA B1/B8; GSM B3/B8</td><td>S</td><td>NA</td><td>W</td><td>G</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-FQ58-IO-W-G</td><td>EMEA&APAC</td><td>Cat.4; LTE-FDD B1/B3/B7/B8/B20/B28A; LTE-TDD B38/B40/B41; WCDMA B1/B8; GSM B3/B8</td><td>S</td><td>IO</td><td>W</td><td>G</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-FQ58-D485-IO-W-G</td><td>EMEA&APAC</td><td>Cat.4; LTE-FDD B1/B3/B7/B8/B20/B28A; LTE-TDD B38/B40/B41; WCDMA B1/B8; GSM B3/B8</td><td>D485</td><td>IO</td><td>W</td><td>G</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-FQ58-TH</td><td>Thailand</td><td>Cat.4; LTE-FDD B1/B3/B7/B8/B20/B28A; LTE-TDD B38/B40/B41; WCDMA B1/B8; GSM B3/B8</td><td>S</td><td>NA</td><td>NA</td><td>NA</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-FQ58-IO-TH</td><td>Thailand</td><td>Cat.4; LTE-FDD B1/B3/B7/B8/B20/B28A; LTE-TDD B38/B40/B41; WCDMA B1/B8; GSM B3/B8</td><td>S</td><td>IO</td><td>NA</td><td>NA</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-FQ58-IO-W-G-TH</td><td>Thailand</td><td>Cat.4; LTE-FDD B1/B3/B7/B8/B20/B28A; LTE-TDD B38/B40/B41; WCDMA B1/B8; GSM B3/B8</td><td>S</td><td>IO</td><td>W</td><td>G</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-FQ58-D485-IO-W-G-TH</td><td>Thailand</td><td>Cat.4; LTE-FDD B1/B3/B7/B8/B20/B28A; LTE-TDD B38/B40/B41; WCDMA B1/B8; GSM B3/B8</td><td>D485</td><td>IO</td><td>W</td><td>G</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-FQ78</td><td>Australia & Latin America</td><td>Cat.4; LTE-FDD B1/B2/B3/B4/B5/B7/B8/B28; LTE-TDD B40; UMTS B1/B2/B5/B8; GSM 850/900/1800/1900</td><td>S</td><td>NA</td><td>NA</td><td>NA</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-FQ78-IO</td><td>Australia & Latin America</td><td>Cat.4; LTE-FDD B1/B2/B3/B4/B5/B7/B8/B28; LTE-TDD B40; UMTS B1/B2/B5/B8; GSM 850/900/1800/1900</td><td>S</td><td>IO</td><td>NA</td><td>NA</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-FQ78-W-G</td><td>Australia & Latin America</td><td>Cat.4; LTE-FDD B1/B2/B3/B4/B5/B7/B8/B28; LTE-TDD B40; UMTS B1/B2/B5/B8; GSM 850/900/1800/1900</td><td>S</td><td>NA</td><td>W</td><td>G</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-FQ78-IO-W-G</td><td>Australia & Latin America</td><td>Cat.4; LTE-FDD B1/B2/B3/B4/B5/B7/B8/B28; LTE-TDD B40; UMTS B1/B2/B5/B8; GSM 850/900/1800/1900</td><td>S</td><td>IO</td><td>W</td><td>G</td></tr>
-  <tr><td style="white-space: nowrap;">IG502-FQ78-D485-IO-W-G</td><td>Australia & Latin America</td><td>Cat.4; LTE-FDD B1/B2/B3/B4/B5/B7/B8/B28; LTE-TDD B40; UMTS B1/B2/B5/B8; GSM 850/900/1800/1900</td><td>D485</td><td>IO</td><td>W</td><td>G</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-LQA3</td><td>China</td><td>Quectel EC200M-CN; Cat.1; LTE-FDD B1/B3/B5/B8; LTE-TDD B34/B38/B39/B40/B41; GSM 900/1800</td><td>S</td><td>NA</td><td>NA</td><td>NA</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-LQA3-IO</td><td>China</td><td>Quectel EC200M-CN; Cat.1; LTE-FDD B1/B3/B5/B8; LTE-TDD B34/B38/B39/B40/B41; GSM 900/1800</td><td>S</td><td>IO</td><td>NA</td><td>NA</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-LQA3-W-G</td><td>China</td><td>Quectel EC200M-CN; Cat.1; LTE-FDD B1/B3/B5/B8; LTE-TDD B34/B38/B39/B40/B41; GSM 900/1800</td><td>S</td><td>NA</td><td>W</td><td>G</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-LQA3-IO-W-G</td><td>China</td><td>Quectel EC200M-CN; Cat.1; LTE-FDD B1/B3/B5/B8; LTE-TDD B34/B38/B39/B40/B41; GSM 900/1800</td><td>S</td><td>IO</td><td>W</td><td>G</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-LQA3-D485</td><td>China</td><td>Quectel EC200M-CN; Cat.1; LTE-FDD B1/B3/B5/B8; LTE-TDD B34/B38/B39/B40/B41; GSM 900/1800</td><td>D485</td><td>NA</td><td>NA</td><td>NA</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-LQA3-D485-IO</td><td>China</td><td>Quectel EC200M-CN; Cat.1; LTE-FDD B1/B3/B5/B8; LTE-TDD B34/B38/B39/B40/B41; GSM 900/1800</td><td>D485</td><td>IO</td><td>NA</td><td>NA</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-LQA3-D485-W-G</td><td>China</td><td>Quectel EC200M-CN; Cat.1; LTE-FDD B1/B3/B5/B8; LTE-TDD B34/B38/B39/B40/B41; GSM 900/1800</td><td>D485</td><td>NA</td><td>W</td><td>G</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-LQA3-D485-IO-W-G</td><td>China</td><td>Quectel EC200M-CN; Cat.1; LTE-FDD B1/B3/B5/B8; LTE-TDD B34/B38/B39/B40/B41; GSM 900/1800</td><td>D485</td><td>IO</td><td>W</td><td>G</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-NRQ1</td><td>China</td><td>Quectel RG200U-CN; 5G NR NSA n41/n78/n79; SA n1/n28/n41/n77/n78/n79; LTE-FDD B1/B3/B5/B8; LTE-TDD B34/B38/B39/B40/B41; WCDMA B1/B5/B8</td><td>S</td><td>NA</td><td>NA</td><td>NA</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-NRQ1-D485</td><td>China</td><td>Quectel RG200U-CN; 5G NR NSA n41/n78/n79; SA n1/n28/n41/n77/n78/n79; LTE-FDD B1/B3/B5/B8; LTE-TDD B34/B38/B39/B40/B41; WCDMA B1/B5/B8</td><td>D485</td><td>NA</td><td>NA</td><td>NA</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-FQ33</td><td>North America</td><td>Quectel EG91NAXGA; Cat.1; LTE-FDD B2/B4/B5/B12/B13/B25/B26; WCDMA B2/B4/B5</td><td>S</td><td>NA</td><td>NA</td><td>NA</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-FQ33-IO</td><td>North America</td><td>Quectel EG91NAXGA; Cat.1; LTE-FDD B2/B4/B5/B12/B13/B25/B26; WCDMA B2/B4/B5</td><td>S</td><td>IO</td><td>NA</td><td>NA</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-FQ33-W-G</td><td>North America</td><td>Quectel EG91NAXGA; Cat.1; LTE-FDD B2/B4/B5/B12/B13/B25/B26; WCDMA B2/B4/B5</td><td>S</td><td>NA</td><td>W</td><td>G</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-FQ33-IO-W-G</td><td>North America</td><td>Quectel EG91NAXGA; Cat.1; LTE-FDD B2/B4/B5/B12/B13/B25/B26; WCDMA B2/B4/B5</td><td>S</td><td>IO</td><td>W</td><td>G</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-FQ33-D485-IO-W-G</td><td>North America</td><td>Quectel EG91NAXGA; Cat.1; LTE-FDD B2/B4/B5/B12/B13/B25/B26; WCDMA B2/B4/B5</td><td>D485</td><td>IO</td><td>W</td><td>G</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-FF53</td><td>EMEA</td><td>Fibocom L610-EU; Cat.1; LTE-FDD B1/B3/B7/B8/B20/B28; GSM/GPRS/EDGE B3/B8</td><td>S</td><td>NA</td><td>NA</td><td>NA</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-FF53-IO</td><td>EMEA</td><td>Fibocom L610-EU; Cat.1; LTE-FDD B1/B3/B7/B8/B20/B28; GSM/GPRS/EDGE B3/B8</td><td>S</td><td>IO</td><td>NA</td><td>NA</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-FF53-W-G</td><td>EMEA</td><td>Fibocom L610-EU; Cat.1; LTE-FDD B1/B3/B7/B8/B20/B28; GSM/GPRS/EDGE B3/B8</td><td>S</td><td>NA</td><td>W</td><td>G</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-FF53-IO-W-G</td><td>EMEA</td><td>Fibocom L610-EU; Cat.1; LTE-FDD B1/B3/B7/B8/B20/B28; GSM/GPRS/EDGE B3/B8</td><td>S</td><td>IO</td><td>W</td><td>G</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-FF53-D485-IO-W-G</td><td>EMEA</td><td>Fibocom L610-EU; Cat.1; LTE-FDD B1/B3/B7/B8/B20/B28; GSM/GPRS/EDGE B3/B8</td><td>D485</td><td>IO</td><td>W</td><td>G</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-FQ58</td><td>EMEA&APAC</td><td>Quectel EC200A-EU; Cat.4; LTE-FDD B1/B3/B5/B7/B8/B20/B28; LTE-TDD B38/B40/B41; WCDMA B1/B5/B8; GSM B3/B8</td><td>S</td><td>NA</td><td>NA</td><td>NA</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-FQ58-IO</td><td>EMEA&APAC</td><td>Quectel EC200A-EU; Cat.4; LTE-FDD B1/B3/B5/B7/B8/B20/B28; LTE-TDD B38/B40/B41; WCDMA B1/B5/B8; GSM B3/B8</td><td>S</td><td>IO</td><td>NA</td><td>NA</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-FQ58-W-G</td><td>EMEA&APAC</td><td>Quectel EC200A-EU; Cat.4; LTE-FDD B1/B3/B5/B7/B8/B20/B28; LTE-TDD B38/B40/B41; WCDMA B1/B5/B8; GSM B3/B8</td><td>S</td><td>NA</td><td>W</td><td>G</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-FQ58-IO-W-G</td><td>EMEA&APAC</td><td>Quectel EC200A-EU; Cat.4; LTE-FDD B1/B3/B5/B7/B8/B20/B28; LTE-TDD B38/B40/B41; WCDMA B1/B5/B8; GSM B3/B8</td><td>S</td><td>IO</td><td>W</td><td>G</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-FQ58-D485-IO-W-G</td><td>EMEA&APAC</td><td>Quectel EC200A-EU; Cat.4; LTE-FDD B1/B3/B5/B7/B8/B20/B28; LTE-TDD B38/B40/B41; WCDMA B1/B5/B8; GSM B3/B8</td><td>D485</td><td>IO</td><td>W</td><td>G</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-FQ58-TH</td><td>Thailand</td><td>Quectel EC200A-EU; Cat.4; LTE-FDD B1/B3/B5/B7/B8/B20/B28; LTE-TDD B38/B40/B41; WCDMA B1/B5/B8; GSM B3/B8</td><td>S</td><td>NA</td><td>NA</td><td>NA</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-FQ58-IO-TH</td><td>Thailand</td><td>Quectel EC200A-EU; Cat.4; LTE-FDD B1/B3/B5/B7/B8/B20/B28; LTE-TDD B38/B40/B41; WCDMA B1/B5/B8; GSM B3/B8</td><td>S</td><td>IO</td><td>NA</td><td>NA</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-FQ58-IO-W-G-TH</td><td>Thailand</td><td>Quectel EC200A-EU; Cat.4; LTE-FDD B1/B3/B5/B7/B8/B20/B28; LTE-TDD B38/B40/B41; WCDMA B1/B5/B8; GSM B3/B8</td><td>S</td><td>IO</td><td>W</td><td>G</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-FQ58-D485-IO-W-G-TH</td><td>Thailand</td><td>Quectel EC200A-EU; Cat.4; LTE-FDD B1/B3/B5/B7/B8/B20/B28; LTE-TDD B38/B40/B41; WCDMA B1/B5/B8; GSM B3/B8</td><td>D485</td><td>IO</td><td>W</td><td>G</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-FQ68</td><td>Australia &amp; Latin America</td><td>Quectel EC200A-AU; Cat.4; LTE-FDD B1/B2/B3/B4/B5/B7/B8/B28/B66; LTE-TDD B40; WCDMA B1/B2/B4/B5/B8; GSM B2/B3/B5/B8</td><td>S</td><td>NA</td><td>NA</td><td>NA</td></tr>
+  <tr><td style="white-space: nowrap;">IG502-FQ68-IO-W-G</td><td>Australia &amp; Latin America</td><td>Quectel EC200A-AU; Cat.4; LTE-FDD B1/B2/B3/B4/B5/B7/B8/B28/B66; LTE-TDD B40; WCDMA B1/B2/B4/B5/B8; GSM B2/B3/B5/B8</td><td>S</td><td>IO</td><td>W</td><td>G</td></tr>
   <tr><td style="white-space: nowrap;">IG502-EN00</td><td>Global (No Cellular)</td><td>No cellular</td><td>S</td><td>NA</td><td>NA</td><td>NA</td></tr>
   <tr><td style="white-space: nowrap;">IG502-EN00-IO</td><td>Global (No Cellular)</td><td>No cellular</td><td>S</td><td>IO</td><td>NA</td><td>NA</td></tr>
   <tr><td style="white-space: nowrap;">IG502-EN00-W-G</td><td>Global (No Cellular)</td><td>No cellular</td><td>S</td><td>NA</td><td>W</td><td>G</td></tr>
@@ -292,12 +290,10 @@
 | IG502 | IG502-FQ68-IO-W-G | Ethernet cable ×1, 4G antenna ×1, Wi-Fi antenna ×1, GPS antenna ×1, power terminal ×1 | Power adapter, wall-mount kit |
 | IG502 | IG502-FF53-W-G | Ethernet cable ×1, 4G antenna ×1, Wi-Fi antenna ×1, GPS antenna ×1, power terminal ×1 | Power adapter, wall-mount kit |
 | IG502 | IG502-FQ58 | Ethernet cable ×1, 4G antenna ×2, power terminal ×1 | Power adapter, wall-mount kit |
-| IG502 | IG502-FQ78 | Ethernet cable ×1, 4G antenna ×2, power terminal ×1 | Power adapter, wall-mount kit |
 | IG502 | IG502-FQ33 | Ethernet cable ×1, 4G antenna ×2, power terminal ×1 | Power adapter, wall-mount kit |
 | IG502 | IG502-FQ88 | Ethernet cable ×1, 4G antenna ×2, power terminal ×1 | Power adapter, wall-mount kit |
 | IG502 | IG502-FQ08 | Ethernet cable ×1, 4G antenna ×2, power terminal ×1 | Power adapter, wall-mount kit |
 | IG502 | IG502-FQ58-W-G | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×1, GPS antenna ×1, power terminal ×1 | Power adapter, wall-mount kit |
-| IG502 | IG502-FQ78-W-G | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×1, GPS antenna ×1, power terminal ×1 | Power adapter, wall-mount kit |
 | IG502 | IG502-FQ33-W-G | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×1, GPS antenna ×1, power terminal ×1 | Power adapter, wall-mount kit |
 | IG502 | IG502-FQ88-W-G | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×1, GPS antenna ×1, power terminal ×1 | Power adapter, wall-mount kit |
 | IG502 | IG502-NRQ1 | Ethernet cable ×1, 5G antenna ×2, power terminal ×1 | Power adapter, wall-mount kit |

@@ -1,5 +1,6 @@
-<div style="width: 100%;height: 100%;background: url(images/EC300-lorawan.jpg); background-size: 100% 100%;">
-  <div style="height:75%;">
+<div style="width: 100%;height: 100%;position: relative;">
+  <img src="images/EC300-lorawan.jpg" alt="EC312 LoRaWAN Cover Image" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0;" />
+  <div style="height:75%; position: relative; z-index: 1;">
     <div style="width:35%; padding: 40px 40px">
       <img src="images/logo.png" alt="logo" />
     </div>
@@ -7,7 +8,7 @@
       Embrace LPWAN, Empower Industrial Digitalization
     </div>
   </div>
-  <div style="padding-left: 40px;">
+  <div style="padding-left: 40px; position: relative; z-index: 1;">
     <div style="font-size: 40px; font-weight: bold; color:#000;margin-bottom: 30px;">
       EC312 LoRaWAN Gateway
     </div>
@@ -49,7 +50,7 @@
 | Security | Multi-level user roles, firewall, OpenVPN, IPsec VPN |
 | Dimensions (W x D x H) | 145 × 106 × 36 mm (5.71 × 4.17 × 1.42 in) |
 | Weight | 339 g (0.75 lb) |
-| Cellular Access | LTE Cat.1, APN/VPDN, CHAP/PAP |
+| Cellular Access | LTE Cat.1/Cat.4, APN/VPDN, CHAP/PAP |
 | Interfaces | 2xFE, 1xRS-232/485 + 1xRS-485, USB2.0 Type-A, Nano-SIM x2 |
 | Power Input | 9 to 48 V DC |
 | Operating Temperature | -20 °C ~ 70 °C (-4 °F ~ 158 °F) |
@@ -84,7 +85,7 @@
 | Category/Parameter | Specification |
 |--------------------------|------|
 | <span style="color: green;">**Hardware Platform**</span> |  |
-| CPU | ARM Cortex-A53 @ 1.4 GHz |
+| CPU | TI AM6231, single-core ARM Cortex-A53 @ 1.4 GHz |
 | RAM | 1 GB DDR4 |
 | FLASH | 8 GB eMMC |
 | <span style="color: green;">**LoRaWAN Performance**</span> |  |
@@ -138,7 +139,7 @@
 | LoRaWAN LNS | Built-in LoRaWAN network server, compatible with The Things Stack and ChirpStack |
 | LoRaWAN Protocol | LoRaWAN 1.0.4 with backward compatibility, Class A/B/C |
 | <span style="color: green;">**Network Features**</span> |  |
-| Network Type | LTE Cat.1 |
+| Network Type | LTE Cat.1/Cat.4 |
 | Network Access | APN, VPDN |
 | Access Authentication | CHAP, PAP |
 | WAN Protocols | Static IP, DHCP |
@@ -187,10 +188,11 @@
     <col style="width:22%;">
   </colgroup>
   <tr><th>Model</th><th>Region</th><th>&lt;WMNN&gt;</th><th>&lt;Lxxx&gt;</th></tr>
-  <tr><td style="white-space: nowrap;">EC312-H-FQ53-L868</td><td>EMEA</td><td>Cat.1<br/>FDD: B1/B3/B7/B8/B20/B28<br/>TDD: B38/B40/B41<br/>GSM: B2/B3/B5/B8</td><td>EU868</td></tr>
-  <tr><td style="white-space: nowrap;">EC312-H-FQ33-L915</td><td>North America</td><td>Cat.1<br/>FDD: B2/B4/B5/B12/B13/B25/B26<br/>WCDMA: B2/B4/B5</td><td>US915/AS923</td></tr>
-  <tr><td style="white-space: nowrap;">EC312-H-FQ53-L915</td><td>EMEA</td><td>Cat.1<br/>FDD: B1/B3/B7/B8/B20/B28<br/>TDD: B38/B40/B41<br/>GSM: B2/B3/B5/B8</td><td>US915/AS923</td></tr>
-  <tr><td style="white-space: nowrap;">EC312-H-LQA3-L470</td><td>China</td><td>Cat.1<br/>LTE-FDD: B1/B3/B5/B8<br/>LTE-TDD: B34/B38/B39/B40/B41</td><td>CN470</td></tr>
+  <tr><td style="white-space: nowrap;">EC312-H-FQ53-L868</td><td>EMEA</td><td>Quectel EC200U-EU<br/>Cat.1<br/>FDD: B1/B3/B7/B8/B20/B28<br/>TDD: B38/B40/B41<br/>GSM: B2/B3/B5/B8</td><td>EU868</td></tr>
+  <tr><td style="white-space: nowrap;">EC312-H-FQ33-L915</td><td>North America</td><td>Quectel EG91NAXDGA<br/>Cat.1<br/>FDD: B2/B4/B5/B12/B13/B25/B26<br/>WCDMA: B2/B4/B5</td><td>US915/AS923</td></tr>
+  <tr><td style="white-space: nowrap;">EC312-H-FQ53-L915</td><td>EMEA</td><td>Quectel EC200U-EU<br/>Cat.1<br/>FDD: B1/B3/B7/B8/B20/B28<br/>TDD: B38/B40/B41<br/>GSM: B2/B3/B5/B8</td><td>US915/AS923</td></tr>
+  <tr><td style="white-space: nowrap;">EC312-H-FQ68-L915</td><td>Australia &amp;<br/>Latin America</td><td>Quectel EC200A-AU<br/>Cat.4<br/>LTE-FDD: B1/B2/B3/B4/B5/B7/B8/B28/B66<br/>LTE-TDD: B40<br/>WCDMA: B1/B2/B4/B5/B8<br/>GSM: B2/B3/B5/B8</td><td>US915/AS923</td></tr>
+  <tr><td style="white-space: nowrap;">EC312-H-LQA3-L470</td><td>China</td><td>Quectel EC200G-CN<br/>Cat.1<br/>LTE-FDD: B1/B3/B5/B8<br/>LTE-TDD: B34/B38/B39/B40/B41</td><td>CN470</td></tr>
 </table>
 
 ## <span style="color: green;">SKU Models and Packing List</span>
@@ -200,6 +202,7 @@
 | EC312-LoRaWAN | EC312-H-FQ53-L868 | Ethernet cable ×1, 4G antenna ×1, Wi-Fi antenna ×1, GPS antenna (passive) ×1, LoRaWAN antenna (868 MHz) ×1 | Power adapter, wall-mount kit |
 | EC312-LoRaWAN | EC312-H-FQ33-L915 | Ethernet cable ×1, 4G antenna ×2, Wi-Fi antenna ×1, GPS antenna (passive) ×1, LoRaWAN antenna (915 MHz) ×1 | Power adapter, wall-mount kit |
 | EC312-LoRaWAN | EC312-H-FQ53-L915 | Ethernet cable ×1, 4G antenna ×1, Wi-Fi antenna ×1, GPS antenna (passive) ×1, LoRaWAN antenna (915 MHz) ×1 | Power adapter, wall-mount kit |
+| EC312-LoRaWAN | EC312-H-FQ68-L915 | Ethernet cable ×1, 4G antenna ×1, Wi-Fi antenna ×1, GPS antenna (passive) ×1, LoRaWAN antenna (915 MHz) ×1 | Power adapter, wall-mount kit |
 | EC312-LoRaWAN | EC312-H-LQA3-L470 | Ethernet cable ×1, 4G antenna ×1, Wi-Fi antenna ×1, GPS antenna (passive) ×1, LoRaWAN antenna (470 MHz) ×1 | Power adapter, wall-mount kit |
 
 # <span style="color: green;">6. Contact Us</span>

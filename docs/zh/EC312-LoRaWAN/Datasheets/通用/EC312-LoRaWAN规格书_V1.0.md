@@ -43,7 +43,7 @@
 
 |技术指标|规格|
 |---|---|
-|蜂窝网络|LTE Cat1（按型号支持不同频段）|
+|蜂窝网络|LTE Cat1/Cat4（按型号支持不同频段）|
 |LoRaWAN|支持 LoRaWAN 网关功能，最高约 2000 节点接入|
 |云管理|支持 InHand DeviceLive / 公有云接入|
 |网络特性|APN、VPDN、CHAP/PAP，支持 Web/Telnet/SSH 配置|
@@ -81,7 +81,7 @@
 | 类别/参数 | 规格 |
 |--------------------------|------|
 | <span style="color: green;">**硬件平台**</span> | |
-| CPU | ARM Cortex-A53 @ 1.4GHz |
+| CPU | TI AM6231，单核 ARM Cortex-A53 @1.4GHz |
 | RAM | 1GB DDR4（1GB SDRAM / DDR4） |
 | FLASH | 8GB eMMC |
 | <span style="color: green;">**LoRaWAN**</span> | |
@@ -138,7 +138,7 @@
 | <span style="color: green;">**网络特性**</span> | |
 | 网络接入 | APN、VPDN |
 | 接入认证 | CHAP/PAP |
-| 网络制式 | LTE CAT 1 |
+| 网络制式 | LTE Cat1/Cat4 |
 | WAN协议 | 静态 IP、DHCP |
 | LAN协议 | ARP、Ethernet |
 | IP应用 | ICMP、DNS、TCP/UDP、TCP Server、DHCP |
@@ -186,10 +186,11 @@
     <col style="width:19%;">
   </colgroup>
   <tr><th>型号</th><th>区域</th><th>&lt;WMNN&gt;: 无线通讯类型 &amp; 模块</th><th>&lt;Lxxx&gt;</th></tr>
-  <tr><td style="white-space: nowrap;">EC312-H-FQ53-L868</td><td style="white-space: nowrap;">EMEA</td><td>CAT1<br/>FDD: B1/B3/B7/B8/B20/B28<br/>TDD: B38/B40/B41<br/>GSM: B2/B3/B5/B8</td><td>EU868</td></tr>
-  <tr><td style="white-space: nowrap;">EC312-H-FQ33-L915</td><td style="white-space: nowrap;">North <br/>America</td><td>CAT1<br/>FDD: B2/B4/B5/B12/B13/B25/B26<br/>WCDMA: B2/B4/B5</td><td>US915/AS923</td></tr>
-  <tr><td style="white-space: nowrap;">EC312-H-FQ53-L915</td><td style="white-space: nowrap;">EMEA</td><td>CAT1<br/>FDD: B1/B3/B7/B8/B20/B28<br/>TDD: B38/B40/B41<br/>GSM: B2/B3/B5/B8</td><td>US915/AS923</td></tr>
-  <tr><td style="white-space: nowrap;">EC312-H-LQA3-L470</td><td style="white-space: nowrap;">China</td><td>CAT1<br/>LTE-FDD: B1/B3/B5/B8<br/>LTE-TDD: B34/B38/B39/B40/B41</td><td>CN470</td></tr>
+  <tr><td style="white-space: nowrap;">EC312-H-FQ53-L868</td><td style="white-space: nowrap;">EMEA</td><td>移远 EC200U-EU<br/>CAT1<br/>FDD: B1/B3/B7/B8/B20/B28<br/>TDD: B38/B40/B41<br/>GSM: B2/B3/B5/B8</td><td>EU868</td></tr>
+  <tr><td style="white-space: nowrap;">EC312-H-FQ33-L915</td><td style="white-space: nowrap;">North <br/>America</td><td>移远 EG91NAXDGA<br/>CAT1<br/>FDD: B2/B4/B5/B12/B13/B25/B26<br/>WCDMA: B2/B4/B5</td><td>US915/AS923</td></tr>
+  <tr><td style="white-space: nowrap;">EC312-H-FQ53-L915</td><td style="white-space: nowrap;">EMEA</td><td>移远 EC200U-EU<br/>CAT1<br/>FDD: B1/B3/B7/B8/B20/B28<br/>TDD: B38/B40/B41<br/>GSM: B2/B3/B5/B8</td><td>US915/AS923</td></tr>
+  <tr><td style="white-space: nowrap;">EC312-H-FQ68-L915</td><td style="white-space: nowrap;">Australia &amp;<br/>Latin America</td><td>移远 EC200A-AU<br/>CAT4<br/>LTE-FDD: B1/B2/B3/B4/B5/B7/B8/B28/B66<br/>LTE-TDD: B40<br/>WCDMA: B1/B2/B4/B5/B8<br/>GSM: B2/B3/B5/B8</td><td>US915/AS923</td></tr>
+  <tr><td style="white-space: nowrap;">EC312-H-LQA3-L470</td><td style="white-space: nowrap;">China</td><td>移远 EC200G-CN<br/>CAT1<br/>LTE-FDD: B1/B3/B5/B8<br/>LTE-TDD: B34/B38/B39/B40/B41</td><td>CN470</td></tr>
 </table>
 
 ## <span style="color: green;">SKU 型号与包装清单</span>
@@ -199,6 +200,7 @@
 | EC312-LoRaWAN | EC312-H-FQ53-L868 | 网线 ×1、4G 天线 ×1、Wi-Fi 天线 ×1、GPS 天线（无源）×1、LoRaWAN 天线（868 MHz）×1 | 电源适配器、壁挂式挂耳安装套件 |
 | EC312-LoRaWAN | EC312-H-FQ33-L915 | 网线 ×1、4G 天线 ×2、Wi-Fi 天线 ×1、GPS 天线（无源）×1、LoRaWAN 天线（915 MHz）×1 | 电源适配器、壁挂式挂耳安装套件 |
 | EC312-LoRaWAN | EC312-H-FQ53-L915 | 网线 ×1、4G 天线 ×1、Wi-Fi 天线 ×1、GPS 天线（无源）×1、LoRaWAN 天线（915 MHz）×1 | 电源适配器、壁挂式挂耳安装套件 |
+| EC312-LoRaWAN | EC312-H-FQ68-L915 | 网线 ×1、4G 天线 ×1、Wi-Fi 天线 ×1、GPS 天线（无源）×1、LoRaWAN 天线（915 MHz）×1 | 电源适配器、壁挂式挂耳安装套件 |
 | EC312-LoRaWAN | EC312-H-LQA3-L470 | 网线 ×1、4G 天线 ×1、Wi-Fi 天线 ×1、GPS 天线（无源）×1、LoRaWAN 天线（470 MHz）×1 | 电源适配器、壁挂式挂耳安装套件 |
 
 # <span style="color: green;">6. 联系我们</span>

@@ -181,7 +181,7 @@ Alternatively, users can restore factory settings via the Web interface:
 | Item | Requirement |
 | --- | --- |
 | Power Supply | 9~36V DC or PoE(802.3af) |
-| Operating Temperature | -30℃ to +70℃ |
+| Operating Temperature | -40℃ to +70℃ |
 | Storage Temperature | -40℃ to +85℃ |
 | Relative Humidity | 5% to 95% (non-condensing) |
 | Network Coverage | Ensure 3G/4G cellular network coverage at the installation site |
@@ -1872,7 +1872,7 @@ This page displays the logs, including the option to select the number of log li
 This device meets the official requirements for exposure to radio waves. This device is designed and manufactured not to exceed the emission limits for exposure to radio frequency (RF) energy set by authorized agencies. The device must be used with a minimum separation of 20 cm from a person's body to ensure compliance with RF exposure guidelines.
 
 ## B.3 Operating Conditions
-1. Operating temperature: -30℃ to +70℃.
+1. Operating temperature: -40℃ to +70℃.
 2. Humidity should be in the range of 5% to 95% (non-condensing).
 3. Only use the device in dry environments.
 4. Keep out of direct sunlight.
@@ -2416,7 +2416,7 @@ Enter the password according to the hint.
 
 # Appendix D Frequently Asked Questions
 ### Question 1: What is the difference between the ODU302 and a regular home router?
-1. The ODU302 is an outdoor router, with an IP65 and operating temperature range of -30℃ to +70℃.
+1. The ODU302 is an outdoor router, with an IP65 and operating temperature range of -40℃ to +70℃.
 2. It supports multiple Internet access methods including 4G LTE, wired WAN, and Wi-Fi STA mode.
 3. It supports industrial VPN protocols (IPSec, GRE, L2TP, PPTP, OpenVPN, WireGuard) for secure remote access.
 4. It supports remote cloud management via the InHand Device Manager platform.

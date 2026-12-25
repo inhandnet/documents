@@ -122,10 +122,38 @@ InHand edge intelligence solutions integrate 5G, AI, IoT, and cloud computing, a
 | **Healthcare** | Improved service accessibility with real-time patient status monitoring |
 | **Energy Management** | Improved energy utilization efficiency, optimized consumption, and reduced waste |
 
-<div style="page-break-after: always;"></div>
+
+# <span style="color: green;">5. Security and Compliance</span>
+
+<table>
+<thead>
+<tr>
+<th style="text-align:left;width:32%;min-width:14em;max-width:none;">Category</th>
+<th style="text-align:left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="width:32%;min-width:14em;max-width:none;">Device Access Security</td>
+<td>Unique device identity; TLS-encrypted communication; mutual authentication; access policy control and detection of anomalous access</td>
+</tr>
+<tr>
+<td style="width:32%;min-width:14em;max-width:none;">Identity Authentication and Permission Management</td>
+<td>Role-based access control (RBAC) model; tiered account management; device ownership isolation; principle of least privilege; secondary confirmation of operations; automatic logout on session timeout; mandatory two-factor authentication</td>
+</tr>
+<tr>
+<td style="width:32%;min-width:14em;max-width:none;">Remote Maintenance Security</td>
+<td>On-demand, controlled remote access; group-level network isolation; remote session auditing</td>
+</tr>
+<tr>
+<td style="width:32%;min-width:14em;max-width:none;">Data Security and Privacy Protection</td>
+<td>Encryption of data in transit; encrypted storage of sensitive data; isolation of tenant configuration data; log retention and masking; backup and recovery of critical data; data minimization in collection</td>
+</tr>
+</tbody>
+</table>
 
 
-# <span style="color: green;">5. License Specifications</span>
+# <span style="color: green;">6. License Specifications</span>
 
 <table>
 <thead>
@@ -276,7 +304,7 @@ InHand edge intelligence solutions integrate 5G, AI, IoT, and cloud computing, a
 
 **Platform URL:** [device.inhandcloud.com](https://device.inhandcloud.com)
 
-# <span style="color: green;">6. Contact Us</span>
+# <span style="color: green;">7. Contact Us</span>
 
 - **Website:** [InHand Networks](https://www.inhand.com)
 - **Copyright Notice:** © InHand Networks. All rights reserved.

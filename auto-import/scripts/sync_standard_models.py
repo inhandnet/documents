@@ -159,6 +159,13 @@ def decode_git_path(path: str) -> str:
     return b"".join(result).decode("utf-8")
 
 
+def is_special_datasheet(file_path: str) -> bool:
+    """判断路径是否位于 Datasheets/special/（含嵌套如 Datasheets/通用/special/）下。"""
+    lower_parts = [seg.lower() for seg in str(file_path or "").replace("\\", "/").split("/") if seg]
+    has_datasheet = any(seg in DATASHEET_DIRS or "datasheet" in seg for seg in lower_parts)
+    return has_datasheet and ("special" in lower_parts)
+
+
 def get_changed_datasheet_files() -> list:
     """从 git diff 获取变更的 Datasheets md 文件"""
     before = os.environ.get("GITHUB_EVENT_BEFORE", "").strip()
@@ -186,6 +193,9 @@ def get_changed_datasheet_files() -> list:
         if len(parts) < 5:
             continue
         if parts[0] != "docs" or parts[1] not in ("zh", "en"):
+            continue
+        if is_special_datasheet(f):
+            log(f"跳过 special 目录文件: {f}")
             continue
         if parts[3].lower() in DATASHEET_DIRS or "datasheet" in parts[3].lower():
             fname = parts[-1].lower()
@@ -426,10 +436,16 @@ def _is_candidate_relevant(product_name: str, cand: dict) -> bool:
     return False
 
 
-def _pick_more_specific_subproduct(base_name: str, candidates: list, file_path: str, md_content: str):
-    """当官网存在同系列多个子产品（如 VG710 / VG710-H / VG710-M）时，优先根据文件名与文档内实际型号前缀命中更具体的子产品。"""
+def _pick_more_specific_subproduct(base_name: str, candidates: list, file_path: str, md_content: str = ""):
+    """同目录多子产品消歧（如 VG710 目录下的 VG710-H_Datasheet.md → VG710-H）。
+
+    仅当文件名本身以完整词边界明确包含某个子产品名时才命中，绝不依赖正文提及，
+    避免不同型号（如 CR202 vs CR202-Lite）因正文提及而串页。
+    """
+    fname = os.path.basename(file_path or "")
+    if not fname:
+        return None
     base_norm = _norm_prod(base_name)
-    # 找出比 base_name 更具体的子产品（如 VG710-H、VG710-M、VG814-Rail）
     specifics = [
         c for c in candidates
         if c.get("status") == "publish"
@@ -439,43 +455,32 @@ def _pick_more_specific_subproduct(base_name: str, candidates: list, file_path: 
     if not specifics:
         return None
 
-    fname = os.path.basename(file_path or "")
-    # 检查文档内（含订购章节）与文件名是否明确出现某个子产品名（如 VG710-H / VG710-M）
-    scored = []
+    matched = []
     for c in specifics:
         cname = c["name"].strip()
-        # 词边界匹配，避免子串误伤
-        pat = re.compile(r"(?<![A-Za-z0-9])" + re.escape(cname) + r"(?![A-Za-z0-9])", flags=re.IGNORECASE)
-        in_fname = 1 if pat.search(fname) else 0
-        in_body = len(pat.findall(md_content or ""))
-        if in_fname or in_body >= 2:
-            scored.append((in_fname, in_body, len(cname), c))
+        pat = re.compile(r"(?<![A-Za-z0-9-])" + re.escape(cname) + r"(?![A-Za-z0-9-])", flags=re.IGNORECASE)
+        if pat.search(fname):
+            matched.append(c)
 
-    if len(scored) == 1:
-        log(f"按文档实际子型号精准命中: {base_name} → {scored[0][3]['name']} (ID={scored[0][3]['id']})")
-        return scored[0][3]
-    if len(scored) > 1:
-        scored.sort(key=lambda x: (x[0], x[1], x[2]), reverse=True)
-        # 仅当最高分显著领先时自动选中，否则交由 AI 审查
-        if scored[0][0] > scored[1][0] or scored[0][1] >= scored[1][1] * 3:
-            log(f"按文档实际子型号显著命中: {base_name} → {scored[0][3]['name']} (ID={scored[0][3]['id']})")
-            return scored[0][3]
+    if len(matched) == 1:
+        log(f"按文件名子型号精确命中: {base_name} → {matched[0]['name']} (ID={matched[0]['id']})")
+        return matched[0]
     return None
 
 
 def find_product_by_name(
     product_name: str, site: str, md_content: str = "", subdir: str = "", file_path: str = ""
 ) -> dict:
-    """定位官网产品：Poweris 映射 → 仅产品标题/Slug 列表检索 → 同系列子产品消歧 → LLM 候选审查。"""
+    """定位官网产品：仅允许精确匹配或 Poweris 明确映射，禁用模糊/AI 选品。"""
     website_name = find_product_via_poweris(product_name, subdir=subdir, lang=site)
     query_names = []
     if website_name:
         query_names.append((website_name, True))
-    if subdir and subdir.lower() not in ("general", "通用", "specifications", "specs"):
+    if subdir and subdir.lower() not in ("general", "通用", "specifications", "specs", "special"):
         query_names.append((f"{product_name}-{subdir}", False))
     query_names.append((product_name, False))
-    # 中文交换机目录常见 -S 后缀（如 ISM8028U-S → ISM8028U）作为回退精确查
-    if product_name.upper().endswith("-S") and len(product_name) > 4:
+    # 中文交换机目录常见 -S 后缀（如 ISM8028U-S → ISM8028U），仅限中文站 IS* 交换机精确回退
+    if site == "zh" and re.match(r"^IS[A-Z]\d", product_name, flags=re.IGNORECASE) and product_name.upper().endswith("-S"):
         query_names.append((product_name[:-2], False))
 
     seen_q = set()
@@ -490,13 +495,13 @@ def find_product_by_name(
         for p in filtered:
             all_candidates[p["id"]] = p
 
-        # 若不是 Poweris 明确映射，且同系列存在多个子产品（如 VG710 / VG710-H / VG710-M），先检查文档实际是不是某个子产品
+        # 若不是 Poweris 明确映射，且同系列存在多个子产品（如 VG710 / VG710-H / VG710-M），仅检查文件名是否明确指向某个子产品
         if not from_poweris and len(filtered) > 1:
-            sub_hit = _pick_more_specific_subproduct(q, filtered, file_path, md_content)
+            sub_hit = _pick_more_specific_subproduct(q, filtered, file_path)
             if sub_hit:
                 return sub_hit
 
-        # 精确匹配（publish 优先于 draft）
+        # 精确匹配（publish 优先于 draft；同名多条时不猜测）
         q_norm = _norm_prod(q)
         exact = [p for p in filtered if _norm_prod(p["name"]) == q_norm or _norm_prod(p["slug"]) == q_norm]
         if len(exact) == 1:
@@ -504,15 +509,19 @@ def find_product_by_name(
         pub_exact = [p for p in exact if p.get("status") == "publish"]
         if len(pub_exact) == 1:
             return pub_exact[0]
+        if len(pub_exact) > 1 or len(exact) > 1:
+            dup_names = [f"{p['name']}(ID={p['id']},{p.get('status')})" for p in (pub_exact or exact)[:5]]
+            log(f"跳过: '{q}' 命中多个同名 WP 产品 {dup_names}，无法唯一确定")
+            return None
 
     candidates = list(all_candidates.values())
     if not candidates:
         log(f"官网产品列表中无匹配: {product_name}")
         return None
 
-    pub_cands = [c for c in candidates if c.get("status") == "publish"]
-    review_pool = pub_cands if pub_cands else candidates
-    return ai_review_product_match(product_name, subdir, review_pool, md_content=md_content)
+    near_names = [c["name"] for c in candidates if c.get("status") == "publish"][:5] or [c["name"] for c in candidates[:5]]
+    log(f"跳过: 官网无精确匹配产品 '{product_name}'（相近候选: {near_names}，已禁用模糊/AI 选品）")
+    return None
 
 
 def extract_ordering_section(md_text: str) -> tuple:
@@ -776,6 +785,10 @@ def upload_models(product_id: int, site: str, payload: dict):
 
 def process_file(file_path: str, dry_run: bool = False, force: bool = False) -> dict:
     """处理单个规格书文件，返回结果摘要 dict。"""
+    if is_special_datasheet(file_path):
+        log(f"跳过: special 目录文件不同步官网 ({file_path})")
+        return {"file": file_path, "outcome": "SKIP_SPECIAL"}
+
     info = parse_path(file_path)
     if not info:
         log(f"跳过: 无法从路径解析语言/产品: {file_path}")

@@ -73,6 +73,13 @@ CATEGORY_ORDER = [
 SKIP_FILENAMES = {"index.md"}
 
 
+def is_special_datasheet(rel_path: Path) -> bool:
+    """True for Datasheets/special/ (and nested Datasheets/*/special/) files
+    that stay in the repo for search but must not be published on the site."""
+    lower_parts = [p.lower() for p in rel_path.parts]
+    return "datasheets" in lower_parts and "special" in lower_parts
+
+
 def split_frontmatter(text: str) -> tuple[dict, str]:
     """Return (frontmatter_dict, body). Only simple `key: value` pairs parsed."""
     if not text.startswith("---"):
@@ -301,6 +308,8 @@ def collect(lang: str, base_url: str | None) -> list[Doc]:
             # list_markdown_files() reads still lists them until commit time.
             continue
         rel = md.relative_to(lang_root)
+        if is_special_datasheet(rel):
+            continue
         parts = rel.parts  # e.g. (Product, Category, Subcategory, file.md)
         if len(parts) < 2:
             continue  # top-level stray file, not a product doc

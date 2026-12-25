@@ -150,6 +150,13 @@ def decode_git_path(path: str) -> str:
     return b''.join(result).decode('utf-8')
 
 
+def is_special_datasheet(file_path: str) -> bool:
+    """判断路径是否位于 Datasheets/special/（含嵌套如 Datasheets/通用/special/）下。"""
+    lower_parts = [seg.lower() for seg in str(file_path or "").replace("\\", "/").split("/") if seg]
+    has_datasheet = any(seg in DATASHEET_DIRS or "datasheet" in seg for seg in lower_parts)
+    return has_datasheet and ("special" in lower_parts)
+
+
 def get_changed_datasheet_files() -> list:
     """从 git diff 获取变更的 Datasheets md 文件"""
     # 支持 push（HEAD~1..HEAD）和手动指定 sha
@@ -168,13 +175,16 @@ def get_changed_datasheet_files() -> list:
         log("git diff 失败，尝试从环境变量获取")
         return []
 
-    # 过滤：docs/{zh|en}/{Product}/Datasheets/**/*.md
+    # 过滤：docs/{zh|en}/{Product}/Datasheets/**/*.md（排除 special/、images/、README.md）
     datasheet_files = []
     for f in all_files:
-        parts = f.split("/")
+        parts = f.replace("\\", "/").split("/")
         if len(parts) < 5:
             continue
         if parts[0] != "docs" or parts[1] not in ("zh", "en"):
+            continue
+        if is_special_datasheet(f):
+            log(f"跳过 special 目录文件: {f}")
             continue
         # 检查是否在 Datasheets 目录下，且排除 README.md 与 images/ 副本
         if parts[3].lower() in DATASHEET_DIRS or "datasheet" in parts[3].lower():
@@ -436,8 +446,15 @@ def _get_all_wp_products(site: str) -> list:
     return items
 
 
-def _pick_more_specific_subproduct(base_name: str, candidates: list, file_path: str, md_content: str):
-    """同目录多子产品消歧（如 VG710 / VG710-H / VG710-M）。"""
+def _pick_more_specific_subproduct(base_name: str, candidates: list, file_path: str, md_content: str = ""):
+    """同目录多子产品消歧（如 VG710 目录下的 VG710-H_Datasheet.md → VG710-H）。
+
+    仅当文件名本身以完整词边界明确包含某个子产品名时才命中，绝不依赖正文提及，
+    避免不同型号（如 CR202 vs CR202-Lite）因正文提及而串页。
+    """
+    fname = os.path.basename(file_path or "")
+    if not fname:
+        return None
     base_norm = _norm_prod_name(base_name)
     specifics = [
         c for c in candidates
@@ -447,31 +464,26 @@ def _pick_more_specific_subproduct(base_name: str, candidates: list, file_path: 
     ]
     if not specifics:
         return None
-    fname = os.path.basename(file_path or "")
-    scored = []
+    matched = []
     for c in specifics:
         cname = c["name"].strip()
-        pat = re.compile(r"(?<![A-Za-z0-9])" + re.escape(cname) + r"(?![A-Za-z0-9])", flags=re.IGNORECASE)
-        in_fname = 1 if pat.search(fname) else 0
-        in_body = len(pat.findall(md_content or ""))
-        if in_fname or in_body >= 2:
-            scored.append((in_fname, in_body, len(cname), c))
-    if len(scored) == 1:
-        log(f"按文档实际子型号精准命中: {base_name} → {scored[0][3]['name']} (ID={scored[0][3]['id']})")
-        return scored[0][3]
-    if len(scored) > 1:
-        scored.sort(key=lambda x: (x[0], x[1], x[2]), reverse=True)
-        if scored[0][0] > scored[1][0] or scored[0][1] >= scored[1][1] * 3:
-            log(f"按文档实际子型号显著命中: {base_name} → {scored[0][3]['name']} (ID={scored[0][3]['id']})")
-            return scored[0][3]
+        pat = re.compile(r"(?<![A-Za-z0-9-])" + re.escape(cname) + r"(?![A-Za-z0-9-])", flags=re.IGNORECASE)
+        if pat.search(fname):
+            matched.append(c)
+    if len(matched) == 1:
+        log(f"按文件名子型号精确命中: {base_name} → {matched[0]['name']} (ID={matched[0]['id']})")
+        return matched[0]
     return None
 
 
 def find_product_by_name(product_name: str, site: str, md_content: str = None, subdir: str = "", file_path: str = "") -> dict:
-    """搜索产品，返回 {id, name} 或 None。
+    """定位官网产品，返回 {id, name} 或 None。
 
-    优先使用 poweris ext-mapping API 查询目录名对应的网站产品名，
-    然后用纯产品标题列表匹配 + 同系列子产品消歧 + LLM 审查。
+    严格精确匹配策略（不做模糊/AI 选品，避免串页）：
+      1. Poweris ext-mapping 明确映射 → 精确匹配 WP 产品名/slug
+      2. 非通用子目录 {product}-{subdir} → 精确匹配 WP 产品名/slug
+      3. 目录名 {product} 本身（含文件名明确指向同系列子型号，以及中文 IS* 交换机 -S 回退）→ 精确匹配
+      4. 以上均未匹配到 → 返回 None 并记录日志，绝不跨型号写入。
     """
     website_name = find_product_via_poweris(product_name, subdir, lang=site)
     if website_name:
@@ -479,18 +491,26 @@ def find_product_by_name(product_name: str, site: str, md_content: str = None, s
         product = search_wp_product(website_name, site, md_content=md_content, file_path=file_path, from_poweris=True)
         if product:
             return product
-        log(f"poweris 映射到 {website_name}，但 WP 未找到，尝试回退检索...")
+        log(f"poweris 映射到 {website_name}，但 WP 无精确匹配，尝试目录名精确回退...")
 
-    if subdir and subdir.lower() not in ("general", "通用", "specifications", "specs"):
+    if subdir and subdir.lower() not in ("general", "通用", "specifications", "specs", "special"):
         sub_prod = search_wp_product(f"{product_name}-{subdir}", site, md_content=md_content, file_path=file_path)
         if sub_prod:
             return sub_prod
 
-    return search_wp_product(product_name, site, md_content=md_content, file_path=file_path)
+    product = search_wp_product(product_name, site, md_content=md_content, file_path=file_path)
+    if product:
+        return product
+
+    # 中文交换机目录常见 -S 后缀（如 ISM8028U-S → ISM8028U），仅限中文站 IS* 交换机精确回退
+    if site == "zh" and re.match(r"^IS[A-Z]\d", product_name, flags=re.IGNORECASE) and product_name.upper().endswith("-S"):
+        return search_wp_product(product_name[:-2], site, md_content=md_content, file_path=file_path)
+
+    return None
 
 
 def search_wp_product(product_name: str, site: str, md_content: str = None, file_path: str = "", from_poweris: bool = False) -> dict:
-    """仅在已缓存的 WP 产品列表标题/Slug 中检索，彻底避免 WP 正文全文搜索误命中。"""
+    """在已缓存的 WP 产品列表中仅执行精确匹配（不启用模糊/AI 兜底）。"""
     catalog = _get_all_wp_products(site)
     if not catalog:
         return None
@@ -498,13 +518,19 @@ def search_wp_product(product_name: str, site: str, md_content: str = None, file
     if not q_norm:
         return None
 
-    hits = [p for p in catalog if q_norm == _norm_prod_name(p["name"]) or q_norm == _norm_prod_name(p["slug"]) or q_norm in _norm_prod_name(p["name"]) or q_norm in _norm_prod_name(p["slug"])]
+    hits = [
+        p for p in catalog
+        if q_norm == _norm_prod_name(p["name"])
+        or q_norm == _norm_prod_name(p["slug"])
+        or q_norm in _norm_prod_name(p["name"])
+        or q_norm in _norm_prod_name(p["slug"])
+    ]
     if not hits:
         log(f"产品列表中无匹配: {product_name}")
         return None
 
     if not from_poweris and len(hits) > 1:
-        sub_hit = _pick_more_specific_subproduct(product_name, hits, file_path, md_content or "")
+        sub_hit = _pick_more_specific_subproduct(product_name, hits, file_path)
         if sub_hit:
             return {"id": sub_hit["id"], "name": sub_hit["name"]}
 
@@ -514,11 +540,14 @@ def search_wp_product(product_name: str, site: str, md_content: str = None, file
     pub_exact = [p for p in exact if p.get("status") == "publish"]
     if len(pub_exact) == 1:
         return {"id": pub_exact[0]["id"], "name": pub_exact[0]["name"]}
+    if len(pub_exact) > 1 or len(exact) > 1:
+        dup_names = [f"{p['name']}(ID={p['id']},{p.get('status')})" for p in (pub_exact or exact)[:5]]
+        log(f"跳过: '{product_name}' 命中多个同名 WP 产品 {dup_names}，无法唯一确定")
+        return None
 
-    pub_hits = [p for p in hits if p.get("status") == "publish"] or hits
-    log(f"命中 {len(pub_hits)} 个候选产品但无唯一精确匹配，调 AI 审查...")
-    res = ai_review_match(product_name, pub_hits, md_content)
-    return {"id": res["id"], "name": res["name"]} if res else None
+    near_names = [p["name"] for p in hits if p.get("status") == "publish"][:5] or [p["name"] for p in hits[:5]]
+    log(f"跳过: 官网无精确匹配产品 '{product_name}'（相近候选: {near_names}，已禁用模糊/AI 选品）")
+    return None
 
 
 def _find_nearest_heading(lines: list, table_start_idx: int) -> str:
@@ -1279,45 +1308,6 @@ def upload_specs(product_id: int, attrs: list, site: str, force: bool = False, d
                 tmp_file.unlink()
 
 
-def sync_file(file_path: str):
-    """同步单个 md 文件的规格到 WordPress"""
-    info = parse_path(file_path)
-    if not info:
-        log(f"无法解析路径: {file_path}")
-        return
-
-    site = info["site"]
-    product_name = info["product"]
-
-    log(f"处理: {file_path} (site={site}, product={product_name})")
-
-    # 读取 md 内容（用于 LLM 分析型号）
-    md_content = ""
-    try:
-        md_content = Path(file_path).read_text(encoding="utf-8")
-    except Exception:
-        pass
-
-    # 搜索产品（poweris 映射 → WP 搜索 → LLM 回退）
-    product = find_product_by_name(product_name, site, md_content=md_content, subdir=info.get("subdir", ""))
-    if not product:
-        log(f"跳过: 未匹配到产品（路径: {product_name}）")
-        return
-
-    product_id = product["id"]
-    log(f"匹配产品: {product['name']} (ID={product_id})")
-
-    # 提取规格
-    attrs = extract_specs(file_path)
-    if not attrs:
-        log(f"跳过: {file_path} 未提取到规格属性")
-        return
-
-    # 上传（始终上传，不做跳过判断——确保参数值变更也能同步）
-    upload_specs(product_id, attrs, site, force=True)
-    log(f"完成: {product_name} 规格已更新")
-
-
 def main():
     parser = argparse.ArgumentParser(description="规格文档自动同步到 WordPress")
     parser.add_argument("--md-path", help="指定单个 md 文件路径（跳过 git diff）")
@@ -1328,6 +1318,9 @@ def main():
     log("=== 规格文档自动同步 ===")
 
     if args.md_path:
+        if is_special_datasheet(args.md_path):
+            log(f"跳过: special 目录文件不同步官网 ({args.md_path})")
+            return
         files = [args.md_path]
     else:
         files = get_changed_datasheet_files()
@@ -1346,6 +1339,11 @@ def main():
 
     for f in files:
         try:
+            if is_special_datasheet(f):
+                log(f"跳过: special 目录文件不同步官网 ({f})")
+                skipped += 1
+                continue
+
             info = parse_path(f)
             if not info:
                 log(f"跳过: 无法解析路径 {f}")

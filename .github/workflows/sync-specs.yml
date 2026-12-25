@@ -21,6 +21,10 @@ on:
       - "docs/en/*/Datasheets/**/*.md"
       - "docs/en/*/Datasheets/General/**/*.md"
       - "docs/en/*/Datasheets/specifications/**/*.md"
+      - "!docs/**/Datasheets/special/**"
+      - "!docs/**/Datasheets/**/special/**"
+      - "!docs/**/Datasheets/Special/**"
+      - "!docs/**/Datasheets/**/Special/**"
   workflow_dispatch:
     inputs:
       md_path:

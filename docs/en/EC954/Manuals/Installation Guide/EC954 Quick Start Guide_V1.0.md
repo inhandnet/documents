@@ -13,15 +13,15 @@
 | SIM / Micro SD | **Must power off** to install or remove; **no hot-swap**. |
 | USB Storage | Supports hot-plug; **enter `sync` before disconnecting** to prevent data loss. |
 | Cellular / Wi-Fi / GNSS Antennas | Screw into matching **silkscreen** SMA connectors; quantity varies by model (see Product Specification Ordering Information). |
-| Factory Restore | **Do not power off** during the 30-second restoration state (WARN and ERR blinking, STATUS off), or files may be lost. |
+| Factory Restore | **Do not power off** during the 30-second restoration state (WARN and ERROR blinking, STATUS off), or files may be lost. |
 
 ## Step 1: Check the device against the physical unit and identify panel and interface areas
 
 Take the EC954 out of the box and compare it with the front and rear panels below. Locate the Ethernet ports, power terminal, serial ports, SIM slots, antenna connectors, and Micro SD slot.
 
-![Front Panel](images/EC954_front_panel_annotated_EN.png)
+![Front Panel](images/EC954_front_panel_terminal_EN.png)
 
-![Rear Panel](images/EC954_rear_panel_annotated_EN.png)
+![Rear Panel](images/EC954_rear_panel_terminal_EN.png)
 
 For the full panel layout, see §2.2.
 
@@ -61,22 +61,22 @@ If STATUS stays off for a long time, a startup abnormality or incomplete factory
 
 1. Connect your PC to one of the EC954 Ethernet ports with a cable.
 
-   ![PC to EC954 Connection](images/img_2a075342.png)
+    ![PC to EC954 Connection](images/img_2a075342.png)
 
 2. Set your PC's IP address to the same subnet as the connected port:
 
-   | Port | Default IP |
-   | :---: | :---: |
-   | ETH 1 | 192.168.3.100 |
-   | ETH 2 | 192.168.4.100 |
-   | ETH 3 | 192.168.5.100 |
-   | ETH 4 | 192.168.6.100 |
+    | Port | Default IP |
+    | :---: | :---: |
+    | ETH 1 | 192.168.3.100 |
+    | ETH 2 | 192.168.4.100 |
+    | ETH 3 | 192.168.5.100 |
+    | ETH 4 | 192.168.6.100 |
 
 3. Open a browser and enter the corresponding HTTPS URL (for example, `https://192.168.4.100:9100` when connected to ETH 2).
 4. When the certificate warning appears, accept it and continue.
 5. Log in with the default account:
-   - Username: **adm**
-   - Password: **123456**
+    - Username: **adm**
+    - Password: **123456**
 
 ![Web Login](images/img_692da068.png)
 
@@ -91,7 +91,7 @@ For SSH login and troubleshooting, see §2.7.
 - ☐ **PWR is solid on** and **STATUS is blinking**.
 - ☐ Browser opens the Web login page and login is successful.
 
-If STATUS stays off or WARN/ERR are blinking unexpectedly, check the LED table in §2.3. For a factory restore, see §2.7.
+If STATUS stays off or WARN/ERROR are blinking unexpectedly, check the LED table in §2.3. For a factory restore, see §2.7.
 
 ---
 
@@ -120,15 +120,15 @@ If STATUS stays off or WARN/ERR are blinking unexpectedly, check the LED table i
 
 ## 2.2 Product Structure and Identification
 
-EC954 is a high-performance multi-interface edge computer with AI scaling up to 26 TOPS AI arithmetic and supports TensorRT/cuDNN/VisionWorks/OpenCV AI framework. It is equipped with ARM Cortex-A55@2.0GHz Quad-core processor to provide a powerful computing platform. The product adopts the distribution version of Linux system, providing users with a flexible and diverse secondary development environment. It supports security features such as Secure Boot and TPM2.0 to ensure software and data security. With built-in DeviceSupervisor™ Agent (DSA) service, users can easily collect, process and upload data to the cloud, and support DeviceLive cloud management.
+EC954 is a high-performance multi-interface edge computer with a built-in RKNN NPU (1.0 TOPS), expandable up to 26 TOPS with an optional Hailo-8 module. It is equipped with ARM Cortex-A55 2.0 GHz quad-core processor to provide a powerful computing platform. The product adopts the distribution version of Linux system, providing users with a flexible and diverse secondary development environment. It supports security features such as Secure Boot and TPM2.0 to ensure software and data security. With built-in DeviceSupervisor™ Agent (DSA) service, users can easily collect, process and upload data to the cloud, and support DeviceLive cloud management.
 
 ### Front Panel
 
-![Front Panel](images/EC954_front_panel_annotated_EN.png)
+![Front Panel](images/EC954_front_panel_terminal_EN.png)
 
 ### Rear Panel
 
-![Rear Panel](images/EC954_rear_panel_annotated_EN.png)
+![Rear Panel](images/EC954_rear_panel_terminal_EN.png)
 
 The EC954 provides an API interface that users can call to detect the state of programmable keys and then implement their own key logic.
 
@@ -143,9 +143,9 @@ The EC954 has 12 LEDs to indicate the power supply and system operating status.
 | PWR | Power indicator | Power On and always on |
 | STATUS | System operation status indicator | When the system starts normally, STATUS blinks, and if an abnormality occurs during the system startup phase resulting in a system startup failure; or if the factory restore operation has not yet been completed, STATUS goes out for a long time. |
 | WARN | Warning indicator | The WARN lamp blinks when a warning exception occurs in the system and a system upgrade or factory restore has not been completed. |
-| ERR | Error indicator | The Error light blinks when a serious system error has occurred and a system upgrade or factory restore has not been completed. |
+| ERROR | Error indicator | The Error light blinks when a serious system error has occurred and a system upgrade or factory restore has not been completed. |
 | SIM1 | SIM1 card indicator | Always on when SIM 1 is selected for dialling, long off when SIM 2 is selected for dialling or when dialling is switched off. |
-| SIM2 | SIM1 card indicator, always on when selected | Always on when SIM 2 is selected for dialling, long off when SIM 1 is selected for dialling or when dialling is switched off. |
+| SIM2 | SIM2 card indicator | Always on when SIM 2 is selected for dialling, long off when SIM 1 is selected for dialling or when dialling is switched off. |
 | USER1 | User programmable indicator 1 | Default off, user programmable control |
 | USER2 | User programmable indicator 2 | Default off, user programmable control |
 | 4G/5G | Cellular network connection status indicator | Always on after successful dialling |
@@ -165,7 +165,7 @@ In addition to the combination of L1, L2, and L3 signals to indicate cellular si
 | LED | State |
 | --- | --- |
 | WARN | Blinking |
-| ERR | Blinking |
+| ERROR | Blinking |
 | STATUS | OFF |
 
 After the execution of restoring factory settings, the system will perform a reboot. After the reboot is completed, the restoration of the factory is not completed; at this time, the WARN light and ERROR blinking, STATUS off. In this state, the device cannot be powered off, otherwise it may lead to the loss of some files and affect the system function. This state will last for 30 seconds. When the restoration of factory is completed, WARN and ERROR are off and STATUS is blinking.
@@ -276,7 +276,7 @@ CAN1 and CAN2 are 3-pin terminal blocks with the same pin assignment. When you f
 
 | Interface Identification | Features | Descriptions |
 | --- | --- | --- |
-| COM | DI Common | 4 Digital Inputs DI, 4 Digital Inputs  Dry contact status  "1": closed dry contact status "0": disconnected  Isolation: 3000 VDC |
+| COM | DI Common | 4 digital inputs (DI)<br>Dry contact state "1": closed; "0": open<br>Isolation: 3000 VDC |
 | DI0 | Digital Input 0 Connector | |
 | DI1 | Digital Input 1 Connector | |
 | DI2 | Digital Input 2 Connector | |
@@ -288,7 +288,7 @@ CAN1 and CAN2 are 3-pin terminal blocks with the same pin assignment. When you f
 
 | Interface Identification | Features | Descriptions |
 | --- | --- | --- |
-| GND | DO ground terminal | 4 digital outputs DO, DO, DO, DO, DO  Isolated 3000VDC |
+| GND | DO ground terminal | 4 digital outputs (DO)<br>Isolation: 3000 VDC |
 | DO0 | Digital Output 0 Connector | |
 | DO1 | Digital Output 1 Connector | |
 | DO2 | Digital Output 2 Connector | |
@@ -298,7 +298,7 @@ CAN1 and CAN2 are 3-pin terminal blocks with the same pin assignment. When you f
 
 **SIM Cards**
 
-EC954 supports 2 SIM card slots. SIM card needs to be installed in power off state. Remove the card removal pin in the accessory box and press the corresponding pin hole to remove the corresponding SIM card tray. Install the SIM card into the SIM card tray and press the tray back into the slot to complete the SIM card installation.
+EC954 supports 2 SIM card slots. SIM card needs to be installed in power off state. Take the card removal pin out of the accessory box and press the corresponding pin hole to remove the corresponding SIM card tray. Install the SIM card into the SIM card tray and press the tray back into the slot to complete the SIM card installation.
 
 ![SIM Cards](images/img_07608a73.png)
 
@@ -328,13 +328,13 @@ The product model shown below is EC954-FQ58-B, which supports 2 cellular antenna
 
 The EC954 provides two USB 2.0 Host ports, which are mainly used for expanding storage devices and connecting a mouse and keyboard.
 
-EC954 supports USB storage device hot-plugging. It will mount all the partitions automatically. EC954 will mount all the USB storage device partitions to the /mnt/ path. The naming format of the mount folder is usb_<node>_<num>. Where <node> is the device node name of the partition and <num> can be a number from 0 to 9.
+EC954 supports USB storage device hot-plugging. EC954 mounts all partitions of USB storage devices automatically to the `/mnt/` path. The mount folder is named `usb_<node>_<num>`, where `<node>` is the device node name of the partition and `<num>` is a number from 0 to 9.
 
-> **ATTENTION:** Before disconnecting the USB mass storage device, remember to enter the sync command to prevent data loss. When you disconnect the storage device, exit from the /media/* directory. If you stay in /media/usb*, the automatic uninstallation process will fail. If this happens, type umount /media/usb* to uninstall the device manually!
+> **Attention:** Before disconnecting a USB mass storage device, run the `sync` command to prevent data loss, and exit the `/mnt/usb_<node>_<num>` directory. If you stay in this directory, the automatic unmount fails. In this case, run `sudo umount /mnt/usb_<node>_<num>` to unmount the device manually.
 
 **Micro SD Card**
 
-The EC954 has a slot for a MircoSD card. SD does not support hot-swap and needs to be operated with power off. It will mount all partitions automatically. EC954 will mount all micro SD memory card partitions under /mnt/ path. The naming format of the mount folder is sd_<node>_<num>. Where <node> is the device node name of the partition and <num> is a number from 0 to 9.
+The EC954 has one Micro SD card slot. The Micro SD card does not support hot-swap and must be installed or removed with the device powered off. EC954 mounts all partitions of the Micro SD card automatically to the `/mnt/` path. The mount folder is named `sd_<node>_<num>`, where `<node>` is the device node name of the partition and `<num>` is a number from 0 to 9.
 
 To install a Micro SD card, remove the protective case. Install the Micro SD card into the SD card slot located on the left panel of the EC954.
 
@@ -352,7 +352,7 @@ The installation procedure is shown below:
 
 ![mSATA Step 1a](images/img_ed65dd8c.png) ![mSATA Step 1b](images/img_3b48cbf6.png)
 
-**Step 2:** Align the drive with the slot, push it to the right and snap it into place; remove the screws (M2) to secure the right side of the drive.
+**Step 2:** Align the drive with the slot, push it to the right and snap it into place; use the M2 screws to secure the right side of the drive.
 
 ![mSATA Step 2a](images/img_1ce431e8.png) ![mSATA Step 2b](images/img_5e62296f.png)
 
@@ -363,12 +363,12 @@ The installation procedure is shown below:
 | Item | Specification |
 | --- | --- |
 | Input Voltage | 12 to 48 VDC (two-pin terminal, V+, V-) |
-| **Standby Power** | 120mA-200mA@12V |
-| **Operating Power** | 150mA-320mA@12V |
-| **Peak Power** | 320mA@12V |
-| **Operating Temperature** | -20-70°C (-4-158°F) |
-| **Storage Temperature** | -40-85°C (-40-185°F) |
-| **Environmental Humidity** | 5~95% (no frosting) |
+| **Standby Power** | 120 mA to 200 mA @ 12 V |
+| **Operating Power** | 150 mA to 320 mA @ 12 V |
+| **Peak Power** | 320 mA @ 12 V |
+| **Operating Temperature** | -20 to 70 °C (-4 to 158 °F) |
+| **Storage Temperature** | -40 to 85 °C (-40 to 185 °F) |
+| **Environmental Humidity** | 5% to 95% (non-condensing) |
 
 ## 2.7 First Login and Factory Reset
 
@@ -411,9 +411,12 @@ The default username for login is on the back panel of the device.
 
 ### Factory Restore
 
-After the execution of restoring factory settings, the system will perform a reboot. After the reboot is completed, the restoration of the factory is not completed; at this time, the WARN light and ERROR blinking, STATUS off. In this state, the device cannot be powered off, otherwise it may lead to the loss of some files and affect the system function. This state will last for 30 seconds. When the restoration of factory is completed, WARN and ERROR are off and STATUS is blinking.
+1. Press and hold the factory reset button for 10 to 20 seconds until the WARN indicator stays on.
+2. Release the button after the WARN indicator stays on.
+3. The ERROR indicator flashes several times, and the device restarts to perform the factory reset.
+4. After the restart, the WARN and ERROR indicators flash and STATUS is off. After about 30 seconds, WARN and ERROR stop flashing and STATUS starts flashing. The factory reset is complete.
 
-For the method to initiate a factory restore, refer to the EC954 User Manual.
+After the execution of restoring factory settings, the system will perform a reboot. After the reboot is completed, the restoration of the factory is not completed; at this time, the WARN light and ERROR blinking, STATUS off. In this state, the device cannot be powered off, otherwise it may lead to the loss of some files and affect the system function. This state will last for 30 seconds. When the restoration of factory is completed, WARN and ERROR are off and STATUS is blinking.
 
 ## 2.8 Related Documents
 
@@ -421,7 +424,7 @@ For the method to initiate a factory restore, refer to the EC954 User Manual.
 |------|----------|
 | Product introduction, USB/SD details, configuration and troubleshooting | EC954 User Manual |
 | Ordering information and antenna models | EC954 Series Edge Computer Product Specification |
-| Software and announcements | [InHand Website](http://www.inhand.com.cn) |
+| Software and announcements | [www.inhand.com](http://www.inhand.com) |
 
 ## 2.9 Legal Information
 

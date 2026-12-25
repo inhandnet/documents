@@ -31,12 +31,12 @@ Thank you for choosing this product. Before use, read this user manual carefully
 | `< >` | Indicates a variable or parameter to be replaced with an actual value | `<IP Address>` indicates that a specific IP address must be entered |
 | `" "` | Indicates text labels on the interface | Click the "Save" button |
 | `→` | Indicates menu hierarchy or operation sequence | [Network] → [Cellular] |
-| `【 】` | Indicates a menu or page name | Enter the [System Settings] page |
+| `[ ]` | Indicates a menu or page name | Enter the [System Settings] page |
 
 ### Technical Support
-Email: support@inhandnetworks.com
+Email: support@inhandnetworks.com
 
-URL: www.inhand.com
+URL: www.inhand.com
 
 ### How to Use This Manual
 
@@ -63,7 +63,7 @@ URL: www.inhand.com
 
 ### 1.1 Overview
 
-EC954 is a high-performance multi-interface edge computer featuring AI computation up to 26 TOPS and supporting TensorRT, cuDNN, VisionWorks, and OpenCV AI frameworks. The device integrates an ARM Cortex-A55@2.0GHz quad-core processor to provide a robust computing platform. It runs a Linux distribution, offering a flexible secondary development environment. Security features including Secure Boot and TPM2.0 are supported to ensure software and data integrity. The built-in DeviceSupervisor Agent (DSA) service enables data collection, processing, and cloud upload. The device also supports DeviceLive cloud management for remote monitoring and administration.
+EC954 is a high-performance multi-interface edge computer with a built-in RKNN NPU (1.0 TOPS), expandable up to 26 TOPS with an optional Hailo-8 module. The device integrates an ARM Cortex-A55 2.0 GHz quad-core processor to provide a robust computing platform. It runs a Linux distribution, offering a flexible secondary development environment. Security features including Secure Boot and TPM2.0 are supported to ensure software and data integrity. The built-in DeviceSupervisor Agent (DSA) service enables data collection, processing, and cloud upload. The device also supports DeviceLive cloud management for remote monitoring and administration.
 
 ### 1.2 Packing List
 
@@ -81,13 +81,13 @@ EC954 is a high-performance multi-interface edge computer featuring AI computati
 
 #### 1.3.1 Front Panel
 
-<p align="center"><img src="images/EC954_front_panel_annotated_EN.png" alt="EC954 front panel" width="80%"></p>
+<p align="center"><img src="images/EC954_front_panel_terminal_EN.png" alt="EC954 front panel" width="80%"></p>
 
 <p align="center"><strong>Figure 1-1 EC954 Front Panel</strong></p>
 
 #### 1.3.2 Rear Panel
 
-<p align="center"><img src="images/EC954_rear_panel_annotated_EN.png" alt="EC954 rear panel" width="80%"></p>
+<p align="center"><img src="images/EC954_rear_panel_terminal_EN.png" alt="EC954 rear panel" width="80%"></p>
 
 <p align="center"><strong>Figure 1-2 EC954 Rear Panel</strong></p>
 
@@ -122,10 +122,10 @@ EC954 has 12 LEDs indicating power supply and system operating status.
 | Indicator | Status | Meaning |
 |-----------|--------|---------|
 | PWR | On | Device powered on |
-| STATUS | Blinking | System starting normally |
+| STATUS | Blinking | System started normally |
 |  | Off | System startup failure or factory restore in progress |
 | WARN | Blinking | Warning exception occurred; system upgrade or factory restore in progress |
-| ERR | Blinking | Serious system error occurred; system upgrade or factory restore in progress |
+| ERROR | Blinking | Serious system error occurred; system upgrade or factory restore in progress |
 | SIM1 | On | SIM card 1 selected for dialing |
 |  | Off | SIM card 2 selected or dialing disabled |
 | SIM2 | On | SIM card 2 selected for dialing |
@@ -150,12 +150,12 @@ The combination of L1, L2, and L3 indicates cellular signal strength.
 
 **Factory Restore LED Indication**
 
-After executing factory restore, the system reboots. During the restore process, the WARN and ERR indicators blink while STATUS is off. In this state, the device must not be powered off; otherwise, file loss may occur. This state lasts approximately 30 seconds. When the restore is complete, WARN and ERR turn off and STATUS blinks.
+After executing factory restore, the system reboots. During the restore process, the WARN and ERROR indicators blink while STATUS is off. In this state, the device must not be powered off; otherwise, file loss may occur. This state lasts approximately 30 seconds. When the restore is complete, WARN and ERROR turn off and STATUS blinks.
 
 | Indicator | State During Factory Restore |
 |-----------|------------------------------|
 | WARN | Blinking |
-| ERR | Blinking |
+| ERROR | Blinking |
 | STATUS | Off |
 
 ### 1.5 Restore Factory Settings
@@ -167,15 +167,15 @@ Two methods are available to restore factory settings.
 Type the following command. The system automatically restarts and restores factory settings.
 
 ```
-sudo restore
+sudo update reset
 ```
 
 **Method 2: Reset Button**
 
 1. Press and hold the factory reset button for 10-20 seconds until the WARN indicator stays on.
 2. Release the factory reset button after the WARN indicator stays on.
-3. After releasing the button, the ERR indicator flashes several times, and the system begins to restart and perform factory reset.
-4. After the system restarts, the WARN and ERR indicators flash and STATUS goes off. After approximately 30 seconds, when both WARN and ERR indicators stop flashing and STATUS starts blinking, the factory reset is complete.
+3. After releasing the button, the ERROR indicator flashes several times, and the system begins to restart and perform factory reset.
+4. After the system restarts, the WARN and ERROR indicators flash and STATUS goes off. After approximately 30 seconds, when both WARN and ERROR indicators stop flashing and STATUS starts blinking, the factory reset is complete.
 
 > **Warning**: During the factory restore process, do not power off the device. Otherwise, some files may be lost and system functions may be affected.
 
@@ -240,9 +240,9 @@ The EC954 can be mounted using a wall mounting kit, which must be purchased sepa
 
 1. Secure the wall mounting kit to the lower panel of the EC954 using screws.
 
-<p align="center"><img src="images/img_41f83bb5.webp" alt="Wall mounting kit installation" width="50%"></p>
+    <p align="center"><img src="images/img_41f83bb5.webp" alt="Wall mounting kit installation" width="50%"></p>
 
-<p align="center"><strong>Figure 2-2 Wall Mounting Kit Installation</strong></p>
+    <p align="center"><strong>Figure 2-2 Wall Mounting Kit Installation</strong></p>
 
 2. Once the wall mounting kit has been successfully fixed to the EC954, use screws to fix the EC954 to the wall or cabinet.
 
@@ -274,7 +274,7 @@ Screw the required antennas into the corresponding SMA antenna connectors.
 
 EC954 supports two SIM card slots. The SIM card must be installed in a power-off state.
 
-1. Remove the SIM card removal pin from the accessory box.
+1. Take the SIM card removal pin out of the accessory box.
 2. Press the corresponding pin hole to eject the SIM card tray.
 3. Install the SIM card into the SIM card tray.
 4. Press the tray back into the slot to complete the installation.
@@ -300,23 +300,23 @@ EC954 supports mSATA hard drives, which are not included by default.
 
 1. Use a screwdriver to open the protective casing of the hard drive.
 
-<p align="center"><img src="images/img_ed65dd8c.webp" alt="mSATA protective casing removal step 1" width="50%"></p>
+    <p align="center"><img src="images/img_ed65dd8c.webp" alt="mSATA protective casing removal step 1" width="50%"></p>
 
-<p align="center"><strong>Figure 2-7 mSATA Protective Casing Removal (Step 1)</strong></p>
+    <p align="center"><strong>Figure 2-7 mSATA Protective Casing Removal (Step 1)</strong></p>
 
-<p align="center"><img src="images/img_3b48cbf6.webp" alt="mSATA protective casing removal step 2" width="50%"></p>
+    <p align="center"><img src="images/img_3b48cbf6.webp" alt="mSATA protective casing removal step 2" width="50%"></p>
 
-<p align="center"><strong>Figure 2-8 mSATA Protective Casing Removal (Step 2)</strong></p>
+    <p align="center"><strong>Figure 2-8 mSATA Protective Casing Removal (Step 2)</strong></p>
 
-2. Align the drive with the slot, push it to the right and snap it into place. Remove the screws (M2) to secure the right side of the drive.
+2. Align the drive with the slot, push it to the right and snap it into place. Use the M2 screws to secure the right side of the drive.
 
-<p align="center"><img src="images/img_1ce431e8.webp" alt="mSATA drive installation step 1" width="30%"></p>
+    <p align="center"><img src="images/img_1ce431e8.webp" alt="mSATA drive installation step 1" width="30%"></p>
 
-<p align="center"><strong>Figure 2-9 mSATA Drive Installation (Step 1)</strong></p>
+    <p align="center"><strong>Figure 2-9 mSATA Drive Installation (Step 1)</strong></p>
 
-<p align="center"><img src="images/img_5e62296f.webp" alt="mSATA drive installation step 2" width="50%"></p>
+    <p align="center"><img src="images/img_5e62296f.webp" alt="mSATA drive installation step 2" width="50%"></p>
 
-<p align="center"><strong>Figure 2-10 mSATA Drive Installation (Step 2)</strong></p>
+    <p align="center"><strong>Figure 2-10 mSATA Drive Installation (Step 2)</strong></p>
 
 3. Reinstall the removed protective housing back into the EC954.
 
@@ -324,7 +324,7 @@ EC954 supports mSATA hard drives, which are not included by default.
 
 The EC954 supports 12 to 48 VDC power supply.
 
-1. Remove the factory-supplied power adapter from the accessory box.
+1. Take the power adapter out of the accessory box.
 2. Insert the adapter terminals into the DC port of the EC954 (V+, V-).
 3. Connect the power adapter to an appropriate power source.
 4. When the PWR power indicator lights up, the device has been properly powered up.
@@ -407,6 +407,7 @@ After installation is complete, verify the following items.
 **Estimated Time**: Approx. 5 minutes.
 
 **Operation Steps**:
+
 1. Log in to the web management interface.
 2. Navigate to [Network] → [Cellular].
 3. Confirm that the "Enable" switch is in the ON state.
@@ -416,11 +417,13 @@ After installation is complete, verify the following items.
 7. Click "Save" and wait for the connection to establish.
 
 **Verification Method**:
+
 1. Check that the 4G/5G indicator is on.
 2. Navigate to [Status] → [Cellular Dialing Status] and verify that an IP address is obtained.
 3. Use the [Network Diagnostics] tool to ping an external address.
 
 **Common Issues**:
+
 - Unable to connect: Verify SIM card insertion, APN parameters, and signal strength.
 - False connection (dial-up successful but no data): Enable ICMP detection and configure appropriate detection addresses.
 
@@ -433,6 +436,7 @@ After installation is complete, verify the following items.
 **Estimated Time**: Approx. 5 minutes.
 
 **Operation Steps**:
+
 1. Log in to the web management interface.
 2. Navigate to [Network] → [Wi-Fi Station].
 3. Enable [Enable Wi-Fi].
@@ -442,10 +446,12 @@ After installation is complete, verify the following items.
 7. Click "Save".
 
 **Verification Method**:
+
 1. Navigate to [Status] → [Wi-Fi Station Status] and verify that an IP address is obtained.
 2. Ping an external address to confirm internet connectivity.
 
 **Common Issues**:
+
 - Connection failure: Verify SSID, password, and signal strength.
 - Unable to obtain IP: Check DHCP server availability on the target network.
 
@@ -458,6 +464,7 @@ After installation is complete, verify the following items.
 **Estimated Time**: Approx. 5 minutes.
 
 **Operation Steps**:
+
 1. Log in to the web management interface.
 2. Navigate to [Network] → [Ethernet].
 3. Select the interface to configure (eth1-eth4).
@@ -467,10 +474,12 @@ After installation is complete, verify the following items.
 7. Click "Save".
 
 **Verification Method**:
+
 1. Navigate to [Status] → [Routing Status] and verify the route entries.
 2. From a connected device, ping the gateway address.
 
 **Common Issues**:
+
 - Unable to communicate: Verify that the IP address, netmask, and gateway are in the correct network segment.
 - DHCP Client fails: Check that the upstream DHCP server is available.
 
@@ -483,6 +492,7 @@ After installation is complete, verify the following items.
 **Estimated Time**: Approx. 10 minutes.
 
 **Operation Steps**:
+
 1. Log in to the web management interface.
 2. Navigate to [System Management] → [Basic Configuration] → [Cloud Management].
 3. Enable [Enabled].
@@ -491,10 +501,12 @@ After installation is complete, verify the following items.
 6. Log in to the DeviceLive platform and verify that the device is online.
 
 **Verification Method**:
+
 1. On the DeviceLive platform, check that the device status is online.
 2. On the device, navigate to [Status] → [Device Information] and verify cloud connection status.
 
 **Common Issues**:
+
 - Device offline: Verify internet connectivity and cloud server address selection.
 - Unable to register: Check that the device serial number is correctly bound on the platform.
 
@@ -554,21 +566,21 @@ Unlock the `edge` user when needed.
 
 
 
-## 4.2 Web management based on IEOS
+## 4.2 Web management based on IEOS
 
-### 4.2.1 Logging into the web 
+### 4.2.1 Logging into the web
 
-Considering that the user's program may require the use of HTTP/HTTPS standard port number 80/443, IEOS uses port number 9100 as the port for HTTPS connection and does not support access through HTTP; When users access the web using HTTP, they will automatically redirect to using HTTPS. This document takes the default address 192.168.4100 through eth2 as an example for explanation. After entering 192.168.4100:9100 in the browser, the user will be redirected to the login page
+Considering that the user's program may require the use of HTTP/HTTPS standard port number 80/443, IEOS uses port number 9100 as the port for HTTPS connection and does not support access through HTTP; When users access the web using HTTP, they will automatically redirect to using HTTPS. This document takes the default address 192.168.4.100 through eth2 as an example for explanation. After entering `192.168.4.100:9100` in the browser, the user will be redirected to the login page
 
-Important note: When the IEOS program is enabled, some port numbers will be reserved for internal communication, with a reserved port number range of 9100 to 9200. After enabling IEOS, customer programs should avoid using these port numbers, otherwise conflicts may occur and functional abnormalities may occur. 
+> **Important Note**: When the IEOS program is enabled, some port numbers will be reserved for internal communication, with a reserved port number range of 9100 to 9200. After enabling IEOS, customer programs should avoid using these port numbers, otherwise conflicts may occur and functional abnormalities may occur.
 
 <p align="center"><img src="images/img_662278a1.webp" alt="IEOS Web Login Page"></p>
 
 <p align="center"><strong>Figure 4-6 IEOS Web Login Page</strong></p>
 
-### 4.2.2 Network Management 
+### 4.2.2 Network Management
 
-#### 4.2.2.21 Ethernet Interface
+#### 4.2.2.1 Ethernet Interface
 
 **Function Description**: The EC954 has four RJ45 Ethernet ports supporting 10M/100M/1000M adaptive rates. Each port can be configured with a static IP address, DHCP client, or DHCP server via the IEOS web interface.
 
@@ -693,7 +705,7 @@ Advanced configuration options are available for uncommon scenarios.
 | Dial Interval | Waiting time before the next dial attempt after a failure |
 | Signal Query Interval | Interval for the dial-up program to check signal strength |
 
-#### 4.2.2.3 Wi-Fi 
+#### 4.2.2.3 Wi-Fi
 
 **Function Description**: The EC954 supports Wi-Fi Station mode to connect to existing wireless networks.
 
@@ -906,33 +918,37 @@ The log page displays system logs and user logs. The log level can be set (Error
 <p align="center"><strong>Figure 4-32 Log Information</strong></p>
 
 ## 4.3 Linux Command Line Network Management
-When using the Linux command line for network and system configuration, the first step is to close the IEOS program. IEOS is managed through system ctl, 
+When using the Linux command line for network and system configuration, stop IEOS first. IEOS is managed through `systemctl`.
 
-The way to close IEOS is as follows: 
+To stop IEOS:
 
-Systemctl stop ieos\_daemon   
+```
+sudo systemctl stop ieos_daemon
+```
 
-This shutdown only takes effect for this startup. Even after the system restarts, the IEOS program will still start. The way to prevent the IEOS program from starting up is as follows:
+This takes effect only until the next restart; IEOS starts again after the system restarts. To prevent IEOS from starting on boot:
 
-Systemctl disable ieos\_daemon   
+```
+sudo systemctl disable ieos_daemon
+```
 
-Important note: After disabling IEOS, wireless networking functions such as dial-up and Wi Fi require users to implement them based on native Linux commands, and it is also impossible to remotely manage devices through the DeviceLive platform. 
+> **Important Note**: After IEOS is stopped, wireless functions such as cellular dialing and Wi-Fi must be implemented with native Linux commands, and the device cannot be managed remotely through the DeviceLive platform.
 
-### 4.3.1 Network Management 
+### 4.3.1 Network Management
 
 #### 4.3.1.1 Set a static IP address
 
-If you want to set a static IP address for EC954, modify the corresponding network configuration file by using the commands vim/etc/network/interfaces. d/eth1 or vim/etc/network/interfaces. d/eth2 to set the default gateway, address, network, and subnet mask for the Ethernet interface. Here is an example of setting a static IP for the eth2 port:
+If you want to set a static IP address for EC954, modify the corresponding network configuration file with `sudo vim /etc/network/interfaces.d/eth1` or `sudo vim /etc/network/interfaces.d/eth2` to set the default gateway, address, network, and subnet mask for the Ethernet interface. Here is an example of setting a static IP for the eth2 port:
 
 <p align="center"><img src="images/img_c14f011e.webp" alt="Static IP Configuration (Command Line)"></p>
 
 <p align="center"><strong>Figure 4-33 Static IP Configuration (Command Line)</strong></p>
 
-After modifying the interface IP configuration, execute/etc/init.d/networking restart to restart the network service and make the configuration effective. 
+After modifying the interface IP configuration, run `sudo /etc/init.d/networking restart` to restart the network service and make the configuration effective.
 
-#### 4.3.1.2 Set a dynamic IP address
+#### 4.3.1.2 Set a dynamic IP address
 
-If you want to set a dynamic IP address for EC954, modify the corresponding network configuration file by using the command vim/etc/network/interfaces. d/eth1 or vim/etc/network/interfaces. d/eth2, and set it to DHCP after inet to automatically obtain the IP address. 
+If you want to set a dynamic IP address for EC954, modify the corresponding network configuration file with `sudo vim /etc/network/interfaces.d/eth1` or `sudo vim /etc/network/interfaces.d/eth2`, and set `dhcp` after `inet` to obtain the IP address automatically.
 
 Here is an example of setting a dynamic IP for the eth1 port.
 
@@ -940,103 +956,111 @@ Here is an example of setting a dynamic IP for the eth1 port.
 
 <p align="center"><strong>Figure 4-34 DHCP Client Configuration (Command Line)</strong></p>
 
-After modifying the interface IP configuration, execute/etc/init.d/networking restart to restart the network service and make the configuration effective. 
+After modifying the interface IP configuration, run `sudo /etc/init.d/networking restart` to restart the network service and make the configuration effective.
 
 ### 4.3.2  System Administration
 
-#### 4.3.2.1 Querying Firmware Version
+#### 4.3.2.1 Querying Firmware Version
 
-To check the computer firmware version of EC954, please type: 
+To check the firmware version of EC954, run:
+
+```
+ecversion
+```
 
 <p align="center"><img src="images/img_5588fdbd.webp" alt="Firmware Version Query"></p>
 
 <p align="center"><strong>Figure 4-35 Firmware Version Query</strong></p>
 
-By adding the - a option, you can see the complete version information: 
+Add the `-a` option to view the complete version information:
+
+```
+ecversion -a
+```
 
 <p align="center"><img src="images/img_adda6dff.webp" alt="Full Firmware Version Information"></p>
 
 <p align="center"><strong>Figure 4-36 Full Firmware Version Information</strong></p>
 
-#### 4.3.2.2 Viewing available disk space 
+#### 4.3.2.2 Viewing available disk space
 
-To determine the amount of available drive space, use the df command with the - h option. The system will return the amount of drive space decomposed by the file system. The available disk partition for users in EC954 product is/dev/mmcblk0p8. Here is an example:
+To determine the amount of available drive space, use the `df` command with the `-h` option. The system will return the amount of drive space decomposed by the file system. The available disk partition for users in EC954 is `/dev/mmcblk0p8`. Here is an example:
 
 <p align="center"><img src="images/img_15db2af0.webp" alt="Disk Space Query (df -h)"></p>
 
 <p align="center"><strong>Figure 4-37 Disk Space Query (df -h)</strong></p>
 
-#### 4.3.2.3 Query product model information 
+#### 4.3.2.3 Query product model information
 
-The devinfo tool can view product model information 
+Use the `devinfo` tool to view the product model:
 
 <p align="center"><img src="images/img_944ae47c.webp" alt="Product Model Query (devinfo)"></p>
 
 <p align="center"><strong>Figure 4-38 Product Model Query (devinfo)</strong></p>
 
-#### 4.3.2.4 Adjusting Time 
+#### 4.3.2.4 Adjusting Time
 
-EC954 has two time settings. One is the system time, and the other is the RTC (Real Time Clock) time maintained by the hardware of EC954. Use the date command to query the current system time or set a new system time. Use the hwclock command to query the current RTC time or set a new RTC time.
+EC954 has two time settings. One is the system time, and the other is the RTC (Real Time Clock) time maintained by the hardware of EC954. Use the date command to query the current system time or set a new system time. Use the hwclock command to query the current RTC time or set a new RTC time.
 
-Use the command date MMDDhhmmYYYY to set the system time: 
+Use the command `sudo date MMDDhhmmYYYY` to set the system time:
 
-MM: Month 
-
-DD: Day 
-
-Hh: hour 
-
-Mm: minutes 
-
-YYYY: Year 
+- MM: month
+- DD: day
+- hh: hour
+- mm: minute
+- YYYY: year
 
 <p align="center"><img src="images/img_83060f10.webp" alt="Set System Time (date)"></p>
 
 <p align="center"><strong>Figure 4-39 Set System Time (date)</strong></p>
 
-The following command can be used to set the RTC time to system time
+Use the following command to set the RTC time from the system time:
 
-<p align="center"><img src="images/img_e7a521df.webp" alt="Synchronize RTC to System Time (hwclock)"></p>
+```
+sudo hwclock --systohc
+```
 
-<p align="center"><strong>Figure 4-40 Synchronize RTC to System Time (hwclock)</strong></p>
+Run `sudo hwclock` to view the current RTC time:
 
-Click on the following link to obtain more detailed information about dates and times: 
+<p align="center"><img src="images/img_e7a521df.webp" alt="View RTC Time (hwclock)"></p>
 
-[https://www.debian.org/doc/manuals/system-administrator/ch-sysadmin-time.html](https://www.debian.org/doc/manuals/system-administrator/ch-sysadmin-time.html) 
+<p align="center"><strong>Figure 4-40 View RTC Time (hwclock)</strong></p>
 
-[https://wiki.debian.org/DateTime](https://wiki.debian.org/DateTime) 
+Click on the following link to obtain more detailed information about dates and times:
 
-#### 4.3.2.5 Setting Time Zone 
+[https://www.debian.org/doc/manuals/system-administrator/ch-sysadmin-time.html](https://www.debian.org/doc/manuals/system-administrator/ch-sysadmin-time.html)
 
-There are two methods to configure the time zone of EC954. One is to use the command tzselect. Another option is to use the/etc/localtime file. 
+[https://wiki.debian.org/DateTime](https://wiki.debian.org/DateTime)
 
-**Using the tzselect command**
+#### 4.3.2.5 Setting Time Zone
 
-After typing the tzselect command, you will enter the region selection interface. First, select the approximate region (divided by continent or ocean) and enter the number in front of the continent or ocean 
+There are two methods to configure the time zone of EC954. One is to use the `tzselect` command. The other is to use the `/etc/localtime` file.
+
+**Using the tzselect command**
+
+After typing the tzselect command, you will enter the region selection interface. First, select the approximate region (divided by continent or ocean) and enter the number in front of the continent or ocean
 
 <p align="center"><img src="images/img_8c932cbb.webp" alt="tzselect Area Selection"></p>
 
 <p align="center"><strong>Figure 4-41 tzselect Area Selection</strong></p>
 
-Choose another country under that continent or ocean 
+Then select the country under that continent or ocean.
 
 <p align="center"><img src="images/img_35956cfa.webp" alt="tzselect Country Selection"></p>
 
 <p align="center"><strong>Figure 4-42 tzselect Country Selection</strong></p>
 
-Follow the above steps to obtain the Chinese time zone keyword Asia/Shanghai, and execute the following command to set the time zone 
+Follow the above steps to obtain the Chinese time zone keyword Asia/Shanghai, and execute the following command to set the time zone
 
 <p align="center"><img src="images/img_204ee62d.webp" alt="Set Time Zone Command"></p>
 
 <p align="center"><strong>Figure 4-43 Set Time Zone Command</strong></p>
 
-**Using Localtime Files**
+**Using Localtime Files**
 
-The local time zone is stored in/etc/localtime, and if no value is set for the TZ environment variable, it is used by the GNU library for C (glibc). This file is either a copy of/usr/share/zoneinfo/file, or a symbolic link pointing to it. If EC954 cannot find the/usr/share/zoneinfo/file, please download the time zone information file you need from the website（ [https://www.iana.org/time-zones](https://www.iana.org/time-zones) ）And re link to the local time file in EC900. 
+The local time zone is stored in `/etc/localtime`, which is used by the GNU C library (glibc) if no value is set for the `TZ` environment variable. This file is either a copy of the corresponding file in `/usr/share/zoneinfo/` or a symbolic link to it. If EC954 cannot find the `/usr/share/zoneinfo/` file, download the time zone information file from [https://www.iana.org/time-zones](https://www.iana.org/time-zones) and link it to the local time file on EC954 again.
 
-Take care
-
-After successfully downloading the required time zone information file, decompress it, and then use the zic command to compile and generate the corresponding binary file. The generated time zone file is "/usr/share/zoneinfo/custom time zone file name". 
+> **Note**: After downloading the time zone information file, decompress it and use the `zic` command to compile it into a binary file. The generated time zone file is `/usr/share/zoneinfo/<custom time zone file name>`.
 
 ## 4.4 Peripheral Interfaces
 
@@ -1044,7 +1068,7 @@ After successfully downloading the required time zone information file, decompre
 
 EC954 has 12 serial ports on the rear panel. The first four ports (P1-P4) support RS-232, RS-485, and RS-422 modes. The default mode is RS-485. The other eight ports (P5-P12) are fixed to RS-485. The device nodes for P1-P12 are `/dev/ttyCOM1` to `/dev/ttyCOM12`.
 
-<p align="center"><img src="images/EC954_rear_panel_annotated_EN.png" alt="Serial ports on the rear panel" width="80%"></p>
+<p align="center"><img src="images/EC954_rear_panel_terminal_EN.png" alt="Serial ports on the rear panel" width="80%"></p>
 
 <p align="center"><strong>Figure 4-44 Serial Ports on the Rear Panel</strong></p>
 
@@ -1122,25 +1146,25 @@ View serial port information:
 
 <p align="center"><strong>Figure 4-53 Serial Port Information</strong></p>
 
-Set the baud rate for COM1:
+Set the baud rate for P1:
 
 ```
 sudo stty -F /dev/ttyCOM1 ispeed 9600 ospeed 9600 cs8
 ```
 
-Set the baud rate for COM2:
+Set the baud rate for P2:
 
 ```
 sudo stty -F /dev/ttyCOM2 ispeed 9600 ospeed 9600 cs8
 ```
 
-Set the baud rate for COM3:
+Set the baud rate for P3:
 
 ```
 sudo stty -F /dev/ttyCOM3 ispeed 9600 ospeed 9600 cs8
 ```
 
-Set the baud rate for COM4:
+Set the baud rate for P4:
 
 ```
 sudo stty -F /dev/ttyCOM4 ispeed 9600 ospeed 9600 cs8
@@ -1156,9 +1180,9 @@ USB storage devices support hot-plugging. All partitions are automatically mount
 
 <p align="center"><img src="images/img_f901c407.webp" alt="USB mount example"></p>
 
-<p align="center"><strong>Figure 4-55 USB Mount Example</strong></p>
+<p align="center"><strong>Figure 4-54 USB Mount Example</strong></p>
 
-> **Warning**: Before disconnecting a USB mass storage device, enter the `sync` command to prevent data loss. Exit from the `/media/*` directory before disconnecting. If the automatic unmount fails, type `umount /media/usb*` to manually unmount the device.
+> **Warning**: Before disconnecting a USB mass storage device, run the `sync` command to prevent data loss, and exit the `/mnt/usb_<node>_<num>` directory. If the automatic unmount fails, run `sudo umount /mnt/usb_<node>_<num>` to unmount the device manually.
 
 ### 4.4.3 Micro SD Card
 
@@ -1166,7 +1190,7 @@ EC954 supports Micro SD storage cards. Hot-swap is not supported. All partitions
 
 <p align="center"><img src="images/img_dc0e5d69.webp" alt="Micro SD mount example"></p>
 
-<p align="center"><strong>Figure 4-56 Micro SD Mount Example</strong></p>
+<p align="center"><strong>Figure 4-55 Micro SD Mount Example</strong></p>
 
 ### 4.4.4 mSATA Hard Drive
 
@@ -1174,28 +1198,28 @@ To configure an mSATA hard drive, follow these steps.
 
 1. Log in to the system and execute `sudo fdisk -l` to locate the hard disk partition.
 
-<p align="center"><img src="images/img_35d8ab60.webp" alt="mSATA fdisk"></p>
+    <p align="center"><img src="images/img_35d8ab60.webp" alt="mSATA fdisk"></p>
 
-<p align="center"><strong>Figure 4-57 mSATA Partition Identification</strong></p>
+    <p align="center"><strong>Figure 4-56 mSATA Partition Identification</strong></p>
 
 2. Format the partition to the desired file system, such as ext4.
 
-<p align="center"><img src="images/img_58d1382a.webp" alt="mSATA mkfs"></p>
+    <p align="center"><img src="images/img_58d1382a.webp" alt="mSATA mkfs"></p>
 
-<p align="center"><strong>Figure 4-58 mSATA File System Format</strong></p>
+    <p align="center"><strong>Figure 4-57 mSATA File System Format</strong></p>
 
 3. Create a mount point, such as `/mnt/sda1`.
 4. Edit the `/etc/fstab` file and add the following line at the end:
 
 ```
-/dev/sda1 /mnt/sda1 ext4 defaults,nofail,x-system.device-timeout=1s 0 0
+/dev/sda1 /mnt/sda1 ext4 defaults,nofail,x-systemd.device-timeout=10s 0 0
 ```
 
 Replace `/dev/sda1` and `/mnt/sda1` with the actual device partition and mount point. Replace `ext4` with the actual file system format.
 
 <p align="center"><img src="images/img_19868179.webp" alt="mSATA fstab"></p>
 
-<p align="center"><strong>Figure 4-59 mSATA fstab Configuration</strong></p>
+<p align="center"><strong>Figure 4-58 mSATA fstab Configuration</strong></p>
 
 ### 4.4.5 CAN Bus Interface
 
@@ -1205,7 +1229,7 @@ CAN1 and CAN2 are 3-pin terminal blocks with the same pin assignment. When you f
 
 <p align="center"><img src="images/EC954_CAN_terminal_pinout.png" alt="CAN pin assignment" width="20%"></p>
 
-<p align="center"><strong>Figure 4-60 CAN Pin Assignment (Front Panel View)</strong></p>
+<p align="center"><strong>Figure 4-59 CAN Pin Assignment (Front Panel View)</strong></p>
 
 | Identification | Function Description |
 |:--------------:|----------------------|
@@ -1219,7 +1243,7 @@ Check the CAN device status using the `ip link` command.
 
 <p align="center"><img src="images/img_25e5af40.webp" alt="CAN1 status"></p>
 
-<p align="center"><strong>Figure 4-61 CAN1 Device Status</strong></p>
+<p align="center"><strong>Figure 4-60 CAN1 Device Status</strong></p>
 
 To configure CAN1, first shut down the device:
 
@@ -1245,7 +1269,7 @@ Check the CAN2 device status.
 
 <p align="center"><img src="images/img_3f49a982.webp" alt="CAN2 status"></p>
 
-<p align="center"><strong>Figure 4-62 CAN2 Device Status</strong></p>
+<p align="center"><strong>Figure 4-61 CAN2 Device Status</strong></p>
 
 To configure CAN2:
 
@@ -1261,7 +1285,7 @@ EC954 supports four digital inputs (DI0-DI3) and four digital outputs (DO0-DO3).
 
 <p align="center"><img src="images/img_bd459e67.webp" alt="Digital input interface" width="50%"></p>
 
-<p align="center"><strong>Figure 4-63 Digital Input Interface</strong></p>
+<p align="center"><strong>Figure 4-62 Digital Input Interface</strong></p>
 
 | Interface | Function | Description |
 |-----------|----------|-------------|
@@ -1273,7 +1297,7 @@ EC954 supports four digital inputs (DI0-DI3) and four digital outputs (DO0-DO3).
 
 <p align="center"><img src="images/img_bf3f2062.webp" alt="Digital output interface" width="50%"></p>
 
-<p align="center"><strong>Figure 4-64 Digital Output Interface</strong></p>
+<p align="center"><strong>Figure 4-63 Digital Output Interface</strong></p>
 
 | Interface | Function | Description |
 |-----------|----------|-------------|
@@ -1287,19 +1311,24 @@ Use the `dio_mgmt` command to control IO.
 
 <p align="center"><img src="images/img_c54cb440.webp" alt="dio_mgmt help"></p>
 
-<p align="center"><strong>Figure 4-65 dio_mgmt Command Help</strong></p>
+<p align="center"><strong>Figure 4-64 dio_mgmt Command Help</strong></p>
 
-Set an IO port to high or low:
+Set an output to high or low:
+
+```
+sudo dio_mgmt set DO0 HIGH
+sudo dio_mgmt set DO0 LOW
+```
 
 <p align="center"><img src="images/img_f44696ee.webp" alt="dioMgmt set"></p>
 
-<p align="center"><strong>Figure 4-66 dio_mgmt Set Output</strong></p>
+<p align="center"><strong>Figure 4-65 dio_mgmt Set Output</strong></p>
 
 Print the level information of the corresponding IO port:
 
 ```
-dio_mgmt show DI0
-dio_mgmt show DO0
+sudo dio_mgmt show DI0
+sudo dio_mgmt show DO0
 ```
 
 ### 4.4.7 GPS
@@ -1310,15 +1339,24 @@ To view GPS data, use one of the following methods.
 
 *Method 1*: Configure the serial port using `stty`, then use `cat` to output raw data.
 
+```
+sudo stty -F /dev/ttyS9 ispeed 115200 ospeed 115200 cs8
+sudo cat /dev/ttyS9
+```
+
 <p align="center"><img src="images/img_cb6acd64.webp" alt="GPS raw data"></p>
 
-<p align="center"><strong>Figure 4-67 GPS Raw Data Output</strong></p>
+<p align="center"><strong>Figure 4-66 GPS Raw Data Output</strong></p>
 
 *Method 2*: Use the `gnss` command to output parsed information such as time, longitude, and latitude.
 
+```
+sudo gnss
+```
+
 <p align="center"><img src="images/img_632a15be.webp" alt="GPS parsed data"></p>
 
-<p align="center"><strong>Figure 4-68 GPS Parsed Data</strong></p>
+<p align="center"><strong>Figure 4-67 GPS Parsed Data</strong></p>
 
 ### 4.4.8 Shutdown and Power On
 
@@ -1330,7 +1368,7 @@ Use the Linux `shutdown` command to stop all software and power down the system.
 
 <p align="center"><img src="images/img_dced5c0c.png" alt="shutdown command"></p>
 
-<p align="center"><strong>Figure 4-69 Shutdown Command</strong></p>
+<p align="center"><strong>Figure 4-68 Shutdown Command</strong></p>
 
 **Power On**
 
@@ -1348,7 +1386,7 @@ On the EC954, root user login is disabled for security reasons. `sudo` is a prog
 
 <p align="center"><img src="images/img_a9b6b0b9.webp" alt="sudo example"></p>
 
-<p align="center"><strong>Figure 4-71 Sudo Command Example</strong></p>
+<p align="center"><strong>Figure 4-69 Sudo Command Example</strong></p>
 
 ### 4.5.2 Firewall
 
@@ -1363,7 +1401,7 @@ TPM (Trusted Platform Module) is a hardware security module designed to provide 
 
 ### 4.6.1 Device Description File
 
-EC954 provides a JSON-format device information description file at `/tmp/ieos/etc/systeminfo.json`. Customers can query this file to obtain device node information for peripherals such as IO, LED, serial port, and others.
+EC954 provides a JSON-format device information description file at `/tmp/ieos/etc/system_info.json`. Customers can query this file to obtain device node information for peripherals such as IO, LED, serial port, and others.
 
 ### 4.6.2 IO Programming
 
@@ -1434,9 +1472,9 @@ Cross-compilation toolchain package: `gcc-linaro-6.3.1-2017.05-x86_64_aarch64-li
 
 1. Extract the toolchain package to `/opt` on the development machine.
 2. Edit `~/.bashrc` and append the following line:
-   ```
-   PATH=$PATH:/opt/gcc-linaro-6.3.1-2017.05-x86_64_aarch64-linux-gnu/bin
-   ```
+    ```
+    PATH=$PATH:/opt/gcc-linaro-6.3.1-2017.05-x86_64_aarch64-linux-gnu/bin
+    ```
 3. Execute `source ~/.bashrc` to apply the environment variables.
 
 **Example Makefile**:
@@ -1464,6 +1502,8 @@ clean:
 .PHONY: all clean
 ```
 
+> **Note**: Command lines in a Makefile must start with a Tab. If the Tab turns into spaces after you copy the text from the web page, change it back; otherwise `make` reports "missing separator".
+
 Execute `make` in the project directory to generate the target file.
 
 
@@ -1478,6 +1518,7 @@ Execute `make` in the project directory to generate the target file.
 **Device Role**: The EC954 acts as an edge gateway, responsible for collecting data from downstream devices, performing local preprocessing, and uploading data to the cloud via cellular network.
 
 **Configuration Steps**:
+
 1. Install the EC954 on a DIN rail or wall in the field cabinet.
 2. Connect cellular antennas and insert a SIM card.
 3. Power on the device and verify that the cellular network connection is successful.
@@ -1488,11 +1529,12 @@ Execute `make` in the project directory to generate the target file.
 8. Develop and deploy a data collection application using the programming guide.
 
 **Reference Chapters**:
-- [Cellular Network Configuration](#42-cellular-network-configuration)
+
+- [Cellular Network Configuration](#4222-cellular-network-configuration)
 - [Remote Device Management via DeviceLive](#scenario-4-remote-device-management-via-devicelive)
-- [Serial Ports](#4131-serial-ports)
-- [IO Programming](#4142-io-programming)
-- [Programming Guide](#414-programming-guide)
+- [Serial Ports](#441-serial-ports)
+- [IO Programming](#462-io-programming)
+- [Programming Guide](#46-programming-guide)
 
 ---
 
@@ -1503,11 +1545,11 @@ Execute `make` in the project directory to generate the target file.
 | Phenomenon | Possible Cause | Troubleshooting Steps | Reference Chapter |
 |------------|----------------|----------------------|-------------------|
 | Unable to connect to cellular network | SIM card not inserted or poorly connected | 1. Check SIM card insertion<br>2. Reinsert the SIM card | [SIM Card Installation](#224-sim-card-installation) |
-| Unable to connect to cellular network | APN parameter misconfiguration | 1. Verify APN parameters<br>2. Contact the carrier for correct APN | [Cellular Network Configuration](#42-cellular-network-configuration) |
+| Unable to connect to cellular network | APN parameter misconfiguration | 1. Verify APN parameters<br>2. Contact the carrier for correct APN | [Cellular Network Configuration](#4222-cellular-network-configuration) |
 | Unable to connect to cellular network | Weak or no signal | 1. Check antenna connections<br>2. Adjust device position | [Antenna Installation](#223-antenna-installation) |
 | Unable to open web interface | PC IP address not in same subnet | 1. Confirm PC and device are in the same subnet<br>2. Check device default IP | [Default Settings](#16-default-settings) |
 | Unable to open web interface | Browser compatibility issue | 1. Use a recommended browser (Chrome)<br>2. Clear browser cache | [First-Time Access](#228-first-time-access) |
-| Wi-Fi Station connection fails | Incorrect SSID or password | 1. Verify SSID and password<br>2. Rescan and reconfigure | [Wi-Fi Station Configuration](#43-wi-fi-station-configuration) |
+| Wi-Fi Station connection fails | Incorrect SSID or password | 1. Verify SSID and password<br>2. Rescan and reconfigure | [Wi-Fi Station Configuration](#4223-wi-fi) |
 | Ethernet communication failure | IP configuration error | 1. Check IP address, netmask, and gateway<br>2. Verify cable connection | [Ethernet Configuration](#scenario-3-ethernet-configuration) |
 
 ### 2 System Issues
@@ -1515,7 +1557,7 @@ Execute `make` in the project directory to generate the target file.
 | Phenomenon | Possible Cause | Troubleshooting Steps | Reference Chapter |
 |------------|----------------|----------------------|-------------------|
 | STATUS indicator off after power-on | System startup failure | 1. Check power supply voltage<br>2. Perform factory restore | [Restore Factory Settings](#15-restore-factory-settings) |
-| Unable to log in via SSH | Incorrect username or password | 1. Verify default credentials<br>2. Check if the account is locked | [User Account Management](#410-user-account-management) |
+| Unable to log in via SSH | Incorrect username or password | 1. Verify default credentials<br>2. Check if the account is locked | [User Account Management](#41-user-account-management) |
 | Factory restore incomplete | Device powered off during restore | 1. Do not power off during the 30-second restore window<br>2. Repeat factory restore procedure | [Restore Factory Settings](#15-restore-factory-settings) |
 | DeviceLive platform shows device offline | Cloud management disabled | 1. Check cloud management enable status<br>2. Verify cloud server address | [Remote Device Management](#scenario-4-remote-device-management-via-devicelive) |
 
@@ -1545,28 +1587,28 @@ Execute `make` in the project directory to generate the target file.
 | `useradd` | Create user account | `sudo useradd -m -G sudo -s /bin/bash test1` |
 | `userdel` | Delete user account | `sudo userdel test1` |
 | `passwd` | Change password | `sudo passwd test1` |
-| `uname -a` | Query firmware version | `uname -a` |
+| `ecversion` | Query firmware version | `ecversion` / `ecversion -a` |
 | `df -h` | View disk space | `df -h` |
-| `devinfo` | Query product model | `devinfo` |
-| `date` | Set system time | `date 052314302024` |
+| `devinfo` | Query product model | `sudo devinfo` |
+| `date` | Set system time | `sudo date 052314302024` |
 | `hwclock` | Set RTC time | `sudo hwclock --systohc` |
 | `tzselect` | Interactive time zone selection | `tzselect` |
 | `stty` | Configure serial port | `sudo stty -F /dev/ttyCOM1 9600 cs8` |
 | `ip link` | Configure CAN interface | `sudo ip link set can0 up type can bitrate 125000` |
-| `dio_mgmt` | Control digital IO | `dio_mgmt set DO0 HIGH` |
-| `gnss` | Query GPS information | `gnss` |
+| `dio_mgmt` | Control digital IO | `sudo dio_mgmt set DO0 HIGH` |
+| `gnss` | Query GPS information | `sudo gnss` |
 | `sync` | Synchronize cached writes | `sync` |
 | `shutdown` | Shutdown system | `sudo shutdown -h now` |
-| `restore` | Restore factory settings | `sudo restore` |
+| `update reset` | Restore factory settings | `sudo update reset` |
 
 ### 2 IEOS Service Control
 
 | Command | Function |
 |---------|----------|
-| `systemctl stop ieos_daemon` | Stop IEOS for current session |
-| `systemctl disable ieos_daemon` | Disable IEOS from starting on boot |
-| `systemctl start ieos_daemon` | Start IEOS |
-| `systemctl enable ieos_daemon` | Enable IEOS to start on boot |
+| `sudo systemctl stop ieos_daemon` | Stop IEOS for current session |
+| `sudo systemctl disable ieos_daemon` | Disable IEOS from starting on boot |
+| `sudo systemctl start ieos_daemon` | Start IEOS |
+| `sudo systemctl enable ieos_daemon` | Enable IEOS to start on boot |
 
 ---
 
@@ -1587,12 +1629,12 @@ Execute `make` in the project directory to generate the target file.
 
 1. When IEOS is enabled, it takes over network and system management. Native Linux commands may be overwritten or ineffective.
 2. It is recommended to use the IEOS web interface for configurations supported by IEOS.
-3. For configurations not supported by IEOS (such as VPN), disable IEOS using `systemctl stop ieos_daemon` and configure via native Linux commands.
+3. For configurations not supported by IEOS, disable IEOS using `sudo systemctl stop ieos_daemon` and configure via native Linux commands.
 
 ### Question 4: What are the device nodes for the serial ports?
 
 1. According to the serial port configuration chapter, P1-P12 correspond to `/dev/ttyCOM1` to `/dev/ttyCOM12`.
-2. The exact device node names for all interfaces can be queried from `/tmp/ieos/etc/systeminfo.json`.
+2. The exact device node names for all interfaces can be queried from `/tmp/ieos/etc/system_info.json`.
 
 ### Question 5: How to perform a safe shutdown?
 

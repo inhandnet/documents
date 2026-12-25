@@ -1,4 +1,4 @@
-EC942 Quick Start Guide
+# EC942 Quick Start Guide
 
 # Part One: Quick Installation (Visual Step-by-Step)
 
@@ -12,7 +12,7 @@ EC942 Quick Start Guide
 | Power | **12~48 V DC**, terminals **V+ / V−** (or specified adapter); **PWR solid red** means powered on. |
 | SIM / Micro SD | **Must power off** to install or remove; **hot-swap is not supported**. Remove screws and protective cover first. |
 | Cellular / WLAN / GNSS Antennas | Tighten according to **silkscreen** on enclosure; standard qty varies by model (see Product Specification Ordering Information). |
-| USB Storage | Run `sync` and exit `/media/*` before disconnecting to prevent data loss. |
+| USB Storage | Run `sync` and exit `/mnt/usb_<node>_<num>` before disconnecting to prevent data loss. |
 | Factory Reset | **Do not power off** during the 30-second restart after factory reset, or files may be corrupted. |
 
 ## Step 1: Check the Panel and Interface Layout
@@ -66,7 +66,7 @@ The EC942 comes with a DIN rail mounting plate pre-installed on the rear panel (
 After applying power, observe the front panel LEDs:
 
 - **PWR** solid red → Device is powered on.
-- **STATUS** green flashing → System is starting normally.
+- **STATUS** flashing → The system has started normally.
 
 If STATUS is off or WARN/ERROR is flashing, refer to **§2.3** to troubleshoot.
 
@@ -74,21 +74,21 @@ If STATUS is off or WARN/ERROR is flashing, refer to **§2.3** to troubleshoot.
 
 1. Set your PC's IP address to the **same subnet** as the corresponding EC942 port.
 
-   | Port | Default IP |
-   | :---: | :---: |
-   | ETH 1 | 192.168.3.100 |
-   | ETH 2 | 192.168.4.100 |
+    | Port | Default IP |
+    | :---: | :---: |
+    | ETH 1 | 192.168.3.100 |
+    | ETH 2 | 192.168.4.100 |
 
 2. Open a browser and navigate to the login address (using ETH 2 as an example):  
-   `https://192.168.4.100:9100`
+    `https://192.168.4.100:9100`
 3. Enter the initial login credentials:
-   - Username: **adm**
-   - Password: **123456**
+    - Username: **adm**
+    - Password: **123456**
 4. If the browser warns about the certificate, choose to continue.
 
 ![Web login](images/img_05a9ae0a.png)
 
-> Not all EC942 models support Web management. Please refer to the "Ordering Guide" section of the *EC942 Edge Computer_Prdt Spec* for specific support.  
+> Not all EC942 models support Web management. Please refer to the "Ordering Information" section of the *EC942 Series Edge Computer Product Specification* for specific support.  
 > For SSH command-line login, see **§2.7**.
 
 ## Installation Checklist
@@ -111,16 +111,16 @@ If you cannot log in, check whether the PC subnet matches the table above and wh
 | No. | Name | Qty | Unit | Remarks |
 | :---: | --- | :---: | :---: | --- |
 | 1 | EC942 Host | 1 | pc | — |
-| 3 | Wi-Fi Antenna | 1 | pc | Standard Equipment (Depending on the device model) |
-| 4 | GNSS Antenna | 1 | pc | Standard Equipment (Depending on the device model) |
-| 5 | Cellular Antenna | 1 | pc | Standard Equipment (Depending on the device model) |
-| 6 | Warranty Card | 1 | pc | — |
+| 2 | Wi-Fi Antenna | 1 | pc | Standard Equipment (Depending on the device model) |
+| 3 | GNSS Antenna | 1 | pc | Standard Equipment (Depending on the device model) |
+| 4 | Cellular Antenna | 1 | pc | Standard Equipment (Depending on the device model) |
+| 5 | Warranty Card | 1 | pc | — |
 
 **Optional Accessories**
 
 | No. | Name | Qty | Unit | Remarks |
 | :---: | --- | :---: | :---: | --- |
-| 2 | Power Adapter | 1 | pc | Optional Equipment |
+| 1 | Power Adapter | 1 | pc | Optional Equipment |
 
 > The wall-mounting kit must be purchased separately.
 
@@ -150,8 +150,8 @@ The EC942 front panel has 12 LEDs indicating power and system operation status.
 | STATUS | System operating status indicator light | When the system starts normally, the STATUS flashes. If the system fails to start due to an exception in the system startup phase, or when the factory recovery operation has not been completed, STATUS is solid off. |
 | WARN | Warning indicator light | When the system has a warning abnormality, the WARN light flashes. Warning abnormalities include: the factory reset has not been completed; and the dialing abnormality (the cellular function needs to be turned on). |
 | Error | Error indicator light | When an Error occurs, the error indicator flashes. Errors include: Factory restoration is not complete. |
-| SIM1 | SIM1 card indicator | Select SIM card 1 for dialing, select SIM card 2 for dialing or turn off dialing, long off. |
-| SIM2 | SIM1 card indicator light, always on if selected | When SIM card 2 is selected for dialing, it is always on. When SIM card 1 is selected for dialing or dialing off, it will be long off. |
+| SIM1 | SIM1 card indicator | When SIM card 1 is selected for dialing, it is always on. When SIM card 2 is selected for dialing or dialing is off, it is off. |
+| SIM2 | SIM2 card indicator | When SIM card 2 is selected for dialing, it is always on. When SIM card 1 is selected for dialing or dialing is off, it is off. |
 | User1 | User Programmable indicator LED 1 | It is off by default and can be controlled by user programming |
 | User2 | User Programmable indicator LED 2 | It is off by default and can be controlled by user programming |
 | 4G/5G | Cellular connection status indicator | Keep on after successful dialing |
@@ -233,7 +233,7 @@ EC942 has 2 RJ45 Ethernet ports, supporting 10M/100M/1000M adaptive rates.
 
 **Power**
 
-EC942 supports **12~48 VDC** power supply. After removing the built-in power adapter from the accessory box, insert the adapter terminal into the DC port of EC942, and then connect the power adapter. When the PWR power indicator light remains on, it indicates that the device has been powered on normally.
+EC942 supports **12~48 VDC** power supply. Take the power adapter out of the accessory box, insert the adapter terminal into the DC port of EC942, and then connect the power adapter. When the PWR power indicator light remains on, it indicates that the device has been powered on normally.
 
 ![DC Input](images/img_ccc85a01.png)
 
@@ -265,11 +265,11 @@ EC942 has one CAN bus interface and supports CAN 2.0A/B standard. It is compatib
 | CAN-L | CAN low-level data line |
 | GND | Grounding |
 
-> Not all EC942 models support CAN interface. Please refer to the "Ordering Guide" section of the *EC942 Edge Computer_Prdt Spec* for specific support.
+> Not all EC942 models support CAN interface. Please refer to the "Ordering Information" section of the *EC942 Series Edge Computer Product Specification* for specific support.
 
 ### 2.5.3 RS-485 DIP Switch
 
-The DIP switch controls the pull-up and pull-down resistors of the 485 bus, and can be selected to increase the number of loaded devices on the 485 bus. Enabling the terminal matching resistor helps suppress signal reflections and improve communication stability, but in some scenarios it may reduce the number of devices that can be connected to the bus.
+The DIP switch controls the pull-up, pull-down, and terminal matching resistors of the 485 bus. The pull-up and pull-down resistors improve noise immunity and compatibility, but enabling them reduces the number of devices that can be connected to the bus. Enabling the terminal matching resistor helps suppress signal reflections and improve communication stability, but in some scenarios it may reduce the number of devices that can be connected to the bus.
 
 ![DIP Switch](images/img_20b7e725.png)
 
@@ -285,14 +285,14 @@ The DIP switch controls the pull-up and pull-down resistors of the 485 bus, and 
 
 | Interface identification | Features | Description |
 | --- | --- | --- |
-| PCOM | Power supply common terminal | 4-way digital input DI, Dry contact state "1" : Closed dry contact state "0" : disconnected Wet contact state "1" :+10~+30V/-30 ~ -10VDC Wet contact state "0" : 0 ~ +3V/-3 ~ 0V Isolate 3000VDC |
+| PCOM | Power supply common terminal | 4 digital inputs (DI)<br>Dry contact state "1": closed; "0": open<br>Wet contact state "1": +10 to +30 V / -30 to -10 VDC<br>Wet contact state "0": 0 to +3 V / -3 to 0 V<br>Isolation: 3000 VDC |
 | DGND | Power reference ground | |
-| DICOM | Input public side | |
+| DICOM | Input common terminal | |
 | DI0 | Digital input port 0 | |
 | DI1 | Digital input port 1 | |
 | DI2 | Digital input port 2 | |
 | DI3 | Digital input port 3 | |
-| NC | nothing | |
+| NC | Not connected | |
 
 Wiring is as follows:
 
@@ -306,7 +306,7 @@ Wiring is as follows:
 
 | Interface Identification | Features | Description |
 | --- | --- | --- |
-| DO0 | Digital output port 0 | 4-way digital onput DO, Isolated 3000VDC |
+| DO0 | Digital output port 0 | 4 digital outputs (DO), isolation: 3000 VDC |
 | DGND | Power reference ground | |
 | DO1 | Digital output port 1 | |
 | DGND | Power reference ground | |
@@ -319,15 +319,15 @@ The wiring method is as follows:
 
 ![DO wiring](images/img_7a5a04de.png)
 
-> Not all EC942 models support digital input/output interfaces. Please refer to the "Ordering Guide" section of the *EC942 Edge Computer_Prdt Spec* for specific support.
+> Not all EC942 models support digital input/output interfaces. Please refer to the "Ordering Information" section of the *EC942 Series Edge Computer Product Specification* for specific support.
 
 ### 2.5.6 Cellular SIM and Antennas
 
 **SIM / Micro SD Card Slot**
 
-EC942 supports 2 SIM card slots for cellular communication and 1 Micro SD card slot for expanding device capacity. Both SIM cards and Micro SD cards do not support hot swapping and need to be plugged and unplugged in the event of a power outage. Before installation, screws and protective covers need to be removed. Press and insert the SIM card or Micro SD card into the card slot.
+EC942 supports 2 SIM card slots for cellular communication and 1 Micro SD card slot for expanding device capacity. SIM cards and Micro SD cards do not support hot swapping. Insert or remove them only when the device is powered off. Before installation, screws and protective covers need to be removed. Press and insert the SIM card or Micro SD card into the card slot.
 
-After inserting the SD card and powering on the device, the system will automatically mount all partitions to the `/mnt/path`, and the naming format of the mounting folder is `sd_<node>_<num>`.
+After inserting the SD card and powering on the device, the system will automatically mount all partitions to the `/mnt/` path, and the naming format of the mounting folder is `sd_<node>_<num>`.
 
 **Antenna Interfaces**
 
@@ -351,17 +351,17 @@ The product model shown in the figure is EC942-H-LQA8-B, which supports 7 antenn
 
 EC942 provides two USB 2.0 Host interfaces, mainly used for expanding storage devices, connecting mice, and keyboards.
 
-EC942 supports hot swapping of USB storage devices. It will automatically mount all partitions. EC942 will partition all USB storage devices and mount them to the `/mnt/path`. The naming format for the mounting folder is `usb1<node>_<num>`. Among them, `<node>` is the device node name of the partition, and `<num>` can be a number from 0 to 9.
+EC942 supports hot swapping of USB storage devices. It mounts all partitions of USB storage devices automatically to the `/mnt/` path. The naming format for the mounting folder is `usb_<node>_<num>`. Among them, `<node>` is the device node name of the partition, and `<num>` can be a number from 0 to 9.
 
-> **Attention:** Before disconnecting a USB mass storage device, remember to enter the `sync` synchronization command to prevent data loss. When you disconnect the storage device, please exit from the `/media/*` directory. If you stay in `/media/USB*`, the automatic uninstallation process will fail. If this situation occurs, please type `umount /media/USB*` to manually uninstall the device.
+> **Attention:** Before disconnecting a USB mass storage device, run the `sync` command to prevent data loss, and exit the `/mnt/usb_<node>_<num>` directory. If you stay in this directory, the automatic unmount fails. In this case, run `sudo umount /mnt/usb_<node>_<num>` to unmount the device manually.
 
 **Micro SD**
 
-Micro SD cards do not support hot swapping and must be plugged and unplugged in the event of a power outage. After inserting the SD card and powering on the device, the system will automatically mount all partitions to the `/mnt/path`, and the naming format of the mounting folder is `sd_<node>_<num>`.
+Micro SD cards do not support hot swapping. Insert or remove them only when the device is powered off. After inserting the SD card and powering on the device, the system will automatically mount all partitions to the `/mnt/` path, and the naming format of the mounting folder is `sd_<node>_<num>`.
 
 ### 2.5.8 mSATA Hard Drive Expansion
 
-EC942 supports mSATA hard drives, which are not equipped by default at the factory. If users have high-capacity storage needs and need to purchase mSATA hard drives themselves, they can also consult InHand for mSATA purchasing.
+EC942 supports mSATA hard drives, which are not equipped by default at the factory. If you need high-capacity storage, purchase an mSATA hard drive separately or contact InHand to purchase one.
 
 The installation steps are as follows:
 
@@ -369,7 +369,7 @@ Step 1: Use a screwdriver to open the protective case of the hard drive, and aft
 
 ![mSATA step 1a](images/img_815c12e9.png) ![mSATA step 1b](images/img_0a344453.png)
 
-Step 2: Align the hard drive with the slot, push it to the right and snap it into place; Remove the screw (M2) to secure the left side of the hard drive.
+Step 2: Align the hard drive with the slot, push it to the right and snap it into place; Use the M2 screw to secure the left side of the hard drive.
 
 ![mSATA step 2a](images/img_e8ce52cf.png) ![mSATA step 2b](images/img_e1ba821b.png)
 
@@ -380,12 +380,12 @@ Step 3: Reinstall the removed protective casing back into EC942.
 | Item | Specification |
 | --- | --- |
 | Input Voltage | 12-48 VDC (dual pin terminals, V+, V -) |
-| Standby Power | 120mA-200mA@12V |
-| Working Power | 150mA-320mA@12V |
-| Peak Power | 320mA@12.0V |
-| Working Temperature | -20-70 ℃ (-4-158 ℉) |
-| Storage Temperature | -40-85℃（-40-185℉） |
-| Ambient Humidity | 5~95% (without frost) |
+| Standby Power | 120 mA to 200 mA @ 12 V |
+| Working Power | 150 mA to 320 mA @ 12 V |
+| Peak Power | 320 mA @ 12 V |
+| Working Temperature | -20 to 70 ℃ (-4 to 158 ℉) |
+| Storage Temperature | -40 to 85 ℃ (-40 to 185 ℉) |
+| Ambient Humidity | 5% to 95% (non-condensing) |
 
 ## 2.7 First Login and Factory Reset
 
@@ -393,21 +393,21 @@ Step 3: Reinstall the removed protective casing back into EC942.
 
 1. Interconnect EC942 with PC using an Ethernet cable, and set the PC's IP address to the same network segment as the device interface.
 
-   | Port | Default IP |
-   | :---: | :---: |
-   | ETH 1 | 192.168.3.100 |
-   | ETH 2 | 192.168.4.100 |
+    | Port | Default IP |
+    | :---: | :---: |
+    | ETH 1 | 192.168.3.100 |
+    | ETH 2 | 192.168.4.100 |
 
 2. Open a browser and navigate to the login address (using ETH 2 as an example):  
-   `https://192.168.4.100:9100`
+    `https://192.168.4.100:9100`
 3. Enter the initial login credentials:
-   - Username: **adm**
-   - Password: **123456**
+    - Username: **adm**
+    - Password: **123456**
 4. If the browser warns about the certificate, choose to continue.
 
 ![Web login](images/img_05a9ae0a.png)
 
-> Not all EC942 models support the WEB interface management function. Please refer to the "Ordering Guide" section of the *EC942 Edge Computer_Prdt Spec* for specific support.
+> Not all EC942 models support the WEB interface management function. Please refer to the "Ordering Information" section of the *EC942 Series Edge Computer Product Specification* for specific support.
 
 ### SSH Login
 
@@ -415,7 +415,12 @@ Click on the link [http://www.chiark.greenend.org.uk/~sgtatham/putty/download.ht
 
 ![SSH connection](images/img_4e21fee7.png)
 
-### Factory Reset Status
+### Factory Reset
+
+1. Press and hold the factory reset button for 10 to 20 seconds until the WARN indicator stays on.
+2. Release the button after the WARN indicator stays on.
+3. The ERROR indicator flashes several times, and the device restarts to perform the factory reset.
+4. After the restart, the WARN and ERROR indicators flash and STATUS is off. After about 30 seconds, WARN and ERROR stop flashing and STATUS starts flashing. The factory reset is complete.
 
 After restoring the factory settings, the system will undergo a restart. After the restart is completed, the factory reset is not complete. At this time, the WARN light and ERROR flash, and the STATUS goes out. In this state, the device cannot be powered off, otherwise it may cause some files to be lost and affect system functions. This state will last for 30 seconds. After the factory is restored, WARN and ERROR will turn off, and STATUS will flash.
 
@@ -424,7 +429,7 @@ After restoring the factory settings, the system will undergo a restart. After t
 | Need | Where to Go |
 | --- | --- |
 | Product introduction, USB/SD details, configuration and troubleshooting | *EC942 User Manual* |
-| Ordering and antenna models | *EC942 Edge Computer_Prdt Spec* |
+| Ordering and antenna models | *EC942 Series Edge Computer Product Specification* |
 | Software and announcements | [www.inhand.com](http://www.inhand.com) |
 
 ## 2.9 Legal Information

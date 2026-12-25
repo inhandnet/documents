@@ -28,9 +28,9 @@ The content of this user manual is protected by copyright law. Copyright belongs
 | `【 】` | Indicates a menu or page name | Enter the 【System Settings】page |
 
 ### Technical Support
-Email: support@inhandnetworks.com
+Email: support@inhandnetworks.com
 
-URL: www.inhand.com
+URL: www.inhand.com
 
 ### How to Use This Manual
 
@@ -57,7 +57,7 @@ URL: www.inhand.com
 
 ### 1.1 Overview
 
-The EC942 series edge computer is a lightweight AI-accelerated edge computing device developed by InHand Networks for industrial Internet of Things applications. It is equipped with an ARM Cortex-A55 quad-core processor operating at 2.0 GHz, with 4 GB RAM and 16 GB eMMC as standard configuration, providing a powerful computing platform. The device runs a distributed Linux operating system, which provides a flexible and diverse secondary development environment. Security features such as Secure Boot and TPM 2.0 are supported to ensure software and data security. The built-in InHand DeviceSupervisor Agent (DSA) service enables data collection, processing, and cloud deployment, and supports integration with the DeviceLive cloud management platform. This manual covers the EC900 series of ARM-based edge computers and provides complete instructions for all supported models. Before referring to the relevant sections, verify that the hardware specifications of the specific computer model support the features and settings described.
+The EC942 series edge computer is a lightweight AI-accelerated edge computing device developed by InHand Networks for industrial Internet of Things applications. It is equipped with an ARM Cortex-A55 quad-core processor operating at 2.0 GHz, with 4 GB RAM and 16 GB eMMC as standard configuration, providing a powerful computing platform. The device runs a Linux distribution (Debian 10), which provides a flexible and diverse secondary development environment. Security features such as Secure Boot and TPM 2.0 are supported to ensure software and data security. The built-in InHand DeviceSupervisor Agent (DSA) service enables data collection, processing, and cloud deployment, and supports integration with the DeviceLive cloud management platform. This manual covers the EC942 series of ARM-based edge computers and provides complete instructions for all supported models. Before referring to the relevant sections, verify that the hardware specifications of the specific computer model support the features and settings described.
 
 ### 1.2 Packing List
 
@@ -99,7 +99,7 @@ The main interfaces are summarized in the following table.
 | Reset | Right panel | Factory reset button |
 | Power | Right panel | Power on/off button |
 
-> **Note**: Not all EC942 models support the CAN interface, digital input/output interfaces, or the WEB interface management function. Refer to the "Ordering Guide" section of the EC942 Edge Computer Product Specification for specific support details.
+> **Note**: Not all EC942 models support the CAN interface, digital input/output interfaces, or the WEB interface management function. Refer to the "Ordering Information" section of the EC942 Edge Computer Product Specification for specific support details.
 
 ### 1.4 LED Indicator Description
 
@@ -144,7 +144,7 @@ In addition to the combination of L1, L2, and L3 signal indicators for cellular 
 
 After factory restoration is initiated, the system restarts. During the restart completion phase, the factory restoration is not yet complete. At this time, the WARN and Error indicators blink, and the STATUS indicator is off. In this state, the device must not be powered off; otherwise, some files may be lost and system functionality may be affected. This state lasts approximately 30 seconds. After factory restoration completes, the WARN and Error indicators turn off, and the STATUS indicator starts flashing.
 
-### 1.6 Factory Reset
+### 1.5 Factory Reset
 
 Factory reset can be performed via the reset button located on the device right panel.
 
@@ -156,7 +156,7 @@ Factory reset can be performed via the reset button located on the device right 
 
 > **Caution**: Do not power off the device while the WARN and Error indicators are blinking and the STATUS indicator is off. Powering off during this state may cause file loss and affect system functionality.
 
-### 1.7 Default Settings
+### 1.6 Default Settings
 
 | Parameter | Default Value |
 |-----------|---------------|
@@ -202,7 +202,7 @@ The following tools and materials are required for installation:
 
 ### 2.2 Installation Guide
 
-**DIN Rail Installation**
+#### 2.2.1 DIN Rail Installation
 
 The DIN rail mounting plate is attached to the EC942 rear panel (fixed with M3 × 6 mm screws). The installation steps are as follows:
 
@@ -213,7 +213,7 @@ The DIN rail mounting plate is attached to the EC942 rear panel (fixed with M3 �
 
 <p align="center"><strong>Figure 2-1 DIN Rail Installation</strong></p>
 
-**Wall Mounting Installation**
+#### 2.2.2 Wall Mounting Installation
 
 The EC942 can be installed using a wall mounting kit, which must be purchased separately. Two wall mounting methods are supported.
 
@@ -251,7 +251,7 @@ Step 2: After the wall mounting installation kit is successfully installed on th
 
 <p align="center"><strong>Figure 2-6 Wall Mounting Method 2 — Step 2</strong></p>
 
-**Antenna Installation**
+#### 2.2.3 Antenna Installation
 
 The EC942 has a total of 7 antenna interfaces. The number of antennas included varies by model. Refer to the "Ordering Information" section of the EC942 Series Edge Computer Product Specification for antenna support details for the specific model.
 
@@ -267,7 +267,7 @@ The EC942 has a total of 7 antenna interfaces. The number of antennas included v
 
 Screw the required antenna into the corresponding SMA antenna interface to complete the antenna installation.
 
-**SIM Card and Micro SD Card Installation**
+#### 2.2.4 SIM Card and Micro SD Card Installation
 
 The EC942 supports 2 SIM card slots for cellular communication and 1 Micro SD card slot for expanding device capacity. Both SIM cards and Micro SD cards do not support hot swapping and must be inserted or removed only when the device is powered off.
 
@@ -275,9 +275,9 @@ Before installation, screws and protective covers need to be removed. Press and 
 
 > **Caution**: SIM cards and Micro SD cards must not be hot swapped. Power off the device before inserting or removing cards.
 
-**Power Connection**
+#### 2.2.5 Power Connection
 
-The EC942 supports 12–48 VDC power supply. After removing the built-in power adapter from the accessory box, insert the adapter terminal into the DC port of the EC942, and then connect the power adapter.
+The EC942 supports 12–48 VDC power supply. Take the power adapter out of the accessory box, insert the adapter terminal into the DC port of the EC942, and then connect the power adapter.
 
 <p align="center"><img src="images/img_ccc85a01.webp" alt="EC942 DC input power connection" width="20%"></p>
 
@@ -285,7 +285,7 @@ The EC942 supports 12–48 VDC power supply. After removing the built-in power a
 
 When the PWR power indicator remains on, the device has been powered on normally.
 
-** mSATA Hard Drive Installation (Optional)**
+#### 2.2.6 mSATA Hard Drive Installation (Optional)
 
 The EC942 supports mSATA hard drives. The factory default configuration does not include an mSATA hard drive. If high-capacity storage is required, an mSATA hard drive must be purchased separately.
 
@@ -301,7 +301,7 @@ Step 1: Use a screwdriver to open the protective case of the hard drive. After d
 
 <p align="center"><strong>Figure 2-9 mSATA Installation — Slot Exposed</strong></p>
 
-Step 2: Align the hard drive with the slot, push it to the right and snap it into place. Remove the screw (M2) to secure the left side of the hard drive.
+Step 2: Align the hard drive with the slot, push it to the right and snap it into place. Use the M2 screw to secure the left side of the hard drive.
 
 <p align="center"><img src="images/img_e8ce52cf.webp" alt="mSATA hard drive aligned with slot" width="20%"></p>
 
@@ -317,7 +317,7 @@ Step 3: Reinstall the removed protective casing back into the EC942.
 
 After installation and power-on, the EC942 can be accessed via Ethernet for management.
 
-**Ethernet Connection**
+#### 2.3.1 Ethernet Connection
 
 Connect one end of an Ethernet cable to any network port of the EC942, and the other end to the computer's network port. Set the computer's IP address to the same network segment as the device interface.
 
@@ -332,7 +332,7 @@ Connect one end of an Ethernet cable to any network port of the EC942, and the o
 
 > **Note**: The computer's Ethernet port IP address must be configured within the same subnet as the target device port. For ETH 1, use the 192.168.3.0/24 subnet. For ETH 2, use the 192.168.4.0/24 subnet.
 
-**SSH Access**
+#### 2.3.2 SSH Access
 
 The EC942 supports SSH connections over Ethernet.
 
@@ -375,11 +375,11 @@ The default SSH login credentials are as follows:
 >
 > **Note**: For security reasons, it is recommended to disable the default user account and create a custom account after initial login.
 
-**Web Access**
+#### 2.3.3 Web Access
 
 The EC942 supports IEOS-based web interface management. IEOS is a self-developed network management and system management program developed by InHand that runs on Linux systems. IEOS provides web interface services.
 
-> **Note**: Not all EC942 models support the WEB interface management function. Refer to the "Ordering Guide" section of the EC942 Edge Computer Product Specification for specific support details.
+> **Note**: Not all EC942 models support the WEB interface management function. Refer to the "Ordering Information" section of the EC942 Edge Computer Product Specification for specific support details.
 
 The following example uses the ETH 2 default address. The device login information is as follows:
 
@@ -416,16 +416,19 @@ After completing installation and initial access, verify the following items:
 **Estimated Time**: Approx. 5 minutes.
 
 **Operation Steps**:
+
 1. Configure the PC Ethernet port IP address in the same subnet as the EC942 (192.168.3.0/24 for ETH 1 or 192.168.4.0/24 for ETH 2).
 2. Verify connectivity by pinging the device IP address (192.168.3.100 or 192.168.4.100).
 3. Access the device via SSH using username `edge` and password `security@edge`.
 4. Alternatively, access the web management interface at `https://192.168.4.100:9100` using username `adm` and password `123456`.
 
 **Verification Method**:
+
 1. The SSH terminal displays the prompt `edge@edge-computer:~$`.
 2. The web management login page loads successfully and the dashboard is accessible after login.
 
 **Common Issues**:
+
 - Connection failure: Verify the PC IP address is in the same subnet as the device port.
 - Authentication failure: Verify the correct username and password are used. Note that SSH and web use different credentials.
 - Login page inaccessible: Verify the device model supports web management.
@@ -439,19 +442,22 @@ After completing installation and initial access, verify the following items:
 **Estimated Time**: Approx. 5 minutes.
 
 **Operation Steps**:
+
 1. Log in to the web management interface.
 2. Navigate to 【Network】→【Cellular】.
 3. Verify that the cellular function is enabled.
-4. Configure APN parameters if using a dedicated network card (obtain APN details from the carrier).
+4. Configure APN parameters if using a private network SIM card (obtain APN details from the carrier).
 5. For dual-SIM models, enable Dual SIM and configure the main SIM and failover settings.
 6. Enable ICMP probing to detect and recover from false connections. Configure the probe server addresses, interval, timeout, and retry count.
 7. Save the configuration and wait for the connection to establish.
 
 **Verification Method**:
+
 1. The cellular status page displays the assigned IP address, IMEI, IMSI, and signal strength.
 2. External addresses are reachable via the network diagnostic ping function or native ICMP tools.
 
 **Common Issues**:
+
 - SIM card not recognized: Power off the device and verify the SIM card is properly inserted.
 - APN parameter incorrect: Contact the carrier to obtain the correct APN, username, and password.
 - Weak signal: Verify cellular antennas are properly connected and positioned.
@@ -466,6 +472,7 @@ After completing installation and initial access, verify the following items:
 **Estimated Time**: Approx. 5 minutes.
 
 **Operation Steps**:
+
 1. Log in to the web management interface.
 2. Navigate to 【Network】→【Wi-Fi Station】.
 3. Enable Wi-Fi.
@@ -475,10 +482,12 @@ After completing installation and initial access, verify the following items:
 7. Save the configuration.
 
 **Verification Method**:
+
 1. The Wi-Fi status page shows the assigned IP address, gateway, and DNS.
 2. Network connectivity is confirmed by pinging external addresses through the Wi-Fi interface.
 
 **Common Issues**:
+
 - Connection failure: Verify the SSID and password are correct.
 - Authentication failure: Confirm the access point supports the selected authentication and encryption method.
 - Weak signal: Reposition the device or antenna to improve signal strength.
@@ -492,6 +501,7 @@ After completing installation and initial access, verify the following items:
 **Estimated Time**: Approx. 5 minutes.
 
 **Operation Steps (via Web)**:
+
 1. Log in to the web management interface.
 2. Navigate to 【Network】→【Ethernet】.
 3. Select the interface to configure (eth1 or eth2).
@@ -500,16 +510,19 @@ After completing installation and initial access, verify the following items:
 6. Save the configuration.
 
 **Operation Steps (via Command Line)**:
+
 1. Stop IEOS if it is enabled: `sudo systemctl stop ieos_daemon`.
 2. Edit the interface configuration file: `sudo vim /etc/network/interfaces.d/eth1` (or `eth2`).
 3. For static IP, set `address`, `netmask`, and `gateway`; for dynamic IP, set `iface eth1 inet dhcp`.
 4. Restart the network service: `sudo /etc/init.d/networking restart`.
 
 **Verification Method**:
+
 1. The interface displays the correct IP address in the route status page or via the `ip addr` command.
 2. Network connectivity is confirmed by pinging the gateway and external addresses.
 
 **Common Issues**:
+
 - IP address conflict: Verify the configured address is not in use by another device.
 - Incorrect subnet mask: Ensure the netmask matches the network segment.
 - Gateway unreachable: Verify the gateway IP address is correct and reachable.
@@ -594,7 +607,7 @@ The EC942 runs Debian 10 and supports native Linux commands for network manageme
 
 IEOS adopts a design scheme that separates status and configuration. The interface is divided into three functional sections: network management, system management, and status. The network management menu and system management menu are used exclusively for network and system related configuration. Status information is displayed on the unified status page.
 
-> **Important Note**: When using IEOS to manage network and system configuration, simultaneous use of Linux native commands may cause conflicts and result in abnormal operating states. It is recommended to manage IEOS-supported configurations through the IEOS web interface. For configurations not supported by IEOS, such as VPN, native Linux commands can be combined to achieve the configuration goal.
+> **Important Note**: When using IEOS to manage network and system configuration, simultaneous use of Linux native commands may cause conflicts and result in abnormal operating states. It is recommended to manage IEOS-supported configurations through the IEOS web interface. For configurations not supported by IEOS, native Linux commands can be combined to achieve the configuration goal.
 
 Because user programs may need to use the standard HTTP/HTTPS port numbers 80/443, IEOS uses port 9100 as the HTTPS connection port and does not support HTTP access. When HTTP is used to access the web, it automatically redirects to HTTPS. This document uses the ETH 2 default address 192.168.4.100 as an example. Entering `192.168.4.100:9100` in the browser opens the login page.
 
@@ -648,7 +661,7 @@ Cellular network parameters:
 | Parameter | Description |
 |-----------|-------------|
 | Enabled | The cellular function switch. Enabled by default. |
-| Profiles | A set of dial parameters used to configure APN, username, password, and authentication methods when dialing a dedicated network card. For non-dedicated network cards, this configuration usually does not need to be changed. Up to 10 records can be added to the dial parameter set. |
+| Profiles | A set of dial parameters used to configure APN, username, password, and authentication methods when dialing with a private network SIM card. For other SIM cards, this configuration usually does not need to be changed. Up to 10 records can be added to the dial parameter set. |
 | Network Mode | The network mode of the cellular module. Options include 3G, 4G, LTE, WCDMA, and other related modes. If the appropriate mode is unclear, select Automatic; the program selects the most appropriate network mode automatically. The default is Automatic. |
 | Enable Default Route | Enables the function of adding a default route. When enabled, a default route for the cellular port is added after successful dialing. Enabled by default. |
 | Metric | The metric for the default route of the cellular port. When default routes are configured on the cellular, Wi-Fi, and Ethernet ports, the route with the lowest metric value takes effect. |
@@ -666,7 +679,7 @@ Dual SIM parameters:
 | Dual SIM Enabled | Enables dual-SIM functionality. To improve network reliability, the EC942 supports dual SIM with single dial. Two SIM cards must be inserted. If SIM 1 fails to dial (e.g., due to unpaid charges), the device automatically switches to SIM 2. Disabled by default. |
 | Main SIM | The primary SIM card. The selected SIM card is preferred for dialing. When dialing fails a specified number of times, the device switches to the other SIM card. SIM 1 is the default. |
 | Max Number of Dials | When dual-SIM single-dial is enabled, the device switches to the other SIM card when the current SIM reaches this dial count. |
-| APN Profile | The dialing parameter set selected for the SIM card. The default value is Automatic. Dedicated network cards usually require a configured dial parameter set; the Index of the dial parameter set is selected here. |
+| APN Profile | The dialing parameter set selected for the SIM card. The default value is Automatic. Private network SIM cards usually require a configured dial parameter set; the Index of the dial parameter set is selected here. |
 | PIN Code | The PIN code of the SIM card. |
 
 **ICMP Probe**
@@ -924,7 +937,7 @@ After changing the interface IP configuration, run `sudo /etc/init.d/networking 
 
 To check the EC942 firmware version, type:
 ```
-cat /etc/version
+ecversion
 ```
 
 <p align="center"><img src="images/img_5ccfd29d.webp" alt="Command output showing firmware version"></p>
@@ -933,7 +946,7 @@ cat /etc/version
 
 Add the `-a` option to display full version information:
 ```
-cat /etc/version -a
+ecversion -a
 ```
 
 <p align="center"><img src="images/img_b967c97a.webp" alt="Command output showing full firmware version information"></p>
@@ -953,7 +966,7 @@ To check available disk space, use the `df` command with the `-h` option. The sy
 The `devinfo` tool displays product model information.
 
 ```
-devinfo
+sudo devinfo
 ```
 
 <p align="center"><img src="images/img_beccb625.webp" alt="devinfo command output showing product model"></p>
@@ -964,7 +977,8 @@ devinfo
 
 The EC942 maintains two time settings: system time and RTC (Real Time Clock) time. The `date` command queries or sets the system time. The `hwclock` command queries or sets the RTC time.
 
-Use the command `date MMDDhhmmYYYY` to set the system time:
+Use the command `sudo date MMDDhhmmYYYY` to set the system time:
+
 - MM: month
 - DD: day
 - hh: hour
@@ -975,14 +989,17 @@ Use the command `date MMDDhhmmYYYY` to set the system time:
 
 <p align="center"><strong>Figure 4-38 System Time Setting</strong></p>
 
-The RTC time can be synchronized to the system time using the following command:
+Use the following command to set the RTC time from the system time:
+
 ```
-hwclock --hctosys
+sudo hwclock --systohc
 ```
 
-<p align="center"><img src="images/img_4e6a49b4.webp" alt="hwclock command synchronizing RTC to system time"></p>
+Run `sudo hwclock` to view the current RTC time:
 
-<p align="center"><strong>Figure 4-39 RTC to System Time Synchronization</strong></p>
+<p align="center"><img src="images/img_4e6a49b4.webp" alt="hwclock command showing the RTC time"></p>
+
+<p align="center"><strong>Figure 4-39 Viewing the RTC Time</strong></p>
 
 #### 4.3.2.5 Time Zone Configuration
 
@@ -1015,6 +1032,7 @@ The local time zone is stored in `/etc/localtime` and is used by the GNU C libra
 > **Note**: After downloading the required time zone information file, unzip it and compile the corresponding binary file using the `zic` command. The generated time zone file is `/usr/share/zoneinfo/<custom time zone filename>`.
 
 For more details about date and time, refer to the following links:
+
 - [https://www.debian.org/doc/manuals/system-administrator/ch-sysadmin-time.html](https://www.debian.org/doc/manuals/system-administrator/ch-sysadmin-time.html)
 - [https://wiki.debian.org/DateTime](https://wiki.debian.org/DateTime)
 
@@ -1022,11 +1040,9 @@ For more details about date and time, refer to the following links:
 
 ### 4.4.1 Serial Port
 
-EC942 has 2 serial ports, each of which supports RS-232, RS-422 and RS-485 multiple serial port modes. The default serial port mode is RS-232, and the serial port mode can be switched by using ih\_uart\_ctl command.
+EC942 has 2 serial ports. Each port supports the RS-232, RS-422, and RS-485 modes. The default mode is RS-232. Use the `ih_uart_ctl` command to switch the mode.
 
-The device node corresponding to COM1 is /dev/ttyS3
-
-The device node for COM2 is /dev/ttyS4
+The device node of COM1 is `/dev/ttyS3`, and the device node of COM2 is `/dev/ttyS4`.
 
 COM1 and COM2 are 5-pin terminal blocks with the same pin assignment. When you face the front panel, COM1 is the upper row and COM2 is the lower row. The pins are numbered 1 to 5 from left to right.
 
@@ -1048,11 +1064,9 @@ The pin assignment is as follows:
 
 <p align="center"><strong>Figure 4-44 Serial Port Mode Switch (ih_uart_ctl)</strong></p>
 
-**Change the serial port Settings**
+**Change the serial port settings**
 
-View and set the serial port with the stty command
-
-To see the details, type sudo stty --help:
+Use the `stty` command to view and set the serial port. For details, run `sudo stty --help`:
 
 <p align="center"><img src="images/img_a07c706d.webp" alt="stty Command Help"></p>
 
@@ -1086,93 +1100,118 @@ To see the details, type sudo stty --help:
 
 <p align="center"><strong>Figure 4-51 Set COM1 Baud Rate</strong></p>
 
-**Set the baud rate of COM2 serial port**
+**Set the baud rate of COM2 serial port**
 
 <p align="center"><img src="images/img_43456888.webp" alt="Set COM2 Baud Rate"></p>
 
 <p align="center"><strong>Figure 4-52 Set COM2 Baud Rate</strong></p>
 
-Note
-
-Details about the stty command are available at the following link
-
-[http://www.gnu.org/software/coreutils/manual/co](http://www.gnu.org/software/coreutils/manual/coreutils.html)  
-
-[reutils.html](http://www.gnu.org/software/coreutils/manual/coreutils.html)  
+> **Note**: For more information about the `stty` command, refer to [GNU Coreutils](http://www.gnu.org/software/coreutils/manual/coreutils.html).
 
 ### 4.4.2 USB 2.0
 
-EC942 provides two USB 2.0 Host interfaces, which are mainly used to expand storage devices and connect to mice and keyboards.
+EC942 provides two USB 2.0 Host interfaces, which are mainly used to expand storage devices and connect to mice and keyboards.
 
-EC942 supports USB storage device hotplugging. It will mount all partitions automatically. EC942 will mount all USB storage device partitions to the /mnt/ path with the mount folder named usb\_<node>\_<num>. Where <node> is the device node name of the partition, and <num> can be a number from 0 to 9.
+EC942 supports hot-plugging of USB storage devices. EC942 mounts all partitions of USB storage devices automatically to the `/mnt/` path. The mount folder is named `usb_<node>_<num>`, where `<node>` is the device node name of the partition and `<num>` is a number from 0 to 9.
 
 <p align="center"><img src="images/img_c7aeb784.webp" alt="USB Mass Storage Mount Example"></p>
 
 <p align="center"><strong>Figure 4-53 USB Mass Storage Mount Example</strong></p>
 
-Note
-
-Remember to enter the sync sync command before disconnecting your USB mass storage device to prevent data loss. When you disconnect your storage device, exit from the /media/\* directory. If you stay in /media/usb\*, the automatic uninstall process will fail. If this happens, type umount /media/usb\* to manually unmount the device
+> **Note**: Before disconnecting a USB mass storage device, run the `sync` command to prevent data loss, and exit the `/mnt/usb_<node>_<num>` directory. If you stay in this directory, the automatic unmount fails. In this case, run `sudo umount /mnt/usb_<node>_<num>` to unmount the device manually.
 
 ### 4.4.3 Micro SD
 
-EC942 supports micro SD memory card but does not support hotplugging. It will mount all partitions automatically. EC942 will mount all micro SD memory card partitions to the /mnt/ path with the mount folder named sd\_<node>\_<num>. Where <node> is the device node name of the partition, and <num> is a number from 0 to 9.
+EC942 supports Micro SD cards but does not support hot-plugging. EC942 mounts all partitions of the Micro SD card automatically to the `/mnt/` path. The mount folder is named `sd_<node>_<num>`, where `<node>` is the device node name of the partition and `<num>` is a number from 0 to 9.
 
 <p align="center"><img src="images/img_8c6b3987.webp" alt="Micro SD Card Slot"></p>
 
 <p align="center"><strong>Figure 4-54 Micro SD Card Slot</strong></p>
 
-### 4.4.4 mSATA hard disk
+### 4.4.4 mSATA Hard Drive
 
-(1) Log in to the system, run sudo fdisk -l, find your hard disk partition, as shown below is /dev/sda1
+1. Log in to the system and run `sudo fdisk -l` to find the hard drive partition, such as `/dev/sda1` in the following figure.
 
-<p align="center"><img src="images/img_3a1e037e.webp" alt="fdisk Partition List"></p>
+    <p align="center"><img src="images/img_3a1e037e.webp" alt="fdisk Partition List"></p>
 
-<p align="center"><strong>Figure 4-55 fdisk Partition List</strong></p>
+    <p align="center"><strong>Figure 4-55 fdisk Partition List</strong></p>
 
-(2) Format the partition to the desired filesystem, such as ext4
+2. Format the partition with the file system you need, such as ext4:
 
-<p align="center"><img src="images/img_32eed6d4.webp" alt="Format Partition (ext4 Example)"></p>
+    ```
+    sudo mkfs.ext4 /dev/sda1
+    ```
 
-<p align="center"><strong>Figure 4-56 Format Partition (ext4 Example)</strong></p>
+    <p align="center"><img src="images/img_32eed6d4.webp" alt="Format Partition (ext4 Example)"></p>
 
-(3) Create a mount point such as /mnt/sda1
+    <p align="center"><strong>Figure 4-56 Format Partition (ext4 Example)</strong></p>
 
-(4) Edit vi /etc/fstab file,Add /dev/sda1/mn/sda1 ext4 defaults,nofail,x-systemd.device-timeout=10s 0 0 to the end line.
+3. Create a mount point, such as `/mnt/sda1`:
 
-/dev/sda1: device partition, which needs to be configured by the user according to the actual situation
+    ```
+    sudo mkdir -p /mnt/sda1
+    ```
 
-/mnt/sda1: mount point, which needs to be configured according to the actual situation
+4. Edit the `/etc/fstab` file and add the following line at the end:
 
-etx4 hard disk partition file system format, users need to configure according to the actual situation
+```
+/dev/sda1 /mnt/sda1 ext4 defaults,nofail,x-systemd.device-timeout=10s 0 0
+```
 
-defaults,nofail,x-systemd.device-timeout=10s 0 0 Fixed configuration, which is recommended, but can be modified as needed.
+Change the following items according to the actual situation:
+
+- `/dev/sda1`: device partition
+- `/mnt/sda1`: mount point
+- `ext4`: file system of the hard drive partition
+- `defaults,nofail,x-systemd.device-timeout=10s 0 0`: recommended options, which can be modified as needed
 
 ### 4.4.5 CAN bus interface
 
-The CAN port of the EC942 supports the CAN bus.
+EC942 has one CAN bus interface. It supports the CAN 2.0A/B standard, is compatible with CAN FD, and reaches up to 5 Mbps.
 
-**Configure the connection CAN interface**
+| Identification | Function |
+|:--------------:|----------|
+| CAN_H | CAN high-level data line |
+| CAN_L | CAN low-level data line |
+| GND | Ground |
 
-By default, the CAN port will be initialized. If you need any other configuration, check the CAN device using the ip link command. To check the status of the CAN device, use the ip link command:
+**Configure the CAN interface**
+
+The CAN port is initialized by default. Use the `ip link` command to check the status of the CAN device:
+
+```
+ip link show can0
+```
 
 <p align="center"><img src="images/img_a6252870.webp" alt="CAN Interface Link Status"></p>
 
 <p align="center"><strong>Figure 4-57 CAN Interface Link Status</strong></p>
 
-To configure the CAN device, use ip link set can0 down to turn the device off first
+To configure the CAN device, turn it off first:
+
+```
+sudo ip link set can0 down
+```
 
 <p align="center"><img src="images/img_636f0607.png" alt="Turn Off CAN Device"></p>
 
 <p align="center"><strong>Figure 4-58 Turn Off CAN Device</strong></p>
 
-Then configure the bit rate (here's a 50k bit rate example) :
+Then set the bit rate (50k in this example):
+
+```
+sudo ip link set can0 type can bitrate 50000
+```
 
 <p align="center"><img src="images/img_7e8cdc42.webp" alt="Configure CAN Bit Rate"></p>
 
 <p align="center"><strong>Figure 4-59 Configure CAN Bit Rate</strong></p>
 
-Finally turn the device back on
+Finally, turn the device on again:
+
+```
+sudo ip link set can0 up
+```
 
 <p align="center"><img src="images/img_72478d18.png" alt="Turn On CAN Device"></p>
 
@@ -1180,59 +1219,83 @@ Finally turn the device back on
 
 ### 4.4.6 IO Debugging
 
-The EC942 supports 4-way DI and 4-way DO. When you want to use IO port, please type dio\_mgmt command to control io input and output. Usage of dio\_mgmt:
+EC942 supports 4 digital inputs (DI0–DI3) and 4 digital outputs (DO0–DO3). Use the `dio_mgmt` command to control them:
 
 <p align="center"><img src="images/img_dbc7ad7a.webp" alt="dio_mgmt Command Usage"></p>
 
 <p align="center"><strong>Figure 4-61 dio_mgmt Command Usage</strong></p>
 
-dio\_mgmt set D<I/O><number><HIGH/LOW> When you need to set a bit of IO port to high or low, type dio\_mgmt set d <I/O><number>< high/low >
+To set a digital output to high or low:
+
+```
+sudo dio_mgmt set DO0 HIGH
+sudo dio_mgmt set DO0 LOW
+```
 
 <p align="center"><img src="images/img_5be17ece.webp" alt="dio_mgmt Set IO Level Example"></p>
 
 <p align="center"><strong>Figure 4-62 dio_mgmt Set IO Level Example</strong></p>
 
-Print the corresponding IO level information by typing dio\_mgmt show D<I/O><number>.
+To print the level of a digital input or output:
+
+```
+sudo dio_mgmt show DI0
+sudo dio_mgmt show DO0
+```
 
 ### 4.4.7 GPS
 
-Some models of EC900 are integrated with GPS module, and the data serial port node is /dev/ttyS9.
+Some EC942 models have a built-in GPS module. The device node of its serial port is `/dev/ttyS9`.
 
-If you want to view the details of the GPS, there are two ways to view it:
+There are two ways to view the GPS data:
 
-1.  Use stty to set up the serial port node and type cat to output the source data directly
+1. Set the serial port with `stty`, and then output the raw data with `cat`:
 
-<p align="center"><img src="images/img_071eba63.webp" alt="GPS NMEA Output (cat)"></p>
+    ```
+    sudo stty -F /dev/ttyS9 ispeed 115200 ospeed 115200 cs8
+    sudo cat /dev/ttyS9
+    ```
 
-<p align="center"><strong>Figure 4-63 GPS NMEA Output (cat)</strong></p>
+    <p align="center"><img src="images/img_071eba63.webp" alt="GPS NMEA Output (cat)"></p>
 
-2.  Typing gnss commands directly outputs the parsed time, latitude and longitude, and other information
+    <p align="center"><strong>Figure 4-63 GPS NMEA Output (cat)</strong></p>
+
+2. Use the `gnss` command to output the parsed time, latitude, longitude, and other information:
+
+```
+sudo gnss
+```
 
 <p align="center"><img src="images/img_f0a66291.png" alt="GNSS Parsed Position Information"></p>
 
 <p align="center"><strong>Figure 4-64 GNSS Parsed Position Information</strong></p>
 
-### 4.4.8 Toggle the machine button
+### 4.4.8 Power Button
 
-**Turn off the device**
+**Turn off the device**
 
-1\. Turn off the device by long pressing the on/off button for 8 seconds  
+Use either of the following methods:
 
-2\. You can use Linux commands to shut down all software running on the device and stop the system. However, after running this command, major components such as CPU, RAM, and storage devices will lose power.  
+- Press and hold the power button for 8 seconds.
+- Run the following Linux command to stop all software running on the device and shut down the system. After the shutdown, major components such as the CPU, RAM, and storage devices lose power.
+
+```
+sudo shutdown -h now
+```
 
 <p align="center"><img src="images/img_556fa3d0.png" alt="System Power-Off Command"></p>
 
 <p align="center"><strong>Figure 4-65 System Power-Off Command</strong></p>
 
-**Boot the device**
+**Turn on the device**
 
-Press the on/off button, and the system will perform the boot operation.
+Press the power button briefly to start the system.
 
 ## 4.5 Safety
 
 ### 4.5.1 sudo Mechanism
 
-In the EC900 series, the root user is disabled by default for improved security. `sudo` is a program that allows the system administrator to authorize specific users to execute commands as the root user or another user. The fundamental principle is to grant the minimum privileges required to complete a task. Using `sudo` is more secure than opening a root session for several reasons:
+On the EC942, the root user is disabled by default for improved security. `sudo` is a program that allows the system administrator to authorize specific users to execute commands as the root user or another user. The fundamental principle is to grant the minimum privileges required to complete a task. Using `sudo` is more secure than opening a root session for several reasons:
 
 - Privileges can be granted to normal users without revealing the root password (`sudo` prompts for the current user's password).
 - Privileged commands can be executed via `sudo` as needed, while routine work is performed as an unprivileged user, reducing potential damage from incorrect operations.
@@ -1261,10 +1324,10 @@ There are two methods to restore factory settings:
 Type the following command. The system automatically restarts and restores factory settings.
 
 ```
-sudo restore_factory
+sudo update reset
 ```
 
-<p align="center"><img src="images/img_5a3f76b6.png" alt="restore_factory command"></p>
+<p align="center"><img src="images/img_5a3f76b6.png" alt="sudo update reset command"></p>
 
 <p align="center"><strong>Figure 4-67 Factory Restore Command</strong></p>
 
@@ -1279,7 +1342,7 @@ Long press the reset button for 10 to 20 seconds until the WARN indicator turns 
 System upgrades are performed using a USB flash drive or Micro SD card. If the storage device has multiple partitions, use the first partition. It is recommended not to create multiple partitions. The partition must be formatted in FAT32 format. This document uses upgrading to `EC942-V2.0.0.img` as an example.
 
 1. Create an empty `ec900_img` directory in the root directory of the USB drive (or SD card). Place the `EC942-V2.0.0.img` file and `md5.txt` file provided by InHand into the `ec900_img` directory.
-2. Ensure that the `MD5.txt` file contains only the MD5 hash value of `EC942-V2.0.0.img` on a single line. The EC942 does not support OTA upgrade of multiple image files.
+2. Ensure that the `md5.txt` file contains only the MD5 hash value of `EC942-V2.0.0.img` on a single line. The EC942 does not support OTA upgrade of multiple image files.
 3. Safely eject the USB flash drive (or SD card) from the computer. Do not unplug directly; use the "Eject" or "Safely Remove" action.
 4. Insert the USB drive (or SD card) into the target EC942 device. The target device automatically verifies the `EC942-V2.0.0.img` file and performs the OTA upgrade. The WARN and ERROR indicators display accordingly during the upgrade. When WARN and ERROR return to normal, the upgrade is complete. Because the image file is large, the upgrade takes considerable time.
 5. After the upgrade, the EC942 writes key information to the log file in the `ec900_img` directory. Check the related files for details.
@@ -1288,666 +1351,431 @@ System upgrades are performed using a USB flash drive or Micro SD card. If the s
 
 ## 4.7 Programming Guidelines
 
-EC900 provides a device information description file in JSON format. Customers who need to operate IO, LED, serial port and other peripherals can obtain the device node information of these peripherals by querying the device description information file.
+EC942 provides a device description file in JSON format. To operate peripherals such as the IO, LEDs, and serial ports, query this file for their device nodes.
 
-Device description file path: /tmp/ieos/etc/system\_info.json, the content is as follows:
+Path of the device description file: `/tmp/ieos/etc/system_info.json`. Its content is as follows:
 
+```json
 {
-
-    "device\_info":{
-
-        "model\_info":{
-
-            "model":"EC942",
-
-            "pn":"LQA8-W-G",
-
-            "sn":"CL9422343000019",
-
-            "oem":"inhand",
-
-            "features":";std;cell-LQA8;wlan;io;tmp2;"
-
-        },
-
-        "software\_info":{
-
-            "boot\_loader":"1.0.1",
-
-            "kernel":"4.19.232",
-
-            "version":"V2.0.1-test.2",
-
-            "OS":"Debian GNU/Linux 10 (buster)"
-
-        },
-
-        "hardware\_info":{
-
-            "arch":"arm64",
-
-            "soc":"rk3568",
-
-            "interface":{
-
-                "eth":\[
-
-                    {
-
-                        "iface\_name":"eth2",
-
-                        "iface\_mac":"2E:62:32:7B:B5:28"
-
-                    },
-
-                    {
-
-                        "iface\_name":"eth1",
-
-                        "iface\_mac":"2A:62:32:7B:B5:28"
-
-                    }
-
-                \],
-
-                "wlan":\[
-
-                    {
-
-                        "iface\_name":"wlan0",
-
-                        "iface\_mac":"88:12:AC:FA:AD:53"
-
-                    },
-
-                    {
-
-                        "iface\_name":"wlan1",
-
-                        "iface\_mac":"8A:12:AC:FA:AD:53"
-
-                    }
-
-                \]
-
-            },
-
-            "gpio":\[
-
-                {
-
-                    "gpio\_name":"cellular\_power",
-
-                    "dev\_node":"/sys/class/gpio/gpio0"
-
-                },
-
-                {
-
-                    "gpio\_name":"sim\_switch",
-
-                    "dev\_node":"/sys/class/gpio/gpio19"
-
-                },
-
-                {
-
-                    "gpio\_name":"msata\_power",
-
-                    "dev\_node":"/sys/class/gpio/gpio20"
-
-                },
-
-                {
-
-                    "gpio\_name":"gnss\_power",
-
-                    "dev\_node":"/sys/class/gpio/gpio110"
-
-                },
-
-                {
-
-                    "gpio\_name":"ble\_power",
-
-                    "dev\_node":"/sys/class/gpio/gpio220"
-
-                }
-
-            \],
-
-            "user\_key":\[
-
-                {
-
-                    "user\_key\_name":"USER",
-
-                    "dev\_node":"/sys/class/gpio/gpio95"
-
-                }
-
-            \],
-
-            "uart":\[
-
-                {
-
-                    "uart\_name":"COM1",
-
-                    "dev\_node":"/dev/ttyS3"
-
-                },
-
-                {
-
-                    "uart\_name":"COM2",
-
-                    "dev\_node":"/dev/ttyS4"
-
-                }
-
-            \],
-
-            "io":{
-
-                "di":\[
-
-                    {
-
-                        "di\_name":"DI1",
-
-                        "dev\_node":"/sys/class/gpio/gpio487"
-
-                    },
-
-                    {
-
-                        "di\_name":"DI2",
-
-                        "dev\_node":"/sys/class/gpio/gpio488"
-
-                    },
-
-                    {
-
-                        "di\_name":"DI3",
-
-                        "dev\_node":"/sys/class/gpio/gpio489"
-
-                    },
-
-                    {
-
-                        "di\_name":"DI4",
-
-                        "dev\_node":"/sys/class/gpio/gpio490"
-
-                    }
-
-                \],
-
-                "do":\[
-
-                    {
-
-                        "di\_name":"DO1",
-
-                        "dev\_node":"/sys/class/gpio/gpio491"
-
-                    },
-
-                    {
-
-                        "di\_name":"DO2",
-
-                        "dev\_node":"/sys/class/gpio/gpio492"
-
-                    },
-
-                    {
-
-                        "di\_name":"DO3",
-
-                        "dev\_node":"/sys/class/gpio/gpio493"
-
-                    },
-
-                    {
-
-                        "di\_name":"DO4",
-
-                        "dev\_node":"/sys/class/gpio/gpio494"
-
-                    }
-
-                \]
-
-            },
-
-            "led":\[
-
-                {
-
-                    "led\_name":"USER1",
-
-                    "dev\_node":"/sys/class/leds/user1"
-
-                },
-
-                {
-
-                    "led\_name":"USER2",
-
-                    "dev\_node":"/sys/class/leds/user2"
-
-                },
-
-                {
-
-                    "led\_name":"4G/5G",
-
-                    "dev\_node":"/sys/class/leds/cell"
-
-                },
-
-                {
-
-                    "led\_name":"SIM1",
-
-                    "dev\_node":"/sys/class/leds/sim1"
-
-                },
-
-                {
-
-                    "led\_name":"SIM2",
-
-                    "dev\_node":"/sys/class/leds/sim2"
-
-                },
-
-                {
-
-                    "led\_name":"WARN",
-
-                    "dev\_node":"/sys/class/leds/warn"
-
-                },
-
-                {
-
-                    "led\_name":"ERROR",
-
-                    "dev\_node":"/sys/class/leds/error"
-
-                },
-
-                {
-
-                    "led\_name":"STATUS",
-
-                    "dev\_node":"/sys/class/leds/status"
-
-                },
-
-                {
-
-                    "led\_name":"L1",
-
-                    "dev\_node":"/sys/class/leds/level1"
-
-                },
-
-                {
-
-                    "led\_name":"L2",
-
-                    "dev\_node":"/sys/class/leds/level2"
-
-                },
-
-                {
-
-                    "led\_name":"L3",
-
-                    "dev\_node":"/sys/class/leds/level3"
-
-                }
-
-            \]
-
-        }
-
-    }
-
+    "device_info":{
+        "model_info":{
+            "model":"EC942",
+            "pn":"LQA8-W-G",
+            "sn":"CL9422343000019",
+            "oem":"inhand",
+            "features":";std;cell-LQA8;wlan;io;tmp2;"
+        },
+        "software_info":{
+            "boot_loader":"1.0.1",
+            "kernel":"4.19.232",
+            "version":"V2.0.1-test.2",
+            "OS":"Debian GNU/Linux 10 (buster)"
+        },
+        "hardware_info":{
+            "arch":"arm64",
+            "soc":"rk3568",
+            "interface":{
+                "eth":[
+                    {
+                        "iface_name":"eth2",
+                        "iface_mac":"2E:62:32:7B:B5:28"
+                    },
+                    {
+                        "iface_name":"eth1",
+                        "iface_mac":"2A:62:32:7B:B5:28"
+                    }
+                ],
+                "wlan":[
+                    {
+                        "iface_name":"wlan0",
+                        "iface_mac":"88:12:AC:FA:AD:53"
+                    },
+                    {
+                        "iface_name":"wlan1",
+                        "iface_mac":"8A:12:AC:FA:AD:53"
+                    }
+                ]
+            },
+            "gpio":[
+                {
+                    "gpio_name":"cellular_power",
+                    "dev_node":"/sys/class/gpio/gpio0"
+                },
+                {
+                    "gpio_name":"sim_switch",
+                    "dev_node":"/sys/class/gpio/gpio19"
+                },
+                {
+                    "gpio_name":"msata_power",
+                    "dev_node":"/sys/class/gpio/gpio20"
+                },
+                {
+                    "gpio_name":"gnss_power",
+                    "dev_node":"/sys/class/gpio/gpio110"
+                },
+                {
+                    "gpio_name":"ble_power",
+                    "dev_node":"/sys/class/gpio/gpio220"
+                }
+            ],
+            "user_key":[
+                {
+                    "user_key_name":"USER",
+                    "dev_node":"/sys/class/gpio/gpio95"
+                }
+            ],
+            "uart":[
+                {
+                    "uart_name":"COM1",
+                    "dev_node":"/dev/ttyS3"
+                },
+                {
+                    "uart_name":"COM2",
+                    "dev_node":"/dev/ttyS4"
+                }
+            ],
+            "io":{
+                "di":[
+                    {
+                        "di_name":"DI1",
+                        "dev_node":"/sys/class/gpio/gpio487"
+                    },
+                    {
+                        "di_name":"DI2",
+                        "dev_node":"/sys/class/gpio/gpio488"
+                    },
+                    {
+                        "di_name":"DI3",
+                        "dev_node":"/sys/class/gpio/gpio489"
+                    },
+                    {
+                        "di_name":"DI4",
+                        "dev_node":"/sys/class/gpio/gpio490"
+                    }
+                ],
+                "do":[
+                    {
+                        "di_name":"DO1",
+                        "dev_node":"/sys/class/gpio/gpio491"
+                    },
+                    {
+                        "di_name":"DO2",
+                        "dev_node":"/sys/class/gpio/gpio492"
+                    },
+                    {
+                        "di_name":"DO3",
+                        "dev_node":"/sys/class/gpio/gpio493"
+                    },
+                    {
+                        "di_name":"DO4",
+                        "dev_node":"/sys/class/gpio/gpio494"
+                    }
+                ]
+            },
+            "led":[
+                {
+                    "led_name":"USER1",
+                    "dev_node":"/sys/class/leds/user1"
+                },
+                {
+                    "led_name":"USER2",
+                    "dev_node":"/sys/class/leds/user2"
+                },
+                {
+                    "led_name":"4G/5G",
+                    "dev_node":"/sys/class/leds/cell"
+                },
+                {
+                    "led_name":"SIM1",
+                    "dev_node":"/sys/class/leds/sim1"
+                },
+                {
+                    "led_name":"SIM2",
+                    "dev_node":"/sys/class/leds/sim2"
+                },
+                {
+                    "led_name":"WARN",
+                    "dev_node":"/sys/class/leds/warn"
+                },
+                {
+                    "led_name":"ERROR",
+                    "dev_node":"/sys/class/leds/error"
+                },
+                {
+                    "led_name":"STATUS",
+                    "dev_node":"/sys/class/leds/status"
+                },
+                {
+                    "led_name":"L1",
+                    "dev_node":"/sys/class/leds/level1"
+                },
+                {
+                    "led_name":"L2",
+                    "dev_node":"/sys/class/leds/level2"
+                },
+                {
+                    "led_name":"L3",
+                    "dev_node":"/sys/class/leds/level3"
+                }
+            ]
+        }
+    }
 }
+```
 
-### 4.7.1 A guide to IO Programming
+### 4.7.1 IO Programming
 
-Currently, there are a total of 8 IO interfaces on the device: for example, there are 4 input pins from DI0 to DI3 on the device panel; DO0-DO3 are 4 output pins.
+The device has 8 IO interfaces: DI0–DI3 are input pins, and DO0–DO3 are output pins.
 
-The IO device nodes can be obtained from the device description file /tmp/ieos/etc/system\_info.json as follows:
+According to the device description file `/tmp/ieos/etc/system_info.json`, the IO device nodes are:
 
-DI0~DI3-----sys/class/gpio/gpio487~sys/class/gpio/gpio490
+- DI0–DI3: `/sys/class/gpio/gpio487` to `/sys/class/gpio/gpio490`
+- DO0–DO3: `/sys/class/gpio/gpio491` to `/sys/class/gpio/gpio494`
 
-DO0~DO3------sys/class/gpio/gpio491~sys/class/gpio/gpio494
+To program the IO interfaces, read or write the `value` file of the device node (`/sys/class/gpio/gpioxxx/value`).
 
-When you need to programming IO interface, direct manipulation background device nodes below the value value (sys/class/gpio/gpioxxx/value)
+Set DO0 to high level:
 
-Case study:
+```shell
+echo 1 > /sys/class/gpio/gpio491/value
+```
 
-When DO0 need to output high electricity at ordinary times, can be directly to sys/class/write 1 gpio/gpio491 / value
+View the level of DI0:
 
-**echo 1 > /sys/class/gpio/gpio491/value**
-
-When you need to check the DI0 level is, the same can be directly to check the sys/class/gpio gpio487 / the value of the value
-
-**cat /sys/class/gpio/gpio487/value**
-
-The full shell script:
-
-  
-
-#!/bin/bash
-
-gpio491="/sys/class/gpio/gpio491/value"
-
-gpio492="/sys/class/gpio/gpio492/value"
-
-gpio493="/sys/class/gpio/gpio493/value"
-
-gpio492="/sys/class/gpio/gpio494/value"
-
-\# When DO0 needs to output a high level, you can directly write 1 to **sys/class/gpio/gpio491/value**.
-
-if \[ -f "$gpio491" \]; then
-
-    echo 1 > /sys/class/gpio/gpio491/value
-
-else
-
-    echo "no file exit "$gpio491
-
-fi
-
-\# When DO1 needs to output a low level, you can directly write 1 to **sys/class/gpio/gpio491/value.**
-
-if \[ -f "$gpio492" \]; then
-
-    echo 0 > $gpio492
-
-else
-
-    echo "no file exit "$gpio492
-
-fi
-
-gpio487="/sys/class/gpio/gpio487/value"
-
-gpio488="/sys/class/gpio/gpio488/value"
-
-gpio489="/sys/class/gpio/gpio489/value"
-
-gpio490="/sys/class/gpio/gpio490/value"
-
-\# When you need to check the level of DI0, you can directly check the value of **sys/class/gpio/gpio487/value**.
-
-if \[ -f "$gpio487" \]; then
-
-    cat $gpio487
-
-else
-
-    echo "no file exit "$gpio487
-
-fi
-
-### 4.7.2 Led Programming Guide
-
-On the device, the user can use the two lights USER1 and USER2 to indicate the status. Please check the lamp label to confirm the position of the two lights USER1 and USER2.
-
-According to the device description file /tmp/ieos/etc/system\_info.json, the device nodes of USER1 and USER2 can be obtained as:
-
-user1: /sys/class/leds/user1
-
-user2: /sys/class/leds/user2
-
-There are some control files in /sys/class/leds/user1 to control the attributes and status of leds:
-
-/ sys/class/leds/user1 / brightness: this file is used to control the user1 lights on or off. Write 1 to always on, write 0 to always off.
-
-/ sys/class/leds/user1 / trigger: leds trigger, can write the timer timer trigger, write none said cancel the trigger.
-
-/ sys/class/leds/user1 / delay\_on: it is time to file said led lights, is an unit with ms.
-
-/ sys/class/leds/user1 / delay\_off: it is time to file said led lights, is an unit with ms.
-
-If trigger is configured for timing, the value in the brightness will no longer take effect and will automatically change to 0.
-
-To control the brightness of user2, replace user1 with USER2 in the file path.
-
-Example:
-
-Write 1 to the brightness file when you need the USER1 light to be on
-
-echo 1 > /sys/class/leds/user1/brightness
-
-When the USER1 light is needed to flash, write the timer to the trigger file and control the time of light and off by delay\_on and delay\_off
-
-
-Echo # start timer timer > / sys/class/leds light    
-echo 1 seconds/user1 / trigger   
-
-\# > 1000 / sys/class/leds/user1 / delay\_on echo out    
-
-\# 1 seconds   
-1000 > /sys/class/leds/user1/delay\_off
+```shell
+cat /sys/class/gpio/gpio487/value
+```
 
 Full shell script:
 
-  
+```shell
+#!/bin/bash
 
-#!/bin/bash  
+gpio491="/sys/class/gpio/gpio491/value"
+gpio492="/sys/class/gpio/gpio492/value"
+gpio493="/sys/class/gpio/gpio493/value"
+gpio494="/sys/class/gpio/gpio494/value"
 
-USER1\_BRIGTHNESS="/sys/class/leds/user1/brightness"
-
-USER1\_TRIGGER="/sys/class/leds/user1/trigger"
-
-USER1\_DELAY\_ON="/sys/class/leds/user1/delay\_on"
-
-USER1\_DELAY\_OFF="/sys/class/leds/user1/delay\_off"
-
-USER2\_BRIGTHNESS="/sys/class/leds/user2/brightness"
-
-USER2\_TRIGGER="/sys/class/leds/user2/trigger"
-
-USER2\_DELAY\_ON="/sys/class/leds/user2/delay\_on"
-
-USER2\_DELAY\_OFF="/sys/class/leds/user2/delay\_off"
-
-\# Light up the USER1 LED
-
-if \[ -f "$USER1\_BRIGTHNESS" \]; then
-
-    echo 1 > $USER1\_BRIGTHNESS
-
+# Set DO0 to high level
+if [ -f "$gpio491" ]; then
+    echo 1 > $gpio491
 else
-
-    echo "no file exit "$USER1\_BRIGTHNESS
-
+    echo "file not found: "$gpio491
 fi
 
-\# Light up the USER2 LED
-
-if \[ -f "$USER2\_BRIGTHNESS" \]; then
-
-    echo 1 > $USER2\_BRIGTHNESS
-
+# Set DO1 to low level
+if [ -f "$gpio492" ]; then
+    echo 0 > $gpio492
 else
-
-    echo "no file exit "$USER2\_BRIGTHNESS
-
+    echo "file not found: "$gpio492
 fi
 
-\# Set the USER1 LED to flash
+gpio487="/sys/class/gpio/gpio487/value"
+gpio488="/sys/class/gpio/gpio488/value"
+gpio489="/sys/class/gpio/gpio489/value"
+gpio490="/sys/class/gpio/gpio490/value"
 
-if \[ -f "$USER1\_TRIGGER" \]; then
-
-    echo timer > $USER1\_TRIGGER
-
+# View the level of DI0
+if [ -f "$gpio487" ]; then
+    cat $gpio487
 else
+    echo "file not found: "$gpio487
+fi
+```
 
-    echo "no file exit "$USER1\_TRIGGER
+### 4.7.2 LED Programming
 
+The USER1 and USER2 LEDs on the device can be used to indicate the status of your program. See the labels next to the LEDs for their positions.
+
+According to the device description file `/tmp/ieos/etc/system_info.json`, the device nodes are:
+
+- USER1: `/sys/class/leds/user1`
+- USER2: `/sys/class/leds/user2`
+
+The following files in `/sys/class/leds/user1` control the LED:
+
+| File | Function |
+|------|----------|
+| `brightness` | Turns the LED on or off. Write `1` for on and `0` for off. |
+| `trigger` | LED trigger. Write `timer` for the timer trigger, and `none` to cancel the trigger. |
+| `delay_on` | Time that the LED stays on, in milliseconds. |
+| `delay_off` | Time that the LED stays off, in milliseconds. |
+
+When the trigger is set to `timer`, the value of `brightness` no longer takes effect and changes to 0 automatically.
+
+To control USER2, replace `user1` with `user2` in the file path.
+
+Turn on USER1:
+
+```shell
+echo 1 > /sys/class/leds/user1/brightness
+```
+
+Make USER1 flash (1 second on, 1 second off):
+
+```shell
+echo timer > /sys/class/leds/user1/trigger
+echo 1000 > /sys/class/leds/user1/delay_on
+echo 1000 > /sys/class/leds/user1/delay_off
+```
+
+Stop USER1 flashing:
+
+```shell
+echo none > /sys/class/leds/user1/trigger
+```
+
+Full shell script:
+
+```shell
+#!/bin/bash
+
+USER1_BRIGHTNESS="/sys/class/leds/user1/brightness"
+USER1_TRIGGER="/sys/class/leds/user1/trigger"
+USER1_DELAY_ON="/sys/class/leds/user1/delay_on"
+USER1_DELAY_OFF="/sys/class/leds/user1/delay_off"
+USER2_BRIGHTNESS="/sys/class/leds/user2/brightness"
+USER2_TRIGGER="/sys/class/leds/user2/trigger"
+USER2_DELAY_ON="/sys/class/leds/user2/delay_on"
+USER2_DELAY_OFF="/sys/class/leds/user2/delay_off"
+
+# Light up the USER1 LED
+if [ -f "$USER1_BRIGHTNESS" ]; then
+    echo 1 > $USER1_BRIGHTNESS
+else
+    echo "file not found: "$USER1_BRIGHTNESS
 fi
 
-\# Set the USER2 LED to flash
-
-if \[ -f "$USER2\_TRIGGER" \]; then
-
-    echo timer > $USER2\_TRIGGER
-
+# Light up the USER2 LED
+if [ -f "$USER2_BRIGHTNESS" ]; then
+    echo 1 > $USER2_BRIGHTNESS
 else
-
-    echo "no file exit "$USER2\_TRIGGER
-
+    echo "file not found: "$USER2_BRIGHTNESS
 fi
 
-\# Set the USER1 LED to stay on for 1000ms
-
-if \[ -f "$USER1\_DELAY\_ON" \]; then
-
-    echo 1000 > $USER1\_DELAY\_ON
-
+# Set the USER1 LED to flash
+if [ -f "$USER1_TRIGGER" ]; then
+    echo timer > $USER1_TRIGGER
 else
-
-    echo "no file exit "$USER1\_DELAY\_ON
-
+    echo "file not found: "$USER1_TRIGGER
 fi
 
-\# Set the USER1 LED to stay off for 1000ms
-
-if \[ -f "$USER1\_DELAY\_OFF" \]; then
-
-    echo 1000 > $USER1\_DELAY\_OFF
-
+# Set the USER2 LED to flash
+if [ -f "$USER2_TRIGGER" ]; then
+    echo timer > $USER2_TRIGGER
 else
-
-    echo "no file exit "$USER1\_DELAY\_OFF
-
+    echo "file not found: "$USER2_TRIGGER
 fi
 
-\# Set the USER2 LED to stay on for 1000ms
-
-if \[ -f "$USER2\_DELAY\_ON" \]; then
-
-    echo 1000 > $USER2\_DELAY\_ON
-
+# Set the USER1 LED to stay on for 1000ms
+if [ -f "$USER1_DELAY_ON" ]; then
+    echo 1000 > $USER1_DELAY_ON
 else
-
-    echo "no file exit "$USER2\_DELAY\_ON
-
+    echo "file not found: "$USER1_DELAY_ON
 fi
 
-\# Set the USER2 LED to stay off for 1000ms
-
-if \[ -f "$USER2\_DELAY\_OFF" \]; then
-
-    echo 1000 > $USER2\_DELAY\_OFF
-
+# Set the USER1 LED to stay off for 1000ms
+if [ -f "$USER1_DELAY_OFF" ]; then
+    echo 1000 > $USER1_DELAY_OFF
 else
-
-    echo "no file exit "$USER2\_DELAY\_OFF
-
+    echo "file not found: "$USER1_DELAY_OFF
 fi
 
-\# Turn off USER1 flashing
-
-if \[ -f "$USER1\_TRIGGER" \]; then
-
-    echo none > $USER1\_TRIGGER
-
+# Set the USER2 LED to stay on for 1000ms
+if [ -f "$USER2_DELAY_ON" ]; then
+    echo 1000 > $USER2_DELAY_ON
 else
-
-    echo "no file exit "$USER1\_TRIGGER
-
+    echo "file not found: "$USER2_DELAY_ON
 fi
 
-\# Turn off USER2 flashing
-
-if \[ -f "$USER2\_TRIGGER" \]; then
-
-    echo none > $USER2\_TRIGGER
-
+# Set the USER2 LED to stay off for 1000ms
+if [ -f "$USER2_DELAY_OFF" ]; then
+    echo 1000 > $USER2_DELAY_OFF
 else
-
-    echo "no file exit "$USER2\_TRIGGER
-
+    echo "file not found: "$USER2_DELAY_OFF
 fi
+
+# Turn off USER1 flashing
+if [ -f "$USER1_TRIGGER" ]; then
+    echo none > $USER1_TRIGGER
+else
+    echo "file not found: "$USER1_TRIGGER
+fi
+
+# Turn off USER2 flashing
+if [ -f "$USER2_TRIGGER" ]; then
+    echo none > $USER2_TRIGGER
+else
+    echo "file not found: "$USER2_TRIGGER
+fi
+```
 
 ### 4.7.3 Cross-compilation
 
-A user's own c/ C ++ program can be cross-compiled by using the cross-compilation toolchain on the development machine, and then the object file is uploaded to the EC942 device for execution.
+You can cross-compile your C/C++ program with the cross-compilation toolchain on a development machine, and then upload the executable file to the EC942.
 
-Cross-compiler package: gcc-linaro-6.3.1-2017.05-x86\_64\_aarch64-linux-gnu.tar.gz
+Toolchain package: `gcc-linaro-6.3.1-2017.05-x86_64_aarch64-linux-gnu.tar.gz`
 
-Here's how to configure the environment variables for the cross-compilation toolchain:
+Configure the environment variable for the toolchain:
 
-1.  Unzip gcc-linaro-6.3.1-2017.05-x86\_64\_aarch64-linux-gnu.tar.gz to /opt on your development machine (you can also unzip it to any other PATH, adjust the path environment variable in step 2)
-2.  Edit the ~/.bashrc file and add a line PATH=$PATH:/opt/gcc-linaro-6.3.1-2017.05-x86\_64\_aarch64-linux-gnu/bin at the end of the file
-3.  Execute source ~/.bashrc to make the environment variables work in the current terminal; The newly opened terminal will take effect automatically.
+1. Extract the package to `/opt` on the development machine. You can also use another path and adjust step 2 accordingly.
+2. Edit the `~/.bashrc` file and add the following line at the end:
 
-Using the classic hello world program as an example, create the following directories and files
+    ```shell
+    PATH=$PATH:/opt/gcc-linaro-6.3.1-2017.05-x86_64_aarch64-linux-gnu/bin
+    ```
 
-mkdir ~/example   
-touch ~/example/hello.c   
-touch ~/example/Makefile  
+3. Run `source ~/.bashrc` to apply the setting in the current terminal. It takes effect automatically in new terminals.
 
-The contents of the ~/example/hello.c file are as follows:
+Take the hello world program as an example. Create the following directory and files:
 
-#include <stdio.h>  
+```shell
+mkdir ~/example
+touch ~/example/hello.c
+touch ~/example/Makefile
+```
 
-int main(void)   
-{   
-       printf("hello, world! \\n");   
-        return 0;    
+Content of `~/example/hello.c`:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    printf("hello, world!\n");
+    return 0;
 }
+```
 
-The contents of the ~/example/Makefile are as follows:
+Content of `~/example/Makefile`:
 
-\# Define TARGET and source filenames  
-target := hellworld   
-DIRS := $(shell find.-maxdepth 3-type d)    
-SRCS := $(foreach dir,$(DIRS),$(wildcard $(dir)/\*.c))   
-OBJS := $(SRCS:.c=.o)   
+```makefile
+TARGET  := helloworld
+DIRS    := $(shell find . -maxdepth 3 -type d)
+SRCS    := $(foreach dir,$(DIRS),$(wildcard $(dir)/*.c))
+OBJS    := $(SRCS:.c=.o)
 
+CC=aarch64-linux-gnu-gcc
 
-CC=aarch64-linux-gnu-gcc   
+CFLAGS  := -Wall -Wextra -g -Wno-unused-parameter
 
-\# Define compiler and compile options    
-CFLAGS := -Wall-Wextra -g-wno-unused-parameters  
+all: $(TARGET)
 
-\# define default TARGET    
-all: $(TARGET)   
+$(TARGET): $(OBJS)
+	$(CC) $(CFLAGS) $(LIBS) $^ -o $@
 
-\# define target file dependencies and compile commands    
-$(TARGET): $(OBJS)    
-$(CC) $(CFLAGS) $(LIBS) $^ -o $@    
+%.o: %.c
+	$(CC) $(CFLAGS) $(LIBS) -c $< -o $@
 
-\# Define the command to compile the source file to the target file   
-%.o: %.c   
-$(CC) $(CFLAGS) $(LIBS) -C $< -o $@  
+clean:
+	rm -f $(TARGET) $(OBJS)
 
-\# Define command to clear temporary files   
-clean:   
-rm -f $(TARGET) $(OBJS)  
-
-\# declare pseudo target ".PHONY"   
 .PHONY: all clean
+```
 
-Run make in the ~/example directory to generate the object file helloworld
+> **Note**: Command lines in a Makefile must start with a Tab. If the Tab turns into spaces after you copy the text from the web page, change it back; otherwise `make` reports "missing separator".
 
-
+Run `make` in the `~/example` directory to generate the executable file `helloworld`.
 
 ## Appendix A Troubleshooting
 
@@ -1955,9 +1783,9 @@ Run make in the ~/example directory to generate the object file helloworld
 
 | Phenomenon | Possible Cause | Troubleshooting Steps | Corresponding Chapter |
 |------------|--------------|----------------------|----------------------|
-| Cannot connect to cellular network | SIM card not inserted or poorly connected | 1. Power off the device.<br>2. Check whether the SIM card is correctly inserted.<br>3. Reinsert the SIM card. | [SIM Card and Micro SD Card Installation](#sim-card-and-micro-sd-card-installation) |
+| Cannot connect to cellular network | SIM card not inserted or poorly connected | 1. Power off the device.<br>2. Check whether the SIM card is correctly inserted.<br>3. Reinsert the SIM card. | [SIM Card and Micro SD Card Installation](#224-sim-card-and-micro-sd-card-installation) |
 | Cannot connect to cellular network | APN parameter configuration error | 1. Verify APN parameters against carrier-provided values.<br>2. Contact the carrier to obtain correct APN, username, and password. | [Scenario 2: Cellular Network Internet Access](#scenario-2-cellular-network-internet-access) |
-| Cannot connect to cellular network | Weak signal or no signal | 1. Check whether cellular antennas are connected.<br>2. Adjust device position or antenna orientation. | [Antenna Installation](#antenna-installation) |
+| Cannot connect to cellular network | Weak signal or no signal | 1. Check whether cellular antennas are connected.<br>2. Adjust device position or antenna orientation. | [Antenna Installation](#223-antenna-installation) |
 | Cannot connect to cellular network | Cellular function disabled | 1. Log in to the web management interface.<br>2. Navigate to 【Network】→【Cellular】and verify the function is enabled. | [Scenario 2: Cellular Network Internet Access](#scenario-2-cellular-network-internet-access) |
 | Cannot connect to Wi-Fi network | SSID or password incorrect | 1. Verify the SSID and WPA/WPA2 PSK key.<br>2. Rescan and re-enter credentials. | [Scenario 3: Wi-Fi Station Connection](#scenario-3-wi-fi-station-connection) |
 | Cannot connect to Wi-Fi network | Authentication or encryption mode mismatch | 1. Confirm the access point supports the selected authentication method.<br>2. Try WPA-PSK/WPA2-PSK Mixed mode. | [Scenario 3: Wi-Fi Station Connection](#scenario-3-wi-fi-station-connection) |
@@ -1968,20 +1796,20 @@ Run make in the ~/example directory to generate the object file helloworld
 
 | Phenomenon | Possible Cause | Troubleshooting Steps | Corresponding Chapter |
 |------------|--------------|----------------------|----------------------|
-| Cannot open web management page | IP address error | 1. Confirm the computer is in the same subnet as the device.<br>2. Check the default IP address (192.168.3.100 or 192.168.4.100). | [Web Access](#web-access) |
-| Cannot open web management page | Device model does not support web management | 1. Refer to the product specification to confirm web management support.<br>2. Use SSH for management instead. | [Web Access](#web-access) |
-| Cannot open web management page | Browser compatibility issue | 1. Use Chrome or another modern browser.<br>2. Clear browser cache and retry. | [Web Access](#web-access) |
-| SSH connection fails | IP address or subnet mismatch | 1. Verify the computer IP is in the same subnet as the target port.<br>2. Check network cable connection. | [SSH Access](#ssh-access) |
-| SSH connection fails | Authentication error | 1. Verify username is `edge` and password is `security@edge`.<br>2. Check whether Caps Lock is enabled. | [SSH Access](#ssh-access) |
-| SSH command not found | Not running as root or sudo | 1. Type `sudo -s` to switch to root.<br>2. Or prefix commands with `sudo`. | [Switching to the Root User](#switching-to-the-root-user) |
+| Cannot open web management page | IP address error | 1. Confirm the computer is in the same subnet as the device.<br>2. Check the default IP address (192.168.3.100 or 192.168.4.100). | [Web Access](#233-web-access) |
+| Cannot open web management page | Device model does not support web management | 1. Refer to the product specification to confirm web management support.<br>2. Use SSH for management instead. | [Web Access](#233-web-access) |
+| Cannot open web management page | Browser compatibility issue | 1. Use Chrome or another modern browser.<br>2. Clear browser cache and retry. | [Web Access](#233-web-access) |
+| SSH connection fails | IP address or subnet mismatch | 1. Verify the computer IP is in the same subnet as the target port.<br>2. Check network cable connection. | [SSH Access](#232-ssh-access) |
+| SSH connection fails | Authentication error | 1. Verify username is `edge` and password is `security@edge`.<br>2. Check whether Caps Lock is enabled. | [SSH Access](#232-ssh-access) |
+| SSH command not found | Not running as root or sudo | 1. Type `sudo -s` to switch to root.<br>2. Or prefix commands with `sudo`. | [Switching to the Root User](#411-switch-to-the-root-user) |
 
 ### 3 Indicator Light Abnormalities
 
 | Phenomenon | Possible Cause | Troubleshooting Steps | Corresponding Chapter |
 |------------|--------------|----------------------|----------------------|
-| PWR indicator off | Power supply abnormal | 1. Check whether the power adapter is correctly connected.<br>2. Verify input voltage is within 12–48 VDC range.<br>3. Check power cable and terminal. | [Power Connection](#power-connection) |
-| STATUS indicator solid off | System startup exception | 1. Check power supply stability.<br>2. Perform factory restore if the issue persists. | [Factory Reset](#factory-reset) |
-| WARN indicator flashing | Factory restoration in progress | 1. Do not power off the device.<br>2. Wait approximately 30 seconds for completion. | [Factory Reset](#factory-reset) |
+| PWR indicator off | Power supply abnormal | 1. Check whether the power adapter is correctly connected.<br>2. Verify input voltage is within 12–48 VDC range.<br>3. Check power cable and terminal. | [Power Connection](#225-power-connection) |
+| STATUS indicator solid off | System startup exception | 1. Check power supply stability.<br>2. Perform factory restore if the issue persists. | [Factory Reset](#15-factory-reset) |
+| WARN indicator flashing | Factory restoration in progress | 1. Do not power off the device.<br>2. Wait approximately 30 seconds for completion. | [Factory Reset](#15-factory-reset) |
 | WARN indicator flashing | Cellular dialing abnormality | 1. Check SIM card and antenna.<br>2. Verify APN parameters.<br>3. Check signal strength. | [Scenario 2: Cellular Network Internet Access](#scenario-2-cellular-network-internet-access) |
 | 4G/5G indicator off | Cellular not connected | 1. Verify cellular function is enabled.<br>2. Check SIM card and antenna.<br>3. Review APN and network mode settings. | [Scenario 2: Cellular Network Internet Access](#scenario-2-cellular-network-internet-access) |
 
@@ -1989,12 +1817,12 @@ Run make in the ~/example directory to generate the object file helloworld
 
 | Phenomenon | Possible Cause | Troubleshooting Steps | Corresponding Chapter |
 |------------|--------------|----------------------|----------------------|
-| USB storage device not mounted | File system not supported or partition issue | 1. Verify the partition is formatted to a supported file system.<br>2. Check `dmesg` logs for errors. | [USB 2.0 Interface](#usb-20-interface) |
-| USB storage data loss | Device disconnected without sync | 1. Always run `sync` before disconnecting.<br>2. Exit `/media/usb*` directory before unmounting. | [USB 2.0 Interface](#usb-20-interface) |
-| Micro SD card not recognized | Hotplug not supported | 1. Power off the device before inserting or removing the card.<br>2. Reinsert and power on. | [SIM Card and Micro SD Card Installation](#sim-card-and-micro-sd-card-installation) |
-| mSATA hard drive not detected | Drive not initialized or formatted | 1. Run `sudo fdisk -l` to check detection.<br>2. Format the partition if needed.<br>3. Add mount point in `/etc/fstab`. | [mSATA Hard Drive](#msata-hard-drive) |
-| Serial port communication failure | Mode mismatch | 1. Verify the serial port mode (RS-232/RS-485/RS-422) matches the connected device.<br>2. Use `ih_uart_ctl` to switch mode if necessary. | [Serial Port Configuration](#serial-port-configuration) |
-| CAN bus communication failure | Bit rate mismatch | 1. Verify the configured bit rate matches the bus.<br>2. Reconfigure using `ip link set can0 type can bitrate <value>`. | [CAN Bus Interface Configuration](#can-bus-interface-configuration) |
+| USB storage device not mounted | File system not supported or partition issue | 1. Verify the partition is formatted to a supported file system.<br>2. Check `dmesg` logs for errors. | [USB 2.0 Interface](#442-usb-20) |
+| USB storage data loss | Device disconnected without sync | 1. Always run `sync` before disconnecting.<br>2. Exit the `/mnt/usb_<node>_<num>` directory before unmounting. | [USB 2.0 Interface](#442-usb-20) |
+| Micro SD card not recognized | Hotplug not supported | 1. Power off the device before inserting or removing the card.<br>2. Reinsert and power on. | [SIM Card and Micro SD Card Installation](#224-sim-card-and-micro-sd-card-installation) |
+| mSATA hard drive not detected | Drive not initialized or formatted | 1. Run `sudo fdisk -l` to check detection.<br>2. Format the partition if needed.<br>3. Add mount point in `/etc/fstab`. | [mSATA Hard Drive](#444-msata-hard-drive) |
+| Serial port communication failure | Mode mismatch | 1. Verify the serial port mode (RS-232/RS-485/RS-422) matches the connected device.<br>2. Use `ih_uart_ctl` to switch mode if necessary. | [Serial Port Configuration](#441-serial-port) |
+| CAN bus communication failure | Bit rate mismatch | 1. Verify the configured bit rate matches the bus.<br>2. Reconfigure using `ip link set can0 type can bitrate <value>`. | [CAN Bus Interface Configuration](#445-can-bus-interface) |
 
 ## Appendix B Safety Precautions
 

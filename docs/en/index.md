@@ -187,7 +187,7 @@ hide:
         <li><a href="EC942/Developer%20Documentation/FlexAPI/ECSeriesAPIDocumentationV1.0.html" title="EC Series API Documentation V1.0">EC Series API Documentation V1.0</a></li>
         <li><a href="EC942/Developer%20Documentation/FlexAPI/ECSeriesLinuxSoftwareUser%27sManualV1.0.html" title="EC Series Linux Software User&#x27;s Manual V1.0">EC Series Linux Software User&#x27;s Manual V1.0</a></li>
         <li><a href="EC942/Manuals/DSA%20manual/dsa%20user-manual.html" title="DeviceSupervisor Agent User&#x27;s Manual">DSA manual</a></li>
-        <li><a href="EC942/Manuals/Installation%20Guide/EC942%20Quick%20Start%20Guide_V1.0.html" title="Part One: Quick Installation (Visual Step-by-Step)">Installation Guide V1.0</a></li>
+        <li><a href="EC942/Manuals/Installation%20Guide/EC942%20Quick%20Start%20Guide_V1.0.html" title="EC942 Quick Start Guide">Installation Guide V1.0</a></li>
         <li><a href="EC942/Manuals/User%20manual/EC942_User%20manual_V1.0.html" title="EC942 Edge Computer User Manual">User manual V1.0</a></li>
         </ul>
       </div>

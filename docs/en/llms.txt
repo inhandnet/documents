@@ -455,7 +455,7 @@
   - [Appendix E Troubleshooting](EC942/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-e-troubleshooting)
   - [Appendix F Performance Test Data](EC942/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-f-performance-test-data)
   - [FAQ Frequently Asked Questions](EC942/Manuals/DSA%20manual/dsa%20user-manual.md#faq-frequently-asked-questions)
-- [Part One: Quick Installation (Visual Step-by-Step)](EC942/Manuals/Installation%20Guide/EC942%20Quick%20Start%20Guide_V1.0.md): EC942 Installation Guide v1.0 — EC942 Quick Start Guide
+- [EC942 Quick Start Guide](EC942/Manuals/Installation%20Guide/EC942%20Quick%20Start%20Guide_V1.0.md): EC942 Installation Guide v1.0
 - [EC942 Edge Computer User Manual](EC942/Manuals/User%20manual/EC942_User%20manual_V1.0.md): EC942 User manual v1.0 — The EC942 series edge computer is a lightweight AI-accelerated edge computing device developed by InHand Networks for in…
   - [Chapter 1 Understanding the Device](EC942/Manuals/User%20manual/EC942_User%20manual_V1.0.md#chapter-1-understanding-the-device)
   - [Chapter 2 Installation and First Use](EC942/Manuals/User%20manual/EC942_User%20manual_V1.0.md#chapter-2-installation-and-first-use)
@@ -509,7 +509,7 @@
   - [Appendix F Performance Test Data](EC954/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-f-performance-test-data)
   - [FAQ Frequently Asked Questions](EC954/Manuals/DSA%20manual/dsa%20user-manual.md#faq-frequently-asked-questions)
 - [EC954 Quick Start Guide](EC954/Manuals/Installation%20Guide/EC954%20Quick%20Start%20Guide_V1.0.md): EC954 Installation Guide v1.0
-- [EC954 Edge Computer User Manual](EC954/Manuals/User%20manual/EC954_User%20manual_V1.0.md): EC954 User manual v1.0 — EC954 is a high-performance multi-interface edge computer featuring AI computation up to 26 TOPS and supporting TensorRT…
+- [EC954 Edge Computer User Manual](EC954/Manuals/User%20manual/EC954_User%20manual_V1.0.md): EC954 User manual v1.0 — EC954 is a high-performance multi-interface edge computer with a built-in RKNN NPU (1.0 TOPS), expandable up to 26 TOPS…
   - [Front Matter](EC954/Manuals/User%20manual/EC954_User%20manual_V1.0.md#front-matter)
   - [Chapter 1: Device Overview](EC954/Manuals/User%20manual/EC954_User%20manual_V1.0.md#chapter-1-device-overview)
   - [Chapter 2: Installation and First Use](EC954/Manuals/User%20manual/EC954_User%20manual_V1.0.md#chapter-2-installation-and-first-use)

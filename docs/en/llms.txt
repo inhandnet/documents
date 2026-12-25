@@ -560,7 +560,6 @@
   - [Appendix: Safety Precautions](ER2000/Manuals/User%20manual/ER2000_User%20manual_V1.0.md#appendix-safety-precautions)
   - [FAQ](ER2000/Manuals/User%20manual/ER2000_User%20manual_V1.0.md#faq)
 - [ER2000 Datasheet v1.0](ER2000/Datasheets/General/ER2000_Datasheet_V1.0.md): ER2000 Datasheet v1.0 — Speed · Security · Stability · Simplicity
-- [ER2000 Datasheet v1.0](ER2000/Datasheets/General/images/ER2000_Datasheet_V1.0.md): ER2000 Datasheet v1.0 — Speed · Security · Stability · Simplicity
 
 ## ER605
 

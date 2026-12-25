@@ -49,14 +49,23 @@ SITES = {
     "zh": {
         "wp_url": os.environ.get("WP_ZH_URL", ""),
         "icon_url": os.environ.get("WP_ZH_ICON_URL", ""),
-        "template_id": int(os.environ.get("WP_ZH_TEMPLATE_ID", "0")),
+        "template_id": int((os.environ.get("WP_ZH_TEMPLATE_ID") or "0").strip() or "0"),
     },
     "en": {
         "wp_url": os.environ.get("WP_EN_URL", ""),
         "icon_url": os.environ.get("WP_EN_ICON_URL", ""),
-        "template_id": int(os.environ.get("WP_EN_TEMPLATE_ID", "0")),
+        "template_id": int((os.environ.get("WP_EN_TEMPLATE_ID") or "0").strip() or "0"),
     },
 }
+
+DATASHEET_DIRS = {"datasheets", "specifications", "specs", "规格书"}
+
+
+def is_special_datasheet(file_path: str) -> bool:
+    """判断路径是否位于 Datasheets/special/（含嵌套子目录）下。"""
+    lower_parts = [seg.lower() for seg in str(file_path or "").replace("\\", "/").split("/") if seg]
+    has_datasheet = any(seg in DATASHEET_DIRS or "datasheet" in seg for seg in lower_parts)
+    return has_datasheet and ("special" in lower_parts)
 
 
 def log(msg):
@@ -390,6 +399,9 @@ def main():
 
     log(f"=== 开始导入产品 {args.product} 到 {args.site} 站 ===")
     log(f"规格书路径: {args.md_path}")
+
+    if is_special_datasheet(args.md_path):
+        raise RuntimeError(f"拒绝导入 special 目录规格书（仅用于文档检索，不上官网）: {args.md_path}")
 
     # 1. 拉 md
     md_content = fetch_md_from_github(args.md_path)

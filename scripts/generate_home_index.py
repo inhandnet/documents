@@ -39,6 +39,14 @@ from generate_llms_txt import DOCS_DIR, REPO_ROOT, collect, parse_version
 # mkdocs.yml) — their pages do not exist on the published site.
 EXCLUDED_CATEGORIES = {"datasheets", "certification documents", "drawings"}
 
+# Top-level product directories excluded from the mkdocs build (see `plugins:
+# exclude` in mkdocs.yml / mkdocs.en.yml) — e.g. EOL Products stays in
+# llms.txt / md twins for AI search, but has no HTML page.
+EXCLUDED_PRODUCTS = {"eol products"}
+
+# Asset/image folders that should never surface as homepage manual links.
+IMAGE_DIRS = {"img", "imgs", "images"}
+
 PAGE_META = {
     "zh": {
         "frontmatter_title": "文档站点",
@@ -80,8 +88,9 @@ def build_cards(lang: str) -> str:
     docs = collect(lang, base_url=None)
     visible = [
         d for d in docs
-        if d.category.lower() not in EXCLUDED_CATEGORIES
-        and "/images/" not in d.link
+        if d.product.lower() not in EXCLUDED_PRODUCTS
+        and d.category.lower() not in EXCLUDED_CATEGORIES
+        and not any(seg in IMAGE_DIRS for seg in d.link.lower().split("/")[:-1])
     ]
 
     by_product: dict[str, list] = {}

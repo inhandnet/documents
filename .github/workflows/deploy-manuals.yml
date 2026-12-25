@@ -18,6 +18,15 @@ on:
       - "data/eol-products.*.md"
   workflow_dispatch:
     inputs:
+      upload_mode:
+        description: "云存储上传模式（skip=仅重部署站点；incremental=按最近一次提交增量；full=全量上传）"
+        required: false
+        default: "skip"
+        type: choice
+        options:
+          - skip
+          - incremental
+          - full
       validate_all:
         description: "全量校验（校验 docs/ 下所有文件）"
         required: false
@@ -107,20 +116,26 @@ jobs:
 
       # 1. Upload non-Markdown files to Cloud Storage
       - name: Upload docs files to Cloud Storage
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.upload_mode != 'skip')
         env:
           PLM_API_ZHENG_ZH_URL: ${{ secrets.PLM_API_ZHENG_ZH_URL }}
           PLM_API_ZHENG_ZH_TOKEN: ${{ secrets.PLM_API_ZHENG_ZH_TOKEN }}
           PLM_API_ZHENG_EN_URL: ${{ secrets.PLM_API_ZHENG_EN_URL }}
           PLM_API_ZHENG_EN_TOKEN: ${{ secrets.PLM_API_ZHENG_EN_TOKEN }}
           GITHUB_EVENT_BEFORE: ${{ github.event.before }}
+          UPLOAD_MODE: ${{ inputs.upload_mode }}
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
             echo "增量上传（只传变更文件）"
             python scripts/upload_specs_to_cloud.py --dist-dir docs --incremental
-          else
-            echo "全量上传"
+          elif [ "$UPLOAD_MODE" = "incremental" ]; then
+            echo "手动增量上传（对比 HEAD~1..HEAD）"
+            GITHUB_EVENT_BEFORE="HEAD~1" python scripts/upload_specs_to_cloud.py --dist-dir docs --incremental
+          elif [ "$UPLOAD_MODE" = "full" ]; then
+            echo "手动全量上传"
             python scripts/upload_specs_to_cloud.py --dist-dir docs
+          else
+            echo "跳过云存储上传 (upload_mode=$UPLOAD_MODE)"
           fi
 
       # 1.5 Regenerate the EOL pages from data/eol-products.{zh,en}.md.
@@ -132,12 +147,6 @@ jobs:
       - name: Generate EOL pages
         if: steps.changes.outputs.build_zh == 'true' || steps.changes.outputs.build_en == 'true'
         run: python scripts/generate_eol_pages.py
-
-      # 2. Generate product index pages
-      - name: Generate Product Index Pages
-        if: steps.changes.outputs.build_zh == 'true' || steps.changes.outputs.build_en == 'true'
-        run: |
-          python scripts/generate_product_index.py --report
 
       # 2.5 Generate llms-full.txt (deploy-time artifact, gitignored:
       # whole corpus in one file for one-shot AI ingestion; mkdocs copies
@@ -251,7 +260,7 @@ jobs:
           for pair in "zh:site-zh" "en:site-en"; do
             lang="${pair%%:*}"; site="${pair##*:}"
             if [ -d "$site" ]; then
-              (cd "docs/$lang" && find . -regextype posix-extended -name "*.md" ! -iregex '.*/datasheets/(.*/)?special/.*' -exec cp --parents {} "../../$site/" \;)
+              (cd "docs/$lang" && find . -regextype posix-extended -name "*.md" ! -iregex '.*/datasheets/(.*/)?special/.*' ! -iregex '.*/(img|imgs|images)/.*' -exec cp --parents {} "../../$site/" \;)
               echo "$site: copied $(find "$site" -name '*.md' | wc -l) markdown twins"
             fi
           done

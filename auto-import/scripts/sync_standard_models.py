@@ -184,8 +184,19 @@ def get_changed_datasheet_files() -> list:
             if f.strip()
         ]
     except subprocess.CalledProcessError as e:
-        log(f"git diff 失败: {e}")
-        return []
+        if before and set(before) != {"0"}:
+            log(f"git diff {before}..{after} 失败，回退到 HEAD~1..HEAD: {e}")
+            result = subprocess.run(
+                ["git", "diff", "--name-only", "--diff-filter=ACMRT", "HEAD~1", "HEAD"],
+                capture_output=True, text=True, check=True,
+            )
+            all_files = [
+                decode_git_path(f.strip().strip('"'))
+                for f in result.stdout.strip().split("\n")
+                if f.strip()
+            ]
+        else:
+            raise RuntimeError(f"git diff 失败: {e}") from e
 
     datasheet_files = []
     for f in all_files:
@@ -200,7 +211,7 @@ def get_changed_datasheet_files() -> list:
         if parts[3].lower() in DATASHEET_DIRS or "datasheet" in parts[3].lower():
             fname = parts[-1].lower()
             dir_segs = {seg.lower() for seg in parts[4:-1]}
-            if fname.endswith(".md") and fname != "readme.md" and "images" not in dir_segs:
+            if fname.endswith(".md") and fname != "readme.md" and not (dir_segs & {"img", "imgs", "images"}):
                 datasheet_files.append(f)
     return datasheet_files
 
@@ -708,7 +719,12 @@ def validate_extracted_table(extracted: dict, raw_md_text: str):
 
 
 def get_existing_models(product_id: int, site: str) -> dict:
-    """读取线上现有 _inhand_standard_models_json（用于变化比对与熔断判断）。"""
+    """读取线上现有 _inhand_standard_models_json（用于变化比对与熔断判断）。
+
+    读取失败（HTTP 非 200、网络/JSON 异常）直接抛 RuntimeError 熔断，
+    绝不返回 None 以免绕过来路文档护栏与 >50% 行数骤降保护。
+    仅当 HTTP 200 且线上确实尚无该 meta 字段时才返回 None（首次写入）。
+    """
     wp_url = SITES[site]["wp_url"]
     headers = _wp_headers(site)
     try:
@@ -718,17 +734,26 @@ def get_existing_models(product_id: int, site: str) -> dict:
             params={"context": "edit"},
             timeout=30,
         )
-        if r.status_code != 200:
-            log(f"读取线上现有 meta 失败 HTTP {r.status_code}，将按首次写入处理")
-            return None
+    except Exception as e:
+        raise RuntimeError(
+            f"读取线上现有标准型号异常 (product_id={product_id}, site={site}): {e}"
+        ) from e
+
+    if r.status_code != 200:
+        raise RuntimeError(
+            f"读取线上现有标准型号失败 HTTP {r.status_code} (product_id={product_id}, site={site})，中止写入以免绕过护栏"
+        )
+
+    try:
         meta = (r.json() or {}).get("meta") or {}
         raw = meta.get(META_KEY, "")
         if not raw:
             return None
         return json.loads(raw) if isinstance(raw, str) else raw
     except Exception as e:
-        log(f"读取线上现有 meta 异常: {e}")
-        return None
+        raise RuntimeError(
+            f"解析线上现有标准型号 meta 异常 (product_id={product_id}, site={site}): {e}"
+        ) from e
 
 
 def _norm_cell_for_diff(val: str) -> str:

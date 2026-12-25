@@ -72,12 +72,20 @@ CATEGORY_ORDER = [
 # Files that are not real content documents.
 SKIP_FILENAMES = {"index.md"}
 
+# Asset/image folders that should never contain published markdown documents.
+IMAGE_DIRS = {"img", "imgs", "images"}
+
 
 def is_special_datasheet(rel_path: Path) -> bool:
     """True for Datasheets/special/ (and nested Datasheets/*/special/) files
     that stay in the repo for search but must not be published on the site."""
     lower_parts = [p.lower() for p in rel_path.parts]
     return "datasheets" in lower_parts and "special" in lower_parts
+
+
+def is_under_image_dir(rel_path: Path) -> bool:
+    """True for stray markdown files placed inside img/imgs/images/ folders."""
+    return any(p.lower() in IMAGE_DIRS for p in rel_path.parts[:-1])
 
 
 def split_frontmatter(text: str) -> tuple[dict, str]:
@@ -308,7 +316,7 @@ def collect(lang: str, base_url: str | None) -> list[Doc]:
             # list_markdown_files() reads still lists them until commit time.
             continue
         rel = md.relative_to(lang_root)
-        if is_special_datasheet(rel):
+        if is_special_datasheet(rel) or is_under_image_dir(rel):
             continue
         parts = rel.parts  # e.g. (Product, Category, Subcategory, file.md)
         if len(parts) < 2:

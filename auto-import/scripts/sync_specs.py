@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import html as _html
 from html.parser import HTMLParser
 import json
@@ -57,12 +58,12 @@ SITES = {
     "zh": {
         "wp_url": os.environ.get("WP_ZH_URL", "") or _sites_config.get("zh", {}).get("wp_url", ""),
         "icon_url": os.environ.get("WP_ZH_ICON_URL", ""),
-        "template_id": int(os.environ.get("WP_ZH_TEMPLATE_ID", "0")),
+        "template_id": int((os.environ.get("WP_ZH_TEMPLATE_ID") or "0").strip() or "0"),
     },
     "en": {
         "wp_url": os.environ.get("WP_EN_URL", "") or _sites_config.get("en", {}).get("wp_url", ""),
         "icon_url": os.environ.get("WP_EN_ICON_URL", ""),
-        "template_id": int(os.environ.get("WP_EN_TEMPLATE_ID", "0")),
+        "template_id": int((os.environ.get("WP_EN_TEMPLATE_ID") or "0").strip() or "0"),
     },
 }
 
@@ -159,11 +160,11 @@ def is_special_datasheet(file_path: str) -> bool:
 
 def get_changed_datasheet_files() -> list:
     """从 git diff 获取变更的 Datasheets md 文件"""
-    # 支持 push（HEAD~1..HEAD）和手动指定 sha
-    before = os.environ.get("GITHUB_EVENT_BEFORE", "")
-    after = os.environ.get("GITHUB_SHA", "HEAD")
+    # 支持 push（GITHUB_EVENT_BEFORE..GITHUB_SHA）和本地默认 HEAD~1..HEAD
+    before = os.environ.get("GITHUB_EVENT_BEFORE", "").strip()
+    after = os.environ.get("GITHUB_SHA", "HEAD").strip() or "HEAD"
 
-    if before:
+    if before and set(before) != {"0"}:
         cmd = ["git", "diff", "--name-only", "--diff-filter=ACMRT", before, after]
     else:
         cmd = ["git", "diff", "--name-only", "--diff-filter=ACMRT", "HEAD~1", "HEAD"]
@@ -171,11 +172,18 @@ def get_changed_datasheet_files() -> list:
     try:
         result = subprocess.run(cmd, capture_output=True, text=True, check=True)
         all_files = [decode_git_path(f.strip().strip('"')) for f in result.stdout.strip().split("\n") if f.strip()]
-    except subprocess.CalledProcessError:
-        log("git diff 失败，尝试从环境变量获取")
-        return []
+    except subprocess.CalledProcessError as e:
+        if before and set(before) != {"0"}:
+            log(f"git diff {before}..{after} 失败，回退到 HEAD~1..HEAD: {e}")
+            result = subprocess.run(
+                ["git", "diff", "--name-only", "--diff-filter=ACMRT", "HEAD~1", "HEAD"],
+                capture_output=True, text=True, check=True,
+            )
+            all_files = [decode_git_path(f.strip().strip('"')) for f in result.stdout.strip().split("\n") if f.strip()]
+        else:
+            raise RuntimeError(f"git diff 失败: {e}") from e
 
-    # 过滤：docs/{zh|en}/{Product}/Datasheets/**/*.md（排除 special/、images/、README.md）
+    # 过滤：docs/{zh|en}/{Product}/Datasheets/**/*.md（排除 special/、img/imgs/images/、README.md）
     datasheet_files = []
     for f in all_files:
         parts = f.replace("\\", "/").split("/")
@@ -186,11 +194,11 @@ def get_changed_datasheet_files() -> list:
         if is_special_datasheet(f):
             log(f"跳过 special 目录文件: {f}")
             continue
-        # 检查是否在 Datasheets 目录下，且排除 README.md 与 images/ 副本
+        # 检查是否在 Datasheets 目录下，且排除 README.md 与图片目录副本
         if parts[3].lower() in DATASHEET_DIRS or "datasheet" in parts[3].lower():
             fname = parts[-1].lower()
             dir_segs = {seg.lower() for seg in parts[4:-1]}
-            if fname.endswith(".md") and fname != "readme.md" and "images" not in dir_segs:
+            if fname.endswith(".md") and fname != "readme.md" and not (dir_segs & {"img", "imgs", "images"}):
                 datasheet_files.append(f)
 
     return datasheet_files
@@ -1030,7 +1038,11 @@ def _extract_whitelisted_md_groups(content: str, missing_names: set) -> list:
                 break
             i += 1
         if options:
-            slug = "core-params" if title == "核心参数速览" else f"spec-{abs(hash(title)) % 10**10}"
+            slug = (
+                "core-params"
+                if title == "核心参数速览"
+                else f"spec-{hashlib.md5(title.encode('utf-8')).hexdigest()[:10]}"
+            )
             extra.append({
                 "name": title,
                 "slug": slug,
@@ -1123,11 +1135,14 @@ def extract_specs(md_path: str, enable_ai_review: bool = True) -> list:
 
 def get_existing_specs(product_id: int, site: str) -> dict:
     """获取产品现有规格属性，返回 {"groups": {slug: {name, options}},
-    "values": {slug: {option_name: desc}}}。values 来自 _attr_desc_ meta。"""
-    empty = {"groups": {}, "values": {}}
+    "values": {slug: {option_name: desc}}}。values 来自 _attr_desc_ meta。
+
+    读取失败（未配置凭据、HTTP 非 200、网络异常）直接抛 RuntimeError 熔断，
+    绝不返回空字典以免绕过 >50% 属性组骤降保护。
+    """
     wp_url, wp_user, pw = _get_wp_auth_and_url(site)
     if not wp_url or not pw:
-        return empty
+        raise RuntimeError(f"WP 凭据未配置，无法读取线上规格 (product_id={product_id}, site={site})")
 
     auth = basic_auth(wp_user, pw)
 
@@ -1137,63 +1152,75 @@ def get_existing_specs(product_id: int, site: str) -> dict:
             headers={"Authorization": auth, "Accept": "application/json"},
             timeout=30,
         )
-        if r.status_code != 200:
-            return empty
+    except Exception as e:
+        raise RuntimeError(
+            f"读取线上现有规格异常 (product_id={product_id}, site={site}): {e}"
+        ) from e
 
+    if r.status_code != 200:
+        raise RuntimeError(
+            f"读取线上现有规格失败 HTTP {r.status_code} (product_id={product_id}, site={site})，中止写入以免绕过熔断保护"
+        )
+
+    try:
         product = r.json()
-        attrs = product.get("attributes", [])
+    except Exception as e:
+        raise RuntimeError(
+            f"解析线上现有规格响应失败 (product_id={product_id}, site={site}): {e}"
+        ) from e
 
-        # 构建属性字典 {slug: {name, options, id}}
-        existing = {}
-        for a in attrs:
-            existing[normalize_slug(a["slug"])] = {
-                "name": a["name"],
-                "options": sorted(a.get("options", [])),
-                "id": a["id"],
-            }
+    attrs = product.get("attributes", [])
 
-        # 拉取 _attr_desc_ meta（slug -> {term_id: 描述}），再按 term id 反查名称
-        meta_desc = {}
-        for m in product.get("meta_data", []):
-            key = m.get("key", "")
-            if key.startswith("_attr_desc_"):
-                rest = key[len("_attr_desc_"):]
-                slug_raw, _, term_id = rest.rpartition("_")
-                meta_desc.setdefault(normalize_slug(slug_raw), {})[term_id] = m.get("value", "") or ""
+    # 构建属性字典 {slug: {name, options, id}}
+    existing = {}
+    for a in attrs:
+        existing[normalize_slug(a["slug"])] = {
+            "name": a["name"],
+            "options": sorted(a.get("options", [])),
+            "id": a["id"],
+        }
 
-        values = {}
-        for slug, term_descs in meta_desc.items():
-            attr_id = existing.get(slug, {}).get("id")
-            if attr_id is None:
-                continue
-            try:
-                id2name = {}
-                page = 1
-                while True:  # terms 可能超 100，需翻页
-                    tr = requests.get(
-                        f"{wp_url}/wp-json/wc/v3/products/attributes/{attr_id}/terms",
-                        params={"per_page": 100, "page": page},
-                        headers={"Authorization": auth, "Accept": "application/json"},
-                        timeout=30,
-                    )
-                    if tr.status_code != 200:
-                        break
-                    batch = tr.json()
-                    if not batch:
-                        break
-                    for t in batch:
-                        id2name[str(t["id"])] = t["name"]
-                    if len(batch) < 100:
-                        break
-                    page += 1
-                values[slug] = {id2name.get(tid, tid): v for tid, v in term_descs.items()}
-            except Exception:
-                continue
+    # 拉取 _attr_desc_ meta（slug -> {term_id: 描述}），再按 term id 反查名称
+    meta_desc = {}
+    for m in product.get("meta_data", []):
+        key = m.get("key", "")
+        if key.startswith("_attr_desc_"):
+            rest = key[len("_attr_desc_"):]
+            slug_raw, _, term_id = rest.rpartition("_")
+            meta_desc.setdefault(normalize_slug(slug_raw), {})[term_id] = m.get("value", "") or ""
 
-        return {"groups": existing, "values": values}
+    values = {}
+    for slug, term_descs in meta_desc.items():
+        attr_id = existing.get(slug, {}).get("id")
+        if attr_id is None:
+            continue
+        try:
+            id2name = {}
+            page = 1
+            while True:  # terms 可能超 100，需翻页
+                tr = requests.get(
+                    f"{wp_url}/wp-json/wc/v3/products/attributes/{attr_id}/terms",
+                    params={"per_page": 100, "page": page},
+                    headers={"Authorization": auth, "Accept": "application/json"},
+                    timeout=30,
+                )
+                if tr.status_code != 200:
+                    log(f"警告: 读取属性 terms 失败 HTTP {tr.status_code} (attr_id={attr_id}, page={page})")
+                    break
+                batch = tr.json()
+                if not batch:
+                    break
+                for t in batch:
+                    id2name[str(t["id"])] = t["name"]
+                if len(batch) < 100:
+                    break
+                page += 1
+            values[slug] = {id2name.get(tid, tid): v for tid, v in term_descs.items()}
+        except Exception as e:
+            log(f"警告: 读取属性 terms 异常 (attr_id={attr_id}): {e}")
+            continue
 
-    except Exception:
-        return empty
+    return {"groups": existing, "values": values}
 
 
 def normalize_slug(slug: str) -> str:
@@ -1294,14 +1321,14 @@ def upload_specs(product_id: int, attrs: list, site: str, force: bool = False, d
         return "DRY_RUN_UPDATE"
 
     log("检测到规格变化，开始上传...")
-    # 保存临时 JSON
+    # 保存临时 JSON（在全部重试结束后统一清理，避免第 1 次失败后删掉文件导致第 2/3 次重试报错）
     tmp_file = REPO_ROOT / f"tmp_specs_{product_id}.json"
     with open(tmp_file, "w", encoding="utf-8") as f:
         json.dump(attrs, f, ensure_ascii=False, indent=2)
 
     max_retries = 3
-    for attempt in range(1, max_retries + 1):
-        try:
+    try:
+        for attempt in range(1, max_retries + 1):
             env = os.environ.copy()
             env["WP_SITE"] = site
             env["WP_URL"] = SITES[site]["wp_url"]
@@ -1328,10 +1355,9 @@ def upload_specs(product_id: int, attrs: list, site: str, force: bool = False, d
                     time.sleep(5)
                 else:
                     raise RuntimeError(f"upload_specs.py 重试 {max_retries} 次后仍失败")
-
-        finally:
-            if tmp_file.exists():
-                tmp_file.unlink()
+    finally:
+        if tmp_file.exists():
+            tmp_file.unlink()
 
 
 def main():

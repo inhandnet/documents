@@ -75,11 +75,14 @@ jobs:
           WP_EN_ICON_URL: ${{ secrets.WP_EN_ICON_URL }}
           WP_EN_TEMPLATE_ID: ${{ secrets.WP_EN_TEMPLATE_ID }}
           WP_EN_APP_PASSWORD: ${{ secrets.WP_EN_APP_PASSWORD }}
+          INPUT_MD_PATH: ${{ inputs.md_path }}
+          INPUT_SITE: ${{ inputs.site }}
+          INPUT_PRODUCT: ${{ inputs.product }}
         run: |
           python auto-import/scripts/import_product.py \
-            --md-path "${{ inputs.md_path }}" \
-            --site "${{ inputs.site }}" \
-            --product "${{ inputs.product }}"
+            --md-path "$INPUT_MD_PATH" \
+            --site "$INPUT_SITE" \
+            --product "$INPUT_PRODUCT"
 
       - name: Upload result artifact
         if: always()
@@ -94,44 +97,55 @@ jobs:
       # 回调 WordPress，通知导入结果
       - name: Notify WordPress callback
         if: always()
+        env:
+          INPUT_SITE: ${{ inputs.site }}
+          INPUT_PRODUCT: ${{ inputs.product }}
+          RUN_ID: ${{ github.run_id }}
+          WP_ZH_CALLBACK_URL: ${{ secrets.WP_ZH_CALLBACK_URL }}
+          WP_EN_CALLBACK_URL: ${{ secrets.WP_EN_CALLBACK_URL }}
+          WP_ZH_USER: ${{ secrets.WP_ZH_USER }}
+          WP_ZH_APP_PASSWORD: ${{ secrets.WP_ZH_APP_PASSWORD }}
+          WP_EN_USER: ${{ secrets.WP_EN_USER }}
+          WP_EN_APP_PASSWORD: ${{ secrets.WP_EN_APP_PASSWORD }}
         run: |
-          # 根据 site 选择回调 URL
-          if [ "${{ inputs.site }}" = "zh" ]; then
-            CALLBACK_URL="${{ secrets.WP_ZH_CALLBACK_URL }}"
+          if [ "$INPUT_SITE" = "zh" ]; then
+            CALLBACK_URL="$WP_ZH_CALLBACK_URL"
+            WP_USER="$WP_ZH_USER"
+            WP_PASS="$WP_ZH_APP_PASSWORD"
           else
-            CALLBACK_URL="${{ secrets.WP_EN_CALLBACK_URL }}"
+            CALLBACK_URL="$WP_EN_CALLBACK_URL"
+            WP_USER="$WP_EN_USER"
+            WP_PASS="$WP_EN_APP_PASSWORD"
           fi
 
           if [ -z "$CALLBACK_URL" ]; then
-            echo "${{ inputs.site }} 站点回调 URL 未配置，跳过回调"
+            echo "$INPUT_SITE 站点回调 URL 未配置，跳过回调"
             exit 0
           fi
 
           # 读取结果文件（import_product.py 写入 auto-import/ 目录）
           RESULT_FILE=$(ls auto-import/import_result_*.json 2>/dev/null | head -1)
+          export RESULT_FILE
 
-          if [ -n "$RESULT_FILE" ]; then
-            STATUS="success"
-            NEW_ID=$(python -c "import json; print(json.load(open('$RESULT_FILE')).get('new_id', 0))")
-            EDIT_URL=$(python -c "import json; print(json.load(open('$RESULT_FILE')).get('edit_url', ''))")
-          else
-            STATUS="failure"
-            NEW_ID=0
-            EDIT_URL=""
-          fi
+          PAYLOAD=$(python -c '
+          import json, os
+          rf = os.environ.get("RESULT_FILE", "")
+          if rf and os.path.exists(rf):
+              data = json.load(open(rf, encoding="utf-8"))
+              status, new_id, edit_url = "success", int(data.get("new_id", 0)), str(data.get("edit_url", ""))
+          else:
+              status, new_id, edit_url = "failure", 0, ""
+          print(json.dumps({
+              "run_id": int(os.environ["RUN_ID"]),
+              "status": status,
+              "product": os.environ["INPUT_PRODUCT"],
+              "site": os.environ["INPUT_SITE"],
+              "new_id": new_id,
+              "edit_url": edit_url,
+          }, ensure_ascii=False))
+          ')
 
-          # 回调 WordPress（用 Basic Auth，和 WooCommerce API 相同的认证方式）
-          if [ "${{ inputs.site }}" = "zh" ]; then
-            WP_USER="${{ secrets.WP_ZH_USER }}"
-            WP_PASS="${{ secrets.WP_ZH_APP_PASSWORD }}"
-          else
-            WP_USER="${{ secrets.WP_EN_USER }}"
-            WP_PASS="${{ secrets.WP_EN_APP_PASSWORD }}"
-          fi
-
-          AUTH=$(echo -n "$WP_USER:$WP_PASS" | base64)
-
-          curl -X POST "$CALLBACK_URL" \
+          curl -sS -X POST "$CALLBACK_URL" \
+            -u "$WP_USER:$WP_PASS" \
             -H "Content-Type: application/json" \
-            -H "Authorization: Basic $AUTH" \
-            -d "{\"run_id\": ${{ github.run_id }}, \"status\": \"$STATUS\", \"product\": \"${{ inputs.product }}\", \"site\": \"${{ inputs.site }}\", \"new_id\": $NEW_ID, \"edit_url\": \"$EDIT_URL\"}" || echo "回调失败"
+            -d "$PAYLOAD" || echo "回调失败"

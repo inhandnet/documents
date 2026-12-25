@@ -6,7 +6,7 @@
 
 用法：
     python scripts/upload_specs_to_cloud.py              # 上传 dist/specs/ 下所有文件
-    python scripts/upload_specs_to_cloud.py --file path  # 上传指定文件
+    python scripts/upload_specs_to_cloud.py --file path  # 上传指定文件（可重复传参）
 """
 
 import argparse
@@ -14,10 +14,18 @@ import mimetypes
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
-from typing import List, Optional
+from typing import List, Optional, Tuple
 
 import requests
+
+# 确保 CI 日志实时输出，避免大文件传输期间缓冲区延迟打印
+if hasattr(sys.stdout, "reconfigure"):
+    try:
+        sys.stdout.reconfigure(line_buffering=True)
+    except Exception:
+        pass
 
 # API endpoint (same for both zh and en)
 API_ENDPOINT = "/api/common/github/application/files"
@@ -30,6 +38,33 @@ DEFAULT_PARAMS = {
 
 # 构建输出目录
 DIST_DIR = Path("dist/specs")
+
+# 默认连接超时（秒）
+CONNECT_TIMEOUT = 30
+
+
+def calc_upload_timeout(file_path: Path, retry: bool = False, override: Optional[int] = None) -> Tuple[int, int]:
+    """根据文件体积动态计算 (connect_timeout, read_write_timeout)。
+
+    GitHub Actions 位于海外机房，向国内 PowerIS 上传 10–40 MB PDF/STP 时
+    固定 60s/180s 极易触发 write timeout。按体积线性放大并设上下界：
+      - 首轮：min=120s，每 MB +15s + 60s，封顶 600s
+      - 重试：min=300s，每 MB +30s + 180s，封顶 900s
+    """
+    if override is not None and override > 0:
+        rw = override if not retry else max(override * 2, 300)
+        return (CONNECT_TIMEOUT, min(rw, 1200))
+
+    try:
+        size_mb = file_path.stat().st_size / (1024 * 1024)
+    except OSError:
+        size_mb = 0.0
+
+    if not retry:
+        rw = max(120, min(600, int(size_mb * 15) + 60))
+    else:
+        rw = max(300, min(900, int(size_mb * 30) + 180))
+    return (CONNECT_TIMEOUT, rw)
 
 
 def get_api_config(file_path: Path, base_dir: Path = DIST_DIR) -> dict:
@@ -58,6 +93,7 @@ def get_api_config(file_path: Path, base_dir: Path = DIST_DIR) -> dict:
         sys.exit(1)
 
     return {"url": url, "key": key, "token": token}
+
 
 # 排除的文件类型
 EXCLUDED_EXTENSIONS = {
@@ -124,7 +160,7 @@ def normalize_upload_path(file_path: Path, base_dir: Path = DIST_DIR) -> str:
 
 
 def upload_file(file_path: Path, dry_run: bool = False, commit_id: Optional[str] = None,
-                base_dir: Path = DIST_DIR, timeout: int = 60) -> dict:
+                base_dir: Path = DIST_DIR, timeout: Optional[object] = None) -> dict:
     """上传单个文件到云存储 API。
 
     Args:
@@ -132,7 +168,7 @@ def upload_file(file_path: Path, dry_run: bool = False, commit_id: Optional[str]
         dry_run: 如果为 True，只打印不实际上传
         commit_id: Git commit ID（可选）
         base_dir: 基础目录，用于计算相对路径
-        timeout: 请求超时时间（秒）
+        timeout: 请求超时时间（秒或 (connect, read/write) 元组；为 None 时按文件大小自动计算）
 
     Returns:
         {"success": bool, "error": str}
@@ -142,6 +178,11 @@ def upload_file(file_path: Path, dry_run: bool = False, commit_id: Optional[str]
         print(f"  [FAIL] 文件不存在: {file_path}")
         result["error"] = "文件不存在"
         return result
+
+    if timeout is None:
+        timeout = calc_upload_timeout(file_path, retry=False)
+
+    size_mb = file_path.stat().st_size / (1024 * 1024)
 
     # 从路径提取产品名（倒数第二级目录）
     parts = file_path.parts
@@ -164,9 +205,10 @@ def upload_file(file_path: Path, dry_run: bool = False, commit_id: Optional[str]
     if commit_id:
         params["commitId"] = commit_id
 
-    # 准备请求头
+    # 准备请求头（Connection: close 避免跨境长连接半死状态影响大文件上传）
     headers = {
-        "x-api-key": config["key"]
+        "x-api-key": config["key"],
+        "Connection": "close",
     }
 
     # 自动检测 MIME 类型
@@ -179,18 +221,19 @@ def upload_file(file_path: Path, dry_run: bool = False, commit_id: Optional[str]
         "file": (file_path.name, open(file_path, "rb"), mime_type)
     }
 
-    print(f"  上传: {file_path.name}")
+    print(f"  上传: {file_path.name} ({size_mb:.2f} MB, timeout={timeout})")
     print(f"    产品: {product_name}")
     print(f"    路径: {normalized_path}")
     print(f"    URL: {url}")
     print(f"    Params: {params}")
 
     if dry_run:
-        print(f"  [DRY RUN] 跳过实际上传")
+        print("  [DRY RUN] 跳过实际上传")
         files["file"][1].close()
         result["success"] = True
         return result
 
+    t0 = time.monotonic()
     try:
         response = requests.post(
             url,
@@ -210,18 +253,20 @@ def upload_file(file_path: Path, dry_run: bool = False, commit_id: Optional[str]
             result["error"] = resp_result.get('error', 'API 返回错误')
             return result
 
-        print(f"  [OK] 上传成功")
+        elapsed = time.monotonic() - t0
+        print(f"  [OK] 上传成功 (耗时 {elapsed:.1f}s)")
         print(f"  完整响应: {resp_result}")
         result["success"] = True
         return result
 
     except requests.exceptions.RequestException as e:
-        print(f"  [FAIL] 上传失败")
+        elapsed = time.monotonic() - t0
+        print(f"  [FAIL] 上传失败 (耗时 {elapsed:.1f}s)")
         print(f"    Error type: {type(e).__name__}")
         print(f"    Error detail: {e}")
         print(f"    Request URL: {url}")
         print(f"    Request params: {params}")
-        if hasattr(e.response, 'text'):
+        if hasattr(e, 'response') and e.response is not None and hasattr(e.response, 'text'):
             print(f"    Response: {e.response.text}")
         if hasattr(e, 'request') and e.request:
             print(f"    Request method: {e.request.method}")
@@ -302,7 +347,8 @@ def find_changed_files(directory: Path) -> List[Path]:
     try:
         result = subprocess.run(
             ["git", "-c", "core.quotePath=false", "diff", "--name-only", "--diff-filter=ACMRT", before, "HEAD"],
-            capture_output=True, text=True, check=True, cwd=directory.parent if directory.exists() else "."
+            capture_output=True, text=True, encoding="utf-8", check=True,
+            cwd=directory.parent if directory.exists() else "."
         )
         changed_paths = [p.strip() for p in result.stdout.strip().split("\n") if p.strip()]
     except subprocess.CalledProcessError as e:
@@ -336,7 +382,8 @@ def main():
     parser.add_argument(
         "--file",
         type=Path,
-        help="指定要上传的单个文件（默认上传 dist/specs/ 下所有非 .md 非图片文件）"
+        action="append",
+        help="指定要上传的文件（可重复传入多次；默认上传 dist/specs/ 下所有非 .md 非图片文件）"
     )
     parser.add_argument(
         "--dist-dir",
@@ -354,11 +401,20 @@ def main():
         action="store_true",
         help="增量模式，只上传 git diff 中有变更的文件（默认全量）"
     )
+    parser.add_argument(
+        "--timeout",
+        type=int,
+        default=None,
+        help="覆盖首轮单文件读写超时（秒）；未指定时按文件体积自动计算（120s–600s，重试 300s–900s）"
+    )
     args = parser.parse_args()
 
     # 确定要上传的文件列表
     if args.file:
-        upload_files_list = [args.file]
+        upload_files_list = [f for f in args.file if _should_upload(f) or not f.exists()]
+        skipped_explicit = [f for f in args.file if f not in upload_files_list]
+        for sf in skipped_explicit:
+            print(f"[SKIP] 显式指定的文件不符合云存储上传规则（如 .md/图片/special）: {sf}")
     elif args.incremental:
         upload_files_list = find_changed_files(args.dist_dir)
     else:
@@ -378,27 +434,30 @@ def main():
 
     print(f"=== 准备上传 {len(upload_files_list)} 个文件 ===\n")
 
-    # 第一轮上传
+    # 第一轮上传（按文件体积动态设定超时：120s–600s）
     success_count = 0
     failed_first_round = []
 
     for upload_file_path in upload_files_list:
+        t_first = calc_upload_timeout(upload_file_path, retry=False, override=args.timeout)
         result = upload_file(upload_file_path, dry_run=args.dry_run, commit_id=commit_id,
-                             base_dir=args.dist_dir, timeout=60)
+                             base_dir=args.dist_dir, timeout=t_first)
         if result.get("success"):
             success_count += 1
         else:
             failed_first_round.append(upload_file_path)
         print()
 
-    # 第二轮：重试第一轮失败的，使用更长超时
+    # 第二轮：重试第一轮失败的，使用更长超时（300s–900s）
     failed_second_round = []
     if failed_first_round and not args.dry_run:
-        print(f"=== 第二轮重试 {len(failed_first_round)} 个失败文件（超时 180 秒）===\n")
+        print(f"=== 第二轮重试 {len(failed_first_round)} 个失败文件（按体积动态超时 300s–900s）===\n")
+        time.sleep(5)
         for upload_file_path in failed_first_round:
-            print(f"  [RETRY] {upload_file_path.name}")
+            t_retry = calc_upload_timeout(upload_file_path, retry=True, override=args.timeout)
+            print(f"  [RETRY] {upload_file_path.name} (timeout={t_retry})")
             result = upload_file(upload_file_path, dry_run=args.dry_run, commit_id=commit_id,
-                                 base_dir=args.dist_dir, timeout=180)
+                                 base_dir=args.dist_dir, timeout=t_retry)
             if result.get("success"):
                 success_count += 1
             else:

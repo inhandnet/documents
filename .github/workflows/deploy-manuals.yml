@@ -32,6 +32,11 @@ on:
         required: false
         default: false
         type: boolean
+      target_files:
+        description: "精准补传/补登记的相对路径（逗号或换行分隔，如 docs/zh/...；填写后仅处理这些文件，跳过站点构建与部署）"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
@@ -56,14 +61,19 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           BEFORE_SHA: ${{ github.event.before }}
           CURRENT_SHA: ${{ github.sha }}
+          TARGET_FILES: ${{ inputs.target_files }}
         run: |
           build_zh=false
           build_en=false
 
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
-            build_zh=true
-            build_en=true
-            echo "workflow_dispatch -> build both zh & en"
+            if [ -n "$(echo "$TARGET_FILES" | tr -d '[:space:],')" ]; then
+              echo "workflow_dispatch with target_files -> targeted PLM upload/validate only, skip site build & deploy"
+            else
+              build_zh=true
+              build_en=true
+              echo "workflow_dispatch -> build both zh & en"
+            fi
           elif [ "$EVENT_NAME" = "push" ]; then
             if [ -z "$BEFORE_SHA" ] || [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BEFORE_SHA^{commit}" 2>/dev/null; then
               echo "No valid before SHA ($BEFORE_SHA) -> fallback to build both zh & en"
@@ -116,7 +126,7 @@ jobs:
 
       # 1. Upload non-Markdown files to Cloud Storage
       - name: Upload docs files to Cloud Storage
-        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.upload_mode != 'skip')
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (inputs.upload_mode != 'skip' || inputs.target_files != ''))
         env:
           PLM_API_ZHENG_ZH_URL: ${{ secrets.PLM_API_ZHENG_ZH_URL }}
           PLM_API_ZHENG_ZH_TOKEN: ${{ secrets.PLM_API_ZHENG_ZH_TOKEN }}
@@ -124,8 +134,17 @@ jobs:
           PLM_API_ZHENG_EN_TOKEN: ${{ secrets.PLM_API_ZHENG_EN_TOKEN }}
           GITHUB_EVENT_BEFORE: ${{ github.event.before }}
           UPLOAD_MODE: ${{ inputs.upload_mode }}
+          TARGET_FILES: ${{ inputs.target_files }}
         run: |
-          if [ "${{ github.event_name }}" = "push" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "$(echo "$TARGET_FILES" | tr -d '[:space:],')" ]; then
+            echo "手动精准补传指定文件（支持含空格路径，按逗号/换行分隔）"
+            TARGET_ARGS=()
+            while IFS= read -r line; do
+              line="$(echo "$line" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+              [ -n "$line" ] && TARGET_ARGS+=(--file "$line")
+            done <<< "$(printf '%s\n' "$TARGET_FILES" | tr ',' '\n')"
+            python scripts/upload_specs_to_cloud.py --dist-dir docs "${TARGET_ARGS[@]}"
+          elif [ "${{ github.event_name }}" = "push" ]; then
             echo "增量上传（只传变更文件）"
             python scripts/upload_specs_to_cloud.py --dist-dir docs --incremental
           elif [ "$UPLOAD_MODE" = "incremental" ]; then
@@ -356,8 +375,17 @@ jobs:
           PLM_API_ZHENG_EN_URL: ${{ secrets.PLM_API_ZHENG_EN_URL }}
           PLM_API_ZHENG_EN_TOKEN: ${{ secrets.PLM_API_ZHENG_EN_TOKEN }}
           NOTIFY_EMAILS: ${{ secrets.NOTIFY_EMAILS }}
+          TARGET_FILES: ${{ inputs.target_files }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.validate_all }}" = "true" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "$(echo "$TARGET_FILES" | tr -d '[:space:],')" ]; then
+            echo "Running targeted sync (--file ...)"
+            TARGET_ARGS=()
+            while IFS= read -r line; do
+              line="$(echo "$line" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+              [ -n "$line" ] && TARGET_ARGS+=(--file "$line")
+            done <<< "$(printf '%s\n' "$TARGET_FILES" | tr ',' '\n')"
+            python scripts/validate_docs.py "${TARGET_ARGS[@]}"
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.validate_all }}" = "true" ]; then
             echo "Running full sync (--all)"
             python scripts/validate_docs.py --all
           else
@@ -367,7 +395,7 @@ jobs:
 
       # 7. Forbid deleted files
       - name: Forbid deleted docs
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.target_files == '')
         env:
           GITHUB_EVENT_BEFORE: ${{ github.event.before }}
           PLM_API_ZHENG_ZH_URL: ${{ secrets.PLM_API_ZHENG_ZH_URL }}

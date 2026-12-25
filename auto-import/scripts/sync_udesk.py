@@ -96,7 +96,7 @@ def get_token():
     resp = requests.get(
         f"{API_BASE}/api/auth/open/token",
         params={"appId": APP_ID, "userId": USER_ID},
-        timeout=10,
+        timeout=20,
     )
     resp.raise_for_status()
     token = resp.json()["data"]["token"]
@@ -133,7 +133,7 @@ def upload_file(file_path, token, kb_id, category_id, lang_code):
         pass  # 列表查询失败不阻断上传
 
     # ① 换 KCS 会话
-    resp = s.post(f"{API_BASE}/kcs/login", json={}, headers=auth_headers, timeout=15)
+    resp = s.post(f"{API_BASE}/kcs/login", json={}, headers=auth_headers, timeout=30)
     if resp.status_code != 200 or "kcs-session-id" not in (resp.headers.get("Set-Cookie") or ""):
         return False, f"KCS 会话获取失败: {resp.status_code}"
 
@@ -143,7 +143,7 @@ def upload_file(file_path, token, kb_id, category_id, lang_code):
         headers={"Accept": "application/json", "systemType": "pc",
                  "Referer": f"{API_BASE}/site/knowledge-base/knowledge/file"},
         params={"knowledgeBaseId": kb_id, "dataType": "document", "filename": filename, "verify": 1},
-        timeout=15,
+        timeout=30,
     )
     if resp.status_code != 200 or not resp.json().get("succeed"):
         return False, f"OSS 签名失败: {resp.status_code}"
@@ -232,7 +232,7 @@ def list_kb_files(token, kb_id):
             f"{API_BASE}/api/sdk/knowledgeBases/{kb_id}/materialRepositorys",
             headers=headers,
             params={"knowledgeBaseId": kb_id, "pageSize": 100, "pageNum": page},
-            timeout=15,
+            timeout=30,
         )
         if resp.status_code != 200 or not resp.json().get("succeed"):
             break
@@ -253,7 +253,7 @@ def delete_kb_file(token, kb_id, file_id):
     resp = requests.delete(
         f"{API_BASE}/api/sdk/knowledgeBases/{kb_id}/materialRepositorys/{file_id}",
         headers=headers,
-        timeout=15,
+        timeout=30,
     )
     return resp.status_code in (200, 204)
 

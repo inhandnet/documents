@@ -26,11 +26,11 @@
 
 <div style="page-break-after: always;"></div>
 
-## 1. Product Overview
+# <span style="color: green;">1. Product Overview</span>
 
 The InRouter925 (IR925) series is an industrial-grade router designed by InHand Networks to enable enterprise digital transformation. Integrating 5G cellular connectivity, Wi-Fi, and VPN technologies, the IR925 delivers efficient, secure, and intelligent networking solutions for a wide range of IoT applications. Its multi-level link detection mechanism ensures stable and reliable communications, fully meeting the requirements of unattended industrial sites. When paired with the InHand DeviceLive cloud management platform, the IR925 enables centralized cloud-based management and remote maintenance, allowing users to monitor device status effortlessly, reduce deployment costs, and improve operational efficiency.
 
-### 1.1 Key Features and Benefits
+## <span style="color: green;">Key Features and Benefits</span>
 
 | Value Proposition | Description |
 |---|---|
@@ -41,7 +41,7 @@ The InRouter925 (IR925) series is an industrial-grade router designed by InHand 
 | **Cloud Management** | Integration with DeviceLive platform for centralized management of tens of thousands of distributed sites; remote connectivity, diagnostics, debugging, and remediation reduce on-site maintenance costs |
 | **Industrial-Grade Design** | Metal enclosure, fanless cooling, IP30-rated; operating temperature -40°C to +70°C; DC 9–48 V wide-range input; DIN-rail or wall-mount installation |
 
-### 1.2 Application Scenarios
+## <span style="color: green;">Application Scenarios</span>
 
 | Scenario | Typical Customers | Key Requirements | Value Proposition |
 |---|---|---|---|
@@ -52,7 +52,7 @@ The InRouter925 (IR925) series is an industrial-grade router designed by InHand 
 | **Distribution Automation** | Utilities, energy service providers | Rapid alarm transmission, secure isolated communications | VPN and multi-layer firewall for faster, more accurate grid control |
 | **Smart City** | Municipal authorities, campus/city operators | Distributed site connectivity, unified cloud management | DeviceLive centralized management for secure, sustainable urban connectivity |
 
-### 1.3 Product Dimensions
+## <span style="color: green;">Product Dimensions</span>
 
 <div style="display: flex; align-items: flex-start; flex-wrap: wrap; justify-content: space-between; row-gap: 16px;">
   <div style="width: 32%;">
@@ -75,15 +75,15 @@ The InRouter925 (IR925) series is an industrial-grade router designed by InHand 
 
 ---
 
-## 2. System Architecture
+# <span style="color: green;">2. System Architecture</span>
 
-### 2.1 Solution Components
+## <span style="color: green;">Solution Components</span>
 
 The IR925 solution comprises the industrial router unit and external antennas, and interfaces with local monitoring systems and the DeviceLive cloud platform for on-site device connectivity and remote O&M.
 
 <img src="images/tp1.png" alt="System Architecture" style="width: 95%; display: block; margin: 12px auto;" />
 
-### 2.2 Deployment
+## <span style="color: green;">Deployment</span>
 
 Typical single-site standard configuration (subject to adjustment based on model and site requirements):
 
@@ -99,9 +99,9 @@ Typical single-site standard configuration (subject to adjustment based on model
 
 ---
 
-## 3. Hardware Specifications
+# <span style="color: green;">3. Hardware Specifications</span>
 
-### 3.1 Hardware Overview
+## <span style="color: green;">Hardware Overview</span>
 
 | Parameter | Specification |
 |---|---|
@@ -132,7 +132,7 @@ Typical single-site standard configuration (subject to adjustment based on model
 | **Weight** | 1002 g |
 | **Mounting** | DIN-rail, wall-mount |
 
-### 3.2 Interface Overview
+## <span style="color: green;">Interface Overview</span>
 
 **Ethernet Ports (×5)**
 
@@ -157,7 +157,7 @@ Typical single-site standard configuration (subject to adjustment based on model
 - Drawer-type dual Nano-SIM; eSIM optional
 - Pinhole reset button; grounding terminal supported
 
-### 3.3 Environmental and Reliability Standards
+## <span style="color: green;">Environmental and Reliability Standards</span>
 
 | Test Item | Standard | Level / Result |
 |---|---|---|
@@ -172,7 +172,7 @@ Typical single-site standard configuration (subject to adjustment based on model
 | **Vibration** | IEC 60068-2-6 | Compliant |
 | **Free Fall** | IEC 60068-2-32 | Compliant |
 
-### 3.4 Key Hardware Advantages
+## <span style="color: green;">Key Hardware Advantages</span>
 
 | Advantage | Description |
 |---|---|
@@ -185,9 +185,9 @@ Typical single-site standard configuration (subject to adjustment based on model
 
 ---
 
-## 4. Software Features
+# <span style="color: green;">4. Software Features</span>
 
-### 4.1 Network Protocols
+## <span style="color: green;">Network Protocols</span>
 
 | Category | Supported Protocols |
 |---|---|
@@ -199,7 +199,7 @@ Typical single-site standard configuration (subject to adjustment based on model
 | **Routing** | Static routing, OSPF, BGP |
 | **Protocols & Applications** | TCP, UDP, IPv4, IPv6, ICMP, NTP, DNS, HTTP, HTTPS, SSL/TLS, ARP, VRRP*, PPPoE, SSH, DHCP Server, DHCP Relay, DHCP Client, DDNS, Telnet, IP Passthrough |
 
-### 4.2 Network Security
+## <span style="color: green;">Network Security</span>
 
 | Security Feature | Description |
 |---|---|
@@ -207,7 +207,7 @@ Typical single-site standard configuration (subject to adjustment based on model
 | **Data Security** | IPsec VPN, L2TP VPN, OpenVPN, WireGuard VPN, VXLAN*; CA certificate support |
 | **Management Security** | Role-based access control with privilege levels |
 
-### 4.3 Link Management and Backup
+## <span style="color: green;">Link Management and Backup</span>
 
 **Failover**
 - Interface backup, VRRP*
@@ -221,7 +221,7 @@ Typical single-site standard configuration (subject to adjustment based on model
 **Embedded Watchdog**
 - Self-diagnostic monitoring with automatic fault recovery
 
-### 4.4 Wi-Fi Features
+## <span style="color: green;">Wi-Fi Features</span>
 
 **Operating Modes**
 - AP and Client dual-mode
@@ -234,17 +234,17 @@ Typical single-site standard configuration (subject to adjustment based on model
 - Wi-Fi captive portal
 - Multi-SSID support
 
-### 4.5 GNSS
+## <span style="color: green;">GNSS</span>
 
 - GNSS IP forwarding and serial forwarding
 - Time synchronization
 
-### 4.6 DTU Function
+## <span style="color: green;">DTU Function</span>
 
 - TCP/UDP transparent transmission
 - Modbus RTU to Modbus TCP conversion
 
-### 4.7 Monitoring, Alarm, and QoS
+## <span style="color: green;">Monitoring, Alarm, and QoS</span>
 
 **Dashboard**
 - Device information, interface status, granular traffic statistics
@@ -261,7 +261,7 @@ Typical single-site standard configuration (subject to adjustment based on model
 **QoS**
 - Traffic shaping
 
-### 4.8 System Management
+## <span style="color: green;">System Management</span>
 
 **Remote Access**
 - Web and CLI remote access
@@ -281,13 +281,13 @@ Typical single-site standard configuration (subject to adjustment based on model
 
 ---
 
-## 5. Cloud Management
+# <span style="color: green;">5. Cloud Management</span>
 
-### 5.1 DeviceLive Platform Integration
+## <span style="color: green;">DeviceLive Platform Integration</span>
 
 The IR925 integrates with the InHand DeviceLive device management and operations platform, enabling centralized management of tens of thousands of distributed site devices through a unified cloud interface. Users can remotely connect to field devices via cloud services for diagnostics, debugging, and remediation, reducing losses caused by device failures and making management easier, more efficient, and more cost-effective.
 
-### 5.2 Cloud Management Features
+## <span style="color: green;">Cloud Management Features</span>
 
 | Feature | Description |
 |---|---|
@@ -298,9 +298,9 @@ The IR925 integrates with the InHand DeviceLive device management and operations
 
 ---
 
-## 6. Ordering Information
+# <span style="color: green;">6. Ordering Information</span>
 
-### 6.1 Model Number Structure
+## <span style="color: green;">Model Number Structure</span>
 
 | Model | Region | Supported Bands |
 |---|---|---|
@@ -312,9 +312,27 @@ The IR925 integrates with the InHand DeviceLive device management and operations
 
 ---
 
-## 7. Installation and Deployment
+## <span style="color: green;">Package Contents</span>
 
-### 7.1 Mounting Options
+#### Standard package
+
+- IR925 Industrial Router × 1
+- Power Adapter × 1
+- 5G Antenna × 4
+- Wi-Fi Antenna × 2
+- GNSS Antenna × 1
+- Ethernet Cable × 1
+- DIN Rail Mounting Kit × 1
+
+Note: standard package contents vary by standard order codes.
+
+**Optional accessories**
+
+- Panel Mounting Kit × 1
+
+# <span style="color: green;">7. Installation and Deployment</span>
+
+## <span style="color: green;">Mounting Options</span>
 
 **DIN-Rail Mount**
 - DIN-rail mounting for industrial cabinet deployment
@@ -322,7 +340,7 @@ The IR925 integrates with the InHand DeviceLive device management and operations
 **Wall Mount**
 - Wall-mount installation for enclosure and wall fixation
 
-### 7.2 Installation Steps
+## <span style="color: green;">Installation Steps</span>
 
 | Step | Task |
 |---|---|
@@ -334,7 +352,7 @@ The IR925 integrates with the InHand DeviceLive device management and operations
 | 6 | Power on and complete initial configuration via Web or CLI |
 | 7 | (Optional) Connect to the DeviceLive cloud platform |
 
-### 7.3 Installation Precautions
+## <span style="color: green;">Installation Precautions</span>
 
 - Ensure optimal antenna placement for best signal reception
 - Verify power supply voltage (9–48 V DC) before connection
@@ -345,7 +363,7 @@ The IR925 integrates with the InHand DeviceLive device management and operations
 
 ---
 
-## 8. Contact Us
+# <span style="color: green;">8. Contact Us</span>
 
 - **Website:** [InHand Networks](https://www.inhand.com)
 - **Copyright:** © InHand Networks. All rights reserved.

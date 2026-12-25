@@ -191,6 +191,20 @@
   <tr><td>ODU2002-EUNR</td><td>Europe/Australia/Asia</td><td>5G Sub-6: n1/3/5/7/8/20/28/38/40/41/71/77/78/79; LTE-FDD B1/3/5/7/8/20/28/32/71; LTE-TDD B38/40/41/42/43</td></tr>
 </table>
 
+## <span style="color: green;">Package Contents</span>
+
+**Standard package**
+
+- ODU2002 Outdoor Router x 1
+- 5G Antenna x 2
+- 5G MIMO Antenna x 4
+- Wi-Fi Antenna x 1
+- GNSS Antenna x 1
+- Ethernet Cable x 1
+- PoE Adapter AC Cord x 1
+- Mounting Bracket x 1
+- Mounting Plate x 1
+- Stainless Steel Pipe Clamp x 2
 
 # <span style="color: green;">6. Contact Us</span>
 

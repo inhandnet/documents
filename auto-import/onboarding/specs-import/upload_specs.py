@@ -9,7 +9,7 @@
 需要先配置以下环境变量：
     export WP_URL="https://www.inhand.com/"
     export WP_USER="admin"
-    export WP_APP_PASSWORD="ldZJ 0D72 uuAK vgoH Atll LclY"
+    export WP_APP_PASSWORD="<your-wp-application-password>"
 """
 
 import os

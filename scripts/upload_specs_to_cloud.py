@@ -221,7 +221,6 @@ def upload_file(file_path: Path, dry_run: bool = False, commit_id: Optional[str]
         print(f"    Error detail: {e}")
         print(f"    Request URL: {url}")
         print(f"    Request params: {params}")
-        print(f"    Request headers: {headers}")
         if hasattr(e.response, 'text'):
             print(f"    Response: {e.response.text}")
         if hasattr(e, 'request') and e.request:

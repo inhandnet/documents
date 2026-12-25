@@ -50,7 +50,10 @@ def resolve_recipients() -> list[str]:
     if owners_raw:
         try:
             data = json.loads(owners_raw)
-            admins = [str(a).strip() for a in (data.get("admin_emails") or []) if "@" in str(a)]
+            raw_admins = data.get("admin_emails") or []
+            if isinstance(raw_admins, str):
+                raw_admins = [raw_admins]
+            admins = [str(a).strip() for a in raw_admins if "@" in str(a)]
             if admins:
                 return admins
         except Exception:

@@ -60,9 +60,13 @@ jobs:
       - name: Normalize case-variant product folders
         id: normalize
         run: |
-          python scripts/normalize_case.py | tee "${RUNNER_TEMP}/normalize-case.log"
+          set -o pipefail
+          python scripts/normalize_case.py 2>&1 | tee "${RUNNER_TEMP}/normalize-case.log"
           if grep -q '^\[CASE\]' "${RUNNER_TEMP}/normalize-case.log"; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
+            # Stage disk moves immediately so git ls-files reflects normalized
+            # paths for both sync_product_catalog.py and validate_catalog_for_mcp.py.
+            git add docs/
           fi
           cat "${RUNNER_TEMP}/normalize-case.log" >> "$GITHUB_STEP_SUMMARY"
 
@@ -70,7 +74,7 @@ jobs:
         id: sync
         run: |
           set +e
-          python scripts/sync_product_catalog.py | tee "${RUNNER_TEMP}/sync-product-catalog.log"
+          python scripts/sync_product_catalog.py 2>&1 | tee "${RUNNER_TEMP}/sync-product-catalog.log"
           echo "exit_code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
           set -e
           {

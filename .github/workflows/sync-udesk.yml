@@ -13,6 +13,10 @@ on:
     paths:
       - "docs/zh/**/*.md"
       - "docs/en/**/*.md"
+      - "!docs/**/Datasheets/special/**"
+      - "!docs/**/Datasheets/**/special/**"
+      - "!docs/**/Datasheets/Special/**"
+      - "!docs/**/Datasheets/**/Special/**"
   workflow_dispatch:
     inputs:
       site:
@@ -27,7 +31,7 @@ on:
 
 concurrency:
   group: sync-udesk-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   sync:
@@ -36,7 +40,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -53,15 +57,18 @@ jobs:
           UDESK_USER_ID: ${{ secrets.UDESK_USER_ID }}
           UDESK_SITE: ${{ inputs.site }}
           UDESK_FILE_PATH: ${{ inputs.file_path }}
+          GITHUB_EVENT_BEFORE: ${{ github.event.before }}
+          GITHUB_SHA: ${{ github.sha }}
         run: |
+          set -o pipefail
           SITE_FLAG=""
           if [ -n "$UDESK_SITE" ] && [ "$UDESK_SITE" != "all" ]; then
             SITE_FLAG="--site $UDESK_SITE"
           fi
           if [ -n "$UDESK_FILE_PATH" ]; then
-            python auto-import/scripts/sync_udesk.py --site "$UDESK_SITE" --file "$UDESK_FILE_PATH"
+            python auto-import/scripts/sync_udesk.py --site "${UDESK_SITE:-all}" --file "$UDESK_FILE_PATH" 2>&1 | tee /tmp/sync_udesk.log
           else
-            python auto-import/scripts/sync_udesk.py $SITE_FLAG
+            python auto-import/scripts/sync_udesk.py $SITE_FLAG 2>&1 | tee /tmp/sync_udesk.log
           fi
 
       - name: Upload result
@@ -71,3 +78,18 @@ jobs:
           name: udesk-sync-result
           path: sync_result.json
           retention-days: 7
+
+      - name: Notify administrator on Udesk sync failure
+        if: failure()
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT || '465' }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ISSUE_OWNERS_JSON: ${{ secrets.ISSUE_OWNERS_JSON || vars.ISSUE_OWNERS_JSON }}
+          NOTIFY_EMAILS: ${{ secrets.NOTIFY_EMAILS }}
+        run: |
+          python scripts/notify_workflow_failure.py \
+            --workflow "Udesk 知识库同步 (sync-udesk)" \
+            --summary "Sync Udesk Knowledge Base 执行失败，请查看日志。" \
+            --logs /tmp/sync_udesk.log

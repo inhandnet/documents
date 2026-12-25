@@ -555,7 +555,33 @@ def main() -> int:
     orphan_folders = sorted(registered - represented)
 
     problems: list[str] = []
-    lookup = build_lookup(catalog)
+    prune_list: list[str] = []
+    if orphan_folders:
+        if len(orphan_folders) > args.max_prune:
+            problems.append(
+                f"safety fuse tripped: {len(orphan_folders)} registered source folder(s) "
+                f"disappeared (exceeds --max-prune={args.max_prune}): {orphan_folders}. "
+                "Refusing to auto-prune; verify whether folders were accidentally deleted."
+            )
+        else:
+            prune_list = orphan_folders
+
+    # Build lookup against the post-prune catalog so a case-only / whitespace
+    # folder rename (old folder pruned + new folder added in the same run)
+    # does not self-collide with the entry being pruned.
+    if prune_list:
+        orphan_set = set(prune_list)
+        post_prune_products = []
+        for prod in catalog["products"]:
+            kept_sf = [sf for sf in prod["source_folders"] if sf not in orphan_set]
+            if kept_sf:
+                p_copy = dict(prod)
+                p_copy["source_folders"] = kept_sf
+                post_prune_products.append(p_copy)
+        lookup = build_lookup({"products": post_prune_products})
+    else:
+        lookup = build_lookup(catalog)
+
     new_entries: list[dict] = []
     alias_removals: list[tuple[str, str]] = []
     for folder_name in new_folders:
@@ -580,17 +606,6 @@ def main() -> int:
         ):
             lookup.setdefault(_normalize(name), []).append((entry["id"], field, name))
         new_entries.append(entry)
-
-    prune_list: list[str] = []
-    if orphan_folders:
-        if len(orphan_folders) > args.max_prune:
-            problems.append(
-                f"safety fuse tripped: {len(orphan_folders)} registered source folder(s) "
-                f"disappeared (exceeds --max-prune={args.max_prune}): {orphan_folders}. "
-                "Refusing to auto-prune; verify whether folders were accidentally deleted."
-            )
-        else:
-            prune_list = orphan_folders
 
     if new_entries:
         print(f"sync_product_catalog: {len(new_entries)} new product(s) to register:")
@@ -639,7 +654,12 @@ def main() -> int:
             for pid, sf in trimmed_pairs:
                 print(f"sync_product_catalog: pruned vanished folder {sf!r} from {pid!r}")
         if new_entries:
-            new_text = splice_entries(new_text, new_entries)
+            try:
+                new_text = splice_entries(new_text, new_entries)
+            except SyncError as error:
+                print("sync_product_catalog: manual action required:", file=sys.stderr)
+                print(f"  - {error}", file=sys.stderr)
+                return 1
         CATALOG_PATH.write_text(new_text, encoding="utf-8", newline="\n")
         report_alias_removals("removed")
         print(f"sync_product_catalog: wrote {CATALOG_PATH.relative_to(REPO_ROOT).as_posix()}")

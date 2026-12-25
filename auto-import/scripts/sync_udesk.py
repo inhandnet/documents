@@ -43,6 +43,28 @@ SITES = {
 }
 
 SKIP_FILES = {"certifications.md", "drawings.md", "EOL Products.md", "README.md", "index.md"}
+SKIP_IMG_DIRS = {"images", "img", "imgs"}
+
+
+def is_special_datasheet(filepath: str) -> bool:
+    """判断路径是否位于 Datasheets/special/（含嵌套如 Datasheets/通用/special/）下。"""
+    lower_parts = [p.lower() for p in str(filepath or "").replace("\\", "/").split("/") if p]
+    return ("datasheets" in lower_parts) and ("special" in lower_parts)
+
+
+def is_excluded_md(filepath: str) -> bool:
+    """判断 md 文件是否应跳过 Udesk 同步（special 规格书 / 图片目录残留 md / SKIP_FILES）。"""
+    norm = str(filepath or "").replace("\\", "/")
+    parts = [p for p in norm.split("/") if p]
+    if not parts or not norm.lower().endswith(".md"):
+        return True
+    if parts[-1] in SKIP_FILES:
+        return True
+    if is_special_datasheet(norm):
+        return True
+    if any(p.lower() in SKIP_IMG_DIRS for p in parts[:-1]):
+        return True
+    return False
 
 # ========== 环境变量 ==========
 API_BASE = os.environ.get("UDESK_API_BASE", "https://knowledgeservice.s2.udesk.cn")
@@ -103,13 +125,12 @@ def upload_file(file_path, token, kb_id, category_id, lang_code):
     s = requests.Session()
     s.trust_env = False
 
-    # ⓪ 删除同名旧文件（防重复堆积：历史多次重传产生的旧条目）
+    # ⓪ 先记录同名旧文件 ID（等新文件上传成功后再删除，防重复堆积且上传失败不丢旧文档）
+    old_ids = []
     try:
-        for f in list_kb_files(token, kb_id):
-            if f.get("name") == filename:
-                delete_kb_file(token, kb_id, f["id"])
+        old_ids = [f["id"] for f in list_kb_files(token, kb_id) if f.get("name") == filename and f.get("id")]
     except Exception:
-        pass  # 清理失败不阻断上传
+        pass  # 列表查询失败不阻断上传
 
     # ① 换 KCS 会话
     resp = s.post(f"{API_BASE}/kcs/login", json={}, headers=auth_headers, timeout=15)
@@ -191,6 +212,12 @@ def upload_file(file_path, token, kb_id, category_id, lang_code):
     )
     result = resp3.json()
     if result.get("succeed"):
+        # 新文件确认入库后再清理同名旧条目（防重复堆积，且失败时不丢旧档）
+        for old_id in old_ids:
+            try:
+                delete_kb_file(token, kb_id, old_id)
+            except Exception:
+                pass
         return True, file_uid
     return False, json.dumps(result, ensure_ascii=False)[:200]
 
@@ -271,21 +298,32 @@ def get_changed_files(ref_from, ref_to):
             continue
         fields = line.split("\t")
         status = fields[0]
-        # R=重命名：旧路径视为删除、新路径视为新增（按文件名匹配知识库，两者都要处理）
+        # R=重命名：旧路径视为删除、新路径视为新增；C=复制：新路径视为新增
+        typed_paths = []
         if status.startswith("R"):
             if len(fields) < 3:
                 continue
-            paths = [decode_git_path(f.strip('"')) for f in fields[1:3]]
+            typed_paths.append(("deleted", decode_git_path(fields[1].strip('"'))))
+            typed_paths.append(("added", decode_git_path(fields[2].strip('"'))))
+        elif status.startswith("C"):
+            if len(fields) < 3:
+                continue
+            typed_paths.append(("added", decode_git_path(fields[2].strip('"'))))
         else:
             if len(fields) < 2:
                 continue
-            paths = [decode_git_path(fields[1].strip('"'))]
+            action_map = {"A": "added", "M": "modified", "D": "deleted"}
+            action = action_map.get(status)
+            if action:
+                typed_paths.append((action, decode_git_path(fields[1].strip('"'))))
 
-        for filepath in paths:
-            # 只处理 docs/{zh,en} 下的 md 文件
+        for action, filepath in typed_paths:
+            # 只处理 docs/{zh,en} 下的非排除 md 文件
             if not filepath.startswith("docs/"):
                 continue
-            if not filepath.endswith(".md"):
+            if is_excluded_md(filepath):
+                if is_special_datasheet(filepath):
+                    log(f"  跳过 special 目录文件: {filepath}")
                 continue
 
             parts2 = filepath.split("/")
@@ -295,19 +333,9 @@ def get_changed_files(ref_from, ref_to):
             if lang not in ("zh", "en"):
                 continue
 
-            filename = Path(filepath).name
-            if filename in SKIP_FILES:
-                continue
-
             rel_path = "/".join(parts2[2:])  # 产品路径部分
-            log(f"  变更: [{status}] {filepath} -> lang={lang}, rel={rel_path}")
-
-            if status.startswith("R") or status == "A":
-                changes[lang]["added"].append(rel_path)
-            elif status == "M":
-                changes[lang]["modified"].append(rel_path)
-            elif status == "D":
-                changes[lang]["deleted"].append(rel_path)
+            log(f"  变更: [{status}->{action}] {filepath} -> lang={lang}, rel={rel_path}")
+            changes[lang][action].append(rel_path)
 
     return changes
 
@@ -395,8 +423,8 @@ def main():
     parser = argparse.ArgumentParser(description="Udesk 知识库自动同步")
     parser.add_argument("--site", choices=["zh", "en", "all"], default="all", help="同步站点")
     parser.add_argument("--file", help="同步指定文件（相对于仓库根）")
-    parser.add_argument("--diff-from", default="HEAD~1", help="git diff 起点")
-    parser.add_argument("--diff-to", default="HEAD", help="git diff 终点")
+    parser.add_argument("--diff-from", default=None, help="git diff 起点（默认优先取 GITHUB_EVENT_BEFORE，否则 HEAD~1）")
+    parser.add_argument("--diff-to", default=None, help="git diff 终点（默认优先取 GITHUB_SHA，否则 HEAD）")
     args = parser.parse_args()
 
     log("=== Udesk 知识库自动同步 ===")
@@ -406,27 +434,35 @@ def main():
         log("ERROR: UDESK_APP_ID 和 UDESK_USER_ID 必须设置")
         sys.exit(1)
 
-    # 获取 token
-    token = get_token()
-    log("Token 获取成功")
-
-    # 确定变更文件
+    # 指定文件模式先做路径/排除校验（special 目录直接跳过，不调 Udesk API）
+    changes = {"zh": {"added": [], "modified": [], "deleted": []},
+               "en": {"added": [], "modified": [], "deleted": []}}
     if args.file and args.file.strip():
-        # 指定文件模式
-        filepath = args.file
+        filepath = args.file.strip().replace("\\", "/")
         if not filepath.startswith("docs/"):
             log(f"文件不在 docs/ 下: {filepath}")
             sys.exit(1)
+        if is_excluded_md(filepath):
+            log(f"跳过排除文件（special / 图片目录 / 系统索引）: {filepath}")
+            return
         parts = filepath.split("/")
+        if len(parts) < 3 or parts[1] not in ("zh", "en"):
+            log(f"路径缺少有效语言目录 (docs/zh/ 或 docs/en/): {filepath}")
+            sys.exit(1)
         lang = parts[1]
         rel_path = "/".join(parts[2:])
-        changes = {"zh": {"added": [], "modified": [], "deleted": []},
-                   "en": {"added": [], "modified": [], "deleted": []}}
         changes[lang]["modified"].append(rel_path)
     else:
-        # git diff 模式
-        log(f"检测变更: {args.diff_from}..{args.diff_to}")
-        changes = get_changed_files(args.diff_from, args.diff_to)
+        before_env = os.environ.get("GITHUB_EVENT_BEFORE", "").strip()
+        sha_env = os.environ.get("GITHUB_SHA", "").strip()
+        diff_from = args.diff_from or (before_env if (before_env and set(before_env) != {"0"}) else "HEAD~1")
+        diff_to = args.diff_to or sha_env or "HEAD"
+        log(f"检测变更: {diff_from}..{diff_to}")
+        changes = get_changed_files(diff_from, diff_to)
+
+    # 获取 token
+    token = get_token()
+    log("Token 获取成功")
 
     # 过滤站点
     sites_to_sync = ["zh", "en"] if args.site == "all" else [args.site]

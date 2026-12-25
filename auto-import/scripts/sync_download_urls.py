@@ -57,7 +57,8 @@ UDESK_APP_ID = os.environ.get("UDESK_APP_ID", "")
 UDESK_USER_ID = os.environ.get("UDESK_USER_ID", "")
 UDESK_KB_ID_ZH = "14333"
 UDESK_KB_ID_EN = "14769"
-UDESK_CAT_ID = 82404
+UDESK_CAT_ID_ZH = 82404
+UDESK_CAT_ID_EN = 87810
 
 
 def log(msg):
@@ -66,11 +67,14 @@ def log(msg):
 
 def fetch_poweris_data(base_url, api_key):
     """从 poweris 获取所有行业→分类→系列"""
+    if not api_key:
+        raise RuntimeError(f"PowerIS API Key 未配置 ({base_url})")
     s = requests.Session()
     h = {"x-api-key": api_key}
 
     r = s.get(f"{base_url}/api/plm/product/category-groups",
               params={"locale": "zh"}, headers=h, timeout=15)
+    r.raise_for_status()
     industries = r.json().get("result", [])
     log(f"  {len(industries)} industries")
 
@@ -126,34 +130,35 @@ def generate_md(data, url_template, title_config):
 
 
 def upload_to_udesk(content, kb_id, category_id, file_name):
-    """上传 md 到 Udesk KCS（先删旧文件再上传，避免堆积重复）"""
+    """上传 md 到 Udesk KCS（先记录旧文件 ID，上传成功后再删除旧条目，防堆积且失败不丢旧档）"""
     s = requests.Session()
 
     # 获取 token
     r = s.get(f"{UDESK_BASE}/api/auth/open/token",
               params={"appId": UDESK_APP_ID, "userId": UDESK_USER_ID}, timeout=10)
+    r.raise_for_status()
     token = r.json()["data"]["token"]
 
     h = {"Authorization": f"Bearer {token}", "Accept": "application/json"}
 
-    # 先删除同名旧文件
+    # 先记录同名旧文件 ID（暂不删除）
+    old_ids = []
     page = 1
     while True:
         r_list = s.get(f"{UDESK_BASE}/api/sdk/knowledgeBases/{kb_id}/materialRepositorys",
                        headers=h, params={"knowledgeBaseId": kb_id, "pageSize": 100, "pageNum": page}, timeout=15)
+        if r_list.status_code != 200:
+            break
         files = r_list.json().get("data", [])
         if not files:
             break
         for f in files:
-            if f.get("name") == file_name:
-                r_del = s.delete(f"{UDESK_BASE}/api/sdk/knowledgeBases/{kb_id}/materialRepositorys/{f['id']}",
-                                 headers=h, timeout=15)
-                if r_del.status_code in (200, 204):
-                    log(f"  已删除旧文件: {file_name} (ID={f['id']})")
-                else:
-                    log(f"  删除旧文件失败: {r_del.status_code}")
+            if f.get("name") == file_name and f.get("id"):
+                old_ids.append(f["id"])
+        if len(files) < 100:
+            break
         page += 1
-        if page > 10:
+        if page > 30:
             break
 
     # 新版上传流程（2026-11 接口变更后）：/kcs/login 会话 + /kcs/oss/token + 表单上传 + checkDocument
@@ -206,7 +211,23 @@ def upload_to_udesk(content, kb_id, category_id, file_name):
     r3 = s.post(f"{UDESK_BASE}/api/sdk/knowledgeBases/{kb_id}/materialRepositorys/batchSave",
                 headers={**h, "Content-Type": "application/json"},
                 params={"knowledgeBaseId": kb_id}, json=save_data, timeout=30)
-    return r3.json().get("succeed", False)
+    res3 = r3.json()
+    if not res3.get("succeed", False):
+        log(f"  batchSave 失败: {r3.status_code} {r3.text[:200]}")
+        return False
+
+    # 新文件确认入库后再清理旧条目
+    for old_id in old_ids:
+        try:
+            r_del = s.delete(f"{UDESK_BASE}/api/sdk/knowledgeBases/{kb_id}/materialRepositorys/{old_id}",
+                             headers=h, timeout=15)
+            if r_del.status_code in (200, 204):
+                log(f"  已删除旧文件: {file_name} (ID={old_id})")
+            else:
+                log(f"  删除旧文件失败: {r_del.status_code} (ID={old_id})")
+        except Exception as exc:
+            log(f"  删除旧文件异常: {exc}")
+    return True
 
 
 def main():
@@ -222,14 +243,25 @@ def main():
         "en": (POWERIS_EN_BASE, POWERIS_EN_KEY, {**TITLES["en"], "title": TITLES["en"]["title"].format(site="English")}),
     }
     targets = [args.site] if args.site != "all" else ["zh", "en"]
+    failed_sites = []
 
     for site_key in targets:
         base, key, t = sites[site_key]
         url_template = URL_TEMPLATES[site_key]
 
         log(f"\n{t['title']}:")
-        data = fetch_poweris_data(base, key)
+        try:
+            data = fetch_poweris_data(base, key)
+        except Exception as exc:
+            log(f"  [FAIL] 拉取 PowerIS 数据失败: {exc}")
+            failed_sites.append(site_key)
+            continue
+
         log(f"  {len(data)} products")
+        if not data:
+            log("  [FAIL] PowerIS 返回 0 条产品，熔断中止上传（不覆写线上现有汇总页）")
+            failed_sites.append(site_key)
+            continue
 
         md_content = generate_md(data, url_template, t)
 
@@ -243,9 +275,20 @@ def main():
 
         # 上传到 Udesk
         kb_id = UDESK_KB_ID_ZH if site_key == "zh" else UDESK_KB_ID_EN
-        log(f"  上传到 Udesk KB {kb_id}...")
-        ok = upload_to_udesk(md_content, kb_id, UDESK_CAT_ID, t["filename"])
+        cat_id = UDESK_CAT_ID_ZH if site_key == "zh" else UDESK_CAT_ID_EN
+        log(f"  上传到 Udesk KB {kb_id} (category={cat_id})...")
+        try:
+            ok = upload_to_udesk(md_content, kb_id, cat_id, t["filename"])
+        except Exception as exc:
+            log(f"  上传异常: {exc}")
+            ok = False
         log(f"  上传{'成功' if ok else '失败'}")
+        if not ok:
+            failed_sites.append(site_key)
+
+    if failed_sites:
+        log(f"\n[ERROR] 以下站点同步失败: {failed_sites}")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

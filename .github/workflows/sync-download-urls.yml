@@ -35,4 +35,20 @@ jobs:
           UDESK_APP_ID: ${{ secrets.UDESK_APP_ID }}
           UDESK_USER_ID: ${{ secrets.UDESK_USER_ID }}
         run: |
-          python auto-import/scripts/sync_download_urls.py --site ${{ inputs.site || 'all' }}
+          set -o pipefail
+          python auto-import/scripts/sync_download_urls.py --site "${{ inputs.site || 'all' }}" 2>&1 | tee /tmp/sync_download_urls.log
+
+      - name: Notify administrator on failure
+        if: failure()
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT || '465' }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ISSUE_OWNERS_JSON: ${{ secrets.ISSUE_OWNERS_JSON || vars.ISSUE_OWNERS_JSON }}
+          NOTIFY_EMAILS: ${{ secrets.NOTIFY_EMAILS }}
+        run: |
+          python scripts/notify_workflow_failure.py \
+            --workflow "产品下载页 URL 同步 Udesk (sync-download-urls)" \
+            --summary "Sync Download URLs to Udesk 执行失败，请查看日志。" \
+            --logs /tmp/sync_download_urls.log

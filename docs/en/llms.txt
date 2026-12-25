@@ -24,7 +24,7 @@
   - [Scenario 3: Wi-Fi Configuration](CPE02/Manuals/User%20manual/CPE02_User%20manual_V1.0.md#scenario-3-wi-fi-configuration)
   - [Scenario 4: VPN Configuration](CPE02/Manuals/User%20manual/CPE02_User%20manual_V1.0.md#scenario-4-vpn-configuration)
   - [Scenario 5: Cloud Platform Management](CPE02/Manuals/User%20manual/CPE02_User%20manual_V1.0.md#scenario-5-cloud-platform-management)
-- [CPE02 Datasheet v1.0](CPE02/Datasheets/General/CPE02_Datasheet_V1.0.md): CPE02 Datasheet v1.0 — Simple Connectivity, Convenient Life
+- [CPE02 Datasheet v1.1](CPE02/Datasheets/General/CPE02_Datasheet_V1.1.md): CPE02 Datasheet v1.1 — Simple Connectivity, Convenient Life
 - [CPE02 Certifications](CPE02/certifications.md): CPE02 certification list (CE, EN18031, FCC, IC, PTCRB) with links to the original certificate files
 - [CPE02 Drawings](CPE02/drawings.md): CPE02 mechanical drawings (2D, 3D) with links to the original drawing files
 
@@ -62,7 +62,7 @@
   - [Appendix Safety Precautions](CR202-Lite/Manuals/User%20manual/CR202-Lite_User%20manual_V1.0.md#appendix-safety-precautions)
   - [Appendix Command Line Reference](CR202-Lite/Manuals/User%20manual/CR202-Lite_User%20manual_V1.0.md#appendix-command-line-reference)
   - [FAQ](CR202-Lite/Manuals/User%20manual/CR202-Lite_User%20manual_V1.0.md#faq)
-- [CR202-Lite Datasheet v1.0](CR202-Lite/Datasheets/General/CR202-Lite_Datasheet_V1.0.md): CR202-Lite Datasheet v1.0 — Stay Connected Anywhere
+- [CR202-Lite Datasheet v1.1](CR202-Lite/Datasheets/General/CR202-Lite_Datasheet_V1.1.md): CR202-Lite Datasheet v1.1 — Stay Connected Anywhere
 - [CR202-Lite Certifications](CR202-Lite/certifications.md): CR202-Lite certification list (CE, FCC, IC, PTCRB) with links to the original certificate files
 - [CR202-Lite Drawings](CR202-Lite/drawings.md): CR202-Lite mechanical drawings (2D, 3D) with links to the original drawing files
 
@@ -190,7 +190,7 @@
   - [Appendix: Troubleshooting](EAP600/Manuals/User%20manual/EAP600_User%20manual_V1.0.md#appendix-troubleshooting)
   - [Appendix: Security Precautions](EAP600/Manuals/User%20manual/EAP600_User%20manual_V1.0.md#appendix-security-precautions)
   - [FAQ](EAP600/Manuals/User%20manual/EAP600_User%20manual_V1.0.md#faq)
-- [EAP600 Datasheet v1.0](EAP600/Datasheets/General/EAP600_Datasheet_V1.0.md): EAP600 Datasheet v1.0 — Stay Ahead with Wi-Fi 6: Fast, Reliable, and Secure
+- [EAP600 Datasheet v1.1](EAP600/Datasheets/General/EAP600_Datasheet_V1.1.md): EAP600 Datasheet v1.1 — Stay Ahead with Wi-Fi 6: Fast, Reliable, and Secure
 - [EAP600 Certifications](EAP600/certifications.md): EAP600 certification list (CE, FCC, IC) with links to the original certificate files
 - [EAP600 Drawings](EAP600/drawings.md): EAP600 mechanical drawings (2D, 3D) with links to the original drawing files
 
@@ -559,7 +559,7 @@
   - [Appendix: Troubleshooting](ER2000/Manuals/User%20manual/ER2000_User%20manual_V1.0.md#appendix-troubleshooting)
   - [Appendix: Safety Precautions](ER2000/Manuals/User%20manual/ER2000_User%20manual_V1.0.md#appendix-safety-precautions)
   - [FAQ](ER2000/Manuals/User%20manual/ER2000_User%20manual_V1.0.md#faq)
-- [ER2000 Datasheet v1.0](ER2000/Datasheets/General/ER2000_Datasheet_V1.0.md): ER2000 Datasheet v1.0 — Speed · Security · Stability · Simplicity
+- [ER2000 Datasheet v1.1](ER2000/Datasheets/General/ER2000_Datasheet_V1.1.md): ER2000 Datasheet v1.1 — Speed · Security · Stability · Simplicity
 
 ## ER605
 
@@ -590,7 +590,7 @@
   - [Appendix A Troubleshooting](ER615/Manuals/User%20manual/ER615_User%20manual_V1.0.md#appendix-a-troubleshooting)
   - [Appendix B Safety Precautions](ER615/Manuals/User%20manual/ER615_User%20manual_V1.0.md#appendix-b-safety-precautions)
   - [FAQ](ER615/Manuals/User%20manual/ER615_User%20manual_V1.0.md#faq)
-- [ER615 Datasheet v1.0](ER615/Datasheets/General/ER615_Datasheet_V1.0.md): ER615 Datasheet v1.0 — Speed · Security · Stability · Simplicity
+- [ER615 Datasheet v1.1](ER615/Datasheets/General/ER615_Datasheet_V1.1.md): ER615 Datasheet v1.1 — Speed · Security · Stability · Simplicity
 
 ## ER615X
 
@@ -632,7 +632,7 @@
   - [Appendix: Troubleshooting](ER815/Manuals/User%20manual/ER815_User%20manual_V1.0.md#appendix-troubleshooting)
   - [Appendix: Safety Precautions](ER815/Manuals/User%20manual/ER815_User%20manual_V1.0.md#appendix-safety-precautions)
   - [FAQ](ER815/Manuals/User%20manual/ER815_User%20manual_V1.0.md#faq)
-- [ER815 Datasheet v1.0](ER815/Datasheets/General/ER815_Datasheet_V1.0.md): ER815 Datasheet v1.0 — Advanced 5G Cellular Router
+- [ER815 Datasheet v1.1](ER815/Datasheets/General/ER815_Datasheet_V1.1.md): ER815 Datasheet v1.1 — Advanced 5G Cellular Router
 - [ER815 Certifications](ER815/certifications.md): ER815 certification list (EN18031, FCC, IC, PTCRB) with links to the original certificate files
 - [ER815 Drawings](ER815/drawings.md): ER815 mechanical drawings (2D, 3D) with links to the original drawing files
 - [Driving Test Networking Router Configuration Manual](ER815/Use%20Cases/Driving-Test-Networking/config-manual.md): ER815 Driving-Test-Networking
@@ -642,14 +642,14 @@
 
 ## ES220
 
-- [ES220 Datasheet v1.0](ES220/Datasheets/General/ES220_Datasheet_V1.0.md): ES220 Datasheet v1.0 — Compact and Agile, Easy to Deploy
+- [ES220 Datasheet v1.1](ES220/Datasheets/General/ES220_Datasheet_V1.1.md): ES220 Datasheet v1.1 — Compact and Agile, Easy to Deploy
 - [ES220 Certifications](ES220/certifications.md): ES220 certification list (CE, FCC) with links to the original certificate files
 - [ES220 Drawings](ES220/drawings.md): ES220 mechanical drawings (2D, 3D) with links to the original drawing files
 
 ## ES620
 
 - [Enterprise Switch ES620 Product User Manual](ES620/Manuals/User%20manual/ES620_User%20manual_V1.0.md): ES620 User manual v1.0 — The InHand ES620 is a high-performance Layer 2 cloud-managed enterprise switch featuring 24 Gigabit PoE (Power over Ethe…
-- [ES620 Datasheet v1.0](ES620/Datasheets/General/ES620_Datasheet_V1.0.md): ES620 Datasheet v1.0 — Powerful Connectivity, Convenient Management
+- [ES620 Datasheet v1.1](ES620/Datasheets/General/ES620_Datasheet_V1.1.md): ES620 Datasheet v1.1 — Powerful Connectivity, Convenient Management
 
 ## Eagle Energy Management
 
@@ -894,7 +894,7 @@
   - [Scenario 4: DM Cloud Platform Access](IR302/Manuals/User%20manual/IR302_User%20manual_V1.0.md#scenario-4-dm-cloud-platform-access)
   - [4.1 System](IR302/Manuals/User%20manual/IR302_User%20manual_V1.0.md#41-system)
   - [4.2 Network](IR302/Manuals/User%20manual/IR302_User%20manual_V1.0.md#42-network)
-- [IR302 Datasheet v1.3](IR302/Datasheets/General/IR302_Datasheet_V1.3.md): IR302 Datasheet v1.3 — Compact Industrial Cellular Router for IoT
+- [IR302 Datasheet v1.4](IR302/Datasheets/General/IR302_Datasheet_V1.4.md): IR302 Datasheet v1.4 — Compact Industrial Cellular Router for IoT
 - [IR302 Certifications](IR302/certifications.md): IR302 certification list (ANATEL, CB, CE, E-Mark, ECER118, EN18031, FCC, IC, ICASA, IEC62443, IFETEL, MIC_JATE, NOM, NRCS, PTCRB, RCM, UKCA, UL) with links to the original certificate files
 - [IR302 Drawings](IR302/drawings.md): IR302 mechanical drawings (2D, 3D) with links to the original drawing files
 - [Always-Online Connectivity Configuration Guide](IR302/Use%20Cases/Always-Online%20Connectivity%20Solution/Always-Online%20Connectivity%20Configuration%20Guide.md): IR302 Always-Online Connectivity Solution
@@ -953,7 +953,7 @@
   - [Scenario 2: Wired Access to Internet](IR315/Manuals/User%20manual/IR315_User%20manual_V1.0.md#scenario-2-wired-access-to-internet)
   - [Scenario 3: Wi-Fi Networking](IR315/Manuals/User%20manual/IR315_User%20manual_V1.0.md#scenario-3-wi-fi-networking)
   - [Scenario 4: Connect to InHand Device Manager](IR315/Manuals/User%20manual/IR315_User%20manual_V1.0.md#scenario-4-connect-to-inhand-device-manager)
-- [IR315 Datasheet v1.3](IR315/Datasheets/General/IR315_Datasheet_V1.3.md): IR315 Datasheet v1.3 — Cost-Effective Multi-Port Industrial Router for Secure Networking and Cloud O&M
+- [IR315 Datasheet v1.4](IR315/Datasheets/General/IR315_Datasheet_V1.4.md): IR315 Datasheet v1.4 — Cost-Effective Multi-Port Industrial Router for Secure Networking and Cloud O&M
 - [IR315 Certifications](IR315/certifications.md): IR315 certification list (ANATEL, C1D2, CE, E-Mark, ECER118, EN18031, FCC, IC, IEC62443, IMDA, MIC_JATE, PTCRB, RCM, UL) with links to the original certificate files
 - [IR315 Drawings](IR315/drawings.md): IR315 mechanical drawings (2D, 3D) with links to the original drawing files
 - [Driving Test Networking Router Configuration Manual](IR315/Use%20Cases/4G-5G-Driving-Test-Networking/config-manual.md): IR315 4G-5G-Driving-Test-Networking
@@ -1028,7 +1028,7 @@
   - [4.1 Dashboard](IR624/Manuals/User%20manual/IR624_User%20manual.md#41-dashboard)
   - [4.2 Status](IR624/Manuals/User%20manual/IR624_User%20manual.md#42-status)
   - [4.3 Internet](IR624/Manuals/User%20manual/IR624_User%20manual.md#43-internet)
-- [IR624 Datasheet v1.0](IR624/Datasheets/General/IR624_Datasheet_V1.0.md): IR624 Datasheet v1.0 — Embrace 5G, Co-Create the Digital Era
+- [IR624 Datasheet v1.1](IR624/Datasheets/General/IR624_Datasheet_V1.1.md): IR624 Datasheet v1.1 — Embrace 5G, Co-Create the Digital Era
 - [IR624 Certifications](IR624/certifications.md): IR624 certification list (ANATEL, CE, E-Mark, ECER118, EN18031, FCC, IC, PTCRB) with links to the original certificate files
 - [IR624 Drawings](IR624/drawings.md): IR624 mechanical drawings (2D, 3D) with links to the original drawing files
 - [Medical Device Data Transmission Solution](IR624/Use%20Cases/Medical-Device-Data-Transmission/case-manual.md): IR624 Medical-Device-Data-Transmission

@@ -11,11 +11,11 @@ description: "ER805 已获认证清单（CE、EN18031、FCC、IC、PTCRB），�
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| CE | ER805-FQ58_CE_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ER805/Certification%20Documents/CE/ER805-FQ58_CE_Certificate.pdf) |
-| CE | ER805-NRQ3_CE_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ER805/Certification%20Documents/CE/ER805-NRQ3_CE_Certificate.zip) |
-| EN18031 | ER605_EN18031_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ER805/Certification%20Documents/EN18031/ER605_EN18031_Certificate.zip) |
-| FCC | ER805-FQ39_FCC_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ER805/Certification%20Documents/FCC/ER805-FQ39_FCC_Certificate.zip) |
-| FCC | ER805-NRQ3_FCC_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ER805/Certification%20Documents/FCC/ER805-NRQ3_FCC_Certificate.zip) |
-| IC | ER805-NRQ3_IC_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ER805/Certification%20Documents/IC/ER805-NRQ3_IC_Certificate.pdf) |
-| PTCRB | ER805-FQ39_PTCRB_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ER805/Certification%20Documents/PTCRB/ER805-FQ39_PTCRB_Certificate.pdf) |
-| PTCRB | ER805-NRQ3_PTCRB_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ER805/Certification%20Documents/PTCRB/ER805-NRQ3_PTCRB_Certificate.pdf) |
+| CE | ER805-FQ58_CE_Certificate.pdf | [查看](https://www.inhand.com.cn/download/ER805-FQ58_CE_Certificate.pdf?doc=6a719b40ffc8496ba24468c8) |
+| CE | ER805-NRQ3_CE_Certificate.zip | [查看](https://www.inhand.com.cn/download/ER805-NRQ3_CE_Certificate.zip?doc=6a719b43ffc8496ba24468ca) |
+| EN18031 | ER605_EN18031_Certificate.zip | [查看](https://www.inhand.com.cn/download/ER605_EN18031_Certificate.zip?doc=6a719b46ffc8496ba24468cc) |
+| FCC | ER805-FQ39_FCC_Certificate.zip | [查看](https://www.inhand.com.cn/download/ER805-FQ39_FCC_Certificate.zip?doc=6a719b48ffc8496ba24468cd) |
+| FCC | ER805-NRQ3_FCC_Certificate.zip | [查看](https://www.inhand.com.cn/download/ER805-NRQ3_FCC_Certificate.zip?doc=6a719b4bffc8496ba24468cf) |
+| IC | ER805-NRQ3_IC_Certificate.pdf | [查看](https://www.inhand.com.cn/download/ER805-NRQ3_IC_Certificate.pdf?doc=6a719b51ffc8496ba24468d4) |
+| PTCRB | ER805-FQ39_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/ER805-FQ39_PTCRB_Certificate.pdf?doc=6a719b53ffc8496ba24468d5) |
+| PTCRB | ER805-NRQ3_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/ER805-NRQ3_PTCRB_Certificate.pdf?doc=6a719b55ffc8496ba24468d6) |

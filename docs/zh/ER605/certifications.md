@@ -11,15 +11,15 @@ description: "ER605 已获认证清单（CE、EN18031、FCC、IC、PTCRB、UKCA�
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| CE | ER605-FQ58_CE_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ER605/Certification%20Documents/CE/ER605-FQ58_CE_Certificate.pdf) |
-| CE | ER605-NRF4_CE_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ER605/Certification%20Documents/CE/ER605-NRF4_CE_Certificate.pdf) |
-| CE | ER605-NRQ3_CE_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ER605/Certification%20Documents/CE/ER605-NRQ3_CE_Certificate.pdf) |
-| EN18031 | ER605_EN18031_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ER605/Certification%20Documents/EN18031/ER605_EN18031_Certificate.zip) |
-| FCC | ER605-FF39_FCC_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ER605/Certification%20Documents/FCC/ER605-FF39_FCC_Certificate.zip) |
-| FCC | ER605-FQ39_FCC_Certificate.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ER605/Certification%20Documents/FCC/ER605-FQ39_FCC_Certificate.zip) |
-| IC | ER605-FF39_IC_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ER605/Certification%20Documents/IC/ER605-FF39_IC_Certificate.pdf) |
-| IC | ER605-FQ39_IC_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ER605/Certification%20Documents/IC/ER605-FQ39_IC_Certificate.pdf) |
-| PTCRB | ER605-FF39_PTCRB_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ER605/Certification%20Documents/PTCRB/ER605-FF39_PTCRB_Certificate.pdf) |
-| PTCRB | ER605-FQ39_PTCRB_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ER605/Certification%20Documents/PTCRB/ER605-FQ39_PTCRB_Certificate.pdf) |
-| UKCA | ER605-FQ58_UKCA_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ER605/Certification%20Documents/UKCA/ER605-FQ58_UKCA_Certificate.pdf) |
-| UKCA | ER605-NRQ3_UKCA_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ER605/Certification%20Documents/UKCA/ER605-NRQ3_UKCA_Certificate.pdf) |
+| CE | ER605-FQ58_CE_Certificate.pdf | [查看](https://www.inhand.com.cn/download/ER605-FQ58_CE_Certificate.pdf?doc=6a719af1ffc8496ba24468a9) |
+| CE | ER605-NRF4_CE_Certificate.pdf | [查看](https://www.inhand.com.cn/download/ER605-NRF4_CE_Certificate.pdf?doc=6a719af3ffc8496ba24468ab) |
+| CE | ER605-NRQ3_CE_Certificate.pdf | [查看](https://www.inhand.com.cn/download/ER605-NRQ3_CE_Certificate.pdf?doc=6a719af6ffc8496ba24468ad) |
+| EN18031 | ER605_EN18031_Certificate.zip | [查看](https://www.inhand.com.cn/download/ER605_EN18031_Certificate.zip?doc=6a719b67ffc8496ba24468da) |
+| FCC | ER605-FF39_FCC_Certificate.zip | [查看](https://www.inhand.com.cn/download/ER605-FF39_FCC_Certificate.zip?doc=6a719b35ffc8496ba24468c0) |
+| FCC | ER605-FQ39_FCC_Certificate.zip | [查看](https://www.inhand.com.cn/download/ER605-FQ39_FCC_Certificate.zip?doc=6a719b38ffc8496ba24468c3) |
+| IC | ER605-FF39_IC_Certificate.pdf | [查看](https://www.inhand.com.cn/download/ER605-FF39_IC_Certificate.pdf?doc=6a719b3affc8496ba24468c5) |
+| IC | ER605-FQ39_IC_Certificate.pdf | [查看](https://www.inhand.com.cn/download/ER605-FQ39_IC_Certificate.pdf?doc=6a719b3cffc8496ba24468c6) |
+| PTCRB | ER605-FF39_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/ER605-FF39_PTCRB_Certificate.pdf?doc=6a719b3fffc8496ba24468c7) |
+| PTCRB | ER605-FQ39_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/ER605-FQ39_PTCRB_Certificate.pdf?doc=6a719b41ffc8496ba24468c9) |
+| UKCA | ER605-FQ58_UKCA_Certificate.pdf | [查看](https://www.inhand.com.cn/download/ER605-FQ58_UKCA_Certificate.pdf?doc=6a719b44ffc8496ba24468cb) |
+| UKCA | ER605-NRQ3_UKCA_Certificate.pdf | [查看](https://www.inhand.com.cn/download/ER605-NRQ3_UKCA_Certificate.pdf?doc=6a719b64ffc8496ba24468d9) |

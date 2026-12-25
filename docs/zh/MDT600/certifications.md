@@ -17,4 +17,4 @@ description: "MDT600 已获认证清单（E-Mark、EN50155、EN61373、IK、IP�
 | EN50155 | MDT600_EN50155_Power_Testing.pdf | [查看](https://www.inhand.com.cn/download/MDT600_EN50155_Power_Testing.pdf?doc=6b28bb4a17ca15045ff40c96) |
 | EN61373 | MDT600_EN61373_Vibration_Shock_Report.pdf | [查看](https://www.inhand.com.cn/download/MDT600_EN61373_Vibration_Shock_Report.pdf?doc=6b28bd1117ca15045ff40ca2) |
 | IK | MDT600_IK08_Report.pdf | [查看](https://www.inhand.com.cn/download/MDT600_IK08_Report.pdf?doc=6b28bd6117ca15045ff40ca3) |
-| IP | MDT600_IP65_Report.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/MDT600/Certification%20Documents/IP/MDT600_IP65_Report.pdf) |
+| IP | MDT600_IP65_Report.pdf | [查看](https://www.inhand.com.cn/download/MDT600_IP65_Report.pdf?doc=6b2e0c777cc0fa2a277b4b15) |

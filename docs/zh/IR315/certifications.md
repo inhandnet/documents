@@ -25,5 +25,5 @@ description: "IR315 已获认证清单（ANATEL、C1D2、E-Mark、ECER118、FCC�
 | PTCRB | IR315-FF39_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR315-FF39_PTCRB_Certificate.pdf?doc=6a719ac4ffc8496ba24468a2) |
 | PTCRB | IR315-FQ38_PTCRB_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR315-FQ38_PTCRB_Certificate.pdf?doc=6a719ac7ffc8496ba24468a3) |
 | RCM | IR315_RCM_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR315_RCM_Certificate.pdf?doc=6a719ac8ffc8496ba24468a4) |
-| SRRC | IR315_SRRC_Certificate.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/IR315/Certification%20Documents/SRRC/IR315_SRRC_Certificate.pdf) |
+| SRRC | IR315_SRRC_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR315_SRRC_Certificate.pdf?doc=6b2e0c8f7cc0fa2a277b4b1a) |
 | UL | IR315_UL62368-1_Certificate.pdf | [查看](https://www.inhand.com.cn/download/IR315_UL62368-1_Certificate.pdf?doc=6a719b08ffc8496ba24468b1) |

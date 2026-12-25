@@ -11,5 +11,5 @@ description: "ER605 结构图纸登记（2D、3D），含图纸原件文件链�
 
 | 类型 | 文件 | 原件 |
 |---|---|---|
-| 2D | ER605_2D_Drawing_V1.0.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ER605/Drawings/2D/ER605_2D_Drawing_V1.0.pdf) |
-| 3D | ER605_3D_Model_V1.0.stp | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/ER605/Drawings/3D/ER605_3D_Model_V1.0.stp) |
+| 2D | ER605_2D_Drawing_V1.0.pdf | [查看](https://www.inhand.com.cn/download/ER605_2D_Drawing_V1.0.pdf?doc=6ab4dc959a2af7535a140971) |
+| 3D | ER605_3D_Model_V1.0.stp | [查看](https://www.inhand.com.cn/download/ER605_3D_Model_V1.0.stp?doc=6b2e0c807cc0fa2a277b4b17) |

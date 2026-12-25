@@ -11,7 +11,7 @@ description: "VG814 结构图纸登记（2D），含图纸原件文件链接"
 
 | 类型 | 文件 | 原件 |
 |---|---|---|
-| 2D | VG814-Fakra-Road-4G-Version.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/VG814/Drawings/2D/VG814-Fakra-Road-4G-Version.pdf) |
-| 2D | VG814-Fakra-Road-5G-Version.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/VG814/Drawings/2D/VG814-Fakra-Road-5G-Version.pdf) |
-| 2D | VG814-TNC-Railway-4G-Version.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/VG814/Drawings/2D/VG814-TNC-Railway-4G-Version.pdf) |
-| 2D | VG814-TNC-Railway-5G-Version.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/VG814/Drawings/2D/VG814-TNC-Railway-5G-Version.pdf) |
+| 2D | VG814-Fakra-Road-4G-Version.pdf | [查看](https://www.inhand.com.cn/download/VG814-Fakra-Road-4G-Version.pdf?doc=6b0fc1f8492bb004b5cae48c) |
+| 2D | VG814-Fakra-Road-5G-Version.pdf | [查看](https://www.inhand.com.cn/download/VG814-Fakra-Road-5G-Version.pdf?doc=6b0fc1f5492bb004b5cae48a) |
+| 2D | VG814-TNC-Railway-4G-Version.pdf | [查看](https://www.inhand.com.cn/download/VG814-TNC-Railway-4G-Version.pdf?doc=6b0fc1f6492bb004b5cae48b) |
+| 2D | VG814-TNC-Railway-5G-Version.pdf | [查看](https://www.inhand.com.cn/download/VG814-TNC-Railway-5G-Version.pdf?doc=6b0fc1fa492bb004b5cae48d) |

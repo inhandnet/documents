@@ -14,5 +14,5 @@ description: "VR624 已获认证清单（CE、E-Mark、EN50155、EN61373），�
 | CE | VR624_CE.pdf | [查看](https://www.inhand.com.cn/download/VR624_CE.pdf?doc=6a8bfb3d9b8acf7a629c2442) |
 | E-Mark | VR624_E-Mark_E24.pdf | [查看](https://www.inhand.com.cn/download/VR624_E-Mark_E24.pdf?doc=6a8bfb409b8acf7a629c2443) |
 | EN50155 | VR624_EN50155_EN50121_EMC.pdf | [查看](https://www.inhand.com.cn/download/VR624_EN50155_EN50121_EMC.pdf?doc=6a8bfb439b8acf7a629c2444) |
-| EN50155 | VR624_EN50155_Environmental-Reliability.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/VR624/Certification%20Documents/EN50155/VR624_EN50155_Environmental-Reliability.pdf) |
+| EN50155 | VR624_EN50155_Environmental-Reliability.pdf | [查看](https://www.inhand.com.cn/download/VR624_EN50155_Environmental-Reliability.pdf?doc=6b2e0c7c7cc0fa2a277b4b16) |
 | EN61373 | VR624_EN61373_Shock-Vibration.pdf | [查看](https://www.inhand.com.cn/download/VR624_EN61373_Shock-Vibration.pdf?doc=6b28bc4217ca15045ff40c9d) |

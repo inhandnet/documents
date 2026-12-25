@@ -11,9 +11,9 @@ description: "VG814 已获认证清单（CE、ECER118、EN18031、ITxPT、RoHS�
 
 | 认证/标准 | 文件 | 原件 |
 |---|---|---|
-| CE | VG814-NRQ5_CE.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/VG814/Certification%20Documents/CE/VG814-NRQ5_CE.pdf) |
-| ECER118 | VG814_ECE_R118.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/VG814/Certification%20Documents/ECER118/VG814_ECE_R118.zip) |
-| EN18031 | VG814_EN18031.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/VG814/Certification%20Documents/EN18031/VG814_EN18031.zip) |
-| ITxPT | VG814_ITxPT_Sequoia.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/VG814/Certification%20Documents/ITxPT/VG814_ITxPT_Sequoia.pdf) |
-| RoHS | VG814-RoHS.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/VG814/Certification%20Documents/RoHS/VG814-RoHS.pdf) |
-| UKCA | VG814_UKCA.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/VG814/Certification%20Documents/UKCA/VG814_UKCA.pdf) |
+| CE | VG814-NRQ5_CE.pdf | [查看](https://www.inhand.com.cn/download/VG814-NRQ5_CE.pdf?doc=6b0fc275492bb004b5cae490) |
+| ECER118 | VG814_ECE_R118.zip | [查看](https://www.inhand.com.cn/download/VG814_ECE_R118.zip?doc=6b0fc236492bb004b5cae48f) |
+| EN18031 | VG814_EN18031.zip | [查看](https://www.inhand.com.cn/download/VG814_EN18031.zip?doc=6b0fc2f0492bb004b5cae492) |
+| ITxPT | VG814_ITxPT_Sequoia.pdf | [查看](https://www.inhand.com.cn/download/VG814_ITxPT_Sequoia.pdf?doc=6a7c7b776d41f13237d09684) |
+| RoHS | VG814-RoHS.pdf | [查看](https://www.inhand.com.cn/download/VG814-RoHS.pdf?doc=6b0fc234492bb004b5cae48e) |
+| UKCA | VG814_UKCA.pdf | [查看](https://www.inhand.com.cn/download/VG814_UKCA.pdf?doc=6b0fc2b1492bb004b5cae491) |

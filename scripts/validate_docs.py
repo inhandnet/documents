@@ -42,9 +42,9 @@ def get_api_config(lang: str) -> dict:
 
     return {"url": url, "token": token}
 
-# Excluded files
-EXCLUDED_FILES = {".gitkeep", "index.md"}
-EXCLUDED_DIRS = {"img", "images", "assets", "javascripts", "stylesheets"}
+# Excluded files (site-only indexes/markers, never registered in PLM)
+EXCLUDED_FILES = {".gitkeep", "index.md", "llms.txt", "llms-full.txt"}
+EXCLUDED_DIRS = {"img", "images", "assets", "javascripts", "stylesheets", "EOL Products"}
 
 
 def get_git_commit_id() -> Optional[str]:

@@ -81,14 +81,22 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import validate_catalog_for_mcp as mcp_val
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DOCS_DIR = REPO_ROOT / "docs"
 CATALOG_PATH = DOCS_DIR / "product-catalog.json"
 
 LANGUAGES = ("en", "zh")
+
+# Safety fuse: only auto-prune vanished source folders when count <= MAX_AUTO_PRUNE.
+# Larger disappearances look like an accidental mass deletion and must fail loudly.
+MAX_AUTO_PRUNE = 5
 
 # Template/infrastructure directories under docs/{lang}/ that are not
 # products. Kept in sync with scripts/validate_docs.py's EXCLUDED_DIRS.
@@ -354,12 +362,181 @@ def splice_entries(raw_text: str, entries: list[dict]) -> str:
     return raw_text[:idx] + ",\n" + body + raw_text[idx:]
 
 
+def discover_represented_folders(catalog: dict) -> set[str]:
+    """Compute the exact 'represented' folder set using MCP's own validator rules.
+
+    Mirrors validate_catalog_for_mcp.main(): includes every top-level docs/{en,zh}
+    folder containing indexable Markdown PLUS every registered product's
+    source_folders referenced by a downloadable PDF/ZIP/STP asset.
+    """
+    raw_files = mcp_val.git_tracked_doc_files()
+    # Filter to existing files on disk so local/working-tree deletions are reflected
+    files = [p for p in raw_files if (REPO_ROOT / p).exists()]
+    md = mcp_val.indexable_markdown(files)
+    pdf = mcp_val.indexable_pdfs(files)
+
+    report = mcp_val.Report()
+    products = []
+    for item in catalog.get("products", []):
+        try:
+            products.append(mcp_val._parse_product(item))
+        except mcp_val.CatalogValidationError:
+            continue
+    mcp_catalog = mcp_val.Catalog(products, report)
+
+    represented: set[str] = {
+        path.split("/")[2] for path in md if len(path.split("/")) > 3
+    }
+    for path in pdf:
+        parts = path.split("/")
+        if len(parts) <= 3:
+            continue
+        try:
+            product = mcp_catalog.for_asset(parts[2], parts[-1])
+        except mcp_val.CatalogValidationError:
+            continue
+        represented.update(product.source_folders)
+    return represented
+
+
+def _find_entry_object_span(raw_text: str, product_id: str) -> tuple[int, int] | None:
+    """Return (obj_start, obj_end) for the JSON object with `"id": product_id`."""
+    marker = f'"id": "{product_id}"'
+    pos = raw_text.find(marker)
+    if pos == -1 or raw_text.find(marker, pos + 1) != -1:
+        return None
+    # Walk backward to the opening '{' of this product object
+    open_brace = raw_text.rfind("{", 0, pos)
+    if open_brace == -1:
+        return None
+    # Walk forward tracking brace depth and strings to find matching '}'
+    depth = 0
+    in_str = False
+    esc = False
+    idx = open_brace
+    while idx < len(raw_text):
+        ch = raw_text[idx]
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+        else:
+            if ch == '"':
+                in_str = True
+            elif ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth == 0:
+                    return open_brace, idx + 1
+        idx += 1
+    return None
+
+
+def prune_orphan_folders(
+    raw_text: str, catalog: dict, orphan_folders: list[str]
+) -> tuple[str, list[str], list[tuple[str, str]]]:
+    """Remove vanished source_folders (and drop entries left with 0 source_folders).
+
+    Returns (updated_raw_text, dropped_product_ids, trimmed_folder_pairs).
+    Preserves existing formatting for untouched entries whenever possible.
+    """
+    orphan_set = set(orphan_folders)
+    dropped_ids: list[str] = []
+    trimmed_pairs: list[tuple[str, str]] = []
+    updated_text = raw_text
+    surgical_ok = True
+
+    new_products = []
+    for prod in catalog["products"]:
+        pid = prod["id"]
+        old_sf = list(prod["source_folders"])
+        kept_sf = [sf for sf in old_sf if sf not in orphan_set]
+        removed_sf = [sf for sf in old_sf if sf in orphan_set]
+        if not removed_sf:
+            new_products.append(prod)
+            continue
+
+        if not kept_sf:
+            dropped_ids.append(pid)
+            if surgical_ok:
+                span = _find_entry_object_span(updated_text, pid)
+                if span is None:
+                    surgical_ok = False
+                else:
+                    start, end = span
+                    # Include leading indentation on start line
+                    line_start = updated_text.rfind("\n", 0, start)
+                    cut_start = line_start + 1 if line_start != -1 else start
+                    # If followed by a comma + newline, remove trailing comma & newline
+                    after = updated_text[end:]
+                    m_after = re.match(r"[ \t]*,[ \t]*\r?\n", after)
+                    if m_after:
+                        updated_text = updated_text[:cut_start] + updated_text[end + m_after.end():]
+                    else:
+                        # Last element in array: remove preceding comma & newline
+                        before = updated_text[:cut_start]
+                        m_before = re.search(r",[ \t]*\r?\n$", before)
+                        if m_before:
+                            updated_text = before[:m_before.start()] + updated_text[end:]
+                        else:
+                            surgical_ok = False
+        else:
+            for sf in removed_sf:
+                trimmed_pairs.append((pid, sf))
+            prod_copy = dict(prod)
+            prod_copy["source_folders"] = kept_sf
+            new_products.append(prod_copy)
+            if surgical_ok:
+                span = _find_entry_object_span(updated_text, pid)
+                if span is None:
+                    surgical_ok = False
+                else:
+                    sf_span = find_array_span(updated_text, span[0], "source_folders")
+                    if sf_span is None:
+                        surgical_ok = False
+                    else:
+                        s_open, s_end = sf_span
+                        cur_arr = updated_text[s_open:s_end]
+                        repl = format_aliases(
+                            kept_sf,
+                            multiline="\n" in cur_arr,
+                            ensure_ascii="\\u" in cur_arr,
+                        )
+                        updated_text = updated_text[:s_open] + repl + updated_text[s_end:]
+
+    expected_catalog = dict(catalog)
+    expected_catalog["products"] = new_products
+
+    if surgical_ok:
+        try:
+            parsed = json.loads(updated_text)
+            if parsed == expected_catalog:
+                catalog["products"] = new_products
+                return updated_text, dropped_ids, trimmed_pairs
+        except json.JSONDecodeError:
+            pass
+
+    # Safe deterministic fallback if surgical formatting encountered an edge case
+    catalog["products"] = new_products
+    return json.dumps(expected_catalog, indent=2, ensure_ascii=False) + "\n", dropped_ids, trimmed_pairs
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--check",
         action="store_true",
         help="Report what would change without writing; exit non-zero if so.",
+    )
+    parser.add_argument(
+        "--max-prune",
+        type=int,
+        default=MAX_AUTO_PRUNE,
+        help=f"Safety fuse: max vanished source folders to auto-prune in one run (default {MAX_AUTO_PRUNE}).",
     )
     args = parser.parse_args()
 
@@ -370,10 +547,12 @@ def main() -> int:
     all_discovered = folders_by_lang["en"] | folders_by_lang["zh"]
     registered = registered_source_folders(catalog)
 
-    # Only Markdown-bearing folders are ever "new" candidates here -- see
-    # module docstring for why pure-PDF folders and disk non-existence of a
-    # registered folder are both deliberately not checked.
+    # 1. Detect newly added Markdown-bearing folders
     new_folders = sorted(all_discovered - registered)
+
+    # 2. Detect vanished source_folders using MCP validator's exact represented set
+    represented = discover_represented_folders(catalog)
+    orphan_folders = sorted(registered - represented)
 
     problems: list[str] = []
     lookup = build_lookup(catalog)
@@ -389,9 +568,6 @@ def main() -> int:
         except SyncError as error:
             problems.append(str(error))
             continue
-        # Keep the lookup table in step with what this run will write, so a
-        # second new folder colliding with the first (or with an alias this
-        # run already hands off) is still caught.
         for owner_id, alias in removals:
             key = _normalize(alias)
             lookup[key] = [owner for owner in lookup.get(key, []) if owner[1] != "alias"]
@@ -405,16 +581,26 @@ def main() -> int:
             lookup.setdefault(_normalize(name), []).append((entry["id"], field, name))
         new_entries.append(entry)
 
-    # New, cleanly-derivable folders are registered even if some other new
-    # folder in the same run needs a human (non-ASCII name, or a derived id
-    # that collides with an existing one) -- automatic registration of
-    # legitimate new content must not be held hostage by an unrelated
-    # manual-registration item. Such problems still make the run exit
-    # non-zero so a human sees them.
+    prune_list: list[str] = []
+    if orphan_folders:
+        if len(orphan_folders) > args.max_prune:
+            problems.append(
+                f"safety fuse tripped: {len(orphan_folders)} registered source folder(s) "
+                f"disappeared (exceeds --max-prune={args.max_prune}): {orphan_folders}. "
+                "Refusing to auto-prune; verify whether folders were accidentally deleted."
+            )
+        else:
+            prune_list = orphan_folders
+
     if new_entries:
         print(f"sync_product_catalog: {len(new_entries)} new product(s) to register:")
         for entry in new_entries:
-            print(f"  - {entry['id']} (source_folders={entry['source_folders']!r})")
+            print(f"  + {entry['id']} (source_folders={entry['source_folders']!r})")
+
+    if prune_list:
+        print(f"sync_product_catalog: {len(prune_list)} vanished source folder(s) to auto-prune:")
+        for folder in prune_list:
+            print(f"  - {folder}")
 
     def report_alias_removals(verb: str) -> None:
         for owner_id, alias in alias_removals:
@@ -425,7 +611,7 @@ def main() -> int:
 
     if args.check:
         report_alias_removals("will be removed")
-        if problems or new_entries:
+        if problems or new_entries or prune_list:
             if problems:
                 print("sync_product_catalog: manual action required:", file=sys.stderr)
                 for problem in problems:
@@ -435,21 +621,25 @@ def main() -> int:
         print("sync_product_catalog: catalog already up to date; nothing to do.")
         return 0
 
-    if new_entries:
+    if new_entries or prune_list:
         new_text = raw_text
         try:
             for owner_id, alias in alias_removals:
                 new_text = remove_alias(new_text, catalog, owner_id, alias)
         except SyncError as error:
-            # An alias hand-off that cannot be applied must abort the whole
-            # write: registering the new entry without dropping the alias is
-            # exactly the duplicate-lookup-name failure that freezes indexing.
             print("sync_product_catalog: manual action required:", file=sys.stderr)
             print(f"  - {error}", file=sys.stderr)
             for problem in problems:
                 print(f"  - {problem}", file=sys.stderr)
             return 1
-        new_text = splice_entries(new_text, new_entries)
+        if prune_list:
+            new_text, dropped_ids, trimmed_pairs = prune_orphan_folders(new_text, catalog, prune_list)
+            for pid in dropped_ids:
+                print(f"sync_product_catalog: pruned empty entry {pid!r}")
+            for pid, sf in trimmed_pairs:
+                print(f"sync_product_catalog: pruned vanished folder {sf!r} from {pid!r}")
+        if new_entries:
+            new_text = splice_entries(new_text, new_entries)
         CATALOG_PATH.write_text(new_text, encoding="utf-8", newline="\n")
         report_alias_removals("removed")
         print(f"sync_product_catalog: wrote {CATALOG_PATH.relative_to(REPO_ROOT).as_posix()}")

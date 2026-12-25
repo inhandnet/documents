@@ -88,6 +88,7 @@ jobs:
         if: ${{ github.event_name == 'push' || inputs.run_specs }}
         continue-on-error: true
         run: |
+          set -o pipefail
           ARGS=""
           if [ -n "${{ inputs.md_path }}" ]; then
             ARGS="$ARGS --md-path \"${{ inputs.md_path }}\""
@@ -95,12 +96,13 @@ jobs:
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             ARGS="$ARGS --dry-run"
           fi
-          eval python auto-import/scripts/sync_specs.py $ARGS
+          eval python auto-import/scripts/sync_specs.py $ARGS 2>&1 | tee /tmp/sync_specs.log
 
       - name: Sync standard models (AI clean + guard)
         id: sync_models
         continue-on-error: true
         run: |
+          set -o pipefail
           ARGS=""
           if [ -n "${{ inputs.md_path }}" ]; then
             ARGS="$ARGS --md-path \"${{ inputs.md_path }}\""
@@ -111,10 +113,25 @@ jobs:
           if [ "${{ inputs.force_models }}" = "true" ]; then
             ARGS="$ARGS --force"
           fi
-          eval python auto-import/scripts/sync_standard_models.py $ARGS
+          eval python auto-import/scripts/sync_standard_models.py $ARGS 2>&1 | tee /tmp/sync_models.log
 
       - name: Check sync results
         if: ${{ steps.sync_specs.outcome == 'failure' || steps.sync_models.outcome == 'failure' }}
         run: |
           echo "::error::同步步骤存在失败（sync_specs=${{ steps.sync_specs.outcome }}, sync_models=${{ steps.sync_models.outcome }}），请查看上方日志"
           exit 1
+
+      - name: Notify administrator on sync failure
+        if: ${{ failure() && inputs.dry_run != true }}
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT || '465' }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ISSUE_OWNERS_JSON: ${{ secrets.ISSUE_OWNERS_JSON || vars.ISSUE_OWNERS_JSON }}
+          NOTIFY_EMAILS: ${{ secrets.NOTIFY_EMAILS }}
+        run: |
+          python scripts/notify_workflow_failure.py \
+            --workflow "官网规格与型号自动同步 (sync-specs)" \
+            --summary "sync_specs=${{ steps.sync_specs.outcome }}, sync_models=${{ steps.sync_models.outcome }}（可能存在 WP 认证失败、护栏拦截或网络异常）" \
+            --logs /tmp/sync_specs.log /tmp/sync_models.log

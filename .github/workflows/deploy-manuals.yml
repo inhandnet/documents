@@ -3,11 +3,14 @@ name: Deploy Manuals to Formal Server
 on:
   pull_request:
     branches: [master]
-    paths: ["docs/**"]
+    paths:
+      - "docs/**"
+      - "!docs/product-catalog.json"
   push:
     branches: [master]
     paths:
       - "docs/**"
+      - "!docs/product-catalog.json"
       - "overrides/**"
       - "mkdocs.yml"
       - "mkdocs.en.yml"
@@ -408,3 +411,17 @@ jobs:
             echo "OK manual pdf $base/$pdfrel"
           done
           echo "All health checks passed."
+
+      - name: Notify administrator on deploy failure
+        if: failure() && github.event_name != 'pull_request'
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT || '465' }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ISSUE_OWNERS_JSON: ${{ secrets.ISSUE_OWNERS_JSON || vars.ISSUE_OWNERS_JSON }}
+          NOTIFY_EMAILS: ${{ secrets.NOTIFY_EMAILS }}
+        run: |
+          python scripts/notify_workflow_failure.py \
+            --workflow "手册站构建与部署 (deploy-manuals)" \
+            --summary "Deploy Manuals to Formal Server 存在失败步骤，请点击链接排查。"

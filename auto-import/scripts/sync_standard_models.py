@@ -468,10 +468,44 @@ def _pick_more_specific_subproduct(base_name: str, candidates: list, file_path: 
     return None
 
 
+def resolve_explicit_product_mapping(product_name: str, subdir: str = "", file_path: str = "") -> str:
+    """显式目录/子目录/文件名到官网产品名映射（优先于 Poweris 粗粒度系列映射）。
+
+    解决同一产品目录下存在多个独立官网子产品页的场景（如 VG710 / VG710-H / VG710-M）。
+    """
+    p_low = (product_name or "").strip().lower()
+    sub_low = (subdir or "").strip().lower()
+    fname_low = os.path.basename(file_path or "").lower()
+
+    if p_low == "vg710":
+        if sub_low in ("5g版", "5g version") or "vg710-5g" in fname_low or "vg710_5g" in fname_low:
+            return "VG710-H"
+        if "m12" in fname_low or "vg710-m" in fname_low or "vg710_m" in fname_low:
+            return "VG710-M"
+        if sub_low in ("4g版", "4g version") or "vg710-4g" in fname_low or "vg710_4g" in fname_low:
+            return "VG710"
+
+    return None
+
+
 def find_product_by_name(
     product_name: str, site: str, md_content: str = "", subdir: str = "", file_path: str = ""
 ) -> dict:
-    """定位官网产品：仅允许精确匹配或 Poweris 明确映射，禁用模糊/AI 选品。"""
+    """定位官网产品：仅允许显式路径映射 / 精确匹配 / Poweris 明确映射，禁用模糊/AI 选品。"""
+    explicit_name = resolve_explicit_product_mapping(product_name, subdir=subdir, file_path=file_path)
+    if explicit_name:
+        log(f"显式子型号映射: {product_name}/{subdir or '-'} → {explicit_name}")
+        prods = _wp_search_products(explicit_name, site)
+        q_norm = _norm_prod(explicit_name)
+        exact = [p for p in prods if _norm_prod(p["name"]) == q_norm or _norm_prod(p["slug"]) == q_norm]
+        if len(exact) == 1:
+            return exact[0]
+        pub_exact = [p for p in exact if p.get("status") == "publish"]
+        if len(pub_exact) == 1:
+            return pub_exact[0]
+        log(f"跳过: 显式映射目标 '{explicit_name}' 在 WP 无唯一精确匹配")
+        return None
+
     website_name = find_product_via_poweris(product_name, subdir=subdir, lang=site)
     query_names = []
     if website_name:

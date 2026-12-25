@@ -476,15 +476,41 @@ def _pick_more_specific_subproduct(base_name: str, candidates: list, file_path: 
     return None
 
 
+def resolve_explicit_product_mapping(product_name: str, subdir: str = "", file_path: str = "") -> str | None:
+    """显式目录/子目录/文件名到官网产品名映射（优先于 Poweris 粗粒度系列映射）。
+
+    解决同一产品目录下存在多个独立官网子产品页的场景（如 VG710 / VG710-H / VG710-M）。
+    """
+    p_low = (product_name or "").strip().lower()
+    sub_low = (subdir or "").strip().lower()
+    fname_low = os.path.basename(file_path or "").lower()
+
+    if p_low == "vg710":
+        if sub_low in ("5g版", "5g version") or "vg710-5g" in fname_low or "vg710_5g" in fname_low:
+            return "VG710-H"
+        if "m12" in fname_low or "vg710-m" in fname_low or "vg710_m" in fname_low:
+            return "VG710-M"
+        if sub_low in ("4g版", "4g version") or "vg710-4g" in fname_low or "vg710_4g" in fname_low:
+            return "VG710"
+
+    return None
+
+
 def find_product_by_name(product_name: str, site: str, md_content: str = None, subdir: str = "", file_path: str = "") -> dict:
     """定位官网产品，返回 {id, name} 或 None。
 
     严格精确匹配策略（不做模糊/AI 选品，避免串页）：
+      0. 显式子型号路径映射（如 VG710 4G/5G/M12 → VG710 / VG710-H / VG710-M）→ 精确匹配
       1. Poweris ext-mapping 明确映射 → 精确匹配 WP 产品名/slug
       2. 非通用子目录 {product}-{subdir} → 精确匹配 WP 产品名/slug
       3. 目录名 {product} 本身（含文件名明确指向同系列子型号，以及中文 IS* 交换机 -S 回退）→ 精确匹配
       4. 以上均未匹配到 → 返回 None 并记录日志，绝不跨型号写入。
     """
+    explicit_name = resolve_explicit_product_mapping(product_name, subdir=subdir, file_path=file_path)
+    if explicit_name:
+        log(f"显式子型号映射: {product_name}/{subdir or '-'} → {explicit_name}")
+        return search_wp_product(explicit_name, site, md_content=md_content, file_path=file_path, from_poweris=True)
+
     website_name = find_product_via_poweris(product_name, subdir, lang=site)
     if website_name:
         log(f"poweris 映射成功: {product_name} → {website_name}")

@@ -110,6 +110,7 @@
     <tr><td colspan="2"><span style="color: green;"><strong>Mechanical</strong></span></td></tr>
     <tr><td style="white-space: nowrap;">Dimensions</td><td>45 mm × 40 mm</td></tr>
     <tr><td style="white-space: nowrap;">Connectors</td><td>2 × HRS DF40 0.4 mm (2 × 100 pin), 200 pins in total</td></tr>
+    <tr><td style="white-space: nowrap;">Operating Temperature</td><td>-25 °C ~ 85 °C</td></tr>
   </tbody>
 </table>
 

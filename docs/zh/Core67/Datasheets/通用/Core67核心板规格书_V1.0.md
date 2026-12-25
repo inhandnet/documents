@@ -28,11 +28,11 @@
 
 # <span style="color: green;">1. 产品概述</span>
 
-**Core67 是基于 TI AM67 的高性能核心板，支持 LVDS、MIPI DSI 与 DPI 三路显示，适用于工业 HMI、多屏显示、工业控制与边缘计算网关。**
+**Core67 是基于 TI AM67 的高性能核心板，支持 LVDS 与 MIPI DSI 两路显示，适用于工业 HMI、多屏显示、工业控制与边缘计算网关。**
 
 **产品特点：**
 - **系统配置:** 4 × Cortex-A53（最高 1.4 GHz）与 3 × Cortex-R5F（最高 800 MHz），1 GB LPDDR4 / 8 GB eMMC，容量可升级
-- **多屏显示:** 双链路 LVDS 与 4-lane MIPI DSI 最高 3840 × 1080@60，24-bit DPI 最高 1920 × 1080@60
+- **多屏显示:** 双链路 LVDS 与 4-lane MIPI DSI 最高 3840 × 1080@60
 - **摄像头:** 4 × CSI-2 RX，每路最多 4 lane，每 lane 最高 2.5 Gb/s
 - **工业接口:** PCIe Gen3 ×1、USB 3.1 Gen1 ×1、USB 2.0 ×1、CAN-FD ×5、RS485 ×8
 - **结构供电:** 80 mm × 60 mm，320 触点板对板连接器，3.3 V / 4 A 供电
@@ -49,7 +49,7 @@
 ## <span style="color: green;">典型应用</span>
 
 - **工业 HMI:** 设备操作界面与状态显示
-- **多屏显示终端:** 一块核心板同时驱动 LVDS、MIPI DSI、DPI 三路显示
+- **多屏显示终端:** 一块核心板同时驱动 LVDS 与 MIPI DSI 两路显示
 - **工业控制:** CAN-FD、RS485、UART 现场通信
 - **边缘计算网关:** 本地数据处理，经以太网与 PCIe 接入现场设备
 
@@ -97,6 +97,7 @@
     <tr><td colspan="2"><span style="color: green;"><strong>机械</strong></span></td></tr>
     <tr><td style="white-space: nowrap;">尺寸</td><td>80 mm × 60 mm</td></tr>
     <tr><td style="white-space: nowrap;">连接器</td><td>2 × Amphenol BergStak 0.8 mm（2 × 80 pin），共 320 触点</td></tr>
+    <tr><td style="white-space: nowrap;">工作温度</td><td>-25 °C ~ 85 °C</td></tr>
   </tbody>
 </table>
 
@@ -120,7 +121,6 @@
   <tbody>
     <tr><td style="white-space: nowrap;">视频输出</td><td style="white-space: nowrap;">OLDI / LVDS</td><td style="white-space: nowrap;">1</td><td>双链路（2 channel），最高 3840 × 1080@60</td></tr>
     <tr><td style="white-space: nowrap;">视频输出</td><td style="white-space: nowrap;">MIPI DSI</td><td style="white-space: nowrap;">1</td><td>4 lane，最高 3840 × 1080@60。与 CSI-TX 共用同一组 D-PHY，不能同时使用。框图标为预留可扩展</td></tr>
-    <tr><td style="white-space: nowrap;">视频输出</td><td style="white-space: nowrap;">DPI</td><td style="white-space: nowrap;">1</td><td>24-bit RGB，最高 1920 × 1080@60。与 LVDS、DSI 组成三路显示</td></tr>
     <tr><td style="white-space: nowrap;">视频输入</td><td style="white-space: nowrap;">CSI-2 RX</td><td style="white-space: nowrap;">4</td><td>每路 1/2/3/4 lane，每 lane 最高 2.5 Gb/s。框图标为预留可扩展</td></tr>
     <tr><td style="white-space: nowrap;">网络</td><td style="white-space: nowrap;">RGMII / RMII</td><td style="white-space: nowrap;">1</td><td>10/100/1000 Mb/s。框图经 RGMII1 连接交换芯片</td></tr>
     <tr><td style="white-space: nowrap;">网络</td><td style="white-space: nowrap;">SGMII</td><td style="white-space: nowrap;">1</td><td>1 Gb/s。与 PCIe、USB 3.1 Gen1 合用 2 条 SerDes，三者不能同时使用</td></tr>

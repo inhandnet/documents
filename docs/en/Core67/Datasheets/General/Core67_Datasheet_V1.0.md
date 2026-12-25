@@ -28,11 +28,11 @@
 
 # <span style="color: green;">1. Product Overview</span>
 
-**Core67 is a high-performance system on module based on the TI AM67. It provides three display outputs — LVDS, MIPI DSI, and DPI — for industrial HMI, multi-display terminals, industrial control, and edge computing gateways.**
+**Core67 is a high-performance system on module based on the TI AM67. It provides two display outputs — LVDS and MIPI DSI — for industrial HMI, multi-display terminals, industrial control, and edge computing gateways.**
 
 **Features:**
 - **System:** 4 × Cortex-A53 (up to 1.4 GHz) and 3 × Cortex-R5F (up to 800 MHz); 1 GB LPDDR4 / 8 GB eMMC, capacity upgradeable
-- **Multi-Display:** Dual-link LVDS and 4-lane MIPI DSI up to 3840 × 1080@60; 24-bit DPI up to 1920 × 1080@60
+- **Multi-Display:** Dual-link LVDS and 4-lane MIPI DSI up to 3840 × 1080@60
 - **Camera:** 4 × CSI-2 RX, up to 4 lanes each, up to 2.5 Gb/s per lane
 - **Industrial Interfaces:** PCIe Gen3 ×1, USB 3.1 Gen1 ×1, USB 2.0 ×1, CAN-FD ×5, RS485 ×8
 - **Mechanical &amp; Power:** 80 mm × 60 mm, 320-contact board-to-board connectors, 3.3 V / 4 A supply
@@ -53,7 +53,7 @@
 ## <span style="color: green;">Typical Applications</span>
 
 - **Industrial HMI:** Operator interface and status display
-- **Multi-Display Terminals:** One module drives LVDS, MIPI DSI, and DPI at the same time
+- **Multi-Display Terminals:** One module drives LVDS and MIPI DSI at the same time
 - **Industrial Control:** CAN-FD, RS485, and UART field communication
 - **Edge Computing Gateway:** Local data processing, with Ethernet and PCIe access to field devices
 
@@ -105,6 +105,7 @@
     <tr><td colspan="2"><span style="color: green;"><strong>Mechanical</strong></span></td></tr>
     <tr><td style="white-space: nowrap;">Dimensions</td><td>80 mm × 60 mm</td></tr>
     <tr><td style="white-space: nowrap;">Connectors</td><td>2 × Amphenol BergStak 0.8 mm (2 × 80 pin), 320 contacts in total</td></tr>
+    <tr><td style="white-space: nowrap;">Operating Temperature</td><td>-25 °C ~ 85 °C</td></tr>
   </tbody>
 </table>
 
@@ -132,7 +133,6 @@
   <tbody>
     <tr><td style="white-space: nowrap;">Video Output</td><td style="white-space: nowrap;">OLDI / LVDS</td><td style="white-space: nowrap;">1</td><td>Dual-link (2 channels), up to 3840 × 1080@60</td></tr>
     <tr><td style="white-space: nowrap;">Video Output</td><td style="white-space: nowrap;">MIPI DSI</td><td style="white-space: nowrap;">1</td><td>4 lanes, up to 3840 × 1080@60. Shares one D-PHY with CSI-TX and cannot be used at the same time. Shown on the block diagram as reserved for expansion</td></tr>
-    <tr><td style="white-space: nowrap;">Video Output</td><td style="white-space: nowrap;">DPI</td><td style="white-space: nowrap;">1</td><td>24-bit RGB, up to 1920 × 1080@60. Forms the third display output together with LVDS and DSI</td></tr>
     <tr><td style="white-space: nowrap;">Video Input</td><td style="white-space: nowrap;">CSI-2 RX</td><td style="white-space: nowrap;">4</td><td>1/2/3/4 lanes per port, up to 2.5 Gb/s per lane. Shown on the block diagram as reserved for expansion</td></tr>
     <tr><td style="white-space: nowrap;">Network</td><td style="white-space: nowrap;">RGMII / RMII</td><td style="white-space: nowrap;">1</td><td>10/100/1000 Mb/s. The block diagram connects RGMII1 to a switch</td></tr>
     <tr><td style="white-space: nowrap;">Network</td><td style="white-space: nowrap;">SGMII</td><td style="white-space: nowrap;">1</td><td>1 Gb/s. Shares two SerDes lanes with PCIe and USB 3.1 Gen1; the three cannot be used at the same time</td></tr>

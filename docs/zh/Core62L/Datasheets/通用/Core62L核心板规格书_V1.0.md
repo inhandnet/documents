@@ -102,6 +102,7 @@
     <tr><td colspan="2"><span style="color: green;"><strong>机械</strong></span></td></tr>
     <tr><td style="white-space: nowrap;">尺寸</td><td>45 mm × 40 mm</td></tr>
     <tr><td style="white-space: nowrap;">连接器</td><td>2 × HRS DF40 0.4 mm（2 × 100 pin），共 200 pin</td></tr>
+    <tr><td style="white-space: nowrap;">工作温度</td><td>-25 °C ~ 85 °C</td></tr>
   </tbody>
 </table>
 

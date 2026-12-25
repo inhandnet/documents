@@ -50,7 +50,7 @@ For technical assistance, please contact InHand Networks Support:
 
 # 1. About the Platform
 
-Device Manager ("DM") is an Internet of Things (IoT) device management cloud platform of the "new generation" independently developed and operated by InHand Networks. With visual user interfaces (UIs) and easy-to-use processes, it allows administrators to conveniently manage and monitor hardware devices of InHand such as routers and gateways, and quickly deploy and manage massive devices in a one-click manner. Administrators can deploy applications on the cloud without caring about maintenance, empowering the enterprise to focus on core business.
+Device Manager ("DM") is an Internet of Things (IoT) device management cloud platform of the "new generation" independently developed and operated by InHand Networks. With visual user interfaces (UIs) and easy-to-use processes, it allows administrators to conveniently manage and monitor hardware devices of InHand such as routers and gateways, and quickly deploy and manage massive devices in a one-click manner. Device Manager provides a public cloud SaaS service by default (China: iot.inhand.com.cn; international: iot.inhandnetworks.com) and also supports on-premises/dedicated deployment. For specific server resource configurations and delivery plans, please contact sales. Administrators can deploy applications on the cloud without caring about maintenance, empowering the enterprise to focus on core business.
 
 <p align="center"><img src="./images/img_086b5577.webp" alt="Device Manager Dashboard"></p>
 
@@ -78,6 +78,8 @@ If access to Device Manager or InConnect via InHand Cloud Service is required, [
 # 3. Connect Gateway Devices to DM
 
 The following devices are supported for management on the Device Manager platform: InRouter200, InRouter300, InRouter600, InRouter900, InGateway900, InGateway500, InVehicleG710, InVehicleG810. After connection configuration is made on the device, a new device data record is automatically added to DM. Administrators do not need to manually record the device data on DM. The following describes the details.
+
+DM supports MQTT only for device access. Devices call the registration API with SN + signature; after verification, the platform issues connection credentials, and no activation code is required. A new device is automatically assigned to the registering user's organization. A device that already belongs to another organization must be deleted by the original organization before it can be registered again.
 
 Configure the router to connect it to DM. Before configuration, make sure that the router has been connected to the network. For more information about networking operation, see the appendix.
 
@@ -131,7 +133,7 @@ After connecting the router to a PC, visit `192.168.1.1` on a browser, enter the
 
 ## 3.4 Add Gateway to DM
 
-As mentioned above, after the router is configured, a gateway data record is automatically added to the **Gateways** page on DM. Administrators can manually add the data before configuring the router. The status of the manually added gateway is **Offline**. After the gateway can be connected, its status changes to **Online**.
+As mentioned above, after the router is configured, a gateway data record is automatically added to the **Gateways** page on DM. Administrators can manually create gateways or import gateways in batches with an Excel template before configuring the router. The status of a manually added gateway is **Offline**. After the gateway can be connected, its status changes to **Online**.
 
 ### 3.4.1 Add a single gateway
 
@@ -149,7 +151,7 @@ As mentioned above, after the router is configured, a gateway data record is aut
 
 ### 3.4.2 Add gateways in batches
 
-1. Choose **Gateways >> Import >> Download Template**, enter the gateway information, and save the template. Click **Select File**, select the saved template, and click **OK**. Administrators can choose to override the import or import the gateway into a group when importing the file.
+1. Choose **Gateways >> Import >> Download Template**, enter the gateway information in the Excel template, and save the template. Click **Select File**, select the saved template, and click **OK**. Administrators can choose to override the import or import the gateway into a group when importing the file.
 
 <p align="center"><img src="./images/img_f3af1c05.webp" alt="Importing Gateways in Batches"></p>
 
@@ -204,6 +206,8 @@ On the gateway details page of an online device, click **Remote Configuration**.
 On the device details page, click the edit icon ![](./images/img_36035483.png) next to **Firmware Version**, and upload a file. After the file is uploaded, a task record is generated in the task list on the details page. The task status is updated in real time to reflect the execution status.
 
 Online devices execute the upgrade task immediately, while offline devices will execute the upgrade task after they are online again.
+
+Platform-side behavior: If a firmware upgrade fails, the platform scans failed tasks and retries automatically every 60 seconds for up to about 10 times. After that, administrators can retry manually in the task list; a task that finally fails is marked as FAILED. The platform does not provide automatic rollback, and a failed task does not automatically deliver an upgrade task to roll the device back to the previous version. Offline or disconnected devices are not marked as failed; delivery continues about 10 seconds after the device comes online again. When the service restarts, unfinished tasks are rescheduled, and tasks that remain in the upgrading state for more than 30 minutes are reconciled with the task service to be finalized.
 
 <p align="center"><img src="./images/img_fb812879.webp" alt="Firmware Upgrade Interface"></p>
 
@@ -360,6 +364,10 @@ When a large number of devices are connected to DM, it takes a great amount of t
 <p align="center"><img src="./images/img_9e65bf4b.webp" alt="Batch Firmware Upgrade Status Details"></p>
 
 <p align="center"><strong>Figure 6-3 Batch Firmware Upgrade Status Details</strong></p>
+
+**Batch task scale and concurrency:** Batch upgrade tasks have no device-count limit. Tasks enter the platform task queue and are dispatched in batches: 200 devices per batch are written to the database, up to 300 devices execute concurrently, and 20 devices are started per second. Offline devices do not occupy concurrency and are dispatched automatically after they come online. For task scale, concurrency, and timeout details, see "Platform Capacity and Limits" in the Device Manager Datasheet.
+
+**Platform-side failure handling:** If a firmware upgrade fails, the platform scans failed tasks and retries automatically every 60 seconds for up to about 10 times. After that, administrators can retry manually in the task list; a task that finally fails is marked as FAILED. The platform does not provide automatic rollback, and a failed task does not automatically deliver an upgrade task to roll the device back to the previous version. Offline or disconnected devices are not marked as failed; delivery continues about 10 seconds after the device comes online again. When the service restarts, unfinished tasks are rescheduled, and tasks that remain in the upgrading state for more than 30 minutes are reconciled with the task service to be finalized.
 
 # 7. Edge Computing
 
@@ -608,6 +616,10 @@ When administrators need to push device-reported data such as data usage and loc
 <p align="center"><img src="./images/img_4f2d5af7.webp" alt="Receiving Event Notifications in MQTTX"></p>
 
 <p align="center"><strong>Figure 8-18 Receiving Event Notifications in MQTTX</strong></p>
+
+## 8.7 License Management
+
+Device Manager currently has no License authorization mechanism. It is not licensed by device count or feature module, and licenses do not expire. Fees for License, technical support, and upgrade services are subject to a sales quote.
 
 # 9. DashBoard
 

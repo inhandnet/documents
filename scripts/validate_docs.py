@@ -6,12 +6,13 @@ Only processes files under zh/ or en/ subdirectories.
 
 Usage:
     python scripts/validate_docs.py --diff          # Validate changed files
-    python scripts/validate_docs.py --file path     # Validate single file
+    python scripts/validate_docs.py --file path     # Validate single (or multiple --file) file(s)
 """
 
 import argparse
 import hashlib
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -24,6 +25,8 @@ API_ENDPOINT = "/api/plm/github/product/published-files"
 
 # Valid languages
 VALID_LANGS = {"zh", "en"}
+
+ZERO_SHA = "0" * 40
 
 
 def get_api_config(lang: str) -> dict:
@@ -42,9 +45,10 @@ def get_api_config(lang: str) -> dict:
 
     return {"url": url, "token": token}
 
+
 # Excluded files (site-only indexes/markers, never registered in PLM)
-EXCLUDED_FILES = {".gitkeep", "index.md", "llms.txt", "llms-full.txt"}
-EXCLUDED_DIRS = {"img", "images", "assets", "javascripts", "stylesheets", "EOL Products"}
+EXCLUDED_FILES = {".gitkeep", ".nav.yml", "index.md", "llms.txt", "llms-full.txt"}
+EXCLUDED_DIRS = {"img", "imgs", "images", "assets", "javascripts", "stylesheets", "EOL Products"}
 
 
 def get_git_commit_id() -> Optional[str]:
@@ -61,33 +65,57 @@ def get_git_commit_id() -> Optional[str]:
         return None
 
 
-def get_changed_files() -> List[Path]:
-    """Get changed files in docs/ directory.
+def _resolve_diff_range() -> List[str]:
+    """Resolve git diff revision arguments for PR or push mode.
 
-    Uses GITHUB_BASE_REF and GITHUB_HEAD_REF for PR mode,
-    or HEAD~1..HEAD for push mode.
+    PR mode uses three-dot diff (`origin/<base>...HEAD`) so unrelated commits
+    pushed to the base branch after branching are excluded, and fork PRs work
+    even when `origin/<head>` does not exist.
+    Push mode uses `GITHUB_EVENT_BEFORE..GITHUB_SHA` when `before` is a valid
+    non-zero commit present in git history, otherwise falls back to `HEAD~1..HEAD`.
     """
-    base_ref = os.environ.get("GITHUB_BASE_REF")
-    head_ref = os.environ.get("GITHUB_HEAD_REF")
+    base_ref = (os.environ.get("GITHUB_BASE_REF") or "").strip()
+    if base_ref:
+        probe = subprocess.run(
+            ["git", "rev-parse", "--verify", f"origin/{base_ref}"],
+            capture_output=True,
+            text=True,
+        )
+        if probe.returncode == 0:
+            return [f"origin/{base_ref}...HEAD"]
+        print(f"[WARN] origin/{base_ref} not found in git; falling back to HEAD~1..HEAD")
+        return ["HEAD~1", "HEAD"]
 
-    if base_ref and head_ref:
-        # PR mode: compare base branch with head branch
-        cmd = ["git", "-c", "core.quotePath=false", "diff", "--name-only", f"origin/{base_ref}", f"origin/{head_ref}"]
-    else:
-        # Push mode: use GitHub's before/after sha if available
-        before_sha = os.environ.get("GITHUB_EVENT_BEFORE")
-        after_sha = os.environ.get("GITHUB_SHA", "HEAD")
-        if before_sha:
-            cmd = ["git", "-c", "core.quotePath=false", "diff", "--name-only", before_sha, after_sha]
-        else:
-            cmd = ["git", "-c", "core.quotePath=false", "diff", "--name-only", "HEAD~1", "HEAD"]
+    before_sha = (os.environ.get("GITHUB_EVENT_BEFORE") or "").strip()
+    after_sha = (os.environ.get("GITHUB_SHA") or "HEAD").strip() or "HEAD"
+    if before_sha and before_sha != ZERO_SHA:
+        probe = subprocess.run(
+            ["git", "cat-file", "-e", f"{before_sha}^{{commit}}"],
+            capture_output=True,
+            text=True,
+        )
+        if probe.returncode == 0:
+            return [before_sha, after_sha]
+        print(f"[WARN] GITHUB_EVENT_BEFORE={before_sha} not found in git; falling back to HEAD~1..HEAD")
+    return ["HEAD~1", "HEAD"]
+
+
+def get_changed_files() -> List[Path]:
+    """Get added/copied/modified/renamed files in docs/ directory.
+
+    Deleted files are excluded here (`--diff-filter=ACMR`) because they are
+    handled separately by `--forbid-deleted`.
+    """
+    diff_range = _resolve_diff_range()
+    cmd = ["git", "-c", "core.quotePath=false", "diff", "--name-only", "--diff-filter=ACMR", *diff_range]
 
     try:
-        result = subprocess.run(cmd, capture_output=True, text=True, check=True)
+        result = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", check=True)
         files = [Path(f) for f in result.stdout.strip().split("\n") if f]
         # Filter only docs/ files
-        return [f for f in files if str(f).startswith("docs/")]
-    except subprocess.CalledProcessError:
+        return [f for f in files if f.as_posix().startswith("docs/")]
+    except subprocess.CalledProcessError as e:
+        print(f"[WARN] git diff failed in get_changed_files: {e.stderr.strip() if e.stderr else e}")
         return []
 
 
@@ -96,24 +124,11 @@ def get_deleted_files() -> List[Path]:
 
     Returns files with status 'D' (deleted) or 'R' (renamed, old path) from git diff.
     """
-    base_ref = os.environ.get("GITHUB_BASE_REF")
-    head_ref = os.environ.get("GITHUB_HEAD_REF")
-
-    if base_ref and head_ref:
-        # PR mode
-        cmd = ["git", "-c", "core.quotePath=false", "diff", "--name-status", f"origin/{base_ref}", f"origin/{head_ref}"]
-    else:
-        # Push mode - use GITHUB_EVENT_PATH to get before/after sha
-        before_sha = os.environ.get("GITHUB_EVENT_BEFORE")
-        after_sha = os.environ.get("GITHUB_SHA", "HEAD")
-        if before_sha:
-            cmd = ["git", "-c", "core.quotePath=false", "diff", "--name-status", before_sha, after_sha]
-        else:
-            # Fallback to last commit only
-            cmd = ["git", "-c", "core.quotePath=false", "diff", "--name-status", "HEAD~1", "HEAD"]
+    diff_range = _resolve_diff_range()
+    cmd = ["git", "-c", "core.quotePath=false", "diff", "--name-status", *diff_range]
 
     try:
-        result = subprocess.run(cmd, capture_output=True, text=True, check=True)
+        result = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", check=True)
         print(f"[DEBUG] git diff output: {repr(result.stdout)}")
         deleted = []
         for line in result.stdout.strip().split("\n"):
@@ -133,7 +148,8 @@ def get_deleted_files() -> List[Path]:
                 if oldpath.startswith("docs/"):
                     deleted.append(Path(oldpath))
         return deleted
-    except subprocess.CalledProcessError:
+    except subprocess.CalledProcessError as e:
+        print(f"[WARN] git diff failed in get_deleted_files: {e.stderr.strip() if e.stderr else e}")
         return []
 
 
@@ -175,8 +191,7 @@ def normalize_path(file_path: Path) -> Optional[str]:
 
     # Generated registry pages (scripts/generate_asset_pages.py): site-only
     # pages, never registered in PLM. Their product-root path has only two
-    # segments, which PLM always rejects ("目录只有两种格式") — and the
-    # rejection path deletes the workspace file. Skip them entirely.
+    # segments, which PLM always rejects ("目录只有两种格式"). Skip them entirely.
     if len(parts) == 4 and parts[-1] in ("certifications.md", "drawings.md"):
         return None
 
@@ -199,7 +214,7 @@ def get_notify_email() -> str:
 
     Priority:
     1. config.json notify_emails
-    2. Environment variable NOTIFY_EMAIL
+    2. Environment variable NOTIFY_EMAILS
     3. git config user.email
     4. Default: github-actions@inhand.com
     """
@@ -241,43 +256,27 @@ def get_notify_email() -> str:
 def forbid_files(file_list: List[Path]) -> bool:
     """Forbid (disable) deleted files via API.
 
+    Reuses normalize_path() so exclusion rules stay strictly aligned with
+    validate_files().
+
     Args:
         file_list: List of deleted file paths to forbid
 
     Returns:
-        True if all files are successfully forbidden, False otherwise
+        True (non-blocking by design so downstream deploy/health checks continue)
     """
-    # Normalize paths - group by language
-    by_lang = {}  # lang -> [(norm, original_path)]
+    # Normalize paths and group by language (deduplicating per language)
+    by_lang: dict[str, List[str]] = {}
+    seen_by_lang: dict[str, set[str]] = {}
     for f in file_list:
-        parts = list(f.parts)
-        if len(parts) >= 2 and parts[0] == "docs" and len(parts) >= 3:
-            lang = parts[1]
-            if lang in VALID_LANGS:
-                # Skip excluded directories (images, assets, javascripts, stylesheets, etc.)
-                if any(part in EXCLUDED_DIRS for part in parts):
-                    continue
-                # Skip excluded files
-                if parts[-1] in EXCLUDED_FILES:
-                    continue
-                # Skip image files in any directory
-                ext = Path(parts[-1]).suffix.lower()
-                if ext in {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".bmp", ".ico"}:
-                    continue
-
-                # Generated registry pages: site-only pages, never registered
-                # in PLM — skip forbid as well
-                if len(parts) == 4 and parts[-1] in ("certifications.md", "drawings.md"):
-                    continue
-                # Datasheets directory: only PDF files go through forbid
-                if any(p.lower() == "datasheets" for p in parts) and ext != ".pdf":
-                    continue
-                # Datasheets/special/: skip regardless of file type
-                if "datasheets" in [p.lower() for p in parts] and "special" in [p.lower() for p in parts]:
-                    continue
-                # Remove lang prefix: FWA02-NAVA/FAQ/xxx.md (without zh/)
-                norm = "/".join(parts[2:])
-                by_lang.setdefault(lang, []).append(norm)
+        norm = normalize_path(f)
+        if not norm:
+            continue
+        lang = f.parts[1]
+        seen = seen_by_lang.setdefault(lang, set())
+        if norm not in seen:
+            seen.add(norm)
+            by_lang.setdefault(lang, []).append(norm)
 
     if not by_lang:
         print("[INFO] No files to forbid")
@@ -310,7 +309,7 @@ def forbid_files(file_list: List[Path]) -> bool:
                 result = response.json()
 
                 if result.get("status") == 200:
-                    print(f"    [OK] Forbidden successfully")
+                    print("    [OK] Forbidden successfully")
                     total_success += 1
                 else:
                     print(f"    [WARN] Unexpected response: {result} — skipped")
@@ -348,11 +347,13 @@ SHARED_ASSET_DIRS = {"Certification Documents", "Drawings"}
 
 
 def deduplicate_shared_asset_files(file_list: List[Path]) -> List[Path]:
-    """Deduplicate files under shared asset dirs by content hash.
+    """Deduplicate files under shared asset dirs by (language, content hash).
 
     Shared asset dirs: Certification Documents and Drawings.
-    For files with identical content, keep only the path whose product directory
-    best matches the filename. Other files are returned unchanged.
+    Deduplication is strictly scoped within each language (`zh` and `en` talk to
+    separate PLM backends and must never deduplicate each other). Within a single
+    language, for files with identical content, keep only the path whose product
+    directory best matches the filename. Other files are returned unchanged.
     """
     asset_files = []
     other_files = []
@@ -365,25 +366,26 @@ def deduplicate_shared_asset_files(file_list: List[Path]) -> List[Path]:
     if not asset_files:
         return other_files
 
-    # Group by content hash
-    by_hash: dict[str, List[Path]] = {}
+    # Group by (language, content hash)
+    by_lang_hash: dict[tuple[str, str], List[Path]] = {}
     for f in asset_files:
+        lang = f.parts[1] if len(f.parts) >= 2 else ""
         try:
             h = hashlib.sha256(f.read_bytes()).hexdigest()
         except (OSError, IOError) as e:
             print(f"  [WARN] Cannot read {f}: {e}")
             continue
-        by_hash.setdefault(h, []).append(f)
+        by_lang_hash.setdefault((lang, h), []).append(f)
 
     unique_assets: List[Path] = []
-    for h, paths in by_hash.items():
+    for (lang, _h), paths in by_lang_hash.items():
         if len(paths) == 1:
             unique_assets.append(paths[0])
             continue
         # Keep the path that best matches the filename
         best = max(paths, key=_asset_file_match_score)
         dir_label = "Certification Documents" if any("Certification Documents" in p.parts for p in paths) else "Drawings"
-        print(f"  [DEDUP] {len(paths)} duplicate {dir_label} files, keeping: {best}")
+        print(f"  [DEDUP] ({lang}) {len(paths)} duplicate {dir_label} files, keeping: {best}")
         for p in paths:
             if p != best:
                 print(f"    - skip: {p}")
@@ -399,26 +401,33 @@ def validate_files(file_list: List[Path]) -> bool:
         file_list: List of file paths to validate
 
     Returns:
-        True if all files are valid, False otherwise
+        True (non-blocking by design so downstream forbid/health checks continue)
     """
-    # Deduplicate shared asset files (same content in multiple product dirs)
-    file_list = deduplicate_shared_asset_files(file_list)
+    # Filter through normalize_path first so excluded files (images, .nav.yml,
+    # Datasheets/special/, etc.) are never read/hashed by deduplication.
+    eligible_files = [f for f in file_list if normalize_path(f)]
 
-    # Normalize paths and group by language
-    by_lang = {}  # lang -> [{"path": norm, "size": size}]
-    file_map = {}  # norm -> Path
-    for f in file_list:
+    # Deduplicate shared asset files per language (same content in multiple
+    # product dirs of the same language; zh and en are never cross-deduplicated).
+    eligible_files = deduplicate_shared_asset_files(eligible_files)
+
+    # Normalize paths and group by language (deduplicating identical (lang, norm))
+    by_lang: dict[str, List[dict]] = {}
+    seen_by_lang: dict[str, set[str]] = {}
+    for f in eligible_files:
         norm = normalize_path(f)
-        if norm:
-            try:
-                size = f.stat().st_size
-                # Get language from path: docs/zh/... or docs/en/...
-                lang = f.parts[1] if len(f.parts) >= 2 else ""
-                if lang in VALID_LANGS:
-                    by_lang.setdefault(lang, []).append({"path": norm, "size": size})
-                    file_map[norm] = f
-            except FileNotFoundError:
-                print(f"  [WARN] File not found: {f}")
+        if not norm:
+            continue
+        lang = f.parts[1]
+        seen = seen_by_lang.setdefault(lang, set())
+        if norm in seen:
+            continue
+        try:
+            size = f.stat().st_size
+            seen.add(norm)
+            by_lang.setdefault(lang, []).append({"path": norm, "size": size})
+        except FileNotFoundError:
+            print(f"  [WARN] File not found: {f}")
 
     if not by_lang:
         print("[INFO] No files to validate")
@@ -472,23 +481,17 @@ def validate_files(file_list: List[Path]) -> bool:
             print(f"\n[WARN] Validation returned errors ({lang}):")
             # Parse failed paths from result field (list of strings like "path格式错误：...")
             failed_paths = set()
-            import re
-            for detail in result.get('result', []):
-                # Extract path before "格式错误"
+            details = result.get('result') or []
+            if isinstance(details, str):
+                details = [details]
+            for detail in details:
                 m = re.match(r'^(.+?)格式错误[：:]', str(detail))
                 if m:
                     failed_paths.add(m.group(1))
                 print(f"  - {detail}")
 
-            for item in items:
-                path = item['path']
-                f = file_map.get(path)
-                if path in failed_paths and f and f.exists():
-                    print(f"  [DELETE] Removing invalid file: {f}")
-                    f.unlink()
-
             passed = len(items) - len(failed_paths)
-            print(f"\nValidation complete ({lang}): {passed} passed, {len(failed_paths)} failed (removed)")
+            print(f"\nValidation complete ({lang}): {passed} passed, {len(failed_paths)} failed (workspace files preserved)")
         else:
             print(f"\n[OK] Validation passed ({lang})")
 
@@ -507,7 +510,8 @@ def main():
     parser.add_argument(
         "--file",
         type=Path,
-        help="Validate single file",
+        action="append",
+        help="Validate specific file(s); may be repeated",
     )
     parser.add_argument(
         "--forbid-deleted",
@@ -521,10 +525,9 @@ def main():
     )
     args = parser.parse_args()
 
-    # Handle single file validation
+    # Handle single/multi --file validation
     if args.file:
-        files = [args.file]
-        success = validate_files(files)
+        success = validate_files(args.file)
         sys.exit(0 if success else 1)
 
     # Handle forbid deleted mode (standalone)

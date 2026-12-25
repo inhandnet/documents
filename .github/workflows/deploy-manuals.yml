@@ -350,6 +350,7 @@ jobs:
       # 6. Sync paths to resource center (validate)
       - name: Sync docs paths
         env:
+          GITHUB_EVENT_BEFORE: ${{ github.event.before }}
           PLM_API_ZHENG_ZH_URL: ${{ secrets.PLM_API_ZHENG_ZH_URL }}
           PLM_API_ZHENG_ZH_TOKEN: ${{ secrets.PLM_API_ZHENG_ZH_TOKEN }}
           PLM_API_ZHENG_EN_URL: ${{ secrets.PLM_API_ZHENG_EN_URL }}

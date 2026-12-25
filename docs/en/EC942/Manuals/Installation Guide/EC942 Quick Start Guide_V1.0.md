@@ -9,7 +9,7 @@ EC942 Quick Start Guide
 
 | Item | Requirement |
 |------|-------------|
-| Power | **9~48 V DC**, terminals **V+ / V−** (or specified adapter); **PWR solid red** means powered on. |
+| Power | **12~48 V DC**, terminals **V+ / V−** (or specified adapter); **PWR solid red** means powered on. |
 | SIM / Micro SD | **Must power off** to install or remove; **hot-swap is not supported**. Remove screws and protective cover first. |
 | Cellular / WLAN / GNSS Antennas | Tighten according to **silkscreen** on enclosure; standard qty varies by model (see Product Specification Ordering Information). |
 | USB Storage | Run `sync` and exit `/media/*` before disconnecting to prevent data loss. |
@@ -19,10 +19,10 @@ EC942 Quick Start Guide
 
 Hold the EC942 and check the panel areas against the diagrams below:
 
-- **Front panel**: PWR, STATUS, WARN, ERROR, SIM1, SIM2, User1, User2, 4G/5G, L1~L3 LEDs, Ethernet ports, antenna interfaces, user programmable button, etc.
-- **Right panel**: DC power port, USB ports, serial ports, DI/DO terminals, SIM/SD card slot protective cover, etc.
+- **Front panel**: PWR, STATUS, WARN, ERROR, SIM1, SIM2, User1, User2, 4G/5G, L1~L3 LEDs, Ethernet ports, serial terminals, CAN and DI/DO terminals, USB ports, HDMI port, user programmable button, etc.
+- **Right panel**: DC power port, antenna interfaces, SIM/SD card slot protective cover, RS-485 DIP switch, factory reset button, etc.
 
-![Front panel](images/img_4ca8bab0.png)
+![Front panel](images/EC942_front_panel_annotated_EN.png)
 
 ![Right panel](images/img_c5ae3ebd.png)
 
@@ -41,7 +41,7 @@ The EC942 comes with a DIN rail mounting plate pre-installed on the rear panel (
 
 ## Step 3: Connect Power and Ethernet
 
-1. **Connect power**: Insert the power adapter terminal (or on-site DC terminal) into the DC power port of the EC942. The device supports **9~48 V DC** input.
+1. **Connect power**: Insert the power adapter terminal (or on-site DC terminal) into the DC power port of the EC942. The device supports **12~48 V DC** input.
 2. **Connect Ethernet**: Plug one end of the Ethernet cable into any RJ45 port (ETH 1 or ETH 2) of the EC942, and the other end into your PC or switch.
 
 ![DC Input](images/img_ccc85a01.png)
@@ -128,7 +128,7 @@ If you cannot log in, check whether the PC subnet matches the table above and wh
 
 ### 2.2.1 Front Panel
 
-![Front panel](images/img_4ca8bab0.png)
+![Front panel](images/EC942_front_panel_annotated_EN.png)
 
 ### 2.2.2 Right Panel
 
@@ -239,21 +239,19 @@ EC942 supports **12~48 VDC** power supply. After removing the built-in power ada
 
 **Serial Ports**
 
-EC942 supports two DB9 serial ports and supports RS-232, RS-485, or RS-422 communication. The software is configurable.
+EC942 has two serial ports (COM1 and COM2). Each port supports RS-232, RS-485, or RS-422 communication, configurable in software.
 
-![DB9 serial port](images/img_118b912d.png)
+COM1 and COM2 are 5-pin terminal blocks with the same pin assignment. When you face the front panel, COM1 is the upper row and COM2 is the lower row. The pins are numbered 1 to 5 from left to right.
 
-| DB9 pin number | Pin Name | Pin Definition |
-| :---: | --- | --- |
-| 1 | \- | \- |
-| 2 | RS-232 RxD/RS-422 TxD+ | RS-232 receive/RS-422 send positive |
-| 3 | RS-232 TxD/RS-485 B/RS-422 RxD- | RS-232 sending/RS-485 signal B/RS-422 receiving negative |
-| 4 | \- | \- |
-| 5 | GND | RS-232 grounding |
-| 6 | \- | \- |
-| 7 | RS-485 A/RxD+ | RS-485 signal A/RS-422 receiving positive |
-| 8 | RS-422 TxD- | RS-422 transmission negative |
-| 9 | \- | \- |
+![EC942 serial terminal pin numbers](images/EC942_serial_terminal_pinout.png)
+
+| Pin | RS-232 | RS-485 | RS-422 |
+|:---:|:------:|:------:|:------:|
+| 1 | — | Data+ | TXD+ |
+| 2 | TXD | Data- | TXD- |
+| 3 | RXD | — | RXD+ |
+| 4 | — | — | RXD- |
+| 5 | GND | GND | GND |
 
 **CAN Port**
 
@@ -381,7 +379,7 @@ Step 3: Reinstall the removed protective casing back into EC942.
 
 | Item | Specification |
 | --- | --- |
-| Input Voltage | 9-48 VDC (dual pin terminals, V+, V -) |
+| Input Voltage | 12-48 VDC (dual pin terminals, V+, V -) |
 | Standby Power | 120mA-200mA@12V |
 | Working Power | 150mA-320mA@12V |
 | Peak Power | 320mA@12.0V |

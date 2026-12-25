@@ -19,7 +19,7 @@
 
 Take the EC954 out of the box and compare it with the front and rear panels below. Locate the Ethernet ports, power terminal, serial ports, SIM slots, antenna connectors, and Micro SD slot.
 
-![Front Panel](images/img_2cd76b82.png)
+![Front Panel](images/EC954_front_panel_annotated_EN.png)
 
 ![Rear Panel](images/EC954_rear_panel_annotated_EN.png)
 
@@ -37,7 +37,7 @@ For detailed DIN rail and wall mounting steps, see §2.4.
 
 Strip the power cable and insert the V+ and V− wires into the DC terminal block. Tighten the screws. Connect the other end of the power cable to a 12–48 V DC source. Insert an Ethernet cable into any of the four RJ45 ports.
 
-![DC Input](images/img_5aa7afd8.png)
+![DC Input](images/EC954_DC_terminal.png)
 
 For Ethernet pinouts and serial port wiring, see §2.5.1 and §2.5.2.
 
@@ -124,7 +124,7 @@ EC954 is a high-performance multi-interface edge computer with AI scaling up to 
 
 ### Front Panel
 
-![Front Panel](images/img_2cd76b82.png)
+![Front Panel](images/EC954_front_panel_annotated_EN.png)
 
 ### Rear Panel
 
@@ -218,37 +218,57 @@ The EC954 has four RJ45 Ethernet ports that support 10M/100M/1000M adaptive rate
 
 The EC954 supports 12 to 48 VDC power supply. After removing the factory supplied power adapter from the accessory box, insert the adapter terminals into the DC port of the EC954 and connect the power adapter. When the PWR power indicator lights up, it means that the device has been properly powered up.
 
-![DC Input](images/img_5aa7afd8.png)
+![DC Input](images/EC954_DC_terminal.png)
 
 **Serial Ports**
 
-EC954 supports 8 serial ports. The first 4 support RS-232 or RS-485 or RS-422 communication, configurable in software. The last 4 are fixed to RS-485.
+EC954 has 12 serial ports, all on the rear panel. P1–P4 support RS-232, RS-485, or RS-422 communication, configurable in software. P5–P12 are fixed to RS-485.
 
-The pinouts for the first four circuits are shown below:
+P1–P4 share the 32-pin terminal block labeled "RS232/485/422" on the rear panel. When you face the rear panel, the lower row has the odd-numbered pins 1–31 from left to right (P1 and P2), and the upper row has the even-numbered pins 2–32 from left to right (P3 and P4).
 
-![Serial Port Pinout](images/img_45474bc5.png)
+![P1–P4 terminal pin numbers](images/EC954_serial_terminal_P1-P4_pinout.png)
 
-| RJ45 Pin Number | RS-232 | RS-422 | RS-485 |
-| --- | --- | --- | --- |
-| 1 | DSR | - | - |
-| 2 | RTS | TxD+ | - |
-| 3 | GND | GND | GND |
-| 4 | TxD | TxD- | - |
-| 5 | RxD | RxD+ | Data+ |
-| 6 | DCD | RxD- | Data- |
-| 7 | CTS | - | - |
-| 8 | DTR | - | - |
+Pins in the same row have the same function on each port:
+
+| P1 Pin | P2 Pin | P3 Pin | P4 Pin | RS-232 | RS-422 | RS-485 |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| 1 | 17 | 2 | 18 | DSR | — | — |
+| 3 | 19 | 4 | 20 | RTS | TXD+ | — |
+| 5 | 21 | 6 | 22 | TXD | TXD- | — |
+| 7 | 23 | 8 | 24 | RXD | RXD+ | Data+ |
+| 9 | 25 | 10 | 26 | DCD | RXD- | Data- |
+| 11 | 27 | 12 | 28 | CTS | — | — |
+| 13 | 29 | 14 | 30 | DTR | — | — |
+| 15 | 31 | 16 | 32 | GND | GND | GND |
+
+P5–P12 share the 24-pin terminal block labeled "RS485" on the rear panel. Each port uses three pins: Data+, Data-, and GND. When you face the rear panel, the lower row has the odd-numbered pins 1–23 from left to right (P5–P8), and the upper row has the even-numbered pins 2–24 from left to right (P9–P12).
+
+![P5–P12 terminal pin numbers](images/EC954_serial_terminal_P5-P12_pinout.png)
+
+| Port | Data+ Pin | Data- Pin | GND Pin |
+|:---:|:---:|:---:|:---:|
+| P5 | 1 | 3 | 5 |
+| P6 | 7 | 9 | 11 |
+| P7 | 13 | 15 | 17 |
+| P8 | 19 | 21 | 23 |
+| P9 | 2 | 4 | 6 |
+| P10 | 8 | 10 | 12 |
+| P11 | 14 | 16 | 18 |
+| P12 | 20 | 22 | 24 |
 
 ### 2.5.3 CAN Interface
 
 The EC954 has a 2-way CAN bus interface that supports the CAN 2.0A/B standard. CAN2 is compatible with CAN FD up to 5Mbps.
 
-![CAN Port](images/img_028b23ff.png)
+CAN1 and CAN2 are 3-pin terminal blocks with the same pin assignment. When you face the front panel, CAN1 is the upper row and CAN2 is the lower row. The pins from left to right are CAN_H, CAN_L, and GND.
 
-| RJ45 Pin Number | Identification | Function Description |
-| --- | --- | --- |
-| 1 | CAN_H | CAN high level data line |
-| 2 | CAN_L | CAN Low Level Data Line |
+![CAN terminal pinout](images/EC954_CAN_terminal_pinout.png)
+
+| Identification | Function Description |
+|:--------------:|----------------------|
+| CAN_H | CAN high-level data line |
+| CAN_L | CAN low-level data line |
+| GND | Ground |
 
 ### 2.5.4 Digital Input
 

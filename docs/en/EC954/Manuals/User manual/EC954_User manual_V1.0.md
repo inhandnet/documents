@@ -79,49 +79,36 @@ EC954 is a high-performance multi-interface edge computer featuring AI computati
 
 ### 1.3 Appearance and Interfaces
 
-#### 1.3.1 Top Panel
+#### 1.3.1 Front Panel
 
-<p align="center"><img src="images/img_156d373a.webp" alt="EC954 top panel" width="70%"></p>
+<p align="center"><img src="images/EC954_front_panel_annotated_EN.png" alt="EC954 front panel" width="80%"></p>
 
-<p align="center"><strong>Figure 1-1 EC954 Top Panel</strong></p>
+<p align="center"><strong>Figure 1-1 EC954 Front Panel</strong></p>
 
-#### 1.3.2 Front Panel
+#### 1.3.2 Rear Panel
 
-<p align="center"><img src="images/img_2cd76b82.webp" alt="EC954 front panel"  width="70%"></p>
+<p align="center"><img src="images/EC954_rear_panel_annotated_EN.png" alt="EC954 rear panel" width="80%"></p>
 
-<p align="center"><strong>Figure 1-2 EC954 Front Panel</strong></p>
+<p align="center"><strong>Figure 1-2 EC954 Rear Panel</strong></p>
 
-#### 1.3.3 Rear Panel
-
-<p align="center"><img src="images/EC954_rear_panel_annotated_EN.png" alt="EC954 rear panel" width="70%"></p>
-
-<p align="center"><strong>Figure 1-3 EC954 Rear Panel</strong></p>
-
-#### 1.3.4 Alternative Front Panel View
-
-<p align="center"><img src="images/EC954_front_panel_annotated_EN.png" alt="EC954 front panel alternative view" width="70%"></p>
-
-<p align="center"><strong>Figure 1-4 EC954 Front Panel (Alternative View)</strong></p>
-
-#### 1.3.5 Interface Description
+#### 1.3.3 Interface Description
 
 | Interface | Position | Function Description |
 |-----------|----------|---------------------|
 | ETH1-ETH4 | Front panel | Four RJ45 Ethernet ports, supporting 10M/100M/1000M adaptive rates |
-| P1-P4 | Front panel | Serial ports 1-4, supporting RS-232/RS-485/RS-422 (software-configurable) |
-| P5-P8 | Front panel | Serial ports 5-8, fixed RS-485 |
-| CAN | Front panel | 2-way CAN bus interface, supporting CAN 2.0A/B standard; CAN2 compatible with CAN FD up to 5 Mbps |
+| P1-P4 | Rear panel | Serial ports 1-4 on one 32-pin terminal block, supporting RS-232/RS-485/RS-422 (software-configurable) |
+| P5-P12 | Rear panel | Serial ports 5-12 on one 24-pin terminal block, fixed RS-485 |
+| CAN1-CAN2 | Front panel | Two CAN bus interfaces, one 3-pin terminal block each, supporting CAN 2.0A/B standard; CAN2 compatible with CAN FD up to 5 Mbps |
 | DI0-DI3 | Front panel | 4-way digital input, dry contact, 3000 VDC isolation |
 | DO0-DO3 | Front panel | 4-way digital output, 3000 VDC isolation |
-| USB1-USB2 | Front panel | Two USB 2.0 Host ports |
+| USB1-USB2 | Rear panel | Two USB 2.0 Host ports |
 | DC Input | Front panel | 12-48 VDC power input (two-pin terminal, V+, V-) |
-| SIM1-SIM2 | Side panel | Dual SIM card slots |
-| Micro SD | Side panel | Micro SD card slot |
-| ANT1-ANT4 | Top panel | Cellular antennas (4G LTE Main/Diversity/5G) |
-| GNSS | Top panel | GNSS antenna |
-| WiFi1-WiFi2 | Top panel | Wi-Fi antennas |
-| Reset Button | Side panel | Factory reset button |
-| Power Button | Side panel | Power on/off button |
+| SIM1-SIM2 | Front panel | Dual SIM card slots |
+| Micro SD | Left panel | Micro SD card slot |
+| ANT1-ANT4 | Rear panel | Cellular antennas (4G LTE Main/Diversity/5G) |
+| GNSS | Rear panel | GNSS antenna |
+| WiFi1-WiFi2 | Rear panel | Wi-Fi antennas |
+| Reset Button | Rear panel | Factory reset button |
 | mSATA | Internal | mSATA hard drive interface |
 
 ### 1.4 Indicator Description
@@ -130,7 +117,7 @@ EC954 has 12 LEDs indicating power supply and system operating status.
 
 <p align="center"><img src="images/EC954_LED_indicators.webp" alt="EC954 LED indicators"  width="70%"></p>
 
-<p align="center"><strong>Figure 1-5 EC954 LED Indicators</strong></p>
+<p align="center"><strong>Figure 1-3 EC954 LED Indicators</strong></p>
 
 | Indicator | Status | Meaning |
 |-----------|--------|---------|
@@ -342,7 +329,7 @@ The EC954 supports 12 to 48 VDC power supply.
 3. Connect the power adapter to an appropriate power source.
 4. When the PWR power indicator lights up, the device has been properly powered up.
 
-<p align="center"><img src="images/img_5aa7afd8.webp" alt="DC power input" width="30%"></p>
+<p align="center"><img src="images/EC954_DC_terminal.png" alt="DC power input" width="25%"></p>
 
 <p align="center"><strong>Figure 2-11 DC Power Input</strong></p>
 
@@ -1055,32 +1042,51 @@ After successfully downloading the required time zone information file, decompre
 
 ### 4.4.1 Serial Ports
 
-EC954 has eight serial ports. The first four ports (P1-P4) support RS-232, RS-485, and RS-422 modes. The default mode is RS-485. The last four ports (P5-P8) are fixed to RS-485. The device nodes for P1-P4 are `/dev/ttyCOM1` to `/dev/ttyCOM4`.
+EC954 has 12 serial ports on the rear panel. The first four ports (P1-P4) support RS-232, RS-485, and RS-422 modes. The default mode is RS-485. The other eight ports (P5-P12) are fixed to RS-485. The device nodes for P1-P12 are `/dev/ttyCOM1` to `/dev/ttyCOM12`.
 
-<p align="center"><img src="images/img_aeff95f6.webp" alt="Ethernet ports" width="70%"></p>
+<p align="center"><img src="images/EC954_rear_panel_annotated_EN.png" alt="Serial ports on the rear panel" width="80%"></p>
 
-<p align="center"><strong>Figure 4-44 Ethernet Ports</strong></p>
+<p align="center"><strong>Figure 4-44 Serial Ports on the Rear Panel</strong></p>
 
-<p align="center"><img src="images/img_0b78c5a2.webp" alt="Serial ports"></p>
+**Pin Assignment of P1–P4**
 
-<p align="center"><strong>Figure 4-45 Serial Ports</strong></p>
+P1–P4 share the 32-pin terminal block labeled "RS232/485/422" on the rear panel. When you face the rear panel, the lower row has the odd-numbered pins 1–31 from left to right (P1 and P2), and the upper row has the even-numbered pins 2–32 from left to right (P3 and P4).
 
-The pin assignments for the first four serial ports are shown below.
+<p align="center"><img src="images/EC954_serial_terminal_P1-P4_pinout.png" alt="P1-P4 terminal pin numbers" width="70%"></p>
 
-<p align="center"><img src="images/img_45474bc5.webp" alt="Serial port pin assignment"></p>
+<p align="center"><strong>Figure 4-45 P1–P4 Terminal Pin Numbers (Rear Panel View)</strong></p>
 
-<p align="center"><strong>Figure 4-46 Serial Port Pin Assignment</strong></p>
+Pins in the same row have the same function on each port:
 
-| RJ45 Pin Number | RS-232 | RS-422 | RS-485 |
-|-----------------|--------|--------|--------|
-| 1 | DSR | - | - |
-| 2 | RTS | TxD+ | - |
-| 3 | GND | GND | GND |
-| 4 | TxD | TxD- | - |
-| 5 | RxD | RxD+ | Data+ |
-| 6 | DCD | RxD- | Data- |
-| 7 | CTS | - | - |
-| 8 | DTR | - | - |
+| P1 Pin | P2 Pin | P3 Pin | P4 Pin | RS-232 | RS-422 | RS-485 |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| 1 | 17 | 2 | 18 | DSR | — | — |
+| 3 | 19 | 4 | 20 | RTS | TXD+ | — |
+| 5 | 21 | 6 | 22 | TXD | TXD- | — |
+| 7 | 23 | 8 | 24 | RXD | RXD+ | Data+ |
+| 9 | 25 | 10 | 26 | DCD | RXD- | Data- |
+| 11 | 27 | 12 | 28 | CTS | — | — |
+| 13 | 29 | 14 | 30 | DTR | — | — |
+| 15 | 31 | 16 | 32 | GND | GND | GND |
+
+**Pin Assignment of P5–P12**
+
+P5–P12 share the 24-pin terminal block labeled "RS485" on the rear panel. Each port uses three pins: Data+, Data-, and GND. When you face the rear panel, the lower row has the odd-numbered pins 1–23 from left to right (P5–P8), and the upper row has the even-numbered pins 2–24 from left to right (P9–P12).
+
+<p align="center"><img src="images/EC954_serial_terminal_P5-P12_pinout.png" alt="P5-P12 terminal pin numbers" width="60%"></p>
+
+<p align="center"><strong>Figure 4-46 P5–P12 Terminal Pin Numbers (Rear Panel View)</strong></p>
+
+| Port | Data+ Pin | Data- Pin | GND Pin |
+|:---:|:---:|:---:|:---:|
+| P5 | 1 | 3 | 5 |
+| P6 | 7 | 9 | 11 |
+| P7 | 13 | 15 | 17 |
+| P8 | 19 | 21 | 23 |
+| P9 | 2 | 4 | 6 |
+| P10 | 8 | 10 | 12 |
+| P11 | 14 | 16 | 18 |
+| P12 | 20 | 22 | 24 |
 
 Use the `ih_uart_ctl` command to switch the serial port mode.
 
@@ -1195,14 +1201,17 @@ Replace `/dev/sda1` and `/mnt/sda1` with the actual device partition and mount p
 
 EC954 has a 2-way CAN bus interface supporting the CAN 2.0A/B standard. CAN2 is compatible with CAN FD up to 5 Mbps.
 
-<p align="center"><img src="images/img_028b23ff.webp" alt="CAN pin assignment"></p>
+CAN1 and CAN2 are 3-pin terminal blocks with the same pin assignment. When you face the front panel, CAN1 is the upper row and CAN2 is the lower row. The pins from left to right are CAN_H, CAN_L, and GND.
 
-<p align="center"><strong>Figure 4-60 CAN Pin Assignment</strong></p>
+<p align="center"><img src="images/EC954_CAN_terminal_pinout.png" alt="CAN pin assignment" width="20%"></p>
 
-| RJ45 Pin Number | Identification | Function Description |
-|-----------------|----------------|---------------------|
-| 1 | CAN_H | CAN high level data line |
-| 2 | CAN_L | CAN low level data line |
+<p align="center"><strong>Figure 4-60 CAN Pin Assignment (Front Panel View)</strong></p>
+
+| Identification | Function Description |
+|:--------------:|----------------------|
+| CAN_H | CAN high-level data line |
+| CAN_L | CAN low-level data line |
+| GND | Ground |
 
 **Configure CAN1**
 
@@ -1311,12 +1320,13 @@ To view GPS data, use one of the following methods.
 
 <p align="center"><strong>Figure 4-68 GPS Parsed Data</strong></p>
 
-### 4.4.8 Power On/Off Button
+### 4.4.8 Shutdown and Power On
+
+The EC954 has no power button. Shut it down with a Linux command, and turn it on by reconnecting the power supply.
 
 **Shutdown**
 
-1. Press and hold the power button for 8 seconds to turn off the device.
-2. Alternatively, use the Linux `shutdown` command to stop all software and power down the system.
+Use the Linux `shutdown` command to stop all software and power down the system.
 
 <p align="center"><img src="images/img_dced5c0c.png" alt="shutdown command"></p>
 
@@ -1324,7 +1334,7 @@ To view GPS data, use one of the following methods.
 
 **Power On**
 
-Short press the power button. The system performs the power-on operation.
+The device starts automatically when power is connected. If it was shut down with a command, disconnect the power supply and then connect it again.
 
 ### 4.4.9 User Programmable Buttons
 
@@ -1581,14 +1591,13 @@ Execute `make` in the project directory to generate the target file.
 
 ### Question 4: What are the device nodes for the serial ports?
 
-1. According to the serial port configuration chapter, P1-P4 correspond to `/dev/ttyCOM1` to `/dev/ttyCOM4`.
+1. According to the serial port configuration chapter, P1-P12 correspond to `/dev/ttyCOM1` to `/dev/ttyCOM12`.
 2. The exact device node names for all interfaces can be queried from `/tmp/ieos/etc/systeminfo.json`.
 
 ### Question 5: How to perform a safe shutdown?
 
-1. Press and hold the power button for 8 seconds.
-2. Alternatively, log in via SSH and execute `sudo shutdown -h now`.
-3. Wait for the PWR indicator to turn off before disconnecting power.
+1. Log in via SSH and execute `sudo shutdown -h now`.
+2. Wait for the PWR indicator to turn off before disconnecting power.
 
 ---
 

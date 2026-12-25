@@ -78,7 +78,7 @@ The panel layout of the EC942 is as follows.
 
 <p align="center"><strong>Figure 1-1 EC942 Right Panel</strong></p>
 
-<p align="center"><img src="images/img_4ca8bab0.webp" alt="EC942 front panel showing Ethernet ports, serial ports, CAN bus, digital I/O, and LED indicators" width="50%"></p>
+<p align="center"><img src="images/EC942_front_panel_annotated_EN.png" alt="EC942 front panel showing Ethernet ports, serial ports, CAN bus, digital I/O, and LED indicators" width="50%"></p>
 
 <p align="center"><strong>Figure 1-2 EC942 Front Panel</strong></p>
 
@@ -87,17 +87,17 @@ The main interfaces are summarized in the following table.
 | Interface | Position | Function Description |
 |-----------|----------|---------------------|
 | ETH 1/ETH 2 | Front panel | RJ45 Ethernet ports, 10/100/1000M adaptive |
-| COM1/COM2 | Front panel | DB9 serial ports, RS-232/RS-485/RS-422 configurable |
+| COM1/COM2 | Front panel | Two serial ports, one 5-pin terminal block each, RS-232/RS-485/RS-422 configurable |
 | CAN | Front panel | CAN 2.0A/B bus, compatible with CAN FD, up to 5 Mbps |
 | DI0–DI3 | Front panel | 4-way digital input, isolated 3000 VDC |
 | DO0–DO3 | Front panel | 4-way digital output, isolated 3000 VDC |
-| USB 2.0 Host × 2 | Right panel | For storage expansion, mouse, and keyboard connection |
+| USB 2.0 Host × 2 | Front panel | For storage expansion, mouse, and keyboard connection |
 | DC Input | Right panel | 12–48 VDC power input |
 | SIM1/SIM2 | Right panel | 2× SIM card slots for cellular communication |
 | Micro SD | Right panel | 1× Micro SD card slot for storage expansion |
 | ANT1–ANT4, GNSS, Wi-Fi1–Wi-Fi2 | Right panel | 7× SMA antenna interfaces (quantity varies by model) |
-| Reset | Front panel | Factory reset button |
-| Power | Front panel | Power on/off button |
+| Reset | Right panel | Factory reset button |
+| Power | Right panel | Power on/off button |
 
 > **Note**: Not all EC942 models support the CAN interface, digital input/output interfaces, or the WEB interface management function. Refer to the "Ordering Guide" section of the EC942 Edge Computer Product Specification for specific support details.
 
@@ -146,7 +146,7 @@ After factory restoration is initiated, the system restarts. During the restart 
 
 ### 1.6 Factory Reset
 
-Factory reset can be performed via the reset button located on the device front panel.
+Factory reset can be performed via the reset button located on the device right panel.
 
 1. Press and hold the reset button for 10 to 20 seconds until the WARN indicator turns solid on.
 2. Release the reset button when the WARN indicator is solid on.
@@ -178,7 +178,7 @@ Before installing the EC942, verify that the operating environment meets the fol
 
 | Parameter | Specification |
 |-----------|---------------|
-| Input Voltage | 9–48 VDC (dual pin terminals, V+, V−) |
+| Input Voltage | 12–48 VDC (dual pin terminals, V+, V−) |
 | Standby Power | 120 mA–200 mA @ 12 V |
 | Working Power | 150 mA–320 mA @ 12 V |
 | Peak Power | 320 mA @ 12.0 V |
@@ -1028,9 +1028,25 @@ The device node corresponding to COM1 is /dev/ttyS3
 
 The device node for COM2 is /dev/ttyS4
 
-<p align="center"><img src="images/img_8787a52a.webp" alt="Standard Serial Ports (COM1 and COM2)"></p>
+COM1 and COM2 are 5-pin terminal blocks with the same pin assignment. When you face the front panel, COM1 is the upper row and COM2 is the lower row. The pins are numbered 1 to 5 from left to right.
 
-<p align="center"><strong>Figure 4-43 Standard Serial Ports (COM1 and COM2)</strong></p>
+<p align="center"><img src="images/EC942_serial_terminal_pinout.png" alt="EC942 serial terminal pin numbers" width="25%"></p>
+
+<p align="center"><strong>Figure 4-43 Serial Terminal Pin Numbers (Front Panel View)</strong></p>
+
+The pin assignment is as follows:
+
+| Pin | RS-232 | RS-485 | RS-422 |
+|:---:|:------:|:------:|:------:|
+| 1 | — | Data+ | TXD+ |
+| 2 | TXD | Data- | TXD- |
+| 3 | RXD | — | RXD+ |
+| 4 | — | — | RXD- |
+| 5 | GND | GND | GND |
+
+<p align="center"><img src="images/img_8787a52a.webp" alt="Serial Port Mode Switch"></p>
+
+<p align="center"><strong>Figure 4-44 Serial Port Mode Switch (ih_uart_ctl)</strong></p>
 
 **Change the serial port Settings**
 
@@ -1040,41 +1056,41 @@ To see the details, type sudo stty --help:
 
 <p align="center"><img src="images/img_a07c706d.webp" alt="stty Command Help"></p>
 
-<p align="center"><strong>Figure 4-44 stty Command Help</strong></p>
+<p align="center"><strong>Figure 4-45 stty Command Help</strong></p>
 
 <p align="center"><img src="images/img_60df85cf.webp" alt="stty Command Example 1"></p>
 
-<p align="center"><strong>Figure 4-45 stty Command Example 1</strong></p>
+<p align="center"><strong>Figure 4-46 stty Command Example 1</strong></p>
 
 <p align="center"><img src="images/img_a84ab2bc.webp" alt="stty Command Example 2"></p>
 
-<p align="center"><strong>Figure 4-46 stty Command Example 2</strong></p>
+<p align="center"><strong>Figure 4-47 stty Command Example 2</strong></p>
 
 <p align="center"><img src="images/img_1a924355.webp" alt="stty Command Example 3"></p>
 
-<p align="center"><strong>Figure 4-47 stty Command Example 3</strong></p>
+<p align="center"><strong>Figure 4-48 stty Command Example 3</strong></p>
 
 <p align="center"><img src="images/img_e21ab0ff.webp" alt="stty Command Example 4"></p>
 
-<p align="center"><strong>Figure 4-48 stty Command Example 4</strong></p>
+<p align="center"><strong>Figure 4-49 stty Command Example 4</strong></p>
 
 **View serial port information**
 
 <p align="center"><img src="images/img_8e687468.webp" alt="Serial Port Information"></p>
 
-<p align="center"><strong>Figure 4-49 Serial Port Information</strong></p>
+<p align="center"><strong>Figure 4-50 Serial Port Information</strong></p>
 
 **Set the baud rate of COM1 serial port**
 
 <p align="center"><img src="images/img_d6285294.webp" alt="Set COM1 Baud Rate"></p>
 
-<p align="center"><strong>Figure 4-50 Set COM1 Baud Rate</strong></p>
+<p align="center"><strong>Figure 4-51 Set COM1 Baud Rate</strong></p>
 
 **Set the baud rate of COM2 serial port**
 
 <p align="center"><img src="images/img_43456888.webp" alt="Set COM2 Baud Rate"></p>
 
-<p align="center"><strong>Figure 4-51 Set COM2 Baud Rate</strong></p>
+<p align="center"><strong>Figure 4-52 Set COM2 Baud Rate</strong></p>
 
 Note
 
@@ -1092,7 +1108,7 @@ EC942 supports USB storage device hotplugging. It will mount all partitions auto
 
 <p align="center"><img src="images/img_c7aeb784.webp" alt="USB Mass Storage Mount Example"></p>
 
-<p align="center"><strong>Figure 4-52 USB Mass Storage Mount Example</strong></p>
+<p align="center"><strong>Figure 4-53 USB Mass Storage Mount Example</strong></p>
 
 Note
 
@@ -1104,7 +1120,7 @@ EC942 supports micro SD memory card but does not support hotplugging. It will m
 
 <p align="center"><img src="images/img_8c6b3987.webp" alt="Micro SD Card Slot"></p>
 
-<p align="center"><strong>Figure 4-53 Micro SD Card Slot</strong></p>
+<p align="center"><strong>Figure 4-54 Micro SD Card Slot</strong></p>
 
 ### 4.4.4 mSATA hard disk
 
@@ -1112,13 +1128,13 @@ EC942 supports micro SD memory card but does not support hotplugging. It will m
 
 <p align="center"><img src="images/img_3a1e037e.webp" alt="fdisk Partition List"></p>
 
-<p align="center"><strong>Figure 4-54 fdisk Partition List</strong></p>
+<p align="center"><strong>Figure 4-55 fdisk Partition List</strong></p>
 
 (2) Format the partition to the desired filesystem, such as ext4
 
 <p align="center"><img src="images/img_32eed6d4.webp" alt="Format Partition (ext4 Example)"></p>
 
-<p align="center"><strong>Figure 4-55 Format Partition (ext4 Example)</strong></p>
+<p align="center"><strong>Figure 4-56 Format Partition (ext4 Example)</strong></p>
 
 (3) Create a mount point such as /mnt/sda1
 
@@ -1142,25 +1158,25 @@ By default, the CAN port will be initialized. If you need any other configuratio
 
 <p align="center"><img src="images/img_a6252870.webp" alt="CAN Interface Link Status"></p>
 
-<p align="center"><strong>Figure 4-56 CAN Interface Link Status</strong></p>
+<p align="center"><strong>Figure 4-57 CAN Interface Link Status</strong></p>
 
 To configure the CAN device, use ip link set can0 down to turn the device off first
 
 <p align="center"><img src="images/img_636f0607.png" alt="Turn Off CAN Device"></p>
 
-<p align="center"><strong>Figure 4-57 Turn Off CAN Device</strong></p>
+<p align="center"><strong>Figure 4-58 Turn Off CAN Device</strong></p>
 
 Then configure the bit rate (here's a 50k bit rate example) :
 
 <p align="center"><img src="images/img_7e8cdc42.webp" alt="Configure CAN Bit Rate"></p>
 
-<p align="center"><strong>Figure 4-58 Configure CAN Bit Rate</strong></p>
+<p align="center"><strong>Figure 4-59 Configure CAN Bit Rate</strong></p>
 
 Finally turn the device back on
 
 <p align="center"><img src="images/img_72478d18.png" alt="Turn On CAN Device"></p>
 
-<p align="center"><strong>Figure 4-59 Turn On CAN Device</strong></p>
+<p align="center"><strong>Figure 4-60 Turn On CAN Device</strong></p>
 
 ### 4.4.6 IO Debugging
 
@@ -1168,13 +1184,13 @@ The EC942 supports 4-way DI and 4-way DO. When you want to use IO port, please t
 
 <p align="center"><img src="images/img_dbc7ad7a.webp" alt="dio_mgmt Command Usage"></p>
 
-<p align="center"><strong>Figure 4-60 dio_mgmt Command Usage</strong></p>
+<p align="center"><strong>Figure 4-61 dio_mgmt Command Usage</strong></p>
 
 dio\_mgmt set D<I/O><number><HIGH/LOW> When you need to set a bit of IO port to high or low, type dio\_mgmt set d <I/O><number>< high/low >
 
 <p align="center"><img src="images/img_5be17ece.webp" alt="dio_mgmt Set IO Level Example"></p>
 
-<p align="center"><strong>Figure 4-61 dio_mgmt Set IO Level Example</strong></p>
+<p align="center"><strong>Figure 4-62 dio_mgmt Set IO Level Example</strong></p>
 
 Print the corresponding IO level information by typing dio\_mgmt show D<I/O><number>.
 
@@ -1188,13 +1204,13 @@ If you want to view the details of the GPS, there are two ways to view it:
 
 <p align="center"><img src="images/img_071eba63.webp" alt="GPS NMEA Output (cat)"></p>
 
-<p align="center"><strong>Figure 4-62 GPS NMEA Output (cat)</strong></p>
+<p align="center"><strong>Figure 4-63 GPS NMEA Output (cat)</strong></p>
 
 2.  Typing gnss commands directly outputs the parsed time, latitude and longitude, and other information
 
 <p align="center"><img src="images/img_f0a66291.png" alt="GNSS Parsed Position Information"></p>
 
-<p align="center"><strong>Figure 4-63 GNSS Parsed Position Information</strong></p>
+<p align="center"><strong>Figure 4-64 GNSS Parsed Position Information</strong></p>
 
 ### 4.4.8 Toggle the machine button
 
@@ -1206,7 +1222,7 @@ If you want to view the details of the GPS, there are two ways to view it:
 
 <p align="center"><img src="images/img_556fa3d0.png" alt="System Power-Off Command"></p>
 
-<p align="center"><strong>Figure 4-64 System Power-Off Command</strong></p>
+<p align="center"><strong>Figure 4-65 System Power-Off Command</strong></p>
 
 **Boot the device**
 
@@ -1224,7 +1240,7 @@ In the EC900 series, the root user is disabled by default for improved security.
 
 <p align="center"><img src="images/img_63a2dbab.webp" alt="sudo permission denied example"></p>
 
-<p align="center"><strong>Figure 4-65 sudo Permission Example</strong></p>
+<p align="center"><strong>Figure 4-66 sudo Permission Example</strong></p>
 
 ### 4.5.2 Firewalls
 
@@ -1250,7 +1266,7 @@ sudo restore_factory
 
 <p align="center"><img src="images/img_5a3f76b6.png" alt="restore_factory command"></p>
 
-<p align="center"><strong>Figure 4-66 Factory Restore Command</strong></p>
+<p align="center"><strong>Figure 4-67 Factory Restore Command</strong></p>
 
 **Method 2: Reset Button**
 
@@ -1963,7 +1979,7 @@ Run make in the ~/example directory to generate the object file helloworld
 
 | Phenomenon | Possible Cause | Troubleshooting Steps | Corresponding Chapter |
 |------------|--------------|----------------------|----------------------|
-| PWR indicator off | Power supply abnormal | 1. Check whether the power adapter is correctly connected.<br>2. Verify input voltage is within 9–48 VDC range.<br>3. Check power cable and terminal. | [Power Connection](#power-connection) |
+| PWR indicator off | Power supply abnormal | 1. Check whether the power adapter is correctly connected.<br>2. Verify input voltage is within 12–48 VDC range.<br>3. Check power cable and terminal. | [Power Connection](#power-connection) |
 | STATUS indicator solid off | System startup exception | 1. Check power supply stability.<br>2. Perform factory restore if the issue persists. | [Factory Reset](#factory-reset) |
 | WARN indicator flashing | Factory restoration in progress | 1. Do not power off the device.<br>2. Wait approximately 30 seconds for completion. | [Factory Reset](#factory-reset) |
 | WARN indicator flashing | Cellular dialing abnormality | 1. Check SIM card and antenna.<br>2. Verify APN parameters.<br>3. Check signal strength. | [Scenario 2: Cellular Network Internet Access](#scenario-2-cellular-network-internet-access) |
@@ -1986,7 +2002,7 @@ Run make in the ~/example directory to generate the object file helloworld
 
 2. Do not use the device in explosive or flammable environments.
 
-3. Before connecting power, verify that the input voltage is within the device specification (9–48 VDC).
+3. Before connecting power, verify that the input voltage is within the device specification (12–48 VDC).
 
 4. SIM cards and Micro SD cards do not support hot swapping. The device must be powered off before inserting or removing cards.
 
@@ -2012,7 +2028,7 @@ Run make in the ~/example directory to generate the object file helloworld
 
 ### Question 2: How to restore factory settings when the device cannot be accessed via SSH or web?
 
-1. Use the hardware reset button on the front panel.
+1. Use the hardware reset button on the right panel.
 2. Press and hold the reset button for 10 to 20 seconds until the WARN indicator turns solid on.
 3. Release the button. The system restarts and performs factory restoration automatically.
 4. After approximately 30 seconds, when the WARN and Error indicators stop flashing and the STATUS indicator starts flashing, restoration is complete.

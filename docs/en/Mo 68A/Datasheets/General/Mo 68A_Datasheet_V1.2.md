@@ -28,7 +28,7 @@
 
 # <span style="color: green;">1. Product Overview</span>
 
-**The Mo 68A is an 8 TOPS edge AI single-board computer based on the TI AM68A SoC, with a form factor compatible with standard SBCs, designed for AI vision boxes, intelligent cameras, and edge AI inference terminals.**
+**The Mo 68A is an 8 TOPS edge AI single-board computer based on the TI TDA4VE88 SoC, with a form factor compatible with standard SBCs, designed for AI vision boxes, intelligent cameras, and edge AI inference terminals.**
 
 **Product Features:**
 - **Edge AI:** 8 TOPS on-device AI acceleration, TI TIDL supports TFLite / ONNX
@@ -89,7 +89,7 @@
 | Category / Parameter | Specification |
 |--------------------------|------|
 | <span style="color: green;">**Hardware Platform**</span> | |
-| CPU | TI AM68A, 2 × Cortex-A72 @ 2.0 GHz |
+| CPU | TI TDA4VE88, 2 × Cortex-A72 @ 2.0 GHz |
 | AI Accelerator | 2 × C7x DSP + Deep Learning Accelerator, 8 TOPS |
 | ISP / Vision | On-chip ISP + VPAC (RGB-IR, WDR, LDC) |
 | RAM | LPDDR4 4 GB / 8 GB (default) |
@@ -161,9 +161,9 @@
 
 ## <span style="color: green;">Model Code Rule</span>
 
-**Model code:** Mo68A-\<x\>-\<y\>
+**Model code:** Mo 68A-\<x\>-\<y\>
 
-Mo68A: Base Model
+Mo 68A: Base Model
 
 \<-x\>: Memory
 
@@ -173,12 +173,12 @@ Mo68A: Base Model
 
 | Product Series | Full Model | Memory | MIPI Configuration |
 |---------|-------|-----------|-----------|
-| Mo68A | Mo68A-4G-DC | 4GB | DC: DSI on MIPI0, CSI on MIPI1 |
-| Mo68A | Mo68A-8G-DC | 8GB | DC: DSI on MIPI0, CSI on MIPI1 |
+| Mo 68A | Mo 68A-4G-DC | 4GB | DC: DSI on MIPI0, CSI on MIPI1 |
+| Mo 68A | Mo 68A-8G-DC | 8GB | DC: DSI on MIPI0, CSI on MIPI1 |
 
 **Example**<br/>
-Model: Mo68A-8G-DC<br/>
-"Mo68A" means Base Model.<br/>
+Model: Mo 68A-8G-DC<br/>
+"Mo 68A" means Base Model.<br/>
 "-8G" means 8 GB memory.<br/>
 "-DC" means DSI on MIPI0, CSI on MIPI1.
 
@@ -186,8 +186,8 @@ Model: Mo68A-8G-DC<br/>
 
 | Product Series | Full Model | Standard package | Optional accessories |
 |---------|---------|---------|---------|
-| Mo68A | Mo68A-4G-DC | Power adapter ×1, AC power plug ×1, MicroSD card ×1, USB serial cable ×1, RTC battery ×1, display adapter cable ×1 | IMX219 camera ×1 |
-| Mo68A | Mo68A-8G-DC | Power adapter ×1, AC power plug ×1, MicroSD card ×1, USB serial cable ×1, RTC battery ×1, display adapter cable ×1 | IMX219 camera ×1 |
+| Mo 68A | Mo 68A-4G-DC | Power adapter ×1, AC power plug ×1, MicroSD card ×1, USB serial cable ×1, RTC battery ×1, display adapter cable ×1 | IMX219 camera ×1 |
+| Mo 68A | Mo 68A-8G-DC | Power adapter ×1, AC power plug ×1, MicroSD card ×1, USB serial cable ×1, RTC battery ×1, display adapter cable ×1 | IMX219 camera ×1 |
 
 # <span style="color: green;">6. Contact Us</span>
 

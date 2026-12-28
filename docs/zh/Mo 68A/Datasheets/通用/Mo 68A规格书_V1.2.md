@@ -28,7 +28,7 @@
 
 # <span style="color: green;">1. 产品概述</span>
 
-**Mo 68A 是基于 TI AM68A SoC 的 8 TOPS 边缘 AI 单板计算机，采用兼容标准 SBC 外形规格，适用于 AI 视觉盒子、智能摄像头及边缘 AI 推理终端。**
+**Mo 68A 是基于 TI TDA4VE88 SoC 的 8 TOPS 边缘 AI 单板计算机，采用兼容标准 SBC 外形规格，适用于 AI 视觉盒子、智能摄像头及边缘 AI 推理终端。**
 
 **产品特点：**
 - **边缘 AI：** 8 TOPS 端侧 AI 加速，TI TIDL 支持 TFLite / ONNX
@@ -88,7 +88,7 @@
 | 类别/参数 | 规格 |
 |--------------------------|------|
 | <span style="color: green;">**硬件平台**</span> | |
-| CPU | TI AM68A，2 × Cortex-A72 @ 2.0 GHz |
+| CPU | TI TDA4VE88，2 × Cortex-A72 @ 2.0 GHz |
 | AI 加速器 | 2 × C7x DSP + 深度学习加速器，8 TOPS |
 | ISP / 视觉 | On-chip ISP + VPAC（RGB-IR，WDR，LDC） |
 | RAM | LPDDR4 4 GB / 8 GB（默认） |
@@ -160,9 +160,9 @@
 
 ## <span style="color: green;">型号规则</span>
 
-**型号模板：** Mo68A-\<x\>-\<y\>
+**型号模板：** Mo 68A-\<x\>-\<y\>
 
-Mo68A：基础型号
+Mo 68A：基础型号
 
 \<-x\>：内存
 
@@ -172,12 +172,12 @@ Mo68A：基础型号
 
 | 产品系列 | 完整型号 | 内存 | MIPI 配置 |
 |---------|-------|-----------|-----------|
-| Mo68A | Mo68A-4G-DC | 4GB | DC：MIPI0 支持 DSI，MIPI1 支持 CSI |
-| Mo68A | Mo68A-8G-DC | 8GB | DC：MIPI0 支持 DSI，MIPI1 支持 CSI |
+| Mo 68A | Mo 68A-4G-DC | 4GB | DC：MIPI0 支持 DSI，MIPI1 支持 CSI |
+| Mo 68A | Mo 68A-8G-DC | 8GB | DC：MIPI0 支持 DSI，MIPI1 支持 CSI |
 
 **示例**<br/>
-型号：Mo68A-8G-DC<br/>
-“Mo68A” 为基础型号。<br/>
+型号：Mo 68A-8G-DC<br/>
+“Mo 68A” 为基础型号。<br/>
 “-8G” 代表 8 GB 内存。<br/>
 “-DC” 代表 MIPI0 支持 DSI，MIPI1 支持 CSI。
 
@@ -185,8 +185,8 @@ Mo68A：基础型号
 
 | 产品系列 | 完整型号 | 标准包装 | 可选配件 |
 |---------|---------|---------|---------|
-| Mo68A | Mo68A-4G-DC | 电源适配器 ×1、AC 插头 ×1、MicroSD 卡 ×1、USB 串口线 ×1、RTC 电池 ×1、显示转换线 ×1 | IMX219 相机 ×1 |
-| Mo68A | Mo68A-8G-DC | 电源适配器 ×1、AC 插头 ×1、MicroSD 卡 ×1、USB 串口线 ×1、RTC 电池 ×1、显示转换线 ×1 | IMX219 相机 ×1 |
+| Mo 68A | Mo 68A-4G-DC | 电源适配器 ×1、AC 插头 ×1、MicroSD 卡 ×1、USB 串口线 ×1、RTC 电池 ×1、显示转换线 ×1 | IMX219 相机 ×1 |
+| Mo 68A | Mo 68A-8G-DC | 电源适配器 ×1、AC 插头 ×1、MicroSD 卡 ×1、USB 串口线 ×1、RTC 电池 ×1、显示转换线 ×1 | IMX219 相机 ×1 |
 
 # <span style="color: green;">6. 联系我们</span>
 

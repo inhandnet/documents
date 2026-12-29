@@ -125,6 +125,8 @@ InHand edge intelligence solutions integrate 5G, AI, IoT, and cloud computing, a
 
 # <span style="color: green;">5. Security and Compliance</span>
 
+DeviceLive safeguards devices and data across account management, access control, transmission, and notification.
+
 <table>
 <thead>
 <tr>
@@ -139,7 +141,11 @@ InHand edge intelligence solutions integrate 5G, AI, IoT, and cloud computing, a
 </tr>
 <tr>
 <td style="width:32%;min-width:14em;max-width:none;">Identity Authentication and Permission Management</td>
-<td>Role-based access control (RBAC) model; tiered account management; device ownership isolation; principle of least privilege; secondary confirmation of operations; automatic logout on session timeout; mandatory two-factor authentication</td>
+<td>Tiered account management; device ownership isolation; principle of least privilege; secondary confirmation of operations; optional two-factor authentication (2FA) that administrators can enforce organization-wide; idle-session timeout configurable at the organization level</td>
+</tr>
+<tr>
+<td style="width:32%;min-width:14em;max-width:none;">Separation of Duties and Role Permission Boundaries</td>
+<td>Role-based access control (RBAC) with four preset roles: System Administrator, Organization Administrator, Device Administrator, and Read-Only User; functional permissions and data visibility are clearly defined per role (restricted to data of the current organization and its sub-organizations); one role per account; all operations of every role are recorded in operation logs</td>
 </tr>
 <tr>
 <td style="width:32%;min-width:14em;max-width:none;">Remote Maintenance Security</td>
@@ -147,7 +153,7 @@ InHand edge intelligence solutions integrate 5G, AI, IoT, and cloud computing, a
 </tr>
 <tr>
 <td style="width:32%;min-width:14em;max-width:none;">Data Security and Privacy Protection</td>
-<td>Encryption of data in transit; encrypted storage of sensitive data; isolation of tenant configuration data; log retention and masking; backup and recovery of critical data; data minimization in collection</td>
+<td>Encrypted data transmission; encrypted storage of sensitive data; isolation of tenant configuration data; log retention and masking; backup and recovery of critical data; data minimization in collection; regionally independent deployment with self-contained operation within each region, ensuring business data never flows across regions</td>
 </tr>
 </tbody>
 </table>

@@ -119,7 +119,7 @@
 | Ambient Humidity | 5~95% RH, non-condensing |
 | Physical Characteristics | IEC60068-2-27 Shockproof;<br/>IEC60068-2-6 Vibration Resistance;<br/>IEC60068-2-32 Free Fall |
 | EMC Standard | EN61000-4-2, level 3, Static<br/>EN61000-4-3, level 3, Radiation Electric Field<br/>EN61000-4-4, level 3, Pulsed Electric Field<br/>EN61000-4-5, level 3, Surge<br/>EN61000-4-6, level 3, Conducted Disturbance Immunity<br/>EN61000-4-8, Power Frequency Field Resistance, horizontal / vertical 400A/m (>level 2)<br/>EN61000-4-12, level 3, Shock Wave Resistance |
-| Certifications | CE, E-MARK, ECE R118, FCC, IC, PTCRB, AT&T, T-Mobile, Verizon(NSA) |
+| Certifications | CE, E-MARK, ECE R118, FCC, IC, PTCRB, AT&T, T-Mobile, Verizon(NSA), Anatel, Subtel, SRRC |
 
 # <span style="color: green;">4. Software Specifications</span>
 
@@ -163,7 +163,7 @@
 
 # <span style="color: green;">5. Ordering Information</span>
 
-## <span style="color: green;">Model Rule</span>
+## <span style="color: green;">5.1 Model Rule</span>
 
 **Model code:** IR624-\<WMNN\>-\<WLAN/NA\>-S
 
@@ -171,26 +171,59 @@
 \<WLAN/NA\>: Wi-Fi option  
 `S`: 1×RS-232 + 1×RS-485
 
-## <span style="color: green;">Model List</span>
+<div class="model-list-table">
 
-<table style="width:100%; table-layout:fixed; font-size:10px;">
-  <colgroup>
-    <col style="width:24%;">
-    <col style="width:18%;">
-    <col style="width:38%;">
-    <col style="width:14%;">
-    <col style="width:8%;">
-  </colgroup>
-  <tr><th>Model Pattern</th><th>Region</th><th>&lt;WMNN&gt; / Bands</th><th>&lt;WLAN/NA&gt;</th><th>Serial</th></tr>
-  <tr><td style="white-space: nowrap;">IR624-NRQ3-&lt;WLAN/NA&gt;-S</td><td>Global</td><td>5G NR NSA n1/2/3/5/7/8/12/13/14/18/20/25/26/28/29/30/38/40/41/48/66/70/71/75/76/77/78/79; SA same set; LTE FDD B1/2/3/4/5/7/8/12/13/14/17/18/19/20/25/26/28/29/30/32/66/71; LTE TDD B34/38/39/40/41/42/43/48; LAA B46; WCDMA B1/2/4/5/8/19</td><td>WLAN or NA</td><td>S</td></tr>
-  <tr><td style="white-space: nowrap;">IR624-NRF4-&lt;WLAN/NA&gt;-S</td><td>Europe &amp; APAC (5G)</td><td>5G NR n1/3/5/7/8/20/28/38/40/41/71/77/78/66; LTE FDD B1/3/5/7/8/20/28/71/66; LTE TDD B38/40/41; WCDMA B1/3/5/8</td><td>WLAN or NA</td><td>S</td></tr>
-  <tr><td style="white-space: nowrap;">IR624-FQ58-&lt;WLAN/NA&gt;-S</td><td>Europe &amp; APAC (4G Cat.4)</td><td>LTE-FDD B1/3/5/7/8/20/28; LTE-TDD B34/38/39/40/41; WCDMA B1/5/8; GSM B3/8</td><td>WLAN or NA</td><td>S</td></tr>
-  <tr><td style="white-space: nowrap;">IR624-EN00-&lt;WLAN/NA&gt;-S</td><td>Global (No Cellular)</td><td>No cellular module</td><td>WLAN or NA</td><td>S</td></tr>
-  <tr><td style="white-space: nowrap;">IR624-NRF2-&lt;WLAN/NA&gt;-S</td><td>China (5G)</td><td>5G NR n1/3*/5/8/28/41/78/79; LTE FDD B1/3/5/7*/8; LTE TDD B34/38/39/40/41; WCDMA B1/5/8</td><td>WLAN or NA</td><td>S</td></tr>
-  <tr><td style="white-space: nowrap;">IR624-LQ20-&lt;WLAN/NA&gt;-S</td><td>China (4G Cat.4)</td><td>FDD B1/3/5/8; TDD B34/38/39/40/41; WCDMA B1/5/8; GSM/EDGE B3/8</td><td>WLAN or NA</td><td>S</td></tr>
-</table>
+| Field       | Code | Description                                                  |
+| ----------- | ---- | ------------------------------------------------------------ |
+| \<WMNN\>    | NRQ3 | Global, 5G<br/>5G NR SA: n1/2/3/5/7/8/12/13/14/18/20/25/26/28/29/30/38/40/41/48/66/70/71/75/76/77/78/79<br/>5G NR NSA: n1/2/3/5/7/8/12/14/20/25/28/30/38/40/41/48/66/71/77/78/79<br/>LTE FDD: B1/2/3/4/5/7/8/12/13/14/17/18/19/20/25/26/28/29/30/32/66/71<br/>LTE TDD: B34/38/39/40/41/42/43/48 <br/>WCDMA: B1/2/4/5/8/19 |
+| \<WMNN\>    | NRF4 | Europe/APAC, 5G<br>5G NR: n1/3/5/7/8/20/28/38/40/41/71/77/78/66 <br/>LTE FDD: B1/3/5/7/8/20/28/71/66 <br/>LTE TDD: B38/40/41 <br/>WCDMA: B1/3/5/8 |
+| \<WMNN\>    | CNNR | China, 5G<br/>5G NR SA: n1/3/5/8/28A/41/77/78/79<br/>5G NR NSA: n41/78/79<br/>LTE FDD: B1/3/5/8<br/>LTE TDD: B34/38/39/40/41<br/>WCDMA: B1/5/8 |
+| \<WMNN\>    | LQ20 | China LTE Cat. 4, LTE Cat. 4<br/>LTE FDD: B1/3/5/8<br/>LTE TDD: B34/38/39/40/41<br/>WCDMA: B1/5/8<br/>GSM/EDGE: B3/8 |
+| \<WMNN\>    | FQ58 | Europe/APAC/Australia/Middle East/Africa, LTE Cat. 4<br/>FDD: B1/B3/B5/B7/B8/B20/B28<br/>TDD: B38/B40/B41<br/>WCDMA: B1/B5/B8 <br/>GSM/EDGE: B3/B8 |
+| \<WMNN\>    | FQ68 | Latin America, LTE Cat. 4<br>LTE FDD: B1/B2/B3/B4/B5/B7/B8/B28/B66<br/>LTE TDD: B40<br/>WCDMA: B1/B2/B4/B5/B8<br/>GSM: B2/B3/B5/B8 |
+| \<WMNN\>    | EN00 | Only support Ethernet and Wi-Fi                              |
+| \<WLAN/NA\> | WLAN | Supports 802.11 ac/a/b/g/n                                   |
+| \<WLAN/NA\> | NA   | No Wi-Fi                                                     |
+| S           | S    | 1 × RS-232 and 1 x RS-485                                    |
 
-## <span style="color: green;">Package Contents</span>
+</div>
+
+## <span style="color: green;">5.2 Model List</span>
+
+<div class="model-list-table">
+<style>
+.model-list-table { font-size: 12px; }
+.model-list-table th, .model-list-table td { padding: 6px 8px; }
+.model-list-table th:first-child, .model-list-table td:first-child { max-width: none; white-space: nowrap; }
+.model-list-table th:nth-child(2), .model-list-table td:nth-child(2) { white-space: nowrap; }
+</style>
+
+| Model             | Cellular | Wi-Fi | Serial port            | Description                                             |
+| ----------------- | -------- | ----- | ---------------------- | ------------------------------------------------------- |
+| IR624-NRQ3-WLAN-S | 5G       | ✓     | 1 × RS-232+ 1 x RS-485 | Global, with Wi-Fi                                      |
+| IR624-NRF4-WLAN-S | 5G       | ✓     | 1 × RS-232+ 1 x RS-485 | Europe / APAC, with Wi‑Fi                               |
+| IR624-NRF4-S      | 5G       | ✗     | 1 × RS-232+ 1 x RS-485 | Europe / APAC, without Wi‑Fi                            |
+| IR624-CNNR-WLAN-S | 5G       | ✓     | 1 × RS-232+ 1 x RS-485 | China, with Wi‑Fi                                       |
+| IR624-CNNR-S      | 5G       | ✗     | 1 × RS-232+ 1 x RS-485 | China, without Wi‑Fi                                    |
+| IR624-FQ58-WLAN-S | 4G       | ✓     | 1 × RS-232+ 1 x RS-485 | Europe/APAC/Australia/Middle East/Africa, with Wi‑Fi    |
+| IR624-FQ58-S      | 4G       | ✗     | 1 × RS-232+ 1 x RS-485 | Europe/APAC/Australia/Middle East/Africa, without Wi‑Fi |
+| IR624-FQ68-WLAN-S | 4G       | ✓     | 1 × RS-232+ 1 x RS-485 | Latin America, with Wi‑Fi                               |
+| IR624-FQ68-S      | 4G       | ✗     | 1 × RS-232+ 1 x RS-485 | Latin America, without Wi‑Fi                            |
+| IR624-LQ20-WLAN-S | 4G       | ✓     | 1 × RS-232+ 1 x RS-485 | China, with Wi‑Fi                                       |
+| IR624-LQ20-S      | 4G       | ✗     | 1 × RS-232+ 1 x RS-485 | China, without Wi‑Fi                                    |
+| IR624-EN00-WLAN-S | ✗        | ✓     | 1 × RS-232+ 1 x RS-485 | No cellular module, with Ethernet and Wi-Fi only        |
+| IR624-EN00-S      | ✗        | ✗     | 1 × RS-232+ 1 x RS-485 | No cellular module and Wi-Fi, with Ethernet only        |
+
+</div>
+
+Note:
+
+1. ✓ = function supported; ✗ = function not supported.
+2. For models without Wi‑Fi, the model name omits the `<WLAN/NA>` segment and ends directly with `-S`.
+3. Refer to Section 5.1 for detailed frequency band definition of each cellular variant.
+
+
+## <span style="color: green;">5.3 Package Contents</span>
 
 **Standard package**
 

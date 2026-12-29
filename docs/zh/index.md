@@ -28,6 +28,16 @@ hide:
   <div class="pm-home__grid">
     <div class="pm-card">
       <div class="pm-card__body">
+        <div class="pm-card__title">Core62L</div>
+        <ul class="pm-card__links">
+        <li><a href="Core62L/drawings.html" title="Core62L 结构图纸">结构图纸</a></li>
+        <li><a href="Core62L/Manuals/%E5%BF%AB%E9%80%9F%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/Core62L%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8.html" title="Core62L 快速入门 {#core62l-document}">快速用户手册</a></li>
+        <li><a href="Core62L/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/Core62L%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.html" title="Core62L 用户手册 {#core62l-document}">用户手册 V1.0</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pm-card">
+      <div class="pm-card__body">
         <div class="pm-card__title">Core67</div>
         <ul class="pm-card__links">
         <li><a href="Core67/drawings.html" title="Core67 结构图纸">结构图纸</a></li>
@@ -651,6 +661,7 @@ hide:
       <div class="pm-card__body">
         <div class="pm-card__title">Mo 62A</div>
         <ul class="pm-card__links">
+        <li><a href="Mo%2062A/drawings.html" title="Mo 62A 结构图纸">结构图纸</a></li>
         <li><a href="Mo%2062A/Developer%20Documentation/Greengrass%20SDK/MO%2062A%20SDK%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C.html" title="AArch64">Greengrass SDK</a></li>
         <li><a href="Mo%2062A/Manuals/%E5%BF%AB%E9%80%9F%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/Mo%2062A%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8.html" title="Mo 62A 快速入门指南">快速用户手册</a></li>
         <li><a href="Mo%2062A/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/MO%2062A%20SDK%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C.html" title="AArch64">AArch64</a></li>

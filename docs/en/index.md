@@ -28,6 +28,16 @@ hide:
   <div class="pm-home__grid">
     <div class="pm-card">
       <div class="pm-card__body">
+        <div class="pm-card__title">Core62L</div>
+        <ul class="pm-card__links">
+        <li><a href="Core62L/drawings.html" title="Core62L Drawings">Drawings</a></li>
+        <li><a href="Core62L/Manuals/Quick%20user%20manual/Core62L%20Quick%20Start%20Guide.html" title="Core62L Quick Start Guide {#core62l-document}">Quick user manual</a></li>
+        <li><a href="Core62L/Manuals/User%20manual/Core62L_User%20manual_V1.0.html" title="Core62L User Manual {#core62l-document}">User manual V1.0</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pm-card">
+      <div class="pm-card__body">
         <div class="pm-card__title">Core67</div>
         <ul class="pm-card__links">
         <li><a href="Core67/drawings.html" title="Core67 Drawings">Drawings</a></li>
@@ -786,6 +796,7 @@ hide:
       <div class="pm-card__body">
         <div class="pm-card__title">Mo 62A</div>
         <ul class="pm-card__links">
+        <li><a href="Mo%2062A/drawings.html" title="Mo 62A Drawings">Drawings</a></li>
         <li><a href="Mo%2062A/Developer%20Documentation/Greengrass%20SDK/mo-62a-sdk.html" title="MO 62A SDK User Guide">Greengrass SDK</a></li>
         <li><a href="Mo%2062A/Manuals/Installation%20Guide/Mo%2062A%20Hardware%20Interface%20Description-V1%200.html" title="Mo 62A Hardware Interface Description">Installation Guide V1</a></li>
         <li><a href="Mo%2062A/Manuals/Installation%20Guide/Mo%2062A%20Quick%20Start%20Guide.html" title="Mo 62A Quick Start Guide">Installation Guide</a></li>

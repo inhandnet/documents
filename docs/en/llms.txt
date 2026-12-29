@@ -126,7 +126,25 @@
 
 ## Core62L
 
+- [Core62L Quick Start Guide {#core62l-document}](Core62L/Manuals/Quick%20user%20manual/Core62L%20Quick%20Start%20Guide.md): Core62L Quick user manual
+- [Core62L User Manual {#core62l-document}](Core62L/Manuals/User%20manual/Core62L_User%20manual_V1.0.md): Core62L User manual v1.0
+  - [Core62L {#core62l}](Core62L/Manuals/User%20manual/Core62L_User%20manual_V1.0.md#core62l-core62l)
+  - [Getting started {#core62l-getting-started}](Core62L/Manuals/User%20manual/Core62L_User%20manual_V1.0.md#getting-started-core62l-getting-started)
+  - [Core OS {#core62l-core-os}](Core62L/Manuals/User%20manual/Core62L_User%20manual_V1.0.md#core-os-core62l-core-os)
+  - [System configuration {#core62l-system-configuration}](Core62L/Manuals/User%20manual/Core62L_User%20manual_V1.0.md#system-configuration-core62l-system-configuration)
+  - [Checking hash(es) for config conf-0 ... sha512,rsa4096:custMpk+ OK](Core62L/Manuals/User%20manual/Core62L_User%20manual_V1.0.md#checking-hashes-for-config-conf-0-sha512rsa4096custmpk-ok)
+  - [Checking hash(es) for Image uboot ... sha512+ OK](Core62L/Manuals/User%20manual/Core62L_User%20manual_V1.0.md#checking-hashes-for-image-uboot-sha512-ok)
+  - [Checking hash(es) for Image fdt-0 ... sha512+ OK](Core62L/Manuals/User%20manual/Core62L_User%20manual_V1.0.md#checking-hashes-for-image-fdt-0-sha512-ok)
+  - [Loading kernel (any) from FIT Image at 85000000 ...](Core62L/Manuals/User%20manual/Core62L_User%20manual_V1.0.md#loading-kernel-any-from-fit-image-at-85000000)
+  - [Loading ramdisk (any) from FIT Image at 85000000 ...](Core62L/Manuals/User%20manual/Core62L_User%20manual_V1.0.md#loading-ramdisk-any-from-fit-image-at-85000000)
+  - [Loading fdt (any) from FIT Image at 85000000 ...](Core62L/Manuals/User%20manual/Core62L_User%20manual_V1.0.md#loading-fdt-any-from-fit-image-at-85000000)
+  - [Application deployment {#core62l-application-deployment}](Core62L/Manuals/User%20manual/Core62L_User%20manual_V1.0.md#application-deployment-core62l-application-deployment)
+  - [Application development {#core62l-application-development}](Core62L/Manuals/User%20manual/Core62L_User%20manual_V1.0.md#application-development-core62l-application-development)
+  - [Hardware development {#core62l-hardware-development}](Core62L/Manuals/User%20manual/Core62L_User%20manual_V1.0.md#hardware-development-core62l-hardware-development)
+  - [Compliance {#core62l-compliance}](Core62L/Manuals/User%20manual/Core62L_User%20manual_V1.0.md#compliance-core62l-compliance)
+  - [Low-level development {#core62l-low-level-development}](Core62L/Manuals/User%20manual/Core62L_User%20manual_V1.0.md#low-level-development-core62l-low-level-development)
 - [Core62L Datasheet v1.0](Core62L/Datasheets/General/Core62L_Datasheet_V1.0.md): Core62L Datasheet v1.0 — Low-Power, Cost-Effective SoM for Embedded Designs
+- [Core62L Drawings](Core62L/drawings.md): Core62L mechanical drawings (2D) with links to the original drawing files
 
 ## Core67
 
@@ -1358,6 +1376,7 @@
 - [Mo 62A Single Board Computer SDK User Guide](Mo%2062A/Manuals/User%20manual/Mo%2062A_User%20manual_V1.0.md): Mo 62A User manual v1.0 — Mo 62A is a single-board computer based on the TI AM62A7 processor, designed for edge AI inference, machine vision, and…
 - [MO 62A SDK User Guide](Mo%2062A/Developer%20Documentation/Greengrass%20SDK/mo-62a-sdk.md): Mo 62A Greengrass SDK
 - [Mo 62A Datasheet v1.6](Mo%2062A/Datasheets/General/Mo%2062A_Datasheet_V1.6.md): Mo 62A Datasheet v1.6 — Embrace Edge AI, Empower Intelligent Vision
+- [Mo 62A Drawings](Mo%2062A/drawings.md): Mo 62A mechanical drawings (2D, 3D) with links to the original drawing files
 
 ## Mo 68A
 

@@ -54,7 +54,25 @@
 
 ## Core62L
 
+- [Core62L 快速入门 {#core62l-document}](Core62L/Manuals/%E5%BF%AB%E9%80%9F%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/Core62L%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8.md): Core62L 快速用户手册
+- [Core62L 用户手册 {#core62l-document}](Core62L/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/Core62L%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.md): Core62L 用户手册 v1.0
+  - [Core62L {#core62l}](Core62L/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/Core62L%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.md#core62l-core62l)
+  - [快速入门 {#core62l-getting-started}](Core62L/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/Core62L%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.md#%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8-core62l-getting-started)
+  - [Core OS {#core62l-core-os}](Core62L/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/Core62L%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.md#core-os-core62l-core-os)
+  - [系统配置 {#core62l-system-configuration}](Core62L/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/Core62L%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.md#%E7%B3%BB%E7%BB%9F%E9%85%8D%E7%BD%AE-core62l-system-configuration)
+  - [Checking hash(es) for config conf-0 ... sha512,rsa4096:custMpk+ OK](Core62L/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/Core62L%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.md#checking-hashes-for-config-conf-0-sha512rsa4096custmpk-ok)
+  - [Checking hash(es) for Image uboot ... sha512+ OK](Core62L/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/Core62L%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.md#checking-hashes-for-image-uboot-sha512-ok)
+  - [Checking hash(es) for Image fdt-0 ... sha512+ OK](Core62L/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/Core62L%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.md#checking-hashes-for-image-fdt-0-sha512-ok)
+  - [Loading kernel (any) from FIT Image at 85000000 ...](Core62L/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/Core62L%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.md#loading-kernel-any-from-fit-image-at-85000000)
+  - [Loading ramdisk (any) from FIT Image at 85000000 ...](Core62L/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/Core62L%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.md#loading-ramdisk-any-from-fit-image-at-85000000)
+  - [Loading fdt (any) from FIT Image at 85000000 ...](Core62L/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/Core62L%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.md#loading-fdt-any-from-fit-image-at-85000000)
+  - [应用部署 {#core62l-application-deployment}](Core62L/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/Core62L%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.md#%E5%BA%94%E7%94%A8%E9%83%A8%E7%BD%B2-core62l-application-deployment)
+  - [应用开发 {#core62l-application-development}](Core62L/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/Core62L%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.md#%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91-core62l-application-development)
+  - [硬件开发 {#core62l-hardware-development}](Core62L/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/Core62L%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.md#%E7%A1%AC%E4%BB%B6%E5%BC%80%E5%8F%91-core62l-hardware-development)
+  - [合规 {#core62l-compliance}](Core62L/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/Core62L%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.md#%E5%90%88%E8%A7%84-core62l-compliance)
+  - [底层开发 {#core62l-low-level-development}](Core62L/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/Core62L%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.md#%E5%BA%95%E5%B1%82%E5%BC%80%E5%8F%91-core62l-low-level-development)
 - [Core62L 规格书 v1.0](Core62L/Datasheets/%E9%80%9A%E7%94%A8/Core62L%E6%A0%B8%E5%BF%83%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6_V1.0.md): Core62L 规格书 v1.0
+- [Core62L 结构图纸](Core62L/drawings.md): Core62L 结构图纸登记（2D），含图纸原件文件链接
 
 ## Core67
 
@@ -1137,6 +1155,7 @@
 - [MO_62A硬件接口说明](Mo%2062A/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/MO%2062A%E7%A1%AC%E4%BB%B6%E6%8E%A5%E5%8F%A3%E8%AF%B4%E6%98%8E.md): Mo 62A 用户手册
 - [AArch64](Mo%2062A/Developer%20Documentation/Greengrass%20SDK/MO%2062A%20SDK%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C.md): Mo 62A Greengrass SDK — MO-62A 单板计算机 SDK，基于 TI AM62A7 平台，提供高达 2 TOPS AI 推理性能。
 - [Mo 62A 规格书 v1.6](Mo%2062A/Datasheets/%E9%80%9A%E7%94%A8/Mo%2062A%E8%A7%84%E6%A0%BC%E4%B9%A6_V1.6.md): Mo 62A 规格书 v1.6
+- [Mo 62A 结构图纸](Mo%2062A/drawings.md): Mo 62A 结构图纸登记（2D、3D），含图纸原件文件链接
 
 ## Mo 68A
 

@@ -1,270 +1,344 @@
-# Mo 68A Quick Start Guide
+# Mo 68A Quick Start Guide {#getting-started}
 
-**Version 1.0 · Beijing InHand Networks Technology Co., Ltd.**
+From unboxing the Mo 68A to your first AI inference in about 10 minutes.
 
----
+- [Preparation](#getting-started-preparation) — Mo 68A: Power, required cooling, SD card, access options and optional accessories.
+- [Install the OS](#getting-started-install-os) — Mo 68A: Write the Debian image to a microSD card.
+- [First boot](#getting-started-first-boot) — Mo 68A: Finish the Armbian setup and connect over SSH.
+- [Run your first NPU demo](#getting-started-first-npu-demo) — Mo 68A: Run the TIDL example models on the C7x-MMA.
+- [Next steps](#getting-started-next-steps) — Mo 68A: Where to go once the board is up.
 
-This guide is for first-time Mo 68A users. It describes the shortest path from gathering accessories to reaching the desktop or logging in over SSH, and includes board overview, wiring, network access, and pointers to expansion interfaces. The tone is factual; steps are given as direct actions you can perform.
+## Preparation {#getting-started-preparation}
 
----
+Mo 68A boots from a microSD card. Decide how you will reach the board for its first login, then gather the items for that choice.
 
-## On this page
+### Choose your use case {#getting-started-preparation--choose-your-use-case}
 
-| Section | Description |
-| --- | --- |
-| [Shortest path](#shortest-path) | Read first: flash → wiring → power → login |
-| [Device overview](#device-overview) | Positioning and key specifications |
-| [Board layout](#board-layout) | Where connectors are on the PCB |
-| [What you need](#what-you-need) | Required and optional items |
-| [Flash the Micro SD card](#flash-the-micro-sd-card) | Image download and Armbian Imager |
-| [Hardware connections](#hardware-connections) | Recommended wiring order |
-| [First boot](#first-boot) | Boot time, default credentials, setup wizard |
-| [Network access](#network-access) | Wired Ethernet, finding the IP address, SSH |
-| [Expansion interfaces and MIPI](#expansion-interfaces-and-mipi) | Pointers to the User Guide |
-| [FAQ and tips](#faq-and-tips) | Display, SD, power, network |
+First-login setup runs once, on the console you are connected to — unless an Armbian Imager first-boot profile already answered it when you wrote the card.
 
----
-
-## Shortest path
-
-To reach the desktop or SSH as quickly as possible, follow this order (details are in the sections below).
-
-1. **Prepare**: USB Type-C supply (5 V / 5 A), Micro SD card ≥ 16 GB Class 10 (or faster), PWM fan (4-pin, 5 V), downloaded Mo 68A Armbian image, RJ45 cable; for desktop use, also have a Mini DisplayPort cable, DisplayPort monitor, USB keyboard and mouse.
-2. **Flash**: On a host PC, write the image to the SD card with Armbian Imager; writing erases all data on that card.
-3. **Wire**: Connect the fan, insert the SD card, then attach display/USB/network as needed and serial debug (optional); **connect USB-C power (J5) last**.
-4. **Power on**: LED (D1) should be red first; when ready, it turns solid green.
-5. **Wait**: On first boot, root filesystem expansion adds about **1–2 minutes** and triggers one automatic reboot; afterward a cold boot takes about **30–45 seconds**.
-6. **Log in**: First-time default username `root`, password `1234`; complete the one-time Armbian wizard (locale, timezone, new user).
-7. **Remote (headless)**: Find the board IP on the LAN, then run `ssh <username>@<board-ip>` (see [Network access](#network-access)).
-
----
-
-## Device overview
-
-### About Mo 68A
-
-Mo 68A is a compact AI edge board built around the **TDA4VE / AM68A SoC** (TI J721S2 family) with dual Cortex-A72 application cores and **8 TOPS** (MMA) AI acceleration, in a Raspberry Pi **40-pin HAT**-compatible footprint. It runs **Armbian Linux (Debian 13 Trixie)**. You can use it as a desktop with a display and peripherals, or operate it headless over serial or SSH.
-
-### Key specifications
-
-| Parameter | Value |
-| --- | --- |
-| SoC | TDA4VE / AM68A (TI J721S2) |
-| CPU | 2× ARM Cortex-A72, up to 2.0 GHz |
-| AI accelerator | MMA, 8 TOPS |
-| Memory | 8 GB LPDDR4 |
-| Storage | Micro SD (primary boot); PCIe NVMe (expansion — see User Guide) |
-| Display | Mini DisplayPort |
-| Networking | 1× Gigabit Ethernet RJ45 |
-| USB | 4× USB 3.0 Type-A |
-| Camera / display expansion | 2× MIPI 22-pin FPC (CSI-2 / DSI) |
-| Expansion | 40-pin GPIO (Raspberry Pi HAT compatible) |
-| Power | USB-C, 5 V / 5 A (27 W) |
-| Operating system | Armbian (Debian 13 Trixie), XFCE desktop |
-
----
-
-## Board layout
-
-![Mo 68A board layout](images/MO68A_label.webp)
-
-| Component / Connector | Location |
-| --- | --- |
-| 40-pin HAT connector (J11) | Top edge, left |
-| Fan connector (J7) | Top edge, right |
-| TDA4VE / AM68A SoC | Board center |
-| LPDDR4 8 GB | Left area |
-| PCIe Gen3 FPC (J10) | Left edge, upper |
-| Micro SD slot (J23) | Left edge, center |
-| Reset button (SW1) | Left area, center |
-| LED (D1) | Left area, lower |
-| USB-C power jack (J5) | Bottom edge, far left |
-| RTC battery connector (J8) | Bottom edge, left |
-| Mini DisplayPort (J9) | Bottom edge, left-center |
-| UART debug (J6) | Bottom edge, center |
-| MIPI0 22-pin FPC (J24) | Bottom edge, center-right |
-| MIPI1 22-pin FPC (J25) | Bottom edge, right |
-| PoE HAT connector (J4) | Bottom area, far right (near edge) |
-| 2 × USB 3.0 (J3) | Right edge, upper stack |
-| 2 × USB 3.0 (J2) | Right edge, lower stack |
-| Gigabit Ethernet (J1) | Right edge, lower |
-
----
-
-## What you need
-
-### Required
-
-| Item | Notes |
-| --- | --- |
-| Mo 68A board | — |
-| USB-C power adapter | 5 V / 5 A (25–27 W) |
-| Micro SD card | ≥ 16 GB, Class 10 / UHS-I (U1) or faster |
-| PWM fan | 5 V, 4-pin |
-| RJ45 Ethernet cable | Wired network (find IP, SSH) |
-| Host computer | Windows, macOS, or Linux — for flashing the SD card |
-
-### Optional (by scenario)
-
-| Item | Notes |
-| --- | --- |
-| Mini DisplayPort cable, DisplayPort monitor | Required for **desktop** use |
-| USB keyboard and mouse | Operating XFCE on **desktop** |
-| USB-to-UART adapter (3.3 V) | **Headless** troubleshooting or completing setup over serial |
-| RTC battery (CR2032, 2-pin JST-SH class) | Persistent clock (see User Guide [§11 RTC](../User manual/Mo 68A_User manual_V1.0.md#11-rtc)) |
-
-**Paths:** **Desktop** — display, keyboard, and mouse; XFCE after boot. **Headless** — rely mainly on Ethernet (serial optional) and SSH; flash and wiring match until login — see [First boot](#first-boot) and [Network access](#network-access).
-
----
-
-## Flash the Micro SD card
-
-### Download the image
-
-Download the Mo 68A Armbian image from the **InHand website** and save it on the host computer you use for flashing.
-
-### Flash with Armbian Imager
-
-1. Download and install **Armbian Imager** from the [GitHub releases page](https://github.com/armbian/imager/releases).
-2. Insert the Micro SD card into the host computer.
-3. Open Armbian Imager, click **Use Custom Image**, and select the image file you downloaded.
-
-   ![Use Custom Image](images/imager_custom_image.webp)
-
-4. Click **CHOOSE STORAGE** and select your Micro SD card.
-
-   ![Choose Storage](images/imager_choose_storage.webp)
-
-   > **Warning:** Verify the selected device. Flashing erases all existing data on it.
-
-5. Click **Erase & Flash**. You may be prompted for an administrator password; writing and verification take about 3–5 minutes.
-
-   ![Erase & Flash confirmation](images/imager_erase_flash.webp)
-
-6. When finished, safely eject the storage device before removing the card.
-
----
-
-## Hardware connections
-
-Follow this order to reduce hot-plug risk; **always connect power last**. The photo below is an example layout.
-
-![Mo 68A wired example](images/MO68A_setup.webp)
-
-| Step | Connection | Connector | Confirmation |
-| --- | --- | --- | --- |
-| 1 | Fan (4-pin) | J7 | Fan spins after power-on |
-| 2 | Flashed Micro SD card | J23 | Card fully seated (clicks) |
-| 3 | Mini DisplayPort cable *(desktop)* | J9 | Display may show no signal until boot |
-| 4 | USB keyboard & mouse *(desktop)* | J2 or J3 | — |
-| 5 | RJ45 Ethernet cable | J1 | — |
-| 6 | Serial debug cable *(optional)* | J6 | See [Serial debug console](#serial-debug-console-optional) below |
-| 7 | USB-C power | J5 | D1 red at power-on; solid green when ready |
-
-### Serial debug console *(optional)*
-
-Connect a **3.3 V** USB-to-UART adapter to **J6** (SH1.0 3-pin):
-
-| Pin | Signal |
-| --- | --- |
-| 1 | RXD |
-| 2 | GND |
-| 3 | TXD |
-
-Settings: **115200 baud, 8N1, no flow control**
-
-```bash
-# Linux example (replace with your device node)
-minicom -D /dev/ttyUSB0 -b 115200
-```
-
-On Windows use PuTTY or Tera Term and select the correct COM port.
-
-The serial console shows the full boot log and a login prompt without a display. Open the terminal **before** applying power so early messages are not missed.
-
----
-
-## First boot
-
-### Boot behavior
-
-The system boots from Micro SD. A typical cold boot takes **30–45 seconds**; LED (D1) **solid green** means the OS is ready (red may appear during boot).
-
-> **First boot only:** The root filesystem expands to fill the SD card; this takes about **1–2 minutes** and the board reboots once. **Log in only after the second boot completes.** The wizard and desktop paths are below.
-
-### First login and setup wizard
-
-Default credentials to start: username **`root`**, password **`1234`**.
-
-On the first login over display or serial, Armbian runs a one-time wizard for language, timezone, and creating a user account. Follow the prompts.
-
-> **Tip:** If Ethernet is connected before first boot, Armbian can suggest an appropriate locale from the network.
-
-![Armbian first-login initialization wizard](images/firstlogin_en.webp)
-
-### Desktop path
-
-After the wizard, the XFCE desktop appears on the display.
-
-![Armbian XFCE desktop](images/desktop_en.webp)
-
-### Headless path
-
-After completing the wizard on serial, you see the Armbian shell.
-
-![Armbian shell after serial setup](images/serial_login.webp)
-
-For SSH, continue with [Network access](#network-access).
-
----
-
-## Network access
-
-### Wired Ethernet
-
-With the Gigabit port (J1) cabled, `eth0` obtains an IPv4 address via DHCP by default.
-
-### Find the board IP address
-
-- Use your router admin UI and check the DHCP client list; or  
-- On a shell already logged in on the board (display, serial, or existing session), run:
-
-```bash
-ip addr show eth0
-```
-
-### SSH login
-
-From another computer on the LAN:
-
-```bash
-ssh <username>@<board-ip>
-```
-
-Use the user created in the wizard (or `root` if your security policy still allows it).
-
----
-
-## Expansion interfaces and MIPI
-
-Pin/signal definitions, software setup, and usage examples for the **40-pin GPIO header** and the **two MIPI 22-pin FPC** connectors (camera / DSI display, etc.) are in the **Mo 68A User Guide**: [§14 40-pin GPIO Header](../User manual/Mo 68A_User manual_V1.0.md#14-40-pin-gpio-header), [§15 MIPI FPC Ports](../User manual/Mo 68A_User manual_V1.0.md#15-mipi-fpc-ports), and the following display and camera sections.
-
----
-
-## FAQ and tips
-
-| Symptom | What to check | More information |
+| Use case | What you connect | Where you run first-login setup |
 | --- | --- | --- |
-| **No display** | Monitor must accept DisplayPort (not HDMI-only); Mini DP seated in J9; correct input source | [User Guide §7](../User manual/Mo 68A_User manual_V1.0.md#7-mini-displayport) |
-| **Does not boot from SD** | Card fully inserted in J23 (click); re-flash with Armbian Imager and eject safely | [Flash the Micro SD card](#flash-the-micro-sd-card) |
-| **Power LED off** | Adapter is 5 V / 5 A; cable is on J5 (USB-C power), not another port | [Hardware Reference Manual — Power supply](Mo 68A_Hardware_Reference_Manual_V1.0.md#power-supply) |
-| **Board not found on LAN** | RJ45 on J1; switch/router link LEDs; look up IP in the DHCP client list | This guide — [Network access](#network-access) |
+| <strong>Desktop</strong> | Monitor, USB keyboard and mouse | On the board's own screen |
+| <strong>Headless</strong> | USB-to-UART adapter to your computer | In a serial terminal on your computer |
 
----
+Either way, SSH is enabled by default once the board is on the network.
 
-## Related documents and resources
+### Required items {#getting-started-preparation--required-items}
 
-| Document / resource | Description |
+| Item | Specification | Required for |
+| --- | --- | --- |
+| Computer | Windows, macOS or Linux | Both |
+| microSD card | 16 GB or larger, Class 10 / UHS-I | Both |
+| microSD card reader | USB 3.0 recommended | Both |
+| USB-C power adapter | 5 V / 5 A | Both |
+| PWM fan | 5 V, 4-pin, with TACH feedback; plugs into header J7 | Both |
+| Ethernet cable | RJ45 | Both |
+| Monitor and cable | See [Display options](#getting-started-preparation--display-options) | Desktop |
+| USB keyboard and mouse | — | Desktop |
+| USB-to-UART adapter | 3.3 V logic | Headless; optional for debug |
+
+!!! warning "warning"
+
+    Mo 68A requires active cooling — run it with the fan fitted, every time. The fan plugs into <strong>J7</strong>, the 4-pin fan header (5 V / PWM / GND / TACH). Whether a fan is included depends on your order, so check before you power the board on.
+
+### Display options {#getting-started-preparation--display-options}
+
+Mini DisplayPort (J9) carries a DP signal only, so the cable you buy depends on the input your monitor has.
+
+| Monitor input | What to use |
 | --- | --- |
-| [Mo 68A User Guide](../User manual/Mo 68A_User manual_V1.0.md) | Interface usage, peripheral configuration, system administration |
-| [Mo 68A Hardware Reference Manual](Mo 68A_Hardware_Reference_Manual_V1.0.md) | Connector pinouts, signal assignments, electrical specifications |
+| DisplayPort | A Mini DP-to-DP cable |
+| HDMI | An <strong>active</strong> Mini DP-to-HDMI adapter, with a built-in DP-to-HDMI conversion chip |
+
+!!! note "note"
+
+    A passive Mini DP-to-HDMI adapter does not work on Mo 68A. If an HDMI monitor stays dark, check this first.
+
+### Choosing a microSD card {#getting-started-preparation--choosing-a-microsd-card}
+
+<strong>16 GB</strong> is the minimum, rated <strong>Class 10 / UHS-I</strong>. A larger card leaves room for updates, AI models and your own data. Writing the image erases the card, so copy off anything you want to keep.
+
+### Preparing the serial console {#getting-started-preparation--preparing-the-serial-console}
+
+For a headless setup, install a serial terminal before you power the board on, so that you capture the whole boot log.
+
+<strong>Port settings:</strong> 115200 baud, 8 data bits, no parity, 1 stop bit, no flow control.
+
+```bash
+# Linux
+minicom -D /dev/ttyUSB0 -b 115200
+
+# macOS
+screen /dev/cu.usbserial-* 115200
+```
+
+The device paths are examples; use the one your system assigns. On Windows, use PuTTY or Tera Term and select the adapter's COM port.
+
+### Optional accessories {#getting-started-preparation--optional-accessories}
+
+Prepare these only if you need them.
+
+| Accessory | Specification | What it is for |
+| --- | --- | --- |
+| RTC battery | CR2032, 2-pin JST SH plug, 1.0 mm pitch | Keeps the clock while the board is powered off |
+| Camera module | MIPI CSI-2, such as IMX219 | The camera and AI examples |
+| USB Wi-Fi adapter | Wi-Fi 6, MediaTek MT7921AU chipset | Wireless networking without an Ethernet cable |
+
+#### PCIe expansion {#getting-started-preparation--pcie-expansion}
+
+PCIe reaches the board through J10, an FPC connector, so each device also needs a breakout board.
+
+| Accessory | Specification | What it is for |
+| --- | --- | --- |
+| PCIe M.2 breakout board | Connects to J10 by FPC cable | Carries the M.2 card |
+| NVMe SSD | M.2, PCIe Gen3 x1 | Storage beyond the microSD card |
+| Wi-Fi 6E card | M.2 2230 A+E key, such as Intel AX210, plus two antennas | Wireless networking over PCIe |
+
+PCIe is off by default, and turning it on means giving up Mini DisplayPort or USB 3.0. [SerDes](https://developer.inhand.com/docs/mo-68a/system-configuration/serdes/) covers the three combinations and how to switch between them.
+
+[Accessories](https://developer.inhand.com/docs/mo-68a/accessories/) lists the part InHand tested for each item here and above.
+
+## Install the OS {#getting-started-install-os}
+
+Mo boards boot from a microSD card. You write the OS image to the card on your computer, then put the card in the board.
+
+!!! warning "warning"
+
+    Writing the image erases everything on the card.
+
+### 1. Download the image {#getting-started-install-os--1-download-the-image}
+
+Get the latest image from the [InHand Resource Center](https://www.inhand.com/en/resources-center/#/IndustrialDigitalization/AISingleBoardComputer/MO68A).
+
+Check the download before you write it. Print its SHA-256. This example uses firmware V1.1.0:
+
+```bash
+sha256sum Armbian-Mo68A_1.1.0_Mo68a_trixie_vendor_6.12.35_xfce_desktop.img.xz
+```
+
+It must match the SHA-256 published for that release on [Software](https://developer.inhand.com/software/#mo-68a-images), under <strong>File details and verification</strong>. If it does not, the download is incomplete or damaged — download it again.
+
+### 2. Write the image with Armbian Imager {#getting-started-install-os--2-write-the-image-with-armbian-imager}
+
+1. Download and install [Armbian Imager](https://imager.armbian.com/) (choose the version for your operating system: Windows, macOS or Linux).
+
+    ![Downloading and installing Armbian Imager on Windows](images/mo68a-quick-c50298bbf52a826a.gif)
+
+2. Click <strong>Use Custom Image</strong>, select the downloaded OS image, then click <strong>Open</strong>.
+
+    ![Armbian Imager: click Use Custom Image, select the Mo 68A OS image, and click Open](images/mo68a-quick-1b02d6357917477e.gif)
+
+3. Insert the microSD card into a card reader and connect the reader to your computer. In <strong>Storage</strong>, select your microSD card. Check the device name and capacity to make sure you choose the correct card.
+
+    ![Armbian Imager: select the microSD card, review Confirm Selection and pick an Autoconfig profile](images/mo68a-quick-7b5ebb86ac132767.gif)
+
+    The summary ends with an <strong>Autoconfig profile</strong> row. The menu holds two values, <strong>None</strong> or one of your own first-boot profiles, plus <strong>New profile</strong> to create a new profile:
+
+    - <strong>None</strong> — you answer the whole first-login setup on the board.
+
+    - <strong>A profile</strong> — Imager writes its answers onto the card, and the first-login setup only asks for what the profile leaves out. One that answers the root password, the whole user account, the locale and the timezone skips the first-login setup completely: the board comes straight up on the desktop.
+
+    - <strong>New profile</strong> — a guided setup covering:
+
+        - Root password
+        - User account — name, full name, password, login shell
+        - Locale and timezone
+        - Network — Ethernet or Wi-Fi, DHCP or a fixed address
+        - SSH keys — from a GitHub or GitLab account, or a link
+
+        Imager keeps the profile for the next card.
+
+    [First boot](#getting-started-first-boot) covers both cases.
+
+4. Click <strong>Erase &amp; Flash</strong>. Keep the card reader connected while the image is decompressed, written and verified. When <strong>Flash complete!</strong> appears, click <strong>Done</strong>.
+
+    ![Armbian Imager: write and verify the microSD card, then click Done](images/mo68a-quick-37cfa4a1f58a4c15.gif)
+
+5. Remove the card safely.
+
+With the card written, continue at [First boot](#getting-started-first-boot) — connect the board, power it on and finish the setup.
+
+To create an image from source, see [Build from source](https://developer.inhand.com/docs/mo-68a/low-level-development/build-from-source/).
+
+## First boot {#getting-started-first-boot}
+
+With the image written, choose how you will run the board, connect it, power it on and finish the setup — from the Armbian Imager first-boot profile on the card, or by hand at the first login.
+
+### 1. Choose your use case {#getting-started-first-boot--1-choose-your-use-case}
+
+The board can run as a desktop computer or a headless computer. That choice decides what you connect, where you finish the setup and how you use the board afterwards.
+
+#### Run as a desktop computer {#getting-started-first-boot--run-as-a-desktop-computer}
+
+- <strong>Connect</strong> a monitor, a keyboard, a mouse and an Ethernet cable; optionally a USB-to-UART adapter to watch the boot log.
+- <strong>Finish the setup</strong> at the board's own console — skipped if the card carries a complete first-boot profile.
+- <strong>Work</strong> in its Xfce desktop environment.
+
+#### Run as a headless computer {#getting-started-first-boot--run-as-a-headless-computer}
+
+- <strong>Connect</strong> a USB-to-UART adapter and an Ethernet cable.
+- <strong>Finish the setup</strong> over the serial console — skipped if the card carries a complete first-boot profile.
+- <strong>Access</strong> the board over SSH from another computer.
+
+### 2. Connect the board {#getting-started-first-boot--2-connect-the-board}
+
+Connect everything before power — plugging a peripheral into a powered board can damage the board or the peripheral.
+
+![Mo 68A board from above with every connector labelled by its reference designator: J7 fan, J23 microSD, J9 mini DisplayPort, J2 and J3 USB, J1 Ethernet, J6 debug UART, J5 USB-C power](images/mo68a-quick-6e982a39e3500686.webp)
+
+| Order | What | Where |
+| --- | --- | --- |
+| 1 | Fan | J7 |
+| 2 | microSD card | J23, pushed until it clicks |
+| 3 | Monitor cable | J9 <em>(desktop)</em> |
+| 4 | USB keyboard and mouse | J2 or J3 <em>(desktop)</em> |
+| 5 | Ethernet cable | J1 |
+| 6 | USB-to-UART adapter | J6 <em>(headless; optional on a desktop)</em> |
+| 7 | USB-C power adapter | J5 |
+
+With the Ethernet cable connected before power, the setup can offer a timezone and locale based on your location, and the board has an address ready for [Connect over SSH](#getting-started-first-boot--5-connect-over-ssh).
+
+If you connected the adapter, open the serial terminal before power too, or the early boot log is gone by the time the port opens; see [Serial console](https://developer.inhand.com/docs/mo-68a/low-level-development/serial-console/) for the settings.
+
+### 3. Power on {#getting-started-first-boot--3-power-on}
+
+Plug the adapter into J5, then into mains. The LED (D1) turns red immediately and goes solid green once the system is ready.
+
+### 4. Finish the setup {#getting-started-first-boot--4-finish-the-setup}
+
+#### With a complete first-boot profile, there is no setup to do {#getting-started-first-boot--with-a-complete-first-boot-profile-there-is-no-setup-to-do}
+
+A profile that carries the root password, the user account, the locale and the timezone completes the setup on its own, and the board is ready to use.
+
+As a desktop computer the board comes straight up on the Xfce desktop.
+
+As a headless computer it comes up at a root shell on the serial console, with SSH ready — continue at [Connect over SSH](#getting-started-first-boot--5-connect-over-ssh) with the account from the profile.
+
+#### Without a profile, you answer the setup at the first login {#getting-started-first-boot--without-a-profile-you-answer-the-setup-at-the-first-login}
+
+On the first boot the console logs in as `root` by itself and Armbian's setup runs straight away. The keyboard is a QWERTY layout at this stage. The setup asks you to:
+
+1. Set a new root password. For Armbian's published default, see the [official first-login instructions](https://developer.inhand.com/docs/mo-68a/getting-started/first-boot/#without-a-profile-you-answer-the-setup-at-the-first-login).
+2. Choose the default shell, `bash` or `zsh`.
+3. Create a regular user account with `sudo` rights — use it for day-to-day work and keep `root` for administration.
+4. Set the system locale and timezone.
+
+Once it finishes, as a desktop computer the board starts the Xfce desktop. As a headless computer it leaves you at a shell prompt on the serial console, with SSH ready — continue at [Connect over SSH](#getting-started-first-boot--5-connect-over-ssh) with the account you just created.
+
+### 5. Connect over SSH {#getting-started-first-boot--5-connect-over-ssh}
+
+SSH is enabled by default, and the board takes its address over DHCP unless a first-boot profile gave it a fixed one. Find the address on the board:
+
+```bash
+ip addr show
+```
+
+Then from your computer:
+
+```bash
+ssh "${BOARD_USER:?Set BOARD_USER}@${BOARD_IP:?Set BOARD_IP}"
+```
+
+Set both variables on your computer first: `BOARD_USER` is the account from the setup or from the first-boot profile, and `BOARD_IP` is the address from the previous step. If either variable is unset, the command stops and names the variable you still have to set.
+
+### 6. Check the system {#getting-started-first-boot--6-check-the-system}
+
+These report what the board is running:
+
+```bash
+uname -r                  # kernel version
+cat /etc/inhand-release   # model and versions
+lsblk                     # partitions
+ip addr show              # network interfaces and addresses
+timedatectl status        # time and timezone
+```
+
+With the board up, continue at [Run your first NPU demo](#getting-started-first-npu-demo).
+
+## Run your first NPU demo {#getting-started-first-npu-demo}
+
+This runs TI's example models on Mo 68A and reports how much of each one TIDL offloaded to the C7x-MMA. It is the quickest way to confirm the accelerator works end to end before you put your own model on it.
+
+Compile the models on an x86 PC first, then transfer them and their compiled model artifacts to Mo 68A for on-device inference. [Set up the toolchain](https://developer.inhand.com/docs/mo-68a/application-development/ai/toolchain/) and [Compile your own model](https://developer.inhand.com/docs/mo-68a/application-development/ai/compile-your-own-model/) cover those steps.
+
+### 1. Clone edgeai-tidl-tools on Mo 68A {#getting-started-first-npu-demo--1-clone-edgeai-tidl-tools-on-mo-68a}
+
+The image ships with the TIDL runtime libraries preinstalled, but not the repository. Read `TIDL_TAG` off Mo 68A and check out that tag:
+
+```bash
+cat /etc/inhand-release
+```
+
+Set `TIDL_TAG` yourself to the tag the file shows, then run the commands. The check stops the block while the variable is empty:
+
+```bash
+: "${TIDL_TAG:?Set TIDL_TAG first}" && cd ~ && git clone https://github.com/TexasInstruments/edgeai-tidl-tools.git && cd edgeai-tidl-tools && git checkout "$TIDL_TAG"
+```
+
+### 2. Setup environment variables {#getting-started-first-npu-demo--2-setup-environment-variables}
+
+```bash
+export SOC=J721S2
+```
+
+### 3. Transfer compiled model artifacts {#getting-started-first-npu-demo--3-transfer-compiled-model-artifacts}
+
+Run this on the PC, where the models were compiled. Set `BOARD_USER` yourself to the account you created for the board and `BOARD_IP` to its address. The checks stop the pipeline while either variable is empty:
+
+```bash
+: "${BOARD_USER:?Set BOARD_USER first}" && \
+: "${BOARD_IP:?Set BOARD_IP first}" && \
+cd ~/edgeai-tidl-tools/runtimes/examples && \
+tar -czf - data/ model-artifacts/ \
+  | ssh "$BOARD_USER@$BOARD_IP" \
+      "cd ~/edgeai-tidl-tools/runtimes/examples && tar -xzf -"
+```
+
+### 4. Run the example models {#getting-started-first-npu-demo--4-run-the-example-models}
+
+On Mo 68A, run inference with each runtime. Inference on the C7x-MMA needs root:
+
+```bash
+cd ~/edgeai-tidl-tools/runtimes/examples/python/basic_example
+sudo python3 basic_example.py --config ./config.yaml -r onnxrt   --infer
+sudo python3 basic_example.py --config ./config.yaml -r tflitert --infer
+```
+
+Outputs will be saved in `~/edgeai-tidl-tools/runtimes/examples/python/basic_example/outputs/{model_name}/offload/frame_{frame_num}/`.
+
+### 5. Check how much was offloaded {#getting-started-first-npu-demo--5-check-how-much-was-offloaded}
+
+TIDL prints how many nodes it offloaded for each model.
+
+ONNX Runtime:
+
+```text
+Final number of subgraphs created are : 1, - Offloaded Nodes - 124, Total Nodes - 124
+```
+
+TFLite Runtime:
+
+```text
+Number of subgraphs:1 , 107 nodes delegated out of 107 nodes
+```
+
+Both lines show every node offloaded to the C7x-MMA. Nodes that are not offloaded run on the Cortex-A72 instead, which is slower.
+
+## Next steps {#getting-started-next-steps}
+
+Getting started ends here. Where you go next depends on what you are building:
+
+| You want to | Start at |
+| --- | --- |
+| Run pre-compiled models | [Pre-compiled models](https://developer.inhand.com/docs/mo-68a/application-development/ai/model-hub/) — object and face detection, human pose and semantic segmentation, under `/opt/model_zoo` |
+| Build an application around a model | [YOLO: from detections to business events](https://developer.inhand.com/docs/mo-68a/application-development/ai/tutorial-yolo/) — detecting people in a video clip and emitting zone-occupancy events |
+| Call a model from your own code | [Inference APIs](https://developer.inhand.com/docs/mo-68a/application-development/ai/inference-apis/) — TIDL from Python, through ONNX Runtime or TFLite Runtime |
+| Compile a model of your own | [Set up the toolchain](https://developer.inhand.com/docs/mo-68a/application-development/ai/toolchain/), then [Compile your own model](https://developer.inhand.com/docs/mo-68a/application-development/ai/compile-your-own-model/) — both run on an x86 PC |
+| See how fast a model runs | [Performance &amp; benchmarks](https://developer.inhand.com/docs/mo-68a/application-development/ai/benchmarks/) — measured times for every model the image ships, and how to benchmark your own |
+| Capture from a camera | [Camera &amp; video](https://developer.inhand.com/docs/mo-68a/application-development/camera-and-video/) — CSI-2 capture, sensor setup and GStreamer preview |
+| Use the 40-pin header | [GPIO &amp; peripherals](https://developer.inhand.com/docs/mo-68a/application-development/gpio-and-peripherals/) — two GPIO domains, SPI, UART, I2C and PWM |
+| Turn on a peripheral that is off by default | [Device tree overlays](https://developer.inhand.com/docs/mo-68a/system-configuration/device-tree-overlays/) — the overlays the image ships and how to enable one |
+| Add an NVMe SSD or a PCIe Wi-Fi card | [SerDes](https://developer.inhand.com/docs/mo-68a/system-configuration/serdes/) — PCIe is off by default; turning it on means giving up Mini DisplayPort or USB 3.0 |
+| Get on the network | [Network](https://developer.inhand.com/docs/mo-68a/mo-os/network/) — Ethernet, PoE and Wi-Fi adapters |
+| Run containers | [Containers](https://developer.inhand.com/docs/mo-68a/application-deployment/containers/) — installing and running Docker |
+| Build the image yourself | [Build from source](https://developer.inhand.com/docs/mo-68a/low-level-development/build-from-source/) — the Armbian build, on an x86_64 Ubuntu 22.04 host |

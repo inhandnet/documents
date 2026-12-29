@@ -28,6 +28,16 @@ hide:
   <div class="pm-home__grid">
     <div class="pm-card">
       <div class="pm-card__body">
+        <div class="pm-card__title">Core67</div>
+        <ul class="pm-card__links">
+        <li><a href="Core67/drawings.html" title="Core67 结构图纸">结构图纸</a></li>
+        <li><a href="Core67/Manuals/%E5%BF%AB%E9%80%9F%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/Core67%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8.html" title="Core67 快速入门 {#core67-document}">快速用户手册</a></li>
+        <li><a href="Core67/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/Core67%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.html" title="Core67 用户手册 {#core67-document}">用户手册 V1.0</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pm-card">
+      <div class="pm-card__body">
         <div class="pm-card__title">CPE02</div>
         <ul class="pm-card__links">
         <li><a href="CPE02/certifications.html" title="CPE02 认证证书">认证证书</a></li>

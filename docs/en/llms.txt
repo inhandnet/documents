@@ -130,7 +130,25 @@
 
 ## Core67
 
+- [Core67 Quick Start Guide {#core67-document}](Core67/Manuals/Quick%20user%20manual/Core67%20Quick%20Start%20Guide.md): Core67 Quick user manual
+- [Core67 User Manual {#core67-document}](Core67/Manuals/User%20manual/Core67_User%20manual_V1.0.md): Core67 User manual v1.0
+  - [Core67 {#core67}](Core67/Manuals/User%20manual/Core67_User%20manual_V1.0.md#core67-core67)
+  - [Getting started {#core67-getting-started}](Core67/Manuals/User%20manual/Core67_User%20manual_V1.0.md#getting-started-core67-getting-started)
+  - [Core OS {#core67-core-os}](Core67/Manuals/User%20manual/Core67_User%20manual_V1.0.md#core-os-core67-core-os)
+  - [System configuration {#core67-system-configuration}](Core67/Manuals/User%20manual/Core67_User%20manual_V1.0.md#system-configuration-core67-system-configuration)
+  - [Checking hash(es) for config conf-0 ... sha512,rsa4096:custMpk+ OK](Core67/Manuals/User%20manual/Core67_User%20manual_V1.0.md#checking-hashes-for-config-conf-0-sha512rsa4096custmpk-ok)
+  - [Checking hash(es) for Image uboot ... sha512+ OK](Core67/Manuals/User%20manual/Core67_User%20manual_V1.0.md#checking-hashes-for-image-uboot-sha512-ok)
+  - [Checking hash(es) for Image fdt-0 ... sha512+ OK](Core67/Manuals/User%20manual/Core67_User%20manual_V1.0.md#checking-hashes-for-image-fdt-0-sha512-ok)
+  - [Loading kernel from FIT Image at 85000000 ...](Core67/Manuals/User%20manual/Core67_User%20manual_V1.0.md#loading-kernel-from-fit-image-at-85000000)
+  - [Loading ramdisk from FIT Image at 85000000 ...](Core67/Manuals/User%20manual/Core67_User%20manual_V1.0.md#loading-ramdisk-from-fit-image-at-85000000)
+  - [Loading fdt from FIT Image at 85000000 ...](Core67/Manuals/User%20manual/Core67_User%20manual_V1.0.md#loading-fdt-from-fit-image-at-85000000)
+  - [Application deployment {#core67-application-deployment}](Core67/Manuals/User%20manual/Core67_User%20manual_V1.0.md#application-deployment-core67-application-deployment)
+  - [Application development {#core67-application-development}](Core67/Manuals/User%20manual/Core67_User%20manual_V1.0.md#application-development-core67-application-development)
+  - [Real-time cores {#core67-real-time-cores}](Core67/Manuals/User%20manual/Core67_User%20manual_V1.0.md#real-time-cores-core67-real-time-cores)
+  - [Hardware development {#core67-hardware-development}](Core67/Manuals/User%20manual/Core67_User%20manual_V1.0.md#hardware-development-core67-hardware-development)
+  - [Compliance {#core67-compliance}](Core67/Manuals/User%20manual/Core67_User%20manual_V1.0.md#compliance-core67-compliance)
 - [Core67 Datasheet v1.0](Core67/Datasheets/General/Core67_Datasheet_V1.0.md): Core67 Datasheet v1.0 — High-Performance Multi-Display SoM for Edge Computing
+- [Core67 Drawings](Core67/drawings.md): Core67 mechanical drawings (2D) with links to the original drawing files
 
 ## Device Manager
 

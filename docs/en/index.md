@@ -28,6 +28,16 @@ hide:
   <div class="pm-home__grid">
     <div class="pm-card">
       <div class="pm-card__body">
+        <div class="pm-card__title">Core67</div>
+        <ul class="pm-card__links">
+        <li><a href="Core67/drawings.html" title="Core67 Drawings">Drawings</a></li>
+        <li><a href="Core67/Manuals/Quick%20user%20manual/Core67%20Quick%20Start%20Guide.html" title="Core67 Quick Start Guide {#core67-document}">Quick user manual</a></li>
+        <li><a href="Core67/Manuals/User%20manual/Core67_User%20manual_V1.0.html" title="Core67 User Manual {#core67-document}">User manual V1.0</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pm-card">
+      <div class="pm-card__body">
         <div class="pm-card__title">CPE02</div>
         <ul class="pm-card__links">
         <li><a href="CPE02/certifications.html" title="CPE02 Certifications">Certifications</a></li>

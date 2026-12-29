@@ -883,7 +883,7 @@ Click the **Details** tab to view the device's basic information, license inform
 
 ![](images/img_1e9fa5e3.png)  
 
-### **5.6.6 Tools  
+### **5.6.6 Tools**
 **
 
 This function page provides users with a variety of troubleshooting tools. When the device encounters an abnormal situation, these tools can be used to analyze and identify the problem. 
@@ -957,9 +957,114 @@ When you need to test the network quality of your device (download speed, upload
 
 ![](images/img_566068bf.png)
 
-  
+    
 
-  
+6.Domain Monitoring
+
+Domain monitoring is used to collect the connection traffic on the device side within a specified duration, listing the source address, destination address, destination port, and protocol of each connection, so that you can check the device's outbound connections. Items in the list can be selected to directly generate firewall outbound rules.
+
+Prerequisites: The device is online and its firmware version supports this feature (which can be confirmed through the firmware release notes); otherwise, monitoring cannot be started.
+
+![alt text](./images/domian_monitor.png)
+
+① Configuration Items
+
+| Field | Description |
+| --- | --- |
+| Duration | Total monitoring duration, required, from 1 hour to 3 days, specified in hours |
+| Type | All traffic: collect all connections; Domain traffic only: collect only the traffic related to domain name access |
+| Source IP Address Filter | Required, limits the source address range. Supports single IP addresses and subnets, with multiple entries separated by commas, e.g., `192.168.1.1,192.168.1.0/24` |
+| Start | Starts monitoring. Unavailable when the device is offline or the firmware does not support this feature |
+| Generate Firewall Outbound Rules | Creates outbound rules in batch for the selected items in the list |
+| Export | Exports all monitoring data, not limited by the number of entries displayed on the page |
+
+
+② Notes
+
+* Before generating outbound rules, please review the rule order and default policy to avoid accidentally blocking business traffic. It is recommended to verify the rules during off-peak business hours.
+
+* The same domain name may resolve to multiple IP addresses (DNS round-robin, CDN). When generating rules, please confirm that all the addresses are covered.
+
+* Monitoring depends on the device being online. Do not reboot the device or disconnect the network during monitoring; otherwise, the monitoring may be interrupted.
+
+* Whether a specific model supports this feature is subject to the corresponding product specification. If the manual content is inconsistent with the actual behavior of the device, the specification and the actual features shall prevail. Please contact technical support for confirmation.
+
+### **5.6.7 POSReady (POS Client Priority Forwarding)**
+
+POS client priority forwarding (POSReady) is a network quality assurance feature for retail and catering scenarios. The system identifies POS service traffic in two ways: manual designation on the platform or automatic traffic identification. It assigns the highest scheduling priority to such traffic inside the device and, through dynamic bandwidth control, ensures that POS transactions still receive low-latency and highly reliable forwarding when the cellular/WAN link is congested.
+
+> For POSReady support, please refer to the specification sheet/manual of each product.
+
+1.POSReady Switch
+
+The POSReady feature must be enabled before use. This feature is enabled by default when the device leaves the factory. To disable/enable it, go to the device's **Local System >> Other Settings** page.
+
+2.POS Mark
+
+After POSReady is enabled, the "Clients" list in the device details of InCloud Manager will display the "POS Mark". The device calculates the POS priority based on the hit rate of the POS automatic matching rules. You can also manually adjust the priority according to your business needs. The priorities, in descending order, are:
+
+- Priority: All traffic of the client directly enjoys the highest priority forwarding. Such clients do not participate in the vendor hit statistics;
+- Default: If a rule is hit, the client enjoys the highest priority forwarding; otherwise, it does not. Only clients that have hit rules participate in the vendor hit statistics;
+- Bypass: No traffic of the client enjoys the highest priority forwarding, and the client does not participate in the hit statistics.
+
+![](./images/pos_mark.png)
+
+
+3.POS Client Traffic
+
+When you need to know which clients currently hit POS rules through automatic identification, how much traffic each vendor has hit, and the rule effectiveness on the device, you can go to the **POS Client Traffic** tab in the device details. This table is counted and displayed with clients as the dimension and vendors as the aggregation granularity. Only clients whose POS Mark is "Default" and have hit rules are counted.
+
+![](./images/pos_stats.png)
+
+4.POSReady Ineffective Alert
+
+The value of POSReady is to maintain low-latency and highly reliable forwarding priority for POS services even when the cellular link is congested. However, when the cellular physical environment itself is poor (weak signal, extremely low available capacity, or frequent changes of the radio mode/cell causing drastic capacity fluctuations), there is no stable bandwidth available for scheduling on the link, and POSReady cannot produce its intended effect. The device cannot fix such problems by itself; you must intervene proactively (improve the signal, lock the radio mode/band, adjust the antenna/mounting position, etc.). Therefore, the platform provides the **POSReady Ineffective** alert.
+
+After the alert is configured, you will promptly receive a notification that "the current cellular environment has made POSReady ineffective", along with corresponding handling measures or suggestions.
+
+![](./images/pos_alert.png)
+
+### **5.6.8 OOBM（Out-of-Band Management）**
+
+OOBM（Out-of-Band Management） is a lightweight remote terminal access feature provided by InHand that requires no dedicated client installation. It is recommended when:
+
+1. You need to remotely access terminal devices under the router;
+2. You only need temporary access to terminals, such as remote diagnosis and remote maintenance;
+3. The current environment does not allow installing an OpenVPN client.
+
+Out-of-band management supports creating network access and serial port access channels. Go to the device list, click the device name to enter the device details, and click "Out-of-Band Management" to enter the configuration page.
+
+**Network Access**
+
+It supports HTTP, HTTPS, SSH, TELNET, and TCP access to the device. SSH and TELNET support access via browser or command line. Click **Add** in the upper right corner of the network access list to create a network access channel. The configuration fields are as follows:
+
+| Field | Description |
+| --- | --- |
+| Name | Name of the network access, defined by yourself |
+| Network Address | IP address of the terminal |
+| Service | The method to access the terminal: HTTP, HTTPS, SSH, TELNET, and TCP |
+| Max Connection Duration | The lifecycle of the access channel. When the maximum duration is reached, the channel will be closed automatically and the terminal can no longer be accessed through it |
+| Idle Duration | The idle time of the channel. When there is no operation for a certain period of time, the channel will be closed automatically |
+
+![](./images/oobm_network.png)
+
+After creation, you can connect to/disconnect the channel in the "Service Status" column of the network access list. You can also delete the created channels.
+
+![](./images/oobm_1.png)
+
+> Note: Please share channels with caution, no matter which service type they are created with. If you notice abnormal operations, delete the corresponding channels as soon as possible to avoid impact on the device or your business.
+
+**Serial Port Access**
+
+The fields to be configured include Name, Baud Rate, Data Bits, Stop Bits, Parity, Software Flow Control, Access Method, Max Connection Duration, and Idle Duration.
+
+![](./images/oobm_com.png)
+
+After creation, you can view the access channels in the access list, where you can connect to, disconnect, and delete them.
+
+Both network access and serial port access support viewing connection records. Click "Connection History" in the upper right corner of the list to view them. Connection history supports searching by channel name and protocol.
+
+![](./images/oobm_history.png)
 
 # **6.Networks**
 
@@ -970,7 +1075,14 @@ This function module includes two types of networking applications: Connector Ne
 | **Connector** | 1.  **IoT-like applications:**         1.  The data of the endpoints is continuously reported to the business data center. 2.  The business data center continuously obtains data from the endpoints. 3.  Remote access to the endpoints connected to the router. |
 | **SD-WAN Overlay Network** | 1.  **Branch Network Applications:**         1.  Distributed chain store networking.        2.  Distributed office networking.  1.  **IoT application:**  1.  The data of the endpoints is continuously reported to the business data center. 2.  The business data center continuously obtains data from the endpoints. 3.  Remote access to the endpoints connected to the router. |
 
+> Before using the Connector and SD-WAN features, please check whether your product supports these features and whether a Branch Professional license has been bound.
+
 ## **6.1 Connector**
+
+Devices and endpoints within the same Connector network can access each other. User accounts within a Connector network can access all devices and client resources in that network. Please configure the Connector network according to your actual access permission requirements. When management permissions change, please adjust the devices and endpoints in the Connector network promptly to avoid unauthorized access.
+
+> InCloud Manager only provides access channels between users and devices, users and endpoints, and devices and devices. It does not restrict the permissions of the resources being accessed (e.g., blacklists/whitelists). The platform does not record or parse any data passing through the channels. To configure blacklists/whitelists for device access, please go to the **Firewall** page on the device's local web interface (the configuration can be pushed in batch remotely through the platform).
+
 
 A Connector network has three types of resources: devices, endpoints, and accounts. The respective functions are as follows:
 
@@ -1028,7 +1140,7 @@ To add endpoint resources to the connector network, follow these steps:
 
 ![](images/img_d7225151.png)  
 
-┃**Note:** A maximum of 243 endpoints can be added to a connector device.
+┃**Note:** A maximum of 253 endpoints can be added to a connector device.
 
 ### **6.1.4 Configure Account**
 
@@ -1322,15 +1434,26 @@ Click on the **client's name** to access client details, where you can view the
 
 ![](images/img_9ff92ad0.png)
 
-  
 
-  
+## **8.3 Client Assets**
+
+When you need to manage and maintain the clients automatically reported by devices as your fixed assets for a long time, you can mark them as assets. If the router device does not identify the connected terminal assets, you can also add assets to the platform manually.
+
+| Field | Description |
+| --- | --- |
+| Asset Name | Custom name of the asset. |
+| MAC Address | MAC address of the client. |
+| Asset Type | Type of the asset, such as router, cash register, etc. |
+| Asset Number | Number of the asset, which can be consistent with your asset management system. |
+| Asset Status | + In stock<br/>+ In use<br/>+ Under maintenance<br/>+ Scrapped |
+| Warranty End | Warranty period of the asset. |
+| Remarks | Description of the asset. |
 
 # **9.Alerts**
 
 ## **9.1 Alert Settings**
 
-The platform supports multiple types of alarms, allowing you to customize the specific alert types you wish to receive and the groups for which alerts should be reported. Additionally, you can choose the notification recipients and methods for these alerts.
+The platform's alerts target devices as the monitoring objects. You can monitor specific devices or all devices under a specified group, and customize the alert types, notification recipients, and notification methods to receive. When a device triggers an alert, the platform immediately notifies the recipients set in the alert rule.
 
 1. Go to the **Alerts** menu and click "**Alert Settings**" in the upper left corner of the alert list.
 
@@ -1338,14 +1461,15 @@ The platform supports multiple types of alarms, allowing you to customize the sp
 
 3. Select the group to be monitored, alert type, notification users, and notification method, then
 
-click "**Save**". If no notification users are set, the generated alarms will only be displayed on the platform. The platform supports three notification methods:
+click "**Save**". If no notification users are set, the generated alarms will only be displayed on the platform. The platform supports four notification methods:
 
 1.  **Email**: When an alert is triggered, an alert email will be sent to the configured notification users.  
-    
-2.  **APP**: Users need to install the InCloud Manager APP. When an alert is triggered, the APP will receive a notification.  
-    
-3.  **SMS**: When an alert is triggered, an alert SMS will be sent to the configured notification users. Users need to bind their phone numbers to the platform.   
-    
+
+2.  **APP**: Users need to install the InCloud Manager APP. When an alert is triggered, the APP will receive a notification.
+
+3.  **SMS**: When an alert is triggered, an alert SMS will be sent to the configured notification users. Users need to bind their phone numbers to the platform.
+
+4.  **Webhook**: For details, please refer to the [Alert Webhook Integration Document](https://inhandnetworks.yuque.com/unup4w/ntla5f/rdhk86nvspqmhsp4).
 
 ![](images/img_4dd70fcd.png)  
 
@@ -1951,6 +2075,35 @@ Once deleted, the device's data will be erased and cannot be recovered. Please p
 
 ![](images/img_bedf9c9e.png)  
 
+# **15.Deployment Regions**
+
+InCloud Manager adopts a multi-region deployment architecture.The service scope and access address of each region are shown in the table below.
+
+| Region | Deployment Location | Platform Access Address |
+| --- | --- | --- |
+| North America Site | California, USA | https://star.inhandcloud.com/ |
+| Europe Site | Germany | https://star.inhandcloud.eu/ |
+
+The regions are isolated from each other at the computing resource and network levels, each forming an independent operation boundary and data boundary. Business data generated by users in a region is collected, stored, and processed only within that region and does not flow across regions; operation and maintenance activities within a region are also completed locally in a closed loop, without relying on cross-region links. For the same device, it can only connect to the platform of one region at a time. For example: if a user registers InCloud Manager accounts A and B on the China Site and the North America Site respectively, after logging in to account A, the user can only see the devices and other data under account A, and cannot see the devices under account B.
+
+This design meets the data residency retention requirements and complies with the regulatory requirements of each region regarding data security and personal information protection, ensuring that the storage location and scope of application of user data are clear and traceable.
+
+Currently, InCloud Manager also supports private deployment (based on AWS cloud servers or local servers). If needed, please contact sales or technical support.
+
+# **16.Device Access List**
+
+InCloud Manager supports the access and unified management of multiple types of network devices. The adapted models cover the ER series, FWA series, AP series, etc.
+Due to differences in hardware configuration and firmware versions, products vary in their support for the platform's features. For details, please refer to the [InCloud Manager Device Access List](https://inhandnetworks.yuque.com/unup4w/ntla5f/qh14qzl8ok4gemg4?singleDoc#1ZrG).
+
+> Notes on the device access list: 1. Models not listed in the table are currently not within the scope of platform management and do not support access. 2. Some features are only supported by certain sub-models of a product. 3. The table may be updated with a delay; the actual functions of the device shall prevail.
+
+### Usage Notes
+
+1. **Firmware version requirements**: Some features depend on the device firmware version. It is recommended to upgrade the device to the latest version before connecting it to the platform.
+2. **Authorization and subscription**: The Connector and SD-WAN features require the device to be bound with a Branch Professional license; unauthorized devices cannot use them.
+3. **Network conditions**: The device must be able to actively access the platform service addresses. If the device is in a restricted network, the corresponding outbound connections must be allowed; otherwise, the device will be displayed as offline. For the addresses required to access the platform, see the FAQ.
+4. **Reasons for capability differences**: The differences in the table mainly come from hardware configurations (such as whether a cellular module is available and the number of serial ports) and the scope of firmware functions, not from limitations on the platform side. If needed, please contact sales or technical support.
+
 # **FAQ**  
 
 **1\.  What kinds of devices does the APP support to configure?**  
@@ -2095,6 +2248,42 @@ If the "Tools" page does not display the "Speed Test" function module, please ch
 
 ● If both of the above are supported, please confirm with your organization's system administrator whether the speed test permission has been granted to you.
 
-  
 
 ![](images/img_5f135eb7.png)
+
+  
+**12.In a Connector network, can I restrict an account so that it can only access specific devices/terminals?**
+
+Within the same Connector network, an account can access all devices and terminals in that network. Restricting an account to access only a specific device/terminal (client) is not currently supported. If you need to limit an account's access to specific terminals, it is recommended to create a new Connector network that contains only that account and the devices/terminals it needs to access.
+
+**13.Does the Connector network have any bandwidth or traffic limits?**
+
+The platform does not impose bandwidth limits, but the actual speed depends on the network quality of the device and the accessing client, as well as the load capacity of the cloud relay servers. Therefore, before deploying the Connector feature on a large scale, it is recommended to test it in your actual use scenario. We recommend using the Connector feature for low-bandwidth scenarios such as remote maintenance, PLC programming, and web access; it is not recommended for continuous high-volume transfers, such as multiple streams of HD video.
+
+Each license is limited to 5GB of traffic per month. If you have high-traffic usage requirements, please consult sales/technical support.
+
+In addition, the platform does not currently support setting separate bandwidth limits or traffic quotas for a specific device, terminal, or account.
+
+**14.Does InCloud Manager have API documentation?**
+
+Please visit: https://docs.inhandcloud.com/en/api/ .
+
+**15.What security compliance certifications has the platform obtained?**
+
+The platform has passed the IEC 62443 certification (IEC 62443-4-2, which specifies the component technology security requirements for industrial automation and control systems), meeting the compliance requirements for product security capabilities in industrial scenarios. Apart from this certification, the platform currently does not provide other security compliance documents. For a copy of the certificate or a description of the certification scope, please contact technical support.
+
+**16.Is the Connector tunnel traffic relayed through the platform, and what encryption method does the tunnel use?**
+
+Tunnel data is relayed and forwarded through the platform. The tunnel is established based on the OpenVPN protocol: TLS is used for identity authentication and session key negotiation, and the data channel is encrypted with AES-256-GCM. The platform only forwards the encrypted traffic and does not parse the service data inside the tunnel.
+
+**17.Which addresses need to be allowed for devices to connect to the platform?**
+
+If the device uses a card, the following whitelist needs to be enabled:
+
+| Whitelist Address | Required | Purpose | Remarks |
+| --- | --- | --- | --- |
+| ngrok.inhandcloud.com | Yes | Remote web management | - |
+|  s3.us-west-1.amazonaws.com | Yes | Firmware upgrade service | - |
+| a82mr5t63k16l-ats.iot.us-west-1.amazonaws.com | Yes | Device access to the platform | - |
+| *.pool.ntp.org | Yes | Device local time synchronization service | - |
+| connector.star.inhandcloud.com | No | Connector feature | Only required when using the Connector feature |

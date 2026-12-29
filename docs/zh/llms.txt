@@ -74,6 +74,7 @@
   - [第4章 设备接入与联网](DeviceLive/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/DeviceLive%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.md#%E7%AC%AC4%E7%AB%A0-%E8%AE%BE%E5%A4%87%E6%8E%A5%E5%85%A5%E4%B8%8E%E8%81%94%E7%BD%91)
   - [第5章 核心功能详解](DeviceLive/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/DeviceLive%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.md#%E7%AC%AC5%E7%AB%A0-%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD%E8%AF%A6%E8%A7%A3)
   - [第6章 系统管理](DeviceLive/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/DeviceLive%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.md#%E7%AC%AC6%E7%AB%A0-%E7%B3%BB%E7%BB%9F%E7%AE%A1%E7%90%86)
+  - [第7章 部署区域](DeviceLive/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/DeviceLive%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.md#%E7%AC%AC7%E7%AB%A0-%E9%83%A8%E7%BD%B2%E5%8C%BA%E5%9F%9F)
   - [附录 故障处理](DeviceLive/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/DeviceLive%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.md#%E9%99%84%E5%BD%95-%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86)
   - [FAQ 常见问题解答](DeviceLive/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/DeviceLive%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.md#faq-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E8%A7%A3%E7%AD%94)
 - [DeviceLive 规格书 v1.0](DeviceLive/Datasheets/%E9%80%9A%E7%94%A8/DeviceLive%E8%A7%84%E6%A0%BC%E4%B9%A6_V1.0.md): DeviceLive 规格书 v1.0 — 物联网的快速发展带来了海量设备与业务数据。工业领域应用数字技术与信息技术，实现 **IT/OT 融合**，以提高生产效率、优化生产流程并改进产品质量。DeviceLive 采用云端部署，无需本地服务器，用户可通过任意浏览器随时随地访问并管理…
@@ -1009,6 +1010,8 @@
   - [操作手册](InCloudManager/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/%E5%B0%8F%E6%98%9F%E4%BA%91%E7%AE%A1%E5%AE%B6%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.md#%E6%93%8D%E4%BD%9C%E6%89%8B%E5%86%8C)
   - [谁能查看日志](InCloudManager/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/%E5%B0%8F%E6%98%9F%E4%BA%91%E7%AE%A1%E5%AE%B6%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.md#%E8%B0%81%E8%83%BD%E6%9F%A5%E7%9C%8B%E6%97%A5%E5%BF%97)
   - [14.APP操作指南](InCloudManager/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/%E5%B0%8F%E6%98%9F%E4%BA%91%E7%AE%A1%E5%AE%B6%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.md#14app%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97)
+  - [15.部署区域](InCloudManager/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/%E5%B0%8F%E6%98%9F%E4%BA%91%E7%AE%A1%E5%AE%B6%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.md#15%E9%83%A8%E7%BD%B2%E5%8C%BA%E5%9F%9F)
+  - [16. 设备接入清单](InCloudManager/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/%E5%B0%8F%E6%98%9F%E4%BA%91%E7%AE%A1%E5%AE%B6%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.md#16-%E8%AE%BE%E5%A4%87%E6%8E%A5%E5%85%A5%E6%B8%85%E5%8D%95)
   - [FAQ](InCloudManager/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/%E5%B0%8F%E6%98%9F%E4%BA%91%E7%AE%A1%E5%AE%B6%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.md#faq)
 
 ## InConnect

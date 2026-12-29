@@ -799,8 +799,9 @@ hide:
         <li><a href="Mo%2062A/drawings.html" title="Mo 62A Drawings">Drawings</a></li>
         <li><a href="Mo%2062A/Developer%20Documentation/Greengrass%20SDK/mo-62a-sdk.html" title="MO 62A SDK User Guide">Greengrass SDK</a></li>
         <li><a href="Mo%2062A/Manuals/Installation%20Guide/Mo%2062A%20Hardware%20Interface%20Description-V1%200.html" title="Mo 62A Hardware Interface Description">Installation Guide V1</a></li>
-        <li><a href="Mo%2062A/Manuals/Installation%20Guide/Mo%2062A%20Quick%20Start%20Guide.html" title="Mo 62A Quick Start Guide">Installation Guide</a></li>
+        <li><a href="Mo%2062A/Manuals/Installation%20Guide/Mo%2062A%20Quick%20Start%20Guide.html" title="Getting started with the Mo 62A {#getting-started}">Installation Guide</a></li>
         <li><a href="Mo%2062A/Manuals/Quick%20user%20manual/Mo%2062A%20quickstart.html" title="Mo 62A Quick Start Guide">Quick user manual</a></li>
+        <li><a href="Mo%2062A/Manuals/User%20manual/Mo%2062A%20AI%20Single%20Board%20Computer%20User%20Manual.html" title="Mo 62A User Manual {#mo-62a}">User manual</a></li>
         <li><a href="Mo%2062A/Manuals/User%20manual/Mo%2062A_User%20manual_V1.0.html" title="Mo 62A Single Board Computer SDK User Guide">User manual V1.0</a></li>
         </ul>
       </div>

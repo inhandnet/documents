@@ -1,10 +1,10 @@
 name: Sync Specs & Standard Models to WordPress
 
-# 规格与标准型号自动同步：当 Datasheets md 变更时，自动更新 WordPress 产品规格属性与标准型号列表
+# 规格与标准型号自动同步：当 Datasheets md 变更时，先过 Step 0 内容安全守门，再自动更新 WordPress 产品规格属性与标准型号列表
 #
 # 触发条件：
 #   1. push 到 master，且 docs/{zh|en}/**/Datasheets/**/*.md 有变更
-#   2. workflow_dispatch 手动触发（可指定单篇 md_path、dry_run、force）
+#   2. workflow_dispatch 手动触发（可指定单篇 md_path、dry_run、force、skip_security_gate）
 #
 # 需要的 Secrets（Settings → Secrets → Actions）：
 #   LLM_API_KEY / LLM_API_URL / LLM_MODEL
@@ -46,6 +46,11 @@ on:
         type: boolean
         required: false
         default: true
+      skip_security_gate:
+        description: "跳过内容安全守门审核（仅用于管理员确认误报后手动放行）"
+        type: boolean
+        required: false
+        default: false
 
 concurrency:
   group: sync-specs-${{ github.ref }}
@@ -87,6 +92,21 @@ jobs:
           python -m pip install --upgrade pip
           pip install requests
 
+      - name: Security gate (Exit 1 content audit)
+        id: security_gate
+        if: ${{ github.event_name == 'push' || inputs.skip_security_gate != true }}
+        env:
+          INPUT_MD_PATH: ${{ inputs.md_path }}
+        run: |
+          set -o pipefail
+          ARGS=()
+          if [ -n "$INPUT_MD_PATH" ]; then
+            ARGS+=(--md-path "$INPUT_MD_PATH")
+          fi
+          python auto-import/scripts/security_gate_specs.py "${ARGS[@]}" \
+            --report-json /tmp/security_gate_report.json \
+            --skip-list /tmp/security_gate_skip.txt 2>&1 | tee /tmp/security_gate.log
+
       - name: Sync specs (WooCommerce attributes)
         id: sync_specs
         if: ${{ github.event_name == 'push' || inputs.run_specs }}
@@ -94,6 +114,7 @@ jobs:
         env:
           INPUT_MD_PATH: ${{ inputs.md_path }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          SEC_GATE_SKIP_FILE: /tmp/security_gate_skip.txt
         run: |
           set -o pipefail
           ARGS=()
@@ -112,6 +133,7 @@ jobs:
           INPUT_MD_PATH: ${{ inputs.md_path }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
           INPUT_FORCE_MODELS: ${{ inputs.force_models }}
+          SEC_GATE_SKIP_FILE: /tmp/security_gate_skip.txt
         run: |
           set -o pipefail
           ARGS=()
@@ -132,6 +154,22 @@ jobs:
           echo "::error::同步步骤存在失败（sync_specs=${{ steps.sync_specs.outcome }}, sync_models=${{ steps.sync_models.outcome }}），请查看上方日志"
           exit 1
 
+      - name: Notify administrator for security review (non-blocking)
+        if: ${{ success() && steps.security_gate.outputs.review_needed == 'true' && inputs.dry_run != true }}
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT || '465' }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ISSUE_OWNERS_JSON: ${{ secrets.ISSUE_OWNERS_JSON || vars.ISSUE_OWNERS_JSON }}
+          NOTIFY_EMAILS: ${{ secrets.NOTIFY_EMAILS }}
+        run: |
+          python scripts/notify_workflow_failure.py \
+            --level warn \
+            --workflow "官网规格与型号自动同步 (sync-specs)" \
+            --summary "内容安全守门发现待抽查项（已放行同步）：${{ steps.security_gate.outputs.summary }}" \
+            --logs /tmp/security_gate.log
+
       - name: Notify administrator on sync failure
         if: ${{ failure() && inputs.dry_run != true }}
         env:
@@ -144,5 +182,5 @@ jobs:
         run: |
           python scripts/notify_workflow_failure.py \
             --workflow "官网规格与型号自动同步 (sync-specs)" \
-            --summary "sync_specs=${{ steps.sync_specs.outcome }}, sync_models=${{ steps.sync_models.outcome }}（可能存在 WP 认证失败、护栏拦截或网络异常）" \
-            --logs /tmp/sync_specs.log /tmp/sync_models.log
+            --summary "security_gate=${{ steps.security_gate.outcome }}, sync_specs=${{ steps.sync_specs.outcome }}, sync_models=${{ steps.sync_models.outcome }}（可能存在安全守门拦截、WP 认证失败、护栏拦截或网络异常）" \
+            --logs /tmp/security_gate.log /tmp/sync_specs.log /tmp/sync_models.log

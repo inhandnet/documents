@@ -1381,6 +1381,16 @@ def main():
         log("没有变更的 Datasheets md 文件")
         return
 
+    # 跳过安全守门标记的小规模空壳文件（不阻断同批其他正常文件）
+    skip_list_path = os.environ.get("SEC_GATE_SKIP_FILE", "").strip()
+    sec_skip_set = set()
+    if skip_list_path and Path(skip_list_path).is_file():
+        sec_skip_set = {
+            ln.strip().replace("\\", "/").lstrip("./")
+            for ln in Path(skip_list_path).read_text(encoding="utf-8", errors="replace").splitlines()
+            if ln.strip()
+        }
+
     log(f"检测到 {len(files)} 个变更文件（dry_run={args.dry_run}, force={args.force}）:")
     for f in files:
         log(f"  - {f}")
@@ -1391,6 +1401,12 @@ def main():
 
     for f in files:
         try:
+            norm_f = f.replace("\\", "/").lstrip("./")
+            if norm_f in sec_skip_set:
+                log(f"跳过: 安全守门已标记跳过空壳规格书 ({f})")
+                skipped += 1
+                continue
+
             if is_special_datasheet(f):
                 log(f"跳过: special 目录文件不同步官网 ({f})")
                 skipped += 1

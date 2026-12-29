@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Send a concise SMTP alert email when a critical GitHub Actions workflow fails.
+"""Send a concise SMTP alert email when a critical GitHub Actions workflow fails or requires review.
 
 Pure standard library (no pip install required).
 
@@ -80,10 +80,16 @@ def collect_log_excerpt(log_paths: list[str], max_lines: int = 45) -> str:
             continue
         if not lines:
             continue
-        # Prioritize error/guard/fail lines, fallback to tail
+        # Prioritize error/guard/fail/review lines, fallback to tail
         key_lines = [
             ln for ln in lines
-            if any(k in ln for k in ("错误", "失败", "拦截", "401", "403", "ERROR", "FAIL", "Exception", "Traceback"))
+            if any(
+                k in ln
+                for k in (
+                    "错误", "失败", "拦截", "待校验", "降级", "401", "403",
+                    "ERROR", "FAIL", "REJECT", "REVIEW", "WARN", "Exception", "Traceback",
+                )
+            )
         ]
         excerpt = key_lines[-max_lines:] if key_lines else lines[-max_lines:]
         blocks.append(f"=== {path.name} ===\n" + "\n".join(excerpt))
@@ -112,10 +118,11 @@ def send_mail(host: str, port: int, user: str, password: str, to_addrs: list[str
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Send SMTP failure alert for GitHub Actions workflow.")
+    ap = argparse.ArgumentParser(description="Send SMTP alert/review email for GitHub Actions workflow.")
     ap.add_argument("--workflow", required=True, help="Human-readable workflow title")
     ap.add_argument("--summary", default="", help="Optional one-line status summary")
     ap.add_argument("--logs", nargs="*", default=[], help="Log file paths to excerpt")
+    ap.add_argument("--level", choices=("error", "warn"), default="error", help="Alert level: error (default) or warn (review)")
     ap.add_argument("--dry-run", action="store_true", help="Print rendered email summary without sending")
     args = ap.parse_args()
 
@@ -131,12 +138,24 @@ def main() -> int:
 
     to_addrs = resolve_recipients()
     excerpt = collect_log_excerpt(args.logs)
-    subject = f"[告警] {args.workflow} 执行失败 (#{run_num or '?'} @ {sha or '?'})"
 
-    summary_html = f"<p><b>失败概况：</b>{html_lib.escape(args.summary)}</p>" if args.summary else ""
+    if args.level == "warn":
+        subject = f"[待校验] {args.workflow} 已放行但需人工抽查 (#{run_num or '?'} @ {sha or '?'})"
+        heading = "GitHub Actions 内容安全待校验提醒（已放行）"
+        heading_color = "#9a6700"
+        summary_label = "抽查概况"
+        log_label = "待校验日志摘录"
+    else:
+        subject = f"[告警] {args.workflow} 执行失败 (#{run_num or '?'} @ {sha or '?'})"
+        heading = "GitHub Actions 执行失败告警"
+        heading_color = "#cf222e"
+        summary_label = "失败概况"
+        log_label = "关键错误日志摘录"
+
+    summary_html = f"<p><b>{summary_label}：</b>{html_lib.escape(args.summary)}</p>" if args.summary else ""
     html_body = f"""\
 <html><body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:14px;color:#1f2328;max-width:860px">
-<h3 style="color:#cf222e;margin:0 0 10px">GitHub Actions 执行失败告警</h3>
+<h3 style="color:{heading_color};margin:0 0 10px">{heading}</h3>
 <table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;border-color:#d0d7de;font-size:13px;margin-bottom:12px">
   <tr><td style="background:#f6f8fa"><b>工作流</b></td><td>{html_lib.escape(args.workflow)}</td></tr>
   <tr><td style="background:#f6f8fa"><b>仓库 / 提交</b></td><td>{html_lib.escape(repo)} @ <code>{html_lib.escape(sha)}</code> ({html_lib.escape(event)} by {html_lib.escape(actor)})</td></tr>
@@ -144,12 +163,12 @@ def main() -> int:
   <tr><td style="background:#f6f8fa"><b>运行详情</b></td><td><a href="{html_lib.escape(run_url)}">{html_lib.escape(run_url)}</a></td></tr>
 </table>
 {summary_html}
-<p style="margin:10px 0 4px"><b>关键错误日志摘录：</b></p>
+<p style="margin:10px 0 4px"><b>{log_label}：</b></p>
 <pre style="background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;padding:10px;font-size:12px;overflow-x:auto;white-space:pre-wrap">{html_lib.escape(excerpt)}</pre>
 </body></html>"""
 
     if args.dry_run:
-        print(f"[DRY-RUN] To={to_addrs} | Subject={subject}")
+        print(f"[DRY-RUN] Level={args.level} | To={to_addrs} | Subject={subject}")
         print(excerpt[:500])
         return 0
 
@@ -161,16 +180,16 @@ def main() -> int:
     if not (host and user and password and to_addrs):
         print(
             f"[WARN] SMTP credentials or recipients missing (host={bool(host)}, user={bool(user)}, "
-            f"pass={bool(password)}, recipients={len(to_addrs)}); skipping failure alert email."
+            f"pass={bool(password)}, recipients={len(to_addrs)}); skipping alert email."
         )
         return 0
 
     try:
         send_mail(host, port, user, password, to_addrs, subject, html_body)
-        print(f"[OK] Sent failure alert email to {len(to_addrs)} recipient(s): {subject}")
+        print(f"[OK] Sent {args.level} email to {len(to_addrs)} recipient(s): {subject}")
     except Exception as exc:
-        # Never mask the original workflow failure with an SMTP traceback
-        print(f"[WARN] Failed to send failure alert email: {exc}", file=sys.stderr)
+        # Never mask the original workflow status with an SMTP traceback
+        print(f"[WARN] Failed to send {args.level} email: {exc}", file=sys.stderr)
     return 0
 
 

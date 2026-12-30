@@ -1,0 +1,200 @@
+name: Watch Critical Repo Files
+
+# 安全监控：当 master 上出现涉及工作流、脚本、安全守门或站点构建配置的提交时，
+# 几秒内自动向管理员发送「核心代码变动提醒」邮件（含提交人、变动文件清单与一键对比链接）。
+#
+# 上游子仓库日常同步 docs/ 下的手册、规格书、图纸完全不触发（0 封邮件）。
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - ".github/workflows/**"
+      - "scripts/**"
+      - "auto-import/**"
+      - "mkdocs.yml"
+      - "mkdocs.en.yml"
+      - "overrides/**"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "仅演练输出报告，不发送邮件"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  notify-critical-change:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sparse checkout notify script
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            scripts
+          sparse-checkout-cone-mode: true
+
+      - name: Collect critical file changes and notify admin
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_BEFORE: ${{ github.event.before }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT || '465' }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ISSUE_OWNERS_JSON: ${{ secrets.ISSUE_OWNERS_JSON || vars.ISSUE_OWNERS_JSON }}
+          NOTIFY_EMAILS: ${{ secrets.NOTIFY_EMAILS }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+          import sys
+          import urllib.request
+          from pathlib import Path
+
+          CRITICAL_PREFIXES = (
+              ".github/workflows/",
+              "scripts/",
+              "auto-import/",
+              "overrides/",
+          )
+          CRITICAL_EXACT = {"mkdocs.yml", "mkdocs.en.yml"}
+
+          def is_critical(path: str) -> bool:
+              p = (path or "").lstrip("/")
+              return p in CRITICAL_EXACT or p.startswith(CRITICAL_PREFIXES)
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          sha = os.environ["GITHUB_SHA"]
+          before = os.environ.get("GITHUB_BEFORE", "").strip()
+          token = os.environ.get("GITHUB_TOKEN", "").strip()
+          actor = os.environ.get("GITHUB_ACTOR", "?")
+          event = os.environ.get("GITHUB_EVENT_NAME", "push")
+
+          headers = {
+              "Accept": "application/vnd.github+json",
+              "User-Agent": "inhand-watch-critical-files",
+          }
+          if token:
+              headers["Authorization"] = f"Bearer {token}"
+
+          def api_get(url: str) -> dict:
+              req = urllib.request.Request(url, headers=headers)
+              with urllib.request.urlopen(req, timeout=25) as resp:
+                  return json.loads(resp.read().decode("utf-8", errors="replace"))
+
+          commits = []
+          files = []
+          compare_url = f"https://github.com/{repo}/commit/{sha}"
+
+          use_compare = (
+              event == "push"
+              and bool(before)
+              and before != "0" * 40
+              and before != sha
+          )
+
+          data = None
+          if use_compare:
+              try:
+                  data = api_get(f"https://api.github.com/repos/{repo}/compare/{before}...{sha}")
+                  commits = data.get("commits") or []
+                  files = data.get("files") or []
+                  compare_url = data.get("html_url") or compare_url
+              except Exception as exc:
+                  print(f"[WARN] compare API failed ({exc}), fallback to single commit")
+
+          if data is None:
+              c = api_get(f"https://api.github.com/repos/{repo}/commits/{sha}")
+              commits = [c]
+              files = c.get("files") or []
+              compare_url = c.get("html_url") or compare_url
+
+          critical_files = [
+              f for f in files
+              if is_critical(f.get("filename", "")) or is_critical(f.get("previous_filename", ""))
+          ]
+          other_count = len(files) - len(critical_files)
+
+          touches_workflow = any(
+              (f.get("filename", "").startswith(".github/workflows/"))
+              or (f.get("previous_filename", "").startswith(".github/workflows/"))
+              for f in critical_files
+          )
+          touches_gate = any(
+              "security_gate" in (f.get("filename", "") + " " + f.get("previous_filename", ""))
+              for f in critical_files
+          )
+          flags = []
+          if touches_workflow:
+              flags.append("含工作流变更")
+          if touches_gate:
+              flags.append("含安全守门变更")
+          flag_text = f"（{' / '.join(flags)}）" if flags else ""
+
+          lines = [
+              f"推送账号 (actor): {actor}",
+              f"触发方式: {event}",
+              f"代码对比链接: {compare_url}",
+              f"涉及核心文件: {len(critical_files)} 个（本次推送其余非核心文件: {other_count} 个）",
+              "",
+              "--- 提交记录 ---",
+          ]
+          for c in commits[:15]:
+              csha = (c.get("sha") or "")[:8]
+              cinfo = c.get("commit") or {}
+              author = ((c.get("author") or {}).get("login")) or (cinfo.get("author") or {}).get("name", "?")
+              committer = ((c.get("committer") or {}).get("login")) or (cinfo.get("committer") or {}).get("name", "?")
+              msg = (cinfo.get("message") or "").splitlines()[0][:120]
+              lines.append(f"  {csha} | author={author} committer={committer} | {msg}")
+          if len(commits) > 15:
+              lines.append(f"  ... 共 {len(commits)} 条提交，仅展示前 15 条")
+
+          lines.append("")
+          lines.append("--- 变动的核心文件清单 ---")
+          if critical_files:
+              for f in critical_files[:60]:
+                  st = f.get("status", "?")
+                  fn = f.get("filename", "")
+                  add = f.get("additions", 0)
+                  dele = f.get("deletions", 0)
+                  prev = f.get("previous_filename")
+                  rename_hint = f" (from {prev})" if prev else ""
+                  lines.append(f"  [{st:8s}] {fn}{rename_hint} (+{add}/-{dele})")
+              if len(critical_files) > 60:
+                  lines.append(f"  ... 共 {len(critical_files)} 个核心文件，仅展示前 60 个")
+          else:
+              lines.append("  (本次手动演练提交未命中核心文件目录)")
+
+          lines.append("")
+          lines.append("提示：若该变更为本人或已知研发同事操作，直接忽略即可；若非预期变更，请立即查看上述对比链接并核查对应账号或 Deploy Key。")
+
+          report_path = Path("/tmp/critical_files_audit.log")
+          report_path.write_text("\n".join(lines), encoding="utf-8")
+          print("\n".join(lines))
+
+          summary = (
+              f"{actor} 推送至 master，改动 {len(critical_files)} 个核心文件{flag_text}"
+              if event == "push"
+              else f"{actor} 手动触发核心文件监控演练，检查到 {len(critical_files)} 个核心文件"
+          )
+
+          cmd = [
+              sys.executable,
+              "scripts/notify_workflow_failure.py",
+              "--level", "audit",
+              "--workflow", "核心代码变动监控 (watch-critical-files)",
+              "--summary", summary,
+              "--logs", str(report_path),
+          ]
+          if os.environ.get("INPUT_DRY_RUN", "").lower() == "true":
+              cmd.append("--dry-run")
+
+          raise SystemExit(subprocess.call(cmd))
+          PY

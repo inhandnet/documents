@@ -68,7 +68,7 @@ def resolve_recipients() -> list[str]:
     return []
 
 
-def collect_log_excerpt(log_paths: list[str], max_lines: int = 45) -> str:
+def collect_log_excerpt(log_paths: list[str], max_lines: int = 45, raw: bool = False) -> str:
     blocks: list[str] = []
     for p in log_paths:
         path = Path(p)
@@ -79,6 +79,10 @@ def collect_log_excerpt(log_paths: list[str], max_lines: int = 45) -> str:
         except OSError:
             continue
         if not lines:
+            continue
+        if raw:
+            excerpt = lines[:max_lines]
+            blocks.append("\n".join(excerpt))
             continue
         # Prioritize error/guard/fail/review lines, fallback to tail
         key_lines = [
@@ -122,7 +126,7 @@ def main() -> int:
     ap.add_argument("--workflow", required=True, help="Human-readable workflow title")
     ap.add_argument("--summary", default="", help="Optional one-line status summary")
     ap.add_argument("--logs", nargs="*", default=[], help="Log file paths to excerpt")
-    ap.add_argument("--level", choices=("error", "warn"), default="error", help="Alert level: error (default) or warn (review)")
+    ap.add_argument("--level", choices=("error", "warn", "audit"), default="error", help="Alert level: error (default), warn (review), or audit (security notice)")
     ap.add_argument("--dry-run", action="store_true", help="Print rendered email summary without sending")
     args = ap.parse_args()
 
@@ -137,7 +141,11 @@ def main() -> int:
     now_str = datetime.now(BJT).strftime("%Y-%m-%d %H:%M BJT")
 
     to_addrs = resolve_recipients()
-    excerpt = collect_log_excerpt(args.logs)
+    excerpt = collect_log_excerpt(
+        args.logs,
+        max_lines=120 if args.level == "audit" else 45,
+        raw=(args.level == "audit"),
+    )
 
     if args.level == "warn":
         subject = f"[待校验] {args.workflow} 已放行但需人工抽查 (#{run_num or '?'} @ {sha or '?'})"
@@ -145,6 +153,12 @@ def main() -> int:
         heading_color = "#9a6700"
         summary_label = "抽查概况"
         log_label = "待校验日志摘录"
+    elif args.level == "audit":
+        subject = f"[安全提醒] {args.workflow} (#{run_num or '?'} @ {sha or '?'})"
+        heading = "GitHub 仓库核心代码变动提醒"
+        heading_color = "#bc4c00"
+        summary_label = "变动概况"
+        log_label = "提交与核心文件变动清单"
     else:
         subject = f"[告警] {args.workflow} 执行失败 (#{run_num or '?'} @ {sha or '?'})"
         heading = "GitHub Actions 执行失败告警"

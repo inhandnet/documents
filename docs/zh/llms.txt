@@ -229,13 +229,14 @@
   - [附录B 性能参考](EC3320/Manuals/DSA%E6%89%8B%E5%86%8C/DSA%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.md#%E9%99%84%E5%BD%95b-%E6%80%A7%E8%83%BD%E5%8F%82%E8%80%83)
   - [附录C FAQ 常见问题解答](EC3320/Manuals/DSA%E6%89%8B%E5%86%8C/DSA%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.md#%E9%99%84%E5%BD%95c-faq-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E8%A7%A3%E7%AD%94)
   - [附录D 南向协议配置参考](EC3320/Manuals/DSA%E6%89%8B%E5%86%8C/DSA%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.md#%E9%99%84%E5%BD%95d-%E5%8D%97%E5%90%91%E5%8D%8F%E8%AE%AE%E9%85%8D%E7%BD%AE%E5%8F%82%E8%80%83)
-- [EC3000 快速安装手册](EC3320/Manuals/%E5%AE%89%E8%A3%85%E6%8C%87%E5%8D%97/EC3000%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85%E6%89%8B%E5%86%8C_V1.0.md): EC3320 安装指南 v1.0
-- [EC3320用户手册](EC3320/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/EC3320%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.md): EC3320 用户手册 v1.0 — EC3320系列边缘AI计算机搭载RK3588平台，平台NPU提供6 TOPS（INT8）算力，并可选配Hailo-8 AI加速模组，适用于边缘AI推理与计算场景。设备集成ARM Cortex-A76（4核）与Cortex-A55（4核）处…
+- [EC3320 快速安装手册](EC3320/Manuals/%E5%AE%89%E8%A3%85%E6%8C%87%E5%8D%97/EC3320%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85%E6%89%8B%E5%86%8C_V1.1.md): EC3320 安装指南 v1.1
+- [EC3320用户手册](EC3320/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/EC3320%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.1.md): EC3320 用户手册 v1.1 — EC3320系列边缘AI计算机搭载RK3588平台，平台NPU提供6 TOPS（INT8）算力，并可选配Hailo-8 AI加速模组，适用于边缘AI推理与计算场景。设备集成ARM Cortex-A76（4核）与Cortex-A55（4核）处…
 - [DSA API文档V1.0](EC3320/Developer%20Documentation/FlexAPI/DSAAPI%E6%96%87%E6%A1%A3V1.0.md): EC3320 FlexAPI v1.0
 - [EC系列API文档V1.0](EC3320/Developer%20Documentation/FlexAPI/EC%E7%B3%BB%E5%88%97API%E6%96%87%E6%A1%A3V1.0.md): EC3320 FlexAPI v1.0
 - [EC系列Linux软件用户手册V1.0](EC3320/Developer%20Documentation/FlexAPI/EC%E7%B3%BB%E5%88%97Linux%E8%BD%AF%E4%BB%B6%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8CV1.0.md): EC3320 FlexAPI v1.0 — 本用户手册适用于以下列出的Inhand基于Arm架构的边缘计算机，涵盖了适用于所有受支持型号的说明。有关配置高级设置的详细说明在手册的第3章和第4章中有介绍。在参考这些章节之前，确认您的计算机型号的硬件规格支持所涵盖的功能和配置。
 - [EC3320 规格书 v1.0](EC3320/Datasheets/%E9%80%9A%E7%94%A8/EC3320%E8%A7%84%E6%A0%BC%E4%B9%A6_V1.0.md): EC3320 规格书 v1.0 — EC3320 系列高性能 AI 边缘计算机
 - [EC3320 认证证书](EC3320/certifications.md): EC3320 已获认证清单（CE、EN18031、FCC、IC、PTCRB），含证书原件文件链接
+- [EC3000烧写指南](EC3320/Firmware%20Flashing/%E7%83%A7%E5%86%99%E6%8C%87%E5%8D%97/EC3000%E7%83%A7%E5%86%99%E6%8C%87%E5%8D%97.md): EC3320 烧写指南
 - [智能驾驶数据上云方案EC3320配置指导手册](EC3320/Use%20Cases/%E6%99%BA%E8%83%BD%E9%A9%BE%E9%A9%B6%E6%95%B0%E6%8D%AE%E4%B8%8A%E4%BA%91%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88/%E9%85%8D%E7%BD%AE%E6%96%87%E6%A1%A3.md): EC3320 智能驾驶数据上云解决方案 — EC3320是一款ARM架构的AI加速型边缘计算机，采用瑞芯微 RK3588 新一代旗舰级八核 64 位处理器，芯片自带 6TOPS 算力 NPU，搭载标准Linux 系统。EC3320接口包括3个千兆以太网端口、2HDMI、4DI、4DO…
 - [智能驾驶数据上云解决方案](EC3320/Use%20Cases/%E6%99%BA%E8%83%BD%E9%A9%BE%E9%A9%B6%E6%95%B0%E6%8D%AE%E4%B8%8A%E4%BA%91%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88/%E6%A1%88%E4%BE%8B%E6%89%8B%E5%86%8C.md): EC3320 智能驾驶数据上云解决方案
 - [电站数据采集智能分析解决方案](EC3320/Use%20Cases/%E7%94%B5%E7%AB%99%E6%95%B0%E6%8D%AE%E9%87%87%E9%9B%86%E6%99%BA%E8%83%BD%E5%88%86%E6%9E%90%E6%A1%88%E4%BE%8B/%E6%A1%88%E4%BE%8B%E6%89%8B%E5%86%8C.md): EC3320 电站数据采集智能分析案例

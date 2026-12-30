@@ -335,7 +335,23 @@
   - [Appendix E Troubleshooting](EC3320/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-e-troubleshooting)
   - [Appendix F Performance Test Data](EC3320/Manuals/DSA%20manual/dsa%20user-manual.md#appendix-f-performance-test-data)
   - [FAQ Frequently Asked Questions](EC3320/Manuals/DSA%20manual/dsa%20user-manual.md#faq-frequently-asked-questions)
-- [EC3000 Series AI Edge Computer User Manual](EC3320/Manuals/User%20manual/EC3320_User%20manual_V1.0.md): EC3320 User manual v1.0 — The EC3000 Series AI Edge Computer is an industrial computing platform based on the Rockchip RK3588 platform with Hailo-…
+- [EC3320 Quick Start Guide](EC3320/Manuals/Installation%20Guide/EC3320%20Quick%20Start%20Guide_V1.1.md): EC3320 Installation Guide v1.1
+- [EC3320 Series AI Edge Computer User Manual](EC3320/Manuals/User%20manual/EC3320_User%20manual_V1.1.md): EC3320 User manual v1.1 — The EC3320 Series AI Edge Computer is an industrial computing platform based on the Rockchip RK3588 platform with Hailo-…
+  - [Preface Information](EC3320/Manuals/User%20manual/EC3320_User%20manual_V1.1.md#preface-information)
+  - [Overview](EC3320/Manuals/User%20manual/EC3320_User%20manual_V1.1.md#overview)
+  - [Packing List](EC3320/Manuals/User%20manual/EC3320_User%20manual_V1.1.md#packing-list)
+  - [Appearance and Interfaces](EC3320/Manuals/User%20manual/EC3320_User%20manual_V1.1.md#appearance-and-interfaces)
+  - [LED Indicators](EC3320/Manuals/User%20manual/EC3320_User%20manual_V1.1.md#led-indicators)
+  - [Factory Reset](EC3320/Manuals/User%20manual/EC3320_User%20manual_V1.1.md#factory-reset)
+  - [Default Settings](EC3320/Manuals/User%20manual/EC3320_User%20manual_V1.1.md#default-settings)
+  - [2.1 Pre-installation Preparation](EC3320/Manuals/User%20manual/EC3320_User%20manual_V1.1.md#21-pre-installation-preparation)
+  - [2.2 Installation Guide](EC3320/Manuals/User%20manual/EC3320_User%20manual_V1.1.md#22-installation-guide)
+  - [2.3 Quick Check](EC3320/Manuals/User%20manual/EC3320_User%20manual_V1.1.md#23-quick-check)
+  - [Scenario 1: Connecting via HDMI](EC3320/Manuals/User%20manual/EC3320_User%20manual_V1.1.md#scenario-1-connecting-via-hdmi)
+  - [Scenario 2: Connecting via SSH](EC3320/Manuals/User%20manual/EC3320_User%20manual_V1.1.md#scenario-2-connecting-via-ssh)
+  - [Scenario 3: Configuring Ethernet Interface](EC3320/Manuals/User%20manual/EC3320_User%20manual_V1.1.md#scenario-3-configuring-ethernet-interface)
+  - [Scenario 4: Configuring Wi-Fi Connection](EC3320/Manuals/User%20manual/EC3320_User%20manual_V1.1.md#scenario-4-configuring-wi-fi-connection)
+  - [Scenario 5: Configuring Cellular Network](EC3320/Manuals/User%20manual/EC3320_User%20manual_V1.1.md#scenario-5-configuring-cellular-network)
 - [DSA API Documentation V1.0](EC3320/Developer%20Documentation/FlexAPI/DSAAPIDocumentationV1.0.md): EC3320 FlexAPI v1.0
   - [1 fast function API reference](EC3320/Developer%20Documentation/FlexAPI/DSAAPIDocumentationV1.0.md#1-fast-function-api-reference)
   - [Enter your python code.](EC3320/Developer%20Documentation/FlexAPI/DSAAPIDocumentationV1.0.md#enter-your-python-code)
@@ -354,6 +370,7 @@
 - [EC Series Linux Software User's Manual V1.0](EC3320/Developer%20Documentation/FlexAPI/ECSeriesLinuxSoftwareUser%27sManualV1.0.md): EC3320 FlexAPI v1.0 — This user manual is for the Inhand Arm-based edge computers listed below and covers instructions for all supported model…
 - [EC3320 Datasheet v1.0](EC3320/Datasheets/General/EC3320_Datasheet_V1.0.md): EC3320 Datasheet v1.0 — Embrace Edge AI, Empower Industrial Digitalization
 - [EC3320 Certifications](EC3320/certifications.md): EC3320 certification list (CE, EN18031, FCC, IC, PTCRB) with links to the original certificate files
+- [EC3000 Burning Guide](EC3320/Firmware%20Flashing/Flashing%20Guide/EC3000_Burning_Guide.md): EC3320 Flashing Guide
 - [Power Station Data Acquisition Intelligent Analysis Solution](EC3320/Use%20Cases/Power-Station-Data-Acquisition/case-manual.md): EC3320 Power-Station-Data-Acquisition
 
 ## EC3576-C

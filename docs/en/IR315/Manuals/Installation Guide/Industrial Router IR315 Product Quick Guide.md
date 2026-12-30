@@ -195,8 +195,7 @@ The IR315 provides one WAN/LAN1 port and one LAN port, both supporting 10/100Mbp
 ![](images/img_0eeff6d4.webp)
 
 #### 2.5.2 Power Supply
-
-The IR315 uses **12V DC** power. Please use the included power adapter. Pay attention to the voltage level to avoid over-voltage or under-voltage conditions.
+The IR315 comes standard with a 12V DC power adapter. Please use a power adapter within the 9~36V DC range. Pay attention to the voltage level to avoid over-voltage or under-voltage conditions.
 
 #### 2.5.6 Cellular SIM and Antennas
 

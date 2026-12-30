@@ -182,7 +182,7 @@ To restore the device to default settings using the reset button, follow these s
 
 | Item | Requirement |
 |------|-------------|
-| Power supply | 12V DC (using power adapter) or 9~36V DC |
+| Power supply | Standard 12V DC power adapter or other adapters compatible with 9~36V DC|
 | Operating temperature | -20℃～70℃ |
 | Storage temperature | -40℃～85℃ |
 | Relative humidity | 5%~95% (no condensation) |
@@ -1910,7 +1910,7 @@ This appendix provides troubleshooting guidance organized by symptom. Refer to t
 | Symptom | Possible Cause | Troubleshooting Steps | Reference Section |
 |---------|----------------|----------------------|-------------------|
 | Power LED is off | Protective fuse burned out | 1. Check if the protective fuse is burned out<br>2. Check the power supply voltage range and verify positive/negative polarity | [Power Supply](#21-power-supply) |
-| Power LED is off | Incorrect power connection | 1. Verify power supply is 12V DC<br>2. Check power terminal connections | [Power Supply](#21-power-supply) |
+| Power LED is off | Incorrect power connection | 1. Verify power supply is 12V DC or other adapters compliant with 9~36V DC<br>2. Check power terminal connections | [Power Supply](#21-power-supply) |
 | Device frequently auto-restarts | Module malfunction | 1. Verify module works normally<br>2. Check if SIM card is inserted<br>3. Verify SIM card data service is active<br>4. Check dialup parameters (APN, username, password)<br>5. Verify signal strength<br>6. Check power supply voltage stability | [Cellular Configuration](#411-cellular-configuration), [Installation Precautions](#22-installation) |
 
 ### A.2 Network Connection Issues

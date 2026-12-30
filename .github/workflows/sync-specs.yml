@@ -148,10 +148,28 @@ jobs:
           fi
           python auto-import/scripts/sync_standard_models.py "${ARGS[@]}" 2>&1 | tee /tmp/sync_models.log
 
-      - name: Check sync results
-        if: ${{ steps.sync_specs.outcome == 'failure' || steps.sync_models.outcome == 'failure' }}
+      - name: Sync package contents (shortcode meta)
+        id: sync_package
+        continue-on-error: true
+        env:
+          INPUT_MD_PATH: ${{ inputs.md_path }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          SEC_GATE_SKIP_FILE: /tmp/security_gate_skip.txt
         run: |
-          echo "::error::同步步骤存在失败（sync_specs=${{ steps.sync_specs.outcome }}, sync_models=${{ steps.sync_models.outcome }}），请查看上方日志"
+          set -o pipefail
+          ARGS=()
+          if [ -n "$INPUT_MD_PATH" ]; then
+            ARGS+=(--md-path "$INPUT_MD_PATH")
+          fi
+          if [ "$INPUT_DRY_RUN" = "true" ]; then
+            ARGS+=(--dry-run)
+          fi
+          python auto-import/scripts/sync_package_contents.py "${ARGS[@]}" 2>&1 | tee /tmp/sync_package.log
+
+      - name: Check sync results
+        if: ${{ steps.sync_specs.outcome == 'failure' || steps.sync_models.outcome == 'failure' || steps.sync_package.outcome == 'failure' }}
+        run: |
+          echo "::error::同步步骤存在失败（sync_specs=${{ steps.sync_specs.outcome }}, sync_models=${{ steps.sync_models.outcome }}, sync_package=${{ steps.sync_package.outcome }}），请查看上方日志"
           exit 1
 
       - name: Notify administrator for security review (non-blocking)
@@ -182,5 +200,5 @@ jobs:
         run: |
           python scripts/notify_workflow_failure.py \
             --workflow "官网规格与型号自动同步 (sync-specs)" \
-            --summary "security_gate=${{ steps.security_gate.outcome }}, sync_specs=${{ steps.sync_specs.outcome }}, sync_models=${{ steps.sync_models.outcome }}（可能存在安全守门拦截、WP 认证失败、护栏拦截或网络异常）" \
-            --logs /tmp/security_gate.log /tmp/sync_specs.log /tmp/sync_models.log
+            --summary "security_gate=${{ steps.security_gate.outcome }}, sync_specs=${{ steps.sync_specs.outcome }}, sync_models=${{ steps.sync_models.outcome }}, sync_package=${{ steps.sync_package.outcome }}（可能存在安全守门拦截、WP 认证失败、护栏拦截或网络异常）" \
+            --logs /tmp/security_gate.log /tmp/sync_specs.log /tmp/sync_models.log /tmp/sync_package.log

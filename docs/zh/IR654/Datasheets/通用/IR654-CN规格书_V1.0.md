@@ -456,37 +456,53 @@ IR654 由 InHand DeviceLive 云管理平台驱动，实现设备全生命周期�
 
 ## <span style="color: green;">10.1 型号说明</span>
 
-**Model code:** IR654-\<WMNN\>-\<WLAN/NA\>-\<S/IO\>-\<G/NA\>
+**Model code:** IR654-\<WMNN\>-\<WLAN/NA\>-S
 
 - \<WMNN\>：无线通讯类型（取值见 10.2 频段说明）
 - \<WLAN/NA\>：WLAN 表示支持 Wi‑Fi 6（AX3000），NA 表示不支持 Wi‑Fi
 - \<S\>：S 表示支持串口（1 × RS232 + 1 × RS485）
-- \<G/NA\>：G 表示支持 GNSS，NA 表示不支持 GNSS
 
-## <span style="color: green;">10.2 频段说明</span>
-
-
-| WMNN | 区域 | 蜂窝制式与频段 | 最大传输速率 |
-| -------- | ----------- | -------------- | -------------- |
-| CNNR | 中国 | 5G SA/NSA：n1/n3/n5/n8/n28A/n41/n77/n78/n79<br/>LTE FDD：B1/B3/B5/B8<br/>LTE TDD：B34/B38/B39/B40/B41<br/>WCDMA：B1/B5/B8 | SA：DL 2 Gbps / UL 1 Gbps<br/>NSA：DL 2.2 Gbps / UL 575 Mbps<br/>LTE：DL 600 Mbps / UL 150 Mbps |
+| <span style="font-size: 12px;">字段</span>        | <span style="font-size: 12px;">编码</span>                   | <span style="font-size: 12px;">描述</span>                   | <span style="font-size: 12px;">蜂窝速率</span>               |
+| ------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| <span style="font-size: 12px;">\<WMNN\></span>    | <span style="font-size: 12px;"><span style="white-space: nowrap;">CNNR</span></span> | <span style="font-size: 12px;">中国, 5G<br/>5G NR SA: n1/3/5/8/28A/41/77/78/79<br/>5G NR NSA: n41/78/79<br/>LTE FDD: B1/3/5/8<br/>LTE TDD: B34/38/39/40/41<br/>WCDMA: B1/5/8</span> | <span style="font-size: 12px;">SA: DL 2 Gbps / UL 1 Gbps<br/>NSA: DL 2.2 Gbps / UL 575 Mbps<br/>LTE: DL 600 Mbps / UL 150 Mbps</span> |
+| <span style="font-size: 12px;">\<WMNN\></span>    | <span style="font-size: 12px;"><span style="white-space: nowrap;">EN00</span></span> | <span style="font-size: 12px;">仅支持以太网和Wi-Fi</span>    | <span style="font-size: 12px;">-</span>                      |
+| <span style="font-size: 12px;">\<WLAN/NA\></span> | <span style="font-size: 12px;"><span style="white-space: nowrap;">WLAN</span></span> | <span style="font-size: 12px;">支持802.11 ax/ac/a/b/g/n，AX3000</span> | <span style="font-size: 12px;">-</span>                      |
+| <span style="font-size: 12px;">\<WLAN/NA\></span> | <span style="font-size: 12px;"><span style="white-space: nowrap;">NA</span></span> | <span style="font-size: 12px;">无Wi-Fi</span>                | <span style="font-size: 12px;">-</span>                      |
+| <span style="font-size: 12px;">S</span>           | <span style="font-size: 12px;"><span style="white-space: nowrap;">S</span></span> | <span style="font-size: 12px;">1 × RS-232 + 1 × RS-485</span> | <span style="font-size: 12px;">-</span>                      |
 
 > 注：表中速率为理论峰值速率，实际速率受运营商网络、信号覆盖与套餐限制；标 \* 频段的支持情况以最终认证结果为准。
 
-## <span style="color: green;">10.3 标准型号列表</span>
+## <span style="color: green;">10.2 标准型号列表</span>
 
 | 型号              | 蜂窝 | Wi-Fi | 串口 |
 | ----------------- | ---- | ----- | ---- |
 | IR654-CNNR-S      | ✓    | ✗     | ✓    |
 | IR654-CNNR-WLAN-S | ✓    | ✓     | ✓    |
+| IR654-EN00-WLAN-S | ✗    | ✓     | ✓    |
 
-## <span style="color: green;">10.4 包装清单</span>
+注：
 
-- IR654 路由器 × 1
-- 12 V / 2 A 电源适配器 × 1（插头类型按目标市场配置）
-- 1.5 m RJ45 网线 × 1
+1. ✓ 表示功能支持；✗ 表示功能不支持。
+2. 型号名称中会省略对应不支持功能的片段。例如，不具备Wi-Fi功能的型号会省略 <WLAN/NA> 这一片段。
+3. 各蜂窝版本对应的频段详细定义请参见 10.1 节。
+
+## <span style="color: green;">10.3 包装清单</span>
+
+#### 标准包装
+
+- IR654 工业路由器 x 1
+- 电源适配器 x 1
+- 5G 天线 ×4 或 4G 天线 x 1/2
+- Wi-Fi天线 x 2
+- 以太网线 x 1
+- DIN 导轨安装套件 x 1
 - 取卡针 x 1
-- 天线（按型号附带）
 
+#### 可选配件
+
+- 面板安装套件 x 1
+
+注：实际包装内容可能因订购型号或配置不同而有所差异。
 
 # <span style="color: green;">11. 可靠性标准与认证</span>
 
@@ -516,7 +532,7 @@ IR654 由 InHand DeviceLive 云管理平台驱动，实现设备全生命周期�
 
 | 认证类型 | 规格 |
 |----------|------|
-| **合规认证** | SRRC（进行中）、CTA（进行中） |
+| **合规认证** | SRRC\*、CTA\* |
 | **环保认证** | RoHS / REACH |
 
 注：*表示进行中。

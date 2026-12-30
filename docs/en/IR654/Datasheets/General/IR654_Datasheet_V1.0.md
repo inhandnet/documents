@@ -31,7 +31,7 @@
 
 # <span style="color: green;">1. Product Overview</span>
 
-The IR654 series is a high-performance 5G industrial-grade router independently developed by InHand Networks for industrial IoT scenarios. It provides high-bandwidth, highly reliable field network access for unattended sites across the power, energy, transportation, manufacturing, and healthcare industries. Integrating 5G cellular, dual-band Wi-Fi 6, and four Ethernet ports (including one 2.5 Gbps port), along with RS232/RS485 industrial serial ports, a single device handles field backhaul, local networking, and industrial device connectivity.
+The IR654 series is a high-performance 5G industrial-grade router independently developed by InHand Networks for industrial IoT scenarios. It provides high-bandwidth, highly reliable field network access for unattended sites across the power, energy, transportation, manufacturing, and healthcare industries. Integrating 5G cellular, dual-band Wi-Fi 6, and four Ethernet ports (including one 2.5 Gbps port), along with RS-232/RS-485 industrial serial ports, a single device handles field backhaul, local networking, and industrial device connectivity.
 
 Addressing the two top concerns of field operations — "services must never go down" and "no site visits required" — the IR654 provides a multi-layer self-healing mechanism composed of wired/cellular interface backup, dual-SIM intelligent switchover and failback, Link Quality Monitoring (LQM), and a hardware watchdog. The metal, fanless passive-cooling enclosure operates in the wide temperature range of ‑40 to 70 °C and passes EN 61000-4 series Level 3 EMC immunity tests, making it suitable for harsh industrial environments. The device also incorporates VPN encrypted tunnels, a stateful inspection firewall, granular access control, and O&M auditing capabilities to secure data both over public networks and on local access; it can connect to the DeviceLive device cloud platform for centralized management or be deployed fully standalone for isolated-network environments.
 
@@ -152,7 +152,7 @@ Once deployed, field devices often go years without inspection. The IR654 is eng
 - **Environmental Adaptability**: Operating temperature ‑40 to 70 °C, storage temperature ‑40 to 85 °C, relative humidity 5%–95% (non-condensing) — suitable for low outdoor temperatures in northern climates and high temperatures inside sealed cabinets in summer.
 - **Electromagnetic Compatibility**: In accordance with the EN 61000-4 series, immunity tests including electrostatic discharge, radiated RF electromagnetic fields, electrical fast transient/burst (EFT), surge, RF field-conducted disturbances, power-frequency magnetic fields, and oscillatory waves all reach Level 3 or higher (power-frequency magnetic field tested at 400 A/m, horizontal/vertical) — suited to strongly electromagnetically noisy environments such as substations and factory workshops.
 - **Mechanical Reliability**: Compliant with IEC 60068-2-6 (vibration), IEC 60068-2-27 (shock), and IEC 60068-2-32 (free fall: 75 cm with packaging, 1 m outer carton).
-- **Power and Installation**: DC 9–48 V wide-range input, 2-PIN industrial terminal block, with reverse-polarity and over-current protection to withstand field power fluctuations; IP30 rating, supporting DIN-rail and wall-mount installation.
+- **Power and Installation**: DC 9 ~ 48 V wide-range input, 2-PIN industrial terminal block, with reverse-polarity and over-current protection to withstand field power fluctuations; IP30 rating, supporting DIN-rail and wall-mount installation.
 - **Compact Dimensions**: 127 × 108.2 × 40.5 mm — ideal for dense deployment inside cabinets.
 
 > Core Value: Wide-temperature, fanless, EMI-resistant industrial hardware designed for long-term unattended operation — helping reduce hardware failure rates and on-site maintenance frequency.
@@ -179,12 +179,13 @@ When devices are spread across hundreds or thousands of sites, O&M cost becomes 
 | **5G Module** | 5G NR module, 3GPP Release 16 |
 | **SIM Card Slots** | Tray-style slots, 2 × Nano-SIM |
 | **Ethernet Ports** | 1 × 2.5 Gbps + 3 × 10/100/1000 Mbps RJ45 independently managed switch ports, WAN/LAN/VLAN support, 1.5 kV network isolation transformer protection; per-port configuration of speed (Auto/10/100/1000/2500), mode (Access/Trunk), PVID/VID |
-| **Serial Ports** | 1 × RS232 + 1 × RS485 (15 kV ESD protection) |
+| **Serial Ports** | 1 × RS-232 + 1 × RS-485 (15 kV ESD protection) |
 | **Wi-Fi** | Wi-Fi 6 (802.11ax), dual-band AX3000 (aggregate rate), 2.4 GHz 20 dBm / 5 GHz 20 dBm (conducted) |
-| **Cellular Antennas** | 4 × SMA connectors (5G cellular antennas) |
-| **Wi-Fi Antennas** | 2 × RP-SMA connectors |
+| **Cellular Antennas** | 4 × SMA connectors(for 5G cellular antennas) |
+| **Wi-Fi Antennas** | 2 × RP-SMA connectors(for Wi-Fi antennas) |
+| **GNSS Antennas** | 1 x SMA connector, supports active GNSS antenna |
 | **Power Supply** | DC 9–48 V, 2-PIN industrial terminal block, over-current and reverse-polarity protection |
-| **Power Consumption** | Standby: 370–480 mA @ 12 V; typical operating: 415–530 mA @ 12 V; peak: 530 mA @ 12 V (varies by configuration and load) |
+| **Power Consumption** | Standby: 370 ~ 480 mA @ 12 V; typical operating: 415 ~ 530 mA @ 12 V; peak: 530 mA @ 12 V (varies by configuration and load) |
 | **Reset Button** | 1 × pinhole reset button |
 | **Grounding Terminal** | Supported |
 | **LED Indicators** | SYS (system status) ×1, NET (network status) ×1, 2.4 GHz Wi-Fi ×1, 5 GHz Wi-Fi ×1, signal strength indicators ×3 |
@@ -455,48 +456,78 @@ The IR654 is powered by the InHand DeviceLive cloud management platform, enablin
 
 # <span style="color: green;">10. Ordering Information</span>
 
-## <span style="color: green;">10.1 Model Numbering</span>
+## <span style="color: green;">10.1 Model Rule</span>
 
 **Model code:** IR654-\<WMNN\>-\<WLAN/NA\>-\<S/IO\>-\<G/NA\>
 
-- \<WMNN\>: Wireless communication type (see 10.2 Band Description)
-- \<WLAN/NA\>: WLAN indicates Wi-Fi 6 (AX3000) support; NA indicates no Wi-Fi
-- \<S/IO\>: S indicates serial ports (1 × RS232 + 1 × RS485); IO indicates 4 digital I/O lines
+- \<WMNN\>: Cellular Type & Module
+- \<WLAN/NA\>: Wi-Fi option
+- \<S/IO\>: S indicates serial ports (1 × RS-232 + 1 × RS-485); IO indicates 4 digital I/O ports
 - \<G/NA\>: G indicates GNSS support; NA indicates no GNSS
 
-## <span style="color: green;">10.2 Band Description</span>
+<div style="font-size:11px">
 
+| Field       | Code | Description                                                  | Maximum Cellular Rates                                       |
+| ----------- | ---- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| <span style="white-space: nowrap;">\<WMNN\></span>    | <span style="white-space: nowrap;">GLNR</span> | Global, 5G<br/>5G NR SA: n1/2/3/5/7/8/12/13/14/18/20/25/26/28/29/30/38/40/41/48/66/70/71/75/76/77/78/79<br/>5G NR NSA: n1/2/3/5/7/8/12/14/20/25/28/30/38/40/41/48/66/71/77/78/79<br/>LTE FDD: B1/2/3/4/5/7/8/12/13/14/17/18/19/20/25/26/28/29/30/32/66/71<br/>LTE TDD: B34/38/39/40/41/42/43/48 <br/>WCDMA: B1/2/4/5/8/19 | SA: DL 2.4 Gbps / UL 900 Mbps<br/>NSA: DL 3.4 Gbps / UL 550 Mbps<br/>LTE: DL 1.6 Gbps / UL 200 Mbps |
+| <span style="white-space: nowrap;">\<WMNN\></span>    | <span style="white-space: nowrap;">EUNR</span> | Europe/APAC/Latin America, 5G<br>5G NR SA/NSA: n1/3/5/7/8/20/26/28/38/40/41/71/75*/76*/77/78/79<br/>LTE FDD: B1/3/5/7/8/18/19/20/26/28/32/71<br/>LTE TDD: B38/40/41/42/43<br/>WCDMA: B1/5/8 | SA: DL 4.67 Gbps / UL 1.25 Gbps<br/>NSA: DL 5.47 Gbps / UL 825 Mbps<br/>LTE: DL 1.6 Gbps / UL 200 Mbps |
+| <span style="white-space: nowrap;">\<WMNN\></span>    | <span style="white-space: nowrap;">EN00</span> | Only support Ethernet and Wi-Fi                              | -                                                            |
+| <span style="white-space: nowrap;">\<WLAN/NA\></span> | <span style="white-space: nowrap;">WLAN</span> | Supports 802.11 ax/ac/a/b/g/n, AX3000                        | -                                                            |
+| <span style="white-space: nowrap;">\<WLAN/NA\></span> | <span style="white-space: nowrap;">NA</span> | No Wi-Fi                                                     | -                                                            |
+| <span style="white-space: nowrap;">\<S/IO\></span>    | <span style="white-space: nowrap;">S</span> | 1 × RS-232 and 1 x RS-485                                    | -                                                            |
+| <span style="white-space: nowrap;">\<S/IO\></span>    | <span style="white-space: nowrap;">IO</span> | 4 x I/O                                                      | -                                                            |
+| <span style="white-space: nowrap;">\<G/NA\></span>    | <span style="white-space: nowrap;">G</span> | Supports GNSS                                                | -                                                            |
+| <span style="white-space: nowrap;">\<G/NA\></span>    | <span style="white-space: nowrap;">NA</span> | No GNSS                                                      | -                                                            |
 
-| WMNN | Region | Cellular Standards &amp; Bands | Maximum Data Rates |
-| -------- | ----------- | -------------- | -------------- |
-| GLNR | Global | 5G SA/NSA: n1/2/3/5/7/8/12/13/14/18/20/25/26/28/29/30/38/40/41/48/66/70/71/75/76/77/78/79<br/>LTE FDD: B1/2/3/4/5/7/8/12/13/14/17/18/19/20/25/26/28/29/30/32/66/71<br/>LTE TDD: B34/38/39/40/41/42/43/48<br/>WCDMA: B1/2/4/5/8/19 | SA: DL 2.4 Gbps / UL 900 Mbps<br/>NSA: DL 3.4 Gbps / UL 550 Mbps<br/>LTE: DL 1.6 Gbps / UL 200 Mbps |
-| EUNR | Europe, APAC, Latin America | 5G SA/NSA: n1/3/5/7/8/20/26/28/38/40/41/71/75*/76*/77/78/79<br/>LTE FDD: B1/3/5/7/8/18/19/20/26/28/32/71<br/>LTE TDD: B38/40/41/42/43<br/>WCDMA: B1/5/8 | SA: DL 4.67 Gbps / UL 1.25 Gbps<br/>NSA: DL 5.47 Gbps / UL 825 Mbps<br/>LTE: DL 1.6 Gbps / UL 200 Mbps |
+</div>
 
 > Note: Data rates shown are theoretical peak rates; actual rates depend on carrier network, signal coverage, and service plan. Bands marked with \* are subject to final certification results.
 
-## <span style="color: green;">10.3 Standard Model List</span>
+## <span style="color: green;">10.2 Model List</span>
 
-| Model | Cellular | Wi-Fi | Serial | I/O | GNSS |
-| ------------------- | ---- | ----- | ---- | ---- | ---- |
-| IR654-GLNR-S        | ✓    | ✓     | ✓    | ✗    | ✗    |
-| IR654-GLNR-IO       | ✓    | ✓     | ✗    | ✓    | ✗    |
-| IR654-GLNR-WLAN-S   | ✓    | ✓     | ✓    | ✗    | ✗    |
-| IR654-GLNR-WLAN-IO  | ✓    | ✓     | ✗    | ✓    | ✗    |
-| IR654-GLNR-WLAN-S-G | ✓    | ✓     | ✓    | ✗    | ✓    |
-| IR654-EUNR-S        | ✓    | ✓     | ✓    | ✗    | ✗    |
-| IR654-EUNR-IO       | ✓    | ✓     | ✗    | ✓    | ✗    |
-| IR654-EUNR-WLAN-S   | ✓    | ✓     | ✓    | ✗    | ✗    |
-| IR654-EUNR-WLAN-IO  | ✓    | ✓     | ✗    | ✓    | ✗    |
-| IR654-EUNR-WLAN-S-G | ✓    | ✓     | ✓    | ✗    | ✓    |
+<div style="font-size:11px">
+
+| Model | Region | Cellular | Wi-Fi | Serial | I/O | GNSS |
+| ------------------- | ---- | ----- | ---- | ---- | ---- | ---- |
+| <span style="white-space: nowrap;">IR654-GLNR-S</span>        | Global | ✓    | ✓     | ✓    | ✗    | ✗    |
+| <span style="white-space: nowrap;">IR654-GLNR-IO</span>       | Global | ✓    | ✓     | ✗    | ✓    | ✗    |
+| <span style="white-space: nowrap;">IR654-GLNR-WLAN-S</span>   | Global | ✓    | ✓     | ✓    | ✗    | ✗    |
+| <span style="white-space: nowrap;">IR654-GLNR-WLAN-IO</span>  | Global | ✓    | ✓     | ✗    | ✓    | ✗    |
+| <span style="white-space: nowrap;">IR654-GLNR-WLAN-S-G</span> | Global | ✓    | ✓     | ✓    | ✗    | ✓    |
+| <span style="white-space: nowrap;">IR654-EUNR-S</span>        | Europe/APAC/Latin America | ✓    | ✓     | ✓    | ✗    | ✗    |
+| <span style="white-space: nowrap;">IR654-EUNR-IO</span>       | Europe/APAC/Latin America | ✓    | ✓     | ✗    | ✓    | ✗    |
+| <span style="white-space: nowrap;">IR654-EUNR-WLAN-S</span>   | Europe/APAC/Latin America | ✓    | ✓     | ✓    | ✗    | ✗    |
+| <span style="white-space: nowrap;">IR654-EUNR-WLAN-IO</span>  | Europe/APAC/Latin America | ✓    | ✓     | ✗    | ✓    | ✗    |
+| <span style="white-space: nowrap;">IR654-EUNR-WLAN-S-G</span> | Europe/APAC/Latin America | ✓    | ✓     | ✓    | ✗    | ✓    |
+| <span style="white-space: nowrap;">IR654-EN00-WLAN-S</span> | Global | ✗ | ✓ | ✓ | ✗ | ✗ |
+
+</div>
+
+Note:
+
+1. ✓ = function supported; ✗ = function not supported.
+2. Segments corresponding to unsupported features are omitted from the model name. For example, the `<WLAN/NA>` segment is omitted for models without Wi‑Fi.
+3. Refer to Section 10.1 for detailed frequency band definition of each cellular variant.
+4. Models with GNSS are equipped with only one Wi‑Fi antenna.
 
 ## <span style="color: green;">10.4 Package Contents</span>
 
-- IR654 Router × 1
-- 12 V / 2 A Power Adapter × 1 (plug type configured per target market)
-- 1.5 m RJ45 Ethernet Cable × 1
-- SIM Eject Pin × 1
-- Antennas (included per model)
+**Standard package**
 
+- IR654 Industrial Router x 1
+- Power Supply x 1
+- 5G Antenna x 4
+- Wi-Fi Antenna x 2
+- GNSS Antenna x 1
+- Ethernet Cable x 1
+- DIN Rail Mounting kit x 1
+- SIM Eject Pin × 1
+
+Note: standard package contents vary by standard order codes.
+
+**Optional Accessories**
+
+- Panel Mounting kit x 1
 
 # <span style="color: green;">11. Reliability Standards and Certifications</span>
 

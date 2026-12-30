@@ -245,7 +245,7 @@ def _should_skip_path(rel_path: str) -> bool:
 def push_package_to_wp(ssm, site: str, product_id: int, parsed: dict, md_path: str) -> bool:
     cfg = ssm.SITES[site]
     url = f"{cfg['wp_url'].rstrip('/')}/wp-json/inhand-models/v1/sync-package"
-    headers = ssm.wp_auth_header(site)
+    headers = ssm._wp_headers(site)
     headers["Content-Type"] = "application/json"
 
     body = {
@@ -343,14 +343,15 @@ def main():
             log("缺少 sync_standard_models.py 无法定位产品并写入，退出。")
             sys.exit(1)
 
-        info = ssm.parse_file_path(norm)
+        info = ssm.parse_path(norm)
         if not info:
             log(f"路径不匹配 docs/{{zh|en}}/{{product}}/Datasheets/...，跳过: {norm}")
             continue
 
-        site = info["lang"]
+        site = info.get("site") or info.get("lang")
+        prod_name = info.get("product") or info.get("product_name")
         prod = ssm.find_product_by_name(
-            info["product"], site, md_content=text, subdir=info.get("subdir", ""), file_path=norm
+            prod_name, site, md_content=text, subdir=info.get("subdir", ""), file_path=norm
         )
         if not prod:
             log(f"未匹配到官网产品页，跳过: {norm}")

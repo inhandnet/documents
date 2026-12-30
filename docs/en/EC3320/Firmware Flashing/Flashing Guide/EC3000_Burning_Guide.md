@@ -96,7 +96,9 @@ Click Advanced Function, and then click EraseAll. After a complete erase, the de
 
 ### 4.2. Select the Firmware Image
 
-Click Upgrade Firmware, then click Firmware, and select `EC3000-BURN-*.img`.
+If the downloaded firmware package is a `.zip` archive, extract it first to obtain the `EC3000-BURN-*.img` file.
+
+Click Upgrade Firmware, then click Firmware, and select the extracted `EC3000-BURN-*.img`.
 
 <p align="center"><img src="./img/en/18-upgrade-firmware-tab.png" alt="Select the Firmware Image" width="100%"></p>
 

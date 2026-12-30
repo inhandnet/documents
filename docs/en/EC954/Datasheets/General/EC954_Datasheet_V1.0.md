@@ -182,7 +182,7 @@
   <tr><th>Model</th><th>Region</th><th>Cellular Type & Frequency Band</th></tr>
   <tr><td>EC954-LQA8-B</td><td>China</td><td>LTE Cat.4<br/>LTE-FDD B1/B3/B5/B8; LTE-TDD B34/B38/B39/B40/B41; WCDMA B1/B8; TD-SCDMA B34/B39; CDMA BC0; GSM 900/1800MHz</td></tr>
   <tr><td>EC954-NRQ1-B</td><td>China</td><td>5G NR<br/>NSA n78/n79; SA n1/n3/n5/n8/n28/n41/n77/n78/n79; LTE-FDD B1/B3/B5/B8; LTE-TDD B34/B38/B39/B40/B41; WCDMA B1/B8</td></tr>
-  <tr><td>EC954-FQ58-B</td><td>EMEA</td><td>LTE Cat.4<br/>LTE-FDD B1/B3/B7/B8/B20/B28A; LTE-TDD B38/B40/B41; WCDMA B1/B8; GSM B3/B8</td></tr>
+  <tr><td>EC954-FQ58-B</td><td>EMEA & APAC</td><td>LTE Cat.4<br/>LTE-FDD B1/B3/B7/B8/B20/B28A; LTE-TDD B38/B40/B41; WCDMA B1/B8; GSM B3/B8</td></tr>
   <tr><td>EC954-FQ38-B</td><td>North America</td><td>LTE Cat.4<br/>LTE-FDD B2/B4/B5/B12/B13/B14/B66/B71; WCDMA B2/B4/B5</td></tr>
   <tr><td>EC954-EN00-B</td><td>Global</td><td>No Cellular</td></tr>
 </table>

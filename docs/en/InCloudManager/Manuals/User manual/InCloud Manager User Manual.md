@@ -1469,7 +1469,7 @@ click "**Save**". If no notification users are set, the generated alarms will on
 
 3.  **SMS**: When an alert is triggered, an alert SMS will be sent to the configured notification users. Users need to bind their phone numbers to the platform.
 
-4.  **Webhook**: For details, please refer to the [Alert Webhook Integration Document](https://inhandnetworks.yuque.com/unup4w/ntla5f/rdhk86nvspqmhsp4).
+4.  **Webhook**: For details, please refer to the [Alert Webhook Integration Document](https://inhandnetworks.yuque.com/unup4w/ntla5f/ch8g7g8uynh5fwks?singleDoc#).
 
 ![](images/img_4dd70fcd.png)  
 

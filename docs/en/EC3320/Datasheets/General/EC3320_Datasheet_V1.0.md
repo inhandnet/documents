@@ -143,7 +143,6 @@
 | Docker Engine | 28.0.4 |
 | Docker Compose | 2.34.0 (command: `docker compose`) |
 | Image Architecture | linux/arm64 images only |
-| Data Directory | /userdata/docker |
 | <span style="color: green;">**Network Features**</span> |  |
 | Network Access | 5G NR / LTE Cat.6 (model-dependent), Ethernet |
 | <span style="color: green;">**Security**</span> |  |

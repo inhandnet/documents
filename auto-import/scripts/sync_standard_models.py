@@ -802,6 +802,9 @@ def _same_product_datasheets(old_doc: str, new_doc: str) -> bool:
     )
 
 
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
 def _repo_file_exists(rel_path: str) -> bool:
     """检查相对仓库根路径的文件当前是否仍存在于磁盘。"""
     p = rel_path.replace("\\", "/").strip().lstrip("./")

@@ -42,7 +42,7 @@
 | Technical Indicator | Specification |
 |------|---------------|
 | Open Platform | Linux with edge app/container management |
-| CPU | 4×Cortex-A76 + 4×Cortex-A55, up to 2.4GHz |
+| CPU | Rockchip RK3588, Octa-core ARM 4×Cortex-A76 + 4×Cortex-A55 @ up to 2.4 GHz |
 | GPU | Mali-G610 MC4 |
 | NPU | Up to 6 TOPS (INT8), Hailo expansion up to 26 TOPS |
 | Memory / Storage | 8GB LPDDR4X/ 64GB eMMC |
@@ -96,7 +96,7 @@
 | Category/Parameter | Specification |
 |--------------------------|------|
 | <span style="color: green;">**Hardware Platform**</span> |  |
-| CPU | Quad Cortex-A76 + Quad Cortex-A55, up to 2.4GHz |
+| CPU | Rockchip RK3588, Octa-core ARM 4×Cortex-A76 + 4×Cortex-A55 @ up to 2.4 GHz |
 | GPU |  Quad-core Mali-G610 MC4 high-performance GPU |
 | NPU | Up to 6 TOPS (INT8)<br/>Support INT4/INT8/lNT16 mixed operations and framework switching of TensorFlow / MXNet / PyTorch / Caffe |
 | RAM | 8GB LPDDR4X|
@@ -140,6 +140,10 @@
 | <span style="color: green;">**Operating System**</span> |  |
 | Operating System | Linux |
 | Docker | Supported |
+| Docker Engine | 28.0.4 |
+| Docker Compose | 2.34.0 (command: `docker compose`) |
+| Image Architecture | linux/arm64 images only |
+| Data Directory | /userdata/docker |
 | <span style="color: green;">**Network Features**</span> |  |
 | Network Access | 5G NR / LTE Cat.6 (model-dependent), Ethernet |
 | <span style="color: green;">**Security**</span> |  |
@@ -182,8 +186,8 @@
     <col style="width:10%;">
   </colgroup>
   <tr><th>Model</th><th>Region</th><th>Cellular Bands</th><th>Ethernet/Serial</th><th>GPS</th></tr>
-  <tr><td style="white-space: nowrap;">EC3320-NRQ3</td><td>Global</td><td>5G NR SA/NSA: n1/n2/n3/n5/n7/n8/n12/n20/n25/n28/n38/n40/n41/n48/n66/n71/n77/n78/n79<br/>LTE FDD: B1/B2/B3/B5/B7/B8/B12(B17)/B13/B14/B18/B19/B20/B25/B26/B28/B29/B30/B32/B66/B71<br/>LTE TDD: B34/B38/B39/B40/B41/B42/B48<br/>LAA: B46<br/>WCDMA: B1/B2/B3/B4/B5/B6/B8/B19</td><td>3×1000Mbps; 2×RS-232 + 2×RS-485</td><td>YES</td></tr>
-  <tr><td style="white-space: nowrap;">EC3320-FQ09</td><td>Global</td><td>4G Cat.6<br/>LTE FDD: B1/B2/B3/B4/B5/B7/B8/B12/B13/B14/B17/B18/B19/B20/B25/B26/B28/B29/B30/B32/B66/B71<br/>LTE TDD: B34/B38/B39/B40/B41/B42/B43/B46(LAA)/B48(CBRS)</td><td>3×1000Mbps; 2×RS-232 + 2×RS-485</td><td>YES</td></tr>
+  <tr><td style="white-space: nowrap;">EC3320-NRQ3</td><td>Global</td><td>Quectel RM520N-GL;<br/>5G NR SA/NSA: n1/n2/n3/n5/n7/n8/n12/n20/n25/n28/n38/n40/n41/n48/n66/n71/n77/n78/n79<br/>LTE FDD: B1/B2/B3/B5/B7/B8/B12(B17)/B13/B14/B18/B19/B20/B25/B26/B28/B29/B30/B32/B66/B71<br/>LTE TDD: B34/B38/B39/B40/B41/B42/B48<br/>LAA: B46<br/>WCDMA: B1/B2/B3/B4/B5/B6/B8/B19</td><td>3×1000Mbps; 2×RS-232 + 2×RS-485</td><td>YES</td></tr>
+  <tr><td style="white-space: nowrap;">EC3320-FQ09</td><td>Global</td><td>Quectel EM060K-GL;<br/>4G Cat.6<br/>LTE FDD: B1/B2/B3/B4/B5/B7/B8/B12/B13/B14/B17/B18/B19/B20/B25/B26/B28/B29/B30/B32/B66/B71<br/>LTE TDD: B34/B38/B39/B40/B41/B42/B43/B46(LAA)/B48(CBRS)</td><td>3×1000Mbps; 2×RS-232 + 2×RS-485</td><td>YES</td></tr>
   <tr><td style="white-space: nowrap;">EC3320-EN00</td><td>No Cellular</td><td>No Cellular</td><td>3×1000Mbps; 2×RS-232 + 2×RS-485</td><td>NO</td></tr>
 </table>
 

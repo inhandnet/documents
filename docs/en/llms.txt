@@ -1400,8 +1400,20 @@
 ## Mo 68A
 
 - [Mo 68A Hardware Reference Manual](Mo%2068A/Manuals/Installation%20Guide/Mo%2068A_Hardware_Reference_Manual_V1.0.md): Mo 68A Installation Guide v1.0 — This manual summarizes the Mo 68A system architecture, power and boot behavior, on-board peripheral interfaces, expansio…
-- [Mo 68A Quick Start Guide](Mo%2068A/Manuals/Installation%20Guide/Mo%2068A_Quick_Start_Guide_V1.0.md): Mo 68A Installation Guide v1.0
+- [Mo 68A Quick Start Guide {#getting-started}](Mo%2068A/Manuals/Installation%20Guide/Mo%2068A_Quick_Start_Guide_V1.0.md): Mo 68A Installation Guide v1.0
 - [Mo 68A User Guide](Mo%2068A/Manuals/User%20manual/Mo%2068A_User%20manual_V1.0.md): Mo 68A User manual v1.0 — Mo 68A is a single-board computer built around the TDA4VE / AM68A SoC (TI J721S2 family). It features dual Cortex-A72 ap…
+- [Mo 68A User Manual {#mo-68a}](Mo%2068A/Manuals/User%20manual/Mo%2068A%20AI%20Single%20Board%20Computer%20User%20Manual.md): Mo 68A User manual
+  - [Getting started with the Mo 68A {#getting-started}](Mo%2068A/Manuals/User%20manual/Mo%2068A%20AI%20Single%20Board%20Computer%20User%20Manual.md#getting-started-with-the-mo-68a-getting-started)
+  - [Mo OS — Mo 68A {#mo-os}](Mo%2068A/Manuals/User%20manual/Mo%2068A%20AI%20Single%20Board%20Computer%20User%20Manual.md#mo-os-mo-68a-mo-os)
+  - [System configuration — Mo 68A {#system-configuration}](Mo%2068A/Manuals/User%20manual/Mo%2068A%20AI%20Single%20Board%20Computer%20User%20Manual.md#system-configuration-mo-68a-system-configuration)
+  - [Application deployment — Mo 68A {#application-deployment}](Mo%2068A/Manuals/User%20manual/Mo%2068A%20AI%20Single%20Board%20Computer%20User%20Manual.md#application-deployment-mo-68a-application-deployment)
+  - [Application development — Mo 68A {#application-development}](Mo%2068A/Manuals/User%20manual/Mo%2068A%20AI%20Single%20Board%20Computer%20User%20Manual.md#application-development-mo-68a-application-development)
+  - [Hardware development — Mo 68A {#hardware-development}](Mo%2068A/Manuals/User%20manual/Mo%2068A%20AI%20Single%20Board%20Computer%20User%20Manual.md#hardware-development-mo-68a-hardware-development)
+  - [Compliance — Mo 68A {#compliance}](Mo%2068A/Manuals/User%20manual/Mo%2068A%20AI%20Single%20Board%20Computer%20User%20Manual.md#compliance-mo-68a-compliance)
+  - [Low-level development — Mo 68A {#low-level-development}](Mo%2068A/Manuals/User%20manual/Mo%2068A%20AI%20Single%20Board%20Computer%20User%20Manual.md#low-level-development-mo-68a-low-level-development)
+  - [Accessories {#accessories}](Mo%2068A/Manuals/User%20manual/Mo%2068A%20AI%20Single%20Board%20Computer%20User%20Manual.md#accessories-accessories)
+  - [FAQ — Mo 68A {#faq}](Mo%2068A/Manuals/User%20manual/Mo%2068A%20AI%20Single%20Board%20Computer%20User%20Manual.md#faq-mo-68a-faq)
+  - [Resource download — Mo 68A {#resource-download}](Mo%2068A/Manuals/User%20manual/Mo%2068A%20AI%20Single%20Board%20Computer%20User%20Manual.md#resource-download-mo-68a-resource-download)
 - [Mo 68A Datasheet v1.2](Mo%2068A/Datasheets/General/Mo%2068A_Datasheet_V1.2.md): Mo 68A Datasheet v1.2 — Embrace Edge AI, Empower Intelligent Vision
 - [Mo 68A Certifications](Mo%2068A/certifications.md): Mo 68A certification list (CE, FCC, IC) with links to the original certificate files
 - [Mo 68A Drawings](Mo%2068A/drawings.md): Mo 68A mechanical drawings (2D, 3D) with links to the original drawing files

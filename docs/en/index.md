@@ -813,7 +813,8 @@ hide:
         <li><a href="Mo%2068A/certifications.html" title="Mo 68A Certifications">Certifications</a></li>
         <li><a href="Mo%2068A/drawings.html" title="Mo 68A Drawings">Drawings</a></li>
         <li><a href="Mo%2068A/Manuals/Installation%20Guide/Mo%2068A_Hardware_Reference_Manual_V1.0.html" title="Mo 68A Hardware Reference Manual">Mo 68A Hardware Reference Manual</a></li>
-        <li><a href="Mo%2068A/Manuals/Installation%20Guide/Mo%2068A_Quick_Start_Guide_V1.0.html" title="Mo 68A Quick Start Guide">Mo 68A Quick Start Guide</a></li>
+        <li><a href="Mo%2068A/Manuals/Installation%20Guide/Mo%2068A_Quick_Start_Guide_V1.0.html" title="Mo 68A Quick Start Guide {#getting-started}">Mo 68A Quick Start Guide {#getting-started}</a></li>
+        <li><a href="Mo%2068A/Manuals/User%20manual/Mo%2068A%20AI%20Single%20Board%20Computer%20User%20Manual.html" title="Mo 68A User Manual {#mo-68a}">User manual</a></li>
         <li><a href="Mo%2068A/Manuals/User%20manual/Mo%2068A_User%20manual_V1.0.html" title="Mo 68A User Guide">User manual V1.0</a></li>
         </ul>
       </div>

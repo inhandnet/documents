@@ -11,6 +11,6 @@ description: "Mo 62A 结构图纸登记（2D、3D），含图纸原件文件链�
 
 | 类型 | 文件 | 原件 |
 |---|---|---|
-| 2D | Mo62A_2d_dxf_V1.1-20260504.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/Mo%2062A/Drawings/2D/Mo62A_2d_dxf_V1.1-20260504.zip) |
-| 2D | Mo62A_mechanical_drawing_V1.0-20260409.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/Mo%2062A/Drawings/2D/Mo62A_mechanical_drawing_V1.0-20260409.pdf) |
-| 3D | Mo62A_3d_model_V1.1-20261030.stp.zip | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/Mo%2062A/Drawings/3D/Mo62A_3d_model_V1.1-20261030.stp.zip) |
+| 2D | Mo62A_2d_dxf_V1.1-20260504.zip | [查看](https://www.inhand.com.cn/download/Mo62A_2d_dxf_V1.1-20260504.zip?doc=6b344c1512a49817a02864ae) |
+| 2D | Mo62A_mechanical_drawing_V1.0-20260409.pdf | [查看](https://www.inhand.com.cn/download/Mo62A_mechanical_drawing_V1.0-20260409.pdf?doc=6b344c1712a49817a02864af) |
+| 3D | Mo62A_3d_model_V1.1-20261030.stp.zip | [查看](https://www.inhand.com.cn/download/Mo62A_3d_model_V1.1-20261030.stp.zip?doc=6b344c1c12a49817a02864b0) |

@@ -11,5 +11,5 @@ description: "Core62L 结构图纸登记（2D），含图纸原件文件链接"
 
 | 类型 | 文件 | 原件 |
 |---|---|---|
-| 2D | Core62L_2d_dxf_V1.0-20261224.dxf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/Core62L/Drawings/2D/Core62L_2d_dxf_V1.0-20261224.dxf) |
-| 2D | Core62L_mechanical_drawing_V1.0-20261215.pdf | [查看](https://github.com/inhandnet/documents/blob/master/docs/zh/Core62L/Drawings/2D/Core62L_mechanical_drawing_V1.0-20261215.pdf) |
+| 2D | Core62L_2d_dxf_V1.0-20261224.dxf | [查看](https://www.inhand.com.cn/download/Core62L_2d_dxf_V1.0-20261224.dxf?doc=6b344c1012a49817a02864ac) |
+| 2D | Core62L_mechanical_drawing_V1.0-20261215.pdf | [查看](https://www.inhand.com.cn/download/Core62L_mechanical_drawing_V1.0-20261215.pdf?doc=6b344c1312a49817a02864ad) |

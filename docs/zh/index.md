@@ -677,7 +677,8 @@ hide:
         <li><a href="Mo%2068A/certifications.html" title="Mo 68A 认证证书">认证证书</a></li>
         <li><a href="Mo%2068A/drawings.html" title="Mo 68A 结构图纸">结构图纸</a></li>
         <li><a href="Mo%2068A/Manuals/%E5%AE%89%E8%A3%85%E6%8C%87%E5%8D%97/Mo%2068A_%E7%94%A8%E6%88%B7%E6%8C%87%E5%8D%97_V1.0.html" title="Mo 68A 用户指南">安装指南 V1.0</a></li>
-        <li><a href="Mo%2068A/Manuals/%E5%BF%AB%E9%80%9F%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/Mo%2068A_%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97_V1.0.html" title="Mo 68A 快速入门指南">快速用户手册 V1.0</a></li>
+        <li><a href="Mo%2068A/Manuals/%E5%BF%AB%E9%80%9F%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/Mo%2068A_%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97_V1.0.html" title="Mo 68A 快速入门 {#getting-started}">快速用户手册 V1.0</a></li>
+        <li><a href="Mo%2068A/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/MO%2068A%20AI%20%E5%8D%95%E6%9D%BF%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.html" title="Mo 68A 用户手册 {#mo-68a}">用户手册</a></li>
         <li><a href="Mo%2068A/Manuals/%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/Mo%2068A%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C_V1.0.html" title="Mo 68A 硬件参考手册">用户手册 V1.0</a></li>
         </ul>
       </div>

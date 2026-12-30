@@ -12,13 +12,13 @@
       ODU2002 5G Outdoor Unit
     </div>
     <div style="text-align: center;">
-      <div style="display: flex; flex-wrap: wrap; gap: 16px; ">
-        <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· 5G</div>
-        <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Cloud-Managed</div>
+      <div style="font-size: 0;">
+        <div style="display: inline-block; width: 200px; margin-right: 16px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· 5G</div>
+        <div style="display: inline-block; width: 200px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Cloud-Managed</div>
       </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 16px;margin-top:16px">
-        <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Outdoor IP67</div>
-        <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Link Backup</div>
+      <div style="font-size: 0; margin-top: 16px;">
+        <div style="display: inline-block; width: 200px; margin-right: 16px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Outdoor IP67</div>
+        <div style="display: inline-block; width: 200px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Link Backup</div>
       </div>
     </div>
   </div>
@@ -28,10 +28,10 @@
 
 # <span style="color: green;">1. Product Overview</span>
 
-**The ODU2002 is a 5G outdoor unit delivering high-speed cellular connectivity with up to 4.76 Gbps downlink and 1.25 Gbps uplink, supporting SA/NSA networks and LTE CAT 19 fallback. It provides reliable high-speed access in harsh outdoor environments.**
+**The ODU2002 is a 5G outdoor unit delivering high-speed cellular connectivity with up to 4.67 Gbps downlink and 1.25 Gbps uplink, supporting SA/NSA networks and LTE CAT 19 fallback. It provides reliable high-speed access in harsh outdoor environments.**
 
 **Features and Advantages:** 
-- **Unleash the Power of 5G:** Up to 4.76 Gbps DL / 1.25 Gbps UL, LTE CAT 19 fallback
+- **Unleash the Power of 5G:** Up to 4.67 Gbps DL / 1.25 Gbps UL, LTE CAT 19 fallback
 - **Worry-free Connectivity:** 5G/wired backup, cellular failover, dual-SIM switching, optional eSIM, fault self-recovery
 - **Harsh Outdoor Environments:** IP67 rating, wide temperature (-30 °C ~ +70 °C (-22 °F ~ +158 °F)), GPS, PoE power, wall/pole mounting
 - **Cloud-Managed:** InCloud Manager for zero-touch deployment, remote configuration, visualized monitoring
@@ -43,7 +43,7 @@
 
 |Technical Item|Specification|
 | --- | --- |
-| Cellular | 5G SA/NSA + LTE Cat19; up to 4.76 Gbps DL / 1.25 Gbps UL (5G); dual-SIM / optional eSIM |
+| Cellular | 5G SA/NSA + LTE Cat19; up to 4.67 Gbps DL / 1.25 Gbps UL (5G); dual-SIM / optional eSIM |
 | GNSS | GPS, GLONASS, Beidou, Galileo, QZSS |
 | Cloud Management | InCloud Manager |
 | VPN | IPsec, L2TP |
@@ -59,26 +59,24 @@
 
 # <span style="color: green;">2. Product Dimensions</span>
 
-<div style="display: flex; align-items: end; flex-wrap: wrap; justify-content: space-between; row-gap: 16px;">
-  <div style="width: 32%; flex-shrink: 0;">
+<div style="font-size: 0;">
+  <div style="display: inline-block; width: 32%; vertical-align: bottom;">
     <img src="三图/正视图.png" alt="Front View" style="width: 100%; max-height: 200px; object-fit: contain; display: block; margin: 0 auto;"/>
     <div style="width: 100%; text-align: center; font-size: 12px;">Front View</div>
-  </div>
-  <div style="width: 32%; flex-shrink: 0;">
+  </div><div style="display: inline-block; width: 32%; vertical-align: bottom;">
     <img src="images/media_1_15.png" alt="Interface" style="width: 100%; max-height: 200px; object-fit: contain; display: block; margin: 0 auto;"/>
     <div style="width: 100%; text-align: center; font-size: 12px;">Interface Dimensions</div>
-  </div>
-  <div style="width: 32%; flex-shrink: 0;">
+  </div><div style="display: inline-block; width: 32%; vertical-align: bottom;">
     <img src="三图/侧视图.png" alt="Side View" style="width: 100%; max-height: 200px; object-fit: contain; display: block; margin: 0 auto;"/>
     <div style="width: 100%; text-align: center; font-size: 12px;">Side View</div>
   </div>
-  <div style="width: 100%;">
-    <div>Note:</div>
-    <div>1. All dimensions are in millimeters (mm), with inches (in) in parentheses.</div>
-    <div>2. Dimensions (L × W × H): 360 × 220 × 72 mm (14.17 × 8.66 × 2.83 in).</div>
-    <div>3. All dimensions are approximate, <span style="font-weight: bold;">for reference only</span>.</div>
-    <div>4. Dimensions shown <span style="font-weight: bold;">shall not be used for production</span>.</div>
-  </div>
+</div>
+<div style="margin-top: 16px;">
+  <div>Note:</div>
+  <div>1. All dimensions are in millimeters (mm), with inches (in) in parentheses.</div>
+  <div>2. Dimensions (L × W × H): 360 × 220 × 72 mm (14.17 × 8.66 × 2.83 in).</div>
+  <div>3. All dimensions are approximate, <span style="font-weight: bold;">for reference only</span>.</div>
+  <div>4. Dimensions shown <span style="font-weight: bold;">shall not be used for production</span>.</div>
 </div>
 
 # <span style="color: green;">3. Hardware Specifications</span>
@@ -99,7 +97,7 @@
 | LED | System, Cellular, Signal, WAN, LAN |
 | Antenna | TNC-type; 6 × Sub-6, 1 × GNSS, 1 × Wi-Fi |
 | <span style="color: green;">**Cellular**</span> | |
-| Data Rate | 5G: 4.76 Gbps DL / 1.25 Gbps UL; 4G: 1.6 Gbps DL / 200 Mbps UL |
+| Data Rate | 5G: 4.67 Gbps DL / 1.25 Gbps UL; 4G: 1.6 Gbps DL / 200 Mbps UL |
 | 5G Antenna Freq. | 600–5000 MHz |
 | 5G Antenna Gain | 6.46 dBi |
 | <span style="color: green;">**Wi-Fi**</span> | |

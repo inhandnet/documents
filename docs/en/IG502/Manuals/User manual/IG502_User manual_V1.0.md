@@ -691,7 +691,7 @@ This page summarizes the gateway system status, system performance, system stora
 
 - **Performance and Storage**: Displays the current CPU, memory, Flash, MicroSD, and USB usage.
 
-<p align="center"><img src="images/img_ebd8b427.webp" alt="Overview page - system information"></p>
+<p align="center"><img src="images/IG502_系统信息_2.png" alt="Overview page - system information"></p>
 
 <p align="center"><strong>Figure 4-4 Overview Page - System Information</strong></p>
 

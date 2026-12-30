@@ -368,7 +368,7 @@
   - [Enter your python code.](EC3320/Developer%20Documentation/FlexAPI/DSAAPIDocumentationV1.0.md#enter-your-python-code)
 - [EC Series API Documentation V1.0](EC3320/Developer%20Documentation/FlexAPI/ECSeriesAPIDocumentationV1.0.md): EC3320 FlexAPI v1.0
 - [EC Series Linux Software User's Manual V1.0](EC3320/Developer%20Documentation/FlexAPI/ECSeriesLinuxSoftwareUser%27sManualV1.0.md): EC3320 FlexAPI v1.0 — This user manual is for the Inhand Arm-based edge computers listed below and covers instructions for all supported model…
-- [EC3320 Datasheet v1.0](EC3320/Datasheets/General/EC3320_Datasheet_V1.0.md): EC3320 Datasheet v1.0 — Embrace Edge AI, Empower Industrial Digitalization
+- [EC3320 Datasheet v1.1](EC3320/Datasheets/General/EC3320_Datasheet_V1.1.md): EC3320 Datasheet v1.1 — Embrace Edge AI, Empower Industrial Digitalization
 - [EC3320 Certifications](EC3320/certifications.md): EC3320 certification list (CE, EN18031, FCC, IC, PTCRB) with links to the original certificate files
 - [EC3000 Burning Guide](EC3320/Firmware%20Flashing/Flashing%20Guide/EC3000_Burning_Guide.md): EC3320 Flashing Guide
 - [Power Station Data Acquisition Intelligent Analysis Solution](EC3320/Use%20Cases/Power-Station-Data-Acquisition/case-manual.md): EC3320 Power-Station-Data-Acquisition

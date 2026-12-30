@@ -12,13 +12,13 @@
       InRouter315 Industrial Router
     </div>
     <div style="text-align: center;">
-      <div style="display: flex; flex-wrap: wrap; gap: 16px; ">
-        <div style="width: 300px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· 4G</div>
-        <div style="width: 300px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Wi-Fi</div>
+      <div style="font-size: 0;">
+        <div style="display: inline-block; width: 300px; margin-right: 16px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· 4G</div>
+        <div style="display: inline-block; width: 300px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Wi-Fi</div>
       </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 16px;margin-top:16px">
-        <div style="width: 300px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Cloud Management</div>
-        <div style="width: 300px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px; ">· Rich Industrial Interfaces</div>
+      <div style="font-size: 0; margin-top: 16px;">
+        <div style="display: inline-block; width: 300px; margin-right: 16px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Cloud Management</div>
+        <div style="display: inline-block; width: 300px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px; ">· Rich Industrial Interfaces</div>
       </div>
     </div>
   </div>
@@ -161,16 +161,14 @@ Suitable for atmospheric monitoring, water quality monitoring, noise monitoring,
 
 ## <span style="color: green;">5.1 Product Dimensions</span>
 
-<div style="display: flex; align-items: end; flex-wrap: wrap; justify-content: space-between;row-gap: 16px;">
-  <div style="width: 35%;">
+<div style="font-size: 0;">
+  <div style="display: inline-block; width: 35%; vertical-align: bottom;">
     <img src="images/prod_1.png" alt="Front View" />
     <div style="width: 100%; text-align: center; font-size: 12px;">Front View</div>
-  </div>
-  <div style="width: 25%;">
+  </div><div style="display: inline-block; width: 25%; vertical-align: bottom;">
     <img src="images/prod_2.png" alt="Interface View" />
     <div style="width: 100%; text-align: center; font-size: 12px;">Interface View</div>
-  </div>
-  <div style="width: 20%;">
+  </div><div style="display: inline-block; width: 20%; vertical-align: bottom;">
     <img src="images/prod_3.png" alt="Side View" />
     <div style="width: 100%; text-align: center; font-size: 12px;">Side View</div>
   </div>
@@ -244,7 +242,7 @@ Suitable for atmospheric monitoring, water quality monitoring, noise monitoring,
 
 | Parameter | Specification |
 |------|------|
-| Network Standard | GSM/GPRS/EDGE, UMTS/HSPA+/EVDO/TD-SCDMA, TDD LTE/FDD LTE, 5G NR (SA/NSA) |
+| Network Standard | GSM/GPRS/EDGE, UMTS/HSPA+/EVDO/TD-SCDMA, TDD LTE/FDD LTE |
 | SIM Card | Dual Nano-SIM, drawer-type slot |
 | Dialing Mode | PPP, QMI, ECM (depending on model) |
 | PDP Configuration | Supports IPv4/IPv4V6 |

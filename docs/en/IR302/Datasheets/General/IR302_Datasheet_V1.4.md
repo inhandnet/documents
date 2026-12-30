@@ -13,13 +13,13 @@
       IR302 Series
     </div>
     <div style="text-align: center;">
-      <div style="display: flex; flex-wrap: wrap; gap: 16px; ">
-        <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">Industrial-Grade</div>
-        <div style="width: 200px;background-color: rgb(76, 175, 80); color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">4G LTE / Wi-Fi</div>
+      <div style="font-size: 0;">
+        <div style="display: inline-block; width: 200px; margin-right: 16px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">Industrial-Grade</div>
+        <div style="display: inline-block; width: 200px; background-color: rgb(76, 175, 80); color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">4G LTE / Wi-Fi</div>
       </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 16px;margin-top:16px">
-        <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">VPN Security</div>
-        <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px; ">Smart O&M</div>
+      <div style="font-size: 0; margin-top: 16px;">
+        <div style="display: inline-block; width: 200px; margin-right: 16px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">VPN Security</div>
+        <div style="display: inline-block; width: 200px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px; ">Smart O&M</div>
       </div>
     </div>
   </div>
@@ -332,18 +332,18 @@ IR302 - [4G Module] - [Wi-Fi] - [IO/S] - [L]
 | Field | Code | Description |
 |-------|------|-------------|
 | 4G Module | LQ28 | China, LTE CAT4<br>FDD: B1/B3/B5/B8<br/>TDD: B34/B38/B39/B40/B41<br/>WCDMA: B1/B5/B8<br/>GSM/EDGE: B3/B8 |
-| | FQ58 | Europe/APAC, LTE CAT4<br>FDD: B1/B3/B7/B8/B20/B28A<br/>WCDMA: B1/B8<br/>GSM: B3/B8 |
-| | FQ58-L | Europe/APAC/Australia/Middle East/Africa, LTE CAT4<br/>FDD: B1/B3/B5/B7/B8/B20/B28<br/>TDD: B38/B40/B41<br/>WCDMA: B1/B5/B8 <br/>GSM/EDGE: B3/B8 |
-| | FQ38 | North America, LTE CAT4<br>FDD: B2/B4/B5/B12/B13/B14/B66/B71<br/>WCDMA: B2/B4/B5 |
-| | FQ33 | North America, LTE CAT1<br>FDD: B2/B4/B5/B12/B13/B25/B26<br/>WCDMA: B2/B4/B5 |
-| | FQ88 | Japan, LTE CAT4<br>FDD: B1/B3/B8/B18/B19/B26<br/>TDD: B41<br/>WCDMA: B1/B6/B8/B19 |
-| | EN00 | No cellular module (Ethernet + Wi-Fi only) |
-| | FQ68 | Latin America, LTE CAT4<br>FDD: B1/B2/B3/B4/B5/B7/B8/B28/B66<br/>TDD: B40<br/>WCDMA: B1/B2/B4/B5/B8<br/>GSM: B2/B3/B5/B8 |
+| 4G Module | FQ58 | Europe/APAC, LTE CAT4<br>FDD: B1/B3/B7/B8/B20/B28A<br/>WCDMA: B1/B8<br/>GSM: B3/B8 |
+| 4G Module | FQ58-L | Europe/APAC/Australia/Middle East/Africa, LTE CAT4<br/>FDD: B1/B3/B5/B7/B8/B20/B28<br/>TDD: B38/B40/B41<br/>WCDMA: B1/B5/B8 <br/>GSM/EDGE: B3/B8 |
+| 4G Module | FQ38 | North America, LTE CAT4<br>FDD: B2/B4/B5/B12/B13/B14/B66/B71<br/>WCDMA: B2/B4/B5 |
+| 4G Module | FQ33 | North America, LTE CAT1<br>FDD: B2/B4/B5/B12/B13/B25/B26<br/>WCDMA: B2/B4/B5 |
+| 4G Module | FQ88 | Japan, LTE CAT4<br>FDD: B1/B3/B8/B18/B19/B26<br/>TDD: B41<br/>WCDMA: B1/B6/B8/B19 |
+| 4G Module | FQ68 | Latin America, LTE CAT4<br>FDD: B1/B2/B3/B4/B5/B7/B8/B28/B66<br/>TDD: B40<br/>WCDMA: B1/B2/B4/B5/B8<br/>GSM: B2/B3/B5/B8 |
+| 4G Module | EN00 | Global, no cellular module, Ethernet + Wi-Fi only |
 | Wi-Fi | WLAN | Supports 802.11 b/g/n Wi-Fi |
-| | (blank) | No Wi-Fi function (omitted) |
+| Wi-Fi | (blank) | No Wi-Fi function (omitted) |
 | Serial/IO | S | 1×RS232 |
-| | IO | 2×IO |
-| | (blank) | No serial/IO (omitted) |
+| Serial/IO | IO | 2×IO |
+| Serial/IO | (blank) | No serial/IO (omitted) |
 
 ## <span style="color: green;">8.2 Standard Model List</span>
 
@@ -371,7 +371,7 @@ IR302 - [4G Module] - [Wi-Fi] - [IO/S] - [L]
 | IR302-FQ33-IO | ✓ | — | 2×IO | North America (LTE CAT1), no Wi-Fi |
 | IR302-FQ88-WLAN-S | ✓ | ✓ | 1×RS232 | Japan (LTE CAT4) |
 | IR302-FQ88-S | ✓ | — | 1×RS232 | Japan (LTE CAT4), no Wi-Fi |
-| IR302-EN00-WLAN | — | ✓ | — | No cellular module, Ethernet + Wi-Fi only |
+| IR302-EN00-WLAN | — | ✓ | — | Global, no cellular module, Ethernet + Wi-Fi only |
 | IR302-FQ68-WLAN-S | ✓ | ✓ | 1×RS232 | Latin America (LTE CAT4) |
 | IR302-FQ68-S | ✓ | — | 1×RS232 | Latin America (LTE CAT4), no Wi-Fi |
 
@@ -433,10 +433,10 @@ IR302 - [4G Module] - [Wi-Fi] - [IO/S] - [L]
 | Item | Indicator |
 |------|-----------|
 | **MTBF** | ≥ 100,000 hours (Telcordia SR-332 standard, 25°C environment) |
-| **Warranty Period** | 3 years |
+| **Warranty Period** | 1 year (China market), 3 years (other markets) |
 
 
-# <span style="color: green;">10. Contact Us</span>
+<h1 style="margin-top: 15px; margin-bottom: 16px;"><span style="color: green;">10. Contact Us</span></h1>
 
 - **Official Website:** [InHand Networks](https://www.inhand.com.cn)
 - **Copyright Notice:** © InHand Networks. All rights reserved.

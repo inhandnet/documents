@@ -12,13 +12,13 @@
       IR925 Industrial Router
     </div>
     <div style="text-align: center;">
-      <div style="display: flex; flex-wrap: wrap; gap: 16px; ">
-        <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· 5G</div>
-        <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Wi-Fi 6</div>
+      <div style="font-size: 0;">
+        <div style="display: inline-block; width: 200px; margin-right: 16px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· 5G</div>
+        <div style="display: inline-block; width: 200px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Wi-Fi 6</div>
       </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 16px;margin-top:16px">
-        <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Security</div>
-        <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px; ">· Cloud Management</div>
+      <div style="font-size: 0; margin-top: 16px;">
+        <div style="display: inline-block; width: 200px; margin-right: 16px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Security</div>
+        <div style="display: inline-block; width: 200px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px; ">· Cloud Management</div>
       </div>
     </div>
   </div>
@@ -54,17 +54,16 @@ The InRouter925 (IR925) series is an industrial-grade router designed by InHand 
 
 ## <span style="color: green;">Product Dimensions</span>
 
-<div style="display: flex; align-items: flex-start; flex-wrap: wrap; justify-content: space-between; row-gap: 16px;">
-  <div style="width: 32%;">
+<div style="font-size: 0;">
+  <div style="display: inline-block; width: 32%; vertical-align: top;">
     <img src="./四图/接口图.png" alt="正视图" width="100%" />
-  </div>
-  <div style="width: 34%;">
+  </div><div style="display: inline-block; width: 34%; vertical-align: top;">
     <img src="./四图/侧视图.png" alt="侧视图" width="100%" />
-  </div>
-  <div style="width: 34%;">
+  </div><div style="display: inline-block; width: 22%; vertical-align: top;">
     <img src="./四图/后视图.png" alt="后视图" width="100%" />
   </div>
 </div>
+
 
 
 **Notes:**
@@ -77,25 +76,9 @@ The InRouter925 (IR925) series is an industrial-grade router designed by InHand 
 
 # <span style="color: green;">2. System Architecture</span>
 
-## <span style="color: green;">Solution Components</span>
-
 The IR925 solution comprises the industrial router unit and external antennas, and interfaces with local monitoring systems and the DeviceLive cloud platform for on-site device connectivity and remote O&M.
 
 <img src="images/tp1.png" alt="System Architecture" style="width: 95%; display: block; margin: 12px auto;" />
-
-## <span style="color: green;">Deployment</span>
-
-Typical single-site standard configuration (subject to adjustment based on model and site requirements):
-
-| Component | Quantity | Description |
-|---|---|---|
-| IR925 Unit | 1 | DIN-rail or wall-mount, deployed in cabinet or field enclosure |
-| 5G Antennas | 4 | 4 × 5G antennas |
-| Wi-Fi Antennas | 2 | 2 × Wi-Fi antennas |
-| GNSS Antenna | 1 | 1 × GNSS antenna |
-| SIM Cards | 2 | Drawer-type slot, dual Nano-SIM support |
-| Power Supply | 1 | DC 9–48 V, 2-pin industrial terminal block, overcurrent and reverse-polarity protection |
-| Ethernet Ports | 5 | RJ45: 1 × 2.5GbE + 4 × 1GbE, WAN/LAN/VLAN configurable |
 
 ---
 
@@ -179,7 +162,7 @@ Typical single-site standard configuration (subject to adjustment based on model
 | **Multi-Rate Ethernet** | 1 × 2.5GbE + 4 × 1GbE to accommodate high-bandwidth field devices and multi-terminal access |
 | **Comprehensive Industrial Interfaces** | RS232/RS485, 4 × DIO, and relay output for seamless integration with industrial control systems and field devices |
 | **Wide Temperature & Voltage Range** | -40°C to +70°C operating temperature, DC 9–48 V power input for harsh industrial environments |
-| **Multi-SIM Support** | Dual Nano-SIM link switching with eSIM footprint reserved to enhance cellular connectivity availability |
+| **Multi-SIM Support** | Dual Nano-SIM link switching with optional eSIM to enhance cellular connectivity availability |
 | **TPM + Fanless Design** | Hardware TPM support; fanless passive cooling for long-term unattended operation |
 | **Flexible Mounting** | DIN-rail and wall-mount options for easy deployment in cabinets and enclosures |
 

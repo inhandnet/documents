@@ -12,13 +12,13 @@
       CR202-Lite Portable 4G Router
     </div>
     <div style="text-align: center;">
-      <div style="display: flex; flex-wrap: wrap; gap: 16px; ">
-        <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· 4G</div>
-        <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Wi-Fi</div>
+      <div style="font-size: 0;">
+        <div style="display: inline-block; width: 200px; margin-right: 16px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· 4G</div>
+        <div style="display: inline-block; width: 200px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Wi-Fi</div>
       </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 16px;margin-top:16px">
-        <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Built-in Battery</div>
-        <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px; ">· Cloud-Managed</div>
+      <div style="font-size: 0; margin-top: 16px;">
+        <div style="display: inline-block; width: 200px; margin-right: 16px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Built-in Battery</div>
+        <div style="display: inline-block; width: 200px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px; ">· Cloud-Managed</div>
       </div>
     </div>
   </div>
@@ -53,24 +53,23 @@
 | Power / Battery | USB-C 5 V / 2 A; optional 3000 mAh, up to 8 h |
 | Dimensions / Weight | 122 × 75 × 26.4 mm (4.80 × 2.95 × 1.04 in); 235 g (0.52 lb) |
 | Installation  | Desktop / wall; -10 °C ~ +50 °C (14 °F ~ +122 °F) op.; -20 °C ~ +60 °C (-4 °F ~ +140 °F) stg. |
-| Certification  | FCC, IC, PTCRB, Verizon, AT&T, FirstNet*, T-MOBILE, CE, UN38.3 |
+| Certification  | FCC, IC, PTCRB, Verizon, AT&T, FirstNet, T-MOBILE, CE, UN38.3 |
 
 
 # <span style="color: green;">2. Product Dimensions</span>
 
-<div style="display: flex; align-items: end; flex-wrap: wrap; justify-content: space-between; row-gap: 16px;">
-  <div style="width: 100%; flex-shrink: 0;">
+<div>
+  <div style="width: 100%;">
     <img src="三图/image.png" alt="Top View" style="width: 100%; max-height: 180px; object-fit: contain; display: block; margin: 0 auto;"/>
     <div style="width: 100%; text-align: center; font-size: 12px;"></div>
   </div>
-
-  <div style="width: 90%;">
-    <div>Note:</div>
-    <div>1. All dimensions are in millimeters (mm), with inches (in) in parentheses.</div>
-    <div>2. Dimensions (L × W × H): 122 × 75 × 26.4 mm (4.80 × 2.95 × 1.04 in) (excluding antenna).</div>
-    <div>3. All dimensions are approximate, <span style="font-weight: bold;">for reference only</span>.</div>
-    <div>4. Dimensions shown <span style="font-weight: bold;">shall not be used for production</span>.</div>
-  </div>
+</div>
+<div style="margin-top: 16px; width: 90%;">
+  <div>Note:</div>
+  <div>1. All dimensions are in millimeters (mm), with inches (in) in parentheses.</div>
+  <div>2. Dimensions (L × W × H): 122 × 75 × 26.4 mm (4.80 × 2.95 × 1.04 in) (excluding antenna).</div>
+  <div>3. All dimensions are approximate, <span style="font-weight: bold;">for reference only</span>.</div>
+  <div>4. Dimensions shown <span style="font-weight: bold;">shall not be used for production</span>.</div>
 </div>
 
 
@@ -85,7 +84,7 @@
 | <span style="color: green;">**Interfaces**</span> | |
 | Cellular | 4G LTE Cat.4/Cat.6; Cat.6: 300 Mbps DL / 50 Mbps UL |
 | Ethernet | 2 × 10/100 Mbps, WAN/LAN switchable, dual-LAN |
-| SIM | 1 × Nano-SIM, 1 × eSIM optional |
+| SIM Slot | 1 × Nano-SIM |
 | Reset | Reset button |
 | ON/OFF | ON/OFF button |
 | Antenna | 2 × external 4G cellular antennas, 2 × internal Wi-Fi antennas |
@@ -110,7 +109,7 @@
 | Storage Temperature | -20 °C ~ +60 °C (-4 °F ~ +140 °F) |
 | Protection | IP30 |
 | <span style="color: green;">**Certification**</span> | |
-| Certification | FCC, IC, PTCRB, Verizon, AT&T, FirstNet*, T-MOBILE, CE, UN38.3 |
+| Certification | FCC, IC, PTCRB, Verizon, AT&T, FirstNet, T-MOBILE, CE, UN38.3 |
 | Warranty | 3 years (Battery: 1 year) |
 
 

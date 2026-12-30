@@ -12,13 +12,13 @@
       CR202-Lite 系列蜂窝路由器
     </div>
     <div style="text-align: center;">
-      <div style="display: flex; flex-wrap: wrap; gap: 16px; ">
-        <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· 4G</div>
-        <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Wi-Fi</div>
+      <div style="font-size: 0;">
+        <div style="display: inline-block; width: 200px; margin-right: 16px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· 4G</div>
+        <div style="display: inline-block; width: 200px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Wi-Fi</div>
       </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 16px;margin-top:16px">
-        <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· 内置电池</div>
-        <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px; ">· 云管理</div>
+      <div style="font-size: 0; margin-top: 16px;">
+        <div style="display: inline-block; width: 200px; margin-right: 16px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· 内置电池</div>
+        <div style="display: inline-block; width: 200px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px; ">· 云管理</div>
       </div>
     </div>
   </div>
@@ -47,38 +47,36 @@
 | 蜂窝网络 | 4G LTE CAT4（下行 150 Mbps / 上行 50 Mbps） |
 | 云管理 | Device Manager |
 | Wi-Fi | 2.4 GHz，802.11 b/g/n，300 Mbps，AP/STA |
-| 网络与安全 | NAT、静态路由、APN/PPPoE/DHCP；SPI 防火墙、ACL |
+| <span style="white-space: nowrap;">网络与安全</span> | NAT、静态路由、APN/PPPoE/DHCP；SPI 防火墙、ACL |
 | 接入能力 | 32 台终端 |
 | 有线 / SIM | 1 × WAN（可切 LAN）+ 1 × LAN，10/100 Mbps；Nano SIM 或 eSIM |
 | 供电 / 电池 | TYPE-C 5 V / 2 A；可选 3000 mAh，约 8 h |
 | 尺寸 / 重量 | 122 × 75 × 26.4 mm；235 g |
 | 温度 / 防护 | 工作 -10 °C ~ +50 °C；存储 -20 °C ~ +60 °C；IP30 |
-| 认证 | FCC、IC、PTCRB、Verizon、AT&T*、T-MOBILE*、CE*、UN38.3 |
+| 认证 | FCC、IC、PTCRB、Verizon、AT&T、T-MOBILE、FirstNet、CE、UN38.3 |
 
 <div style="page-break-after: always;"></div>
 
 ## <span style="color: green;">2. 产品尺寸</span>
 
-<div style="display: flex; align-items: end; flex-wrap: wrap; justify-content: space-between; row-gap: 16px;">
-  <div style="width: 32%; flex-shrink: 0;">
+<div style="font-size: 0;">
+  <div style="display: inline-block; width: 32%; vertical-align: bottom;">
     <img src="images/media_1_0.png" alt="正视图" style="width: 100%; display: block; margin: 0 auto;"/>
     <div style="width: 100%; text-align: center; font-size: 12px;">正视图</div>
-  </div>
-  <div style="width: 32%; flex-shrink: 0;">
+  </div><div style="display: inline-block; width: 32%; vertical-align: bottom;">
     <img src="images/media_1_1.png" alt="接口图" style="width: 50%; display: block; margin: 0 auto;"/>
     <div style="width: 100%; text-align: center; font-size: 12px;">接口图</div>
-  </div>
-  <div style="width: 32%; flex-shrink: 0;">
+  </div><div style="display: inline-block; width: 32%; vertical-align: bottom;">
     <img src="images/media_1_2.png" alt="侧视图" style="width: 100%; display: block; margin: 0 auto;"/>
     <div style="width: 100%; text-align: center; font-size: 12px;">侧视图</div>
   </div>
-  <div style="width: 90%;">
-    <div>注意：</div>
-    <div>1. 所有尺寸单位为毫米（mm）。</div>
-    <div>2. 尺寸（长 × 宽 × 高）：122 × 75 × 26.4 mm（不含天线）。</div>
-    <div>3. 所有尺寸均为近似值，<span style="font-weight: bold;">仅供参考</span>。</div>
-    <div>4. 图示尺寸<span style="font-weight: bold;">不得用于生产加工</span>。</div>
-  </div>
+</div>
+<div style="margin-top: 16px; width: 90%;">
+  <div>注意：</div>
+  <div>1. 所有尺寸单位为毫米（mm）。</div>
+  <div>2. 尺寸（长 × 宽 × 高）：122 × 75 × 26.4 mm（不含天线）。</div>
+  <div>3. 所有尺寸均为近似值，<span style="font-weight: bold;">仅供参考</span>。</div>
+  <div>4. 图示尺寸<span style="font-weight: bold;">不得用于生产加工</span>。</div>
 </div>
 
 
@@ -92,7 +90,7 @@
 | <span style="color: green;">**接口**</span> | |
 | 蜂窝 | 4G LTE CAT4，150 Mbps 下行 / 50 Mbps 上行 |
 | 以太网端口 | 1 × WAN（可切换为 LAN）+ 1 × LAN，2 × 10/100 Mbps |
-| SIM 卡座 | 1 × Nano SIM 或 1 × eSIM |
+| SIM 卡座 | 1 × Nano SIM |
 | 天线接头 | 1 × 外置 4G 蜂窝天线，2 × 内置 Wi-Fi 天线 |
 | 复位按键 | 针孔式复位按键 |
 | 开关按键 | 1 × 开关按键 |
@@ -118,7 +116,7 @@
 | 存储温度 | -20 °C ~ +60 °C |
 | 防护等级 | IP30 |
 | <span style="color: green;">**认证**</span> | |
-| 认证 | FCC、IC、PTCRB、Verizon、AT&amp;T*、T-MOBILE*、CE*、UN38.3 |
+| 认证 | FCC、IC、PTCRB、Verizon、AT&amp;T、T-MOBILE、FirstNet、CE、UN38.3 |
 | 保修期 | 1 年 |
 
 
@@ -179,10 +177,12 @@ WLAN：Wi-Fi
     <col style="width:48%;">
   </colgroup>
   <tr><th>型号</th><th>区域</th><th>规格说明</th></tr>
-  <tr><td style="white-space: nowrap;">CR202-CNC4-WLAN-&lt;B/NA&gt;-&lt;E/NA&gt;-Lite</td><td>中国</td><td>LTE-FDD B1/B3/B5/B8；LTE-TDD B34/B38/B39/B40/B41；WCDMA B1/B5/B8；GSM/EDGE B3/B8；WLAN Wi-Fi；B 带电池，NA 无电池；E 仅 eSIM，NA 仅外置 Nano SIM</td></tr>
+  <tr><td style="white-space: nowrap;">CR202-CNC4-WLAN-&lt;B/NA&gt;-Lite</td><td>中国</td><td>LTE-FDD B1/B3/B5/B8；LTE-TDD B34/B38/B39/B40/B41；WCDMA B1/B5/B8；GSM/EDGE B3/B8；WLAN Wi-Fi；B 带电池，NA 无电池；仅支持外置 Nano SIM</td></tr>
+  <tr><td style="white-space: nowrap;">CR202-CNC4-WLAN-&lt;B/NA&gt;-E-Lite</td><td>中国</td><td>LTE-FDD B1/B3/B5/B8；LTE-TDD B34/B38/B39/B40/B41；WCDMA B1/B5/B8；GSM/EDGE B3/B8；WLAN Wi-Fi；B 带电池，NA 无电池；支持eSIM</td></tr>
   <tr><td style="white-space: nowrap;">CR202-EUC4-WLAN-&lt;B/NA&gt;-Lite</td><td>欧洲/亚太</td><td>LTE-FDD B1/B3/B5/B7/B8/B20/B28；LTE-TDD B38/B40/B41；WCDMA B1/B5/B8；GSM/EDGE B3/B8；WLAN Wi-Fi；B 带电池，NA 无电池；仅支持外置 Nano SIM</td></tr>
   <tr><td style="white-space: nowrap;">CR202-NAC6-WLAN-&lt;B/NA&gt;-Lite</td><td>北美</td><td>LTE-FDD B2/B4/B5/B7/B12/B13/B14/B25/B26/B29/B30/B66/B71；LTE-TDD B41/B48；WLAN Wi-Fi；B 带电池，NA 无电池；支持 eSIM 和外置 Nano SIM</td></tr>
 </table>
+
 **示例：** CR202-CNC4-WLAN-B-E-Lite 表示 CR202-Lite 系列无线路由器，支持 FDD、TDD、WCDMA 和 GSM/EDGE 网络，支持 Wi-Fi AP & Client 模式，带电池，内部集成 eSIM 卡，激活可用。
 
 <div style="page-break-after: always;"></div>

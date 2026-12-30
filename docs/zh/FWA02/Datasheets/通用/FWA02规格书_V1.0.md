@@ -12,13 +12,13 @@
       FWA02 5G 路由器
     </div>
     <div style="text-align: center;">
-      <div style="display: flex; flex-wrap: wrap; gap: 16px; ">
-        <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· 5G</div>
-        <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Wi-Fi 6</div>
+      <div style="font-size: 0;">
+        <div style="display: inline-block; width: 200px; margin-right: 16px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· 5G</div>
+        <div style="display: inline-block; width: 200px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Wi-Fi 6</div>
       </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 16px;margin-top:16px">
-        <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· 云管理</div>
-        <div style="width: 200px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px; ">· 外置天线</div>
+      <div style="font-size: 0; margin-top: 16px;">
+        <div style="display: inline-block; width: 200px; margin-right: 16px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· 云管理</div>
+        <div style="display: inline-block; width: 200px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px; ">· 外置天线</div>
       </div>
     </div>
   </div>
@@ -32,7 +32,7 @@
 
 
 **产品特点：** 
-- **极速 5G：** 下行 4.76 Gbps、上行 1.25 Gbps，兼容 LTE Cat 19，5G/4G 环境均可高速接入
+- **极速 5G：** 下行 4.67 Gbps、上行 1.25 Gbps，兼容 LTE Cat 19，5G/4G 环境均可高速接入
 - **持久在线：** 5G/有线链路备份、蜂窝故障转移、双 SIM 自动切换，可选 eSIM
 - **安全可靠：** 多维度防火墙、VPN 组网、访问控制、Wi-Fi 认证，有效解决网络安全隐患
 - **云管一体：** 小星云管家零接触部署、可视化监控、集中管理，规模化部署分布式站点
@@ -44,13 +44,13 @@
 
 |技术指标|规格|
 | --- | --- |
-| 蜂窝网络 | 5G SA/NSA、LTE Cat 19；5G 下行/上行 4.76 / 1.25 Gbps |
+| 蜂窝网络 | 5G SA/NSA、LTE Cat 19；5G 下行/上行 4.67 / 1.25 Gbps |
 | 云管理 | 小星云管家 |
 | VPN | IPSec、L2TP |
 | 网络特性 | IPv4/IPv6、VLAN、DHCP、DNS/DDNS、策略路由、链路备份 |
 | Wi-Fi | Wi-Fi 6，2.4/5.8 GHz，3600 Mbps |
 | 安全 | 防火墙、端口映射/转发、MAC 过滤、Wi-Fi 认证 |
-| 以太网 / SIM | 2 × 2.5 GbE（WAN/LAN）；1 × eSIM + 2 × Nano（热插拔） |
+| 以太网 / SIM | 2 × 2.5 GbE（WAN/LAN）；2 × Nano（热插拔） |
 | 尺寸 / 重量 | 236 × 172.5 × 58.5 mm；1 kg |
 | 供电 / 功耗 | 12 V / 2 A DC；≤ 15 W |
 | 环境 / 认证 | -10 °C ~ +50 °C；IP20；FCC、IC、PTCRB、Verizon、T-Mobile、CE；质保 3 年 |
@@ -60,26 +60,24 @@
 
 # <span style="color: green;">2. 产品尺寸</span>
 
-<div style="display: flex; align-items: end; flex-wrap: wrap; justify-content: space-between; row-gap: 16px;">
-  <div style="width: 45%; flex-shrink: 0;">
+<div style="font-size: 0;">
+  <div style="display: inline-block; width: 45%; vertical-align: bottom;">
     <img src="四图/正视图.png" alt="正视图" style="width: 100%; max-height: 160px; object-fit: contain; display: block; margin: 0 auto;"/>
     <div style="width: 100%; text-align: center; font-size: 11px;">正视图</div>
-  </div>
-  <div style="width: 45%; flex-shrink: 0;">
+  </div><div style="display: inline-block; width: 45%; vertical-align: bottom;">
     <img src="四图/接口图.png" alt="接口图" style="width: 100%; max-height: 160px; object-fit: contain; display: block; margin: 0 auto;"/>
     <div style="width: 100%; text-align: center; font-size: 11px;">接口图</div>
-  </div>
-  <div style="width: 45%; flex-shrink: 0;">
+  </div><div style="display: inline-block; width: 45%; vertical-align: bottom;">
     <img src="四图/侧视图.png" alt="侧视图" style="width: 100%; max-height: 160px; object-fit: contain; display: block; margin: 0 auto;"/>
     <div style="width: 100%; text-align: center; font-size: 11px;">侧视图</div>
   </div>
-  <div style="width: 45%;">
-    <div>注意：</div>
-    <div>1. 所有尺寸单位为毫米（mm）。</div>
-    <div>2. 尺寸（长 × 宽 × 高）：236 × 172.5 × 58.5 mm。</div>
-    <div>3. 所有尺寸均为近似值，<span style="font-weight: bold;">仅供参考</span>。</div>
-    <div>4. 图示尺寸<span style="font-weight: bold;">不得用于生产加工</span>。</div>
-  </div>
+</div>
+<div style="margin-top: 16px; width: 45%;">
+  <div>注意：</div>
+  <div>1. 所有尺寸单位为毫米（mm）。</div>
+  <div>2. 尺寸（长 × 宽 × 高）：236 × 172.5 × 58.5 mm。</div>
+  <div>3. 所有尺寸均为近似值，<span style="font-weight: bold;">仅供参考</span>。</div>
+  <div>4. 图示尺寸<span style="font-weight: bold;">不得用于生产加工</span>。</div>
 </div>
 
 <div style="margin-top: 32px;"></div>
@@ -93,15 +91,15 @@
 | 防火墙吞吐量 | 2 Gbps |
 | 推荐用户数 | 220（128 个 Wi-Fi 客户端） |
 | <span style="color: green;">**接口**</span> | |
-| 以太网 | 2 × 2.5 GbE RJ45，支持 WAN/LAN 切换，双 WAN |
+| 以太网 | 2 × 2.5 GbE RJ45，支持1 x WAN + 1 x LAN或2 x LAN |
 | USB | 1 × Type-C，USB 2.0，支持主/从模式 |
-| SIM 卡 | 1 × eSIM，2 × Nano SIM，支持热插拔 |
+| SIM 卡 | 2 × Nano SIM，支持热插拔 |
 | 复位 | 硬件 Reset 按钮 |
 | 电源开关 | 1 × 船型电源开关 |
 | 信号灯 | System, Cellular, Signal, WAN, LAN, Wi-Fi |
 | 天线 | 6 × 外置 Sub-6 天线，4 × 内置 Wi-Fi 天线（NATM 型号：4 × 外置 Sub-6 天线） |
 | <span style="color: green;">**蜂窝**</span> | |
-| 蜂窝速率 | 5G SA/NSA：4.76 Gbps (DL) / 1.25 Gbps (UL)；4G CAT19：1.6 Gbps (DL) / 200 Mbps (UL) |
+| 蜂窝速率 | 5G SA/NSA：4.67 Gbps (DL) / 1.25 Gbps (UL)；4G CAT19：1.6 Gbps (DL) / 200 Mbps (UL) |
 | 蜂窝频段 | 617–5925 MHz |
 | 天线增益 | 617–894 MHz：2 dBi；1700–5000 MHz：4.11 dBi |
 | <span style="color: green;">**Wi-Fi**</span> | |

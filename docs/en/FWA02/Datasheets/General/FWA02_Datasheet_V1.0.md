@@ -12,13 +12,13 @@
       FWA02 5G Router
     </div>
     <div style="text-align: center;">
-      <div style="display: flex; flex-wrap: wrap; gap: 16px; ">
-        <div style="width: 250px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· 5G</div>
-        <div style="width: 250px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Wi-Fi 6</div>
+      <div style="font-size: 0;">
+        <div style="display: inline-block; width: 250px; margin-right: 16px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· 5G</div>
+        <div style="display: inline-block; width: 250px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Wi-Fi 6</div>
       </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 16px;margin-top:16px">
-        <div style="width: 250px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Cloud-Managed</div>
-        <div style="width: 250px;background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px; ">· External Antennas</div>
+      <div style="font-size: 0; margin-top: 16px;">
+        <div style="display: inline-block; width: 250px; margin-right: 16px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px;">· Cloud-Managed</div>
+        <div style="display: inline-block; width: 250px; background-color: #4CAF50; color: white; padding: 8px 8px; border-radius: 6px; font-size: 18px; ">· External Antennas</div>
       </div>
     </div>
   </div>
@@ -33,7 +33,7 @@
 **Product Positioning:** Instant 5G Connectivity Starts Here
 
 **Features and Advantages:** 
-- **Plug and Play High-Speed 5G:** Up to 4.76 Gbps DL / 1.25 Gbps UL, LTE CAT 19 fallback
+- **Plug and Play High-Speed 5G:** Up to 4.67 Gbps DL / 1.25 Gbps UL, LTE CAT 19 fallback
 - **Always-on Connectivity:** 5G/wired backup, cellular failover, dual-SIM switching, optional eSIM
 - **Secure Network Connection:** Firewall policies, access control, built-in VPN, data encryption, enhanced Wi-Fi security
 - **Cloud-Managed:** InCloud Manager for zero-touch deployment, real-time monitoring, centralized management
@@ -45,13 +45,13 @@
 
 |Technical Item|Specification|
 | --- | --- |
-| Cellular | 5G SA/NSA + LTE Cat19; up to 4.76 Gbps DL / 1.25 Gbps UL (5G) |
+| Cellular | 5G SA/NSA + LTE Cat19; up to 4.67 Gbps DL / 1.25 Gbps UL (5G) |
 | Cloud Management | InCloud Manager |
 | VPN | IPsec, L2TP |
 | Network | IPv4/IPv6 |
 | Wi-Fi | Wi-Fi 6 (802.11ax), 2.4/5.8 GHz, 3600 Mbps |
 | Throughput / Users | Stateful firewall 2 Gbps; up to 220 users (128 Wi-Fi) |
-| SIM | 1 × eSIM + 2 × Nano-SIM (hot-swap) |
+| SIM | 2 × Nano-SIM (hot-swap) |
 | Ethernet | 2 × 2.5 GbE (WAN/LAN, dual-LAN) |
 | Antennas | 6 × external Sub-6 + 4 × internal Wi-Fi (NATM: 4 × external Sub-6) |
 | Power | 12 V / 2 A; ≤15 W |
@@ -61,27 +61,24 @@
 
 # <span style="color: green;">2. Product Dimensions</span>
 
-<div style="display: flex; align-items: end; flex-wrap: wrap; justify-content: space-between; row-gap: 16px;">
-  <div style="width: 32%; flex-shrink: 0;">
+<div style="font-size: 0;">
+  <div style="display: inline-block; width: 32%; vertical-align: bottom;">
     <img src="images/media_1_15.png" alt="Front View" style="width: 100%; max-height: 200px; object-fit: contain; display: block; margin: 0 auto;"/>
     <div style="width: 100%; text-align: center; font-size: 12px;">Front View</div>
-  </div>
-  <div style="width: 32%; flex-shrink: 0;">
+  </div><div style="display: inline-block; width: 32%; vertical-align: bottom;">
     <img src="images/media_1_16.png" alt="Interface" style="width: 100%; max-height: 200px; object-fit: contain; display: block; margin: 0 auto;"/>
     <div style="width: 100%; text-align: center; font-size: 12px;">Black View</div>
-  </div>
-  <div style="width: 32%; flex-shrink: 0;">
+  </div><div style="display: inline-block; width: 32%; vertical-align: bottom;">
     <img src="images/media_1_17.png" alt="Side View" style="width: 100%; max-height: 200px; object-fit: contain; display: block; margin: 0 auto;"/>
     <div style="width: 100%; text-align: center; font-size: 12px;">Side View</div>
   </div>
-
-  <div style="width: 100%;">
-    <div>Note:</div>
-    <div>1. All dimensions are in millimeters (mm), with inches (in) in parentheses.</div>
-    <div>2. Dimensions (L × W × H): 236 × 172.5 × 58.5 mm (9.29 × 6.79 × 2.3 in).</div>
-    <div>3. All dimensions are approximate, <span style="font-weight: bold;">for reference only</span>.</div>
-    <div>4. Dimensions shown <span style="font-weight: bold;">shall not be used for production</span>.</div>
-  </div>
+</div>
+<div style="margin-top: 16px;">
+  <div>Note:</div>
+  <div>1. All dimensions are in millimeters (mm), with inches (in) in parentheses.</div>
+  <div>2. Dimensions (L × W × H): 236 × 172.5 × 58.5 mm (9.29 × 6.79 × 2.3 in).</div>
+  <div>3. All dimensions are approximate, <span style="font-weight: bold;">for reference only</span>.</div>
+  <div>4. Dimensions shown <span style="font-weight: bold;">shall not be used for production</span>.</div>
 </div>
 
 <div style="page-break-after: always;"></div>
@@ -94,15 +91,15 @@
 | Stateful Firewall Throughput | 2 Gbps |
 | Recommended Users | 220 (128 Wi-Fi devices) |
 | <span style="color: green;">**Interfaces**</span> | |
-| Ethernet | 2 × 2.5 GbE RJ45, WAN/LAN switchable, dual-LAN |
+| Ethernet | 2 × 2.5 GbE RJ45, WAN/LAN switchable, supports 1 x WAN + 1 x LAN or 2 x LAN |
 | USB | 1 × Type-C 2.0, HOST and SLAVE modes |
-| SIM | 1 × eSIM; 2 × Nano-SIM, hot plug |
+| SIM | 2 × Nano-SIM, hot plug |
 | Reset | Reset button |
 | Power Switch | 1 × button |
 | LED | System, Cellular, Signal, WAN, LAN, Wi-Fi |
 | Antenna | 6 × external Sub-6 antenna; 4 × built-in Wi-Fi antenna (NATM: 4 × external Sub-6) |
 | <span style="color: green;">**Cellular**</span> | |
-| Data Rate | 5G SA/NSA: 4.76 Gbps DL / 1.25 Gbps UL; 4G CAT19: 1.6 Gbps DL / 200 Mbps UL |
+| Data Rate | 5G SA/NSA: 4.67 Gbps DL / 1.25 Gbps UL; 4G CAT19: 1.6 Gbps DL / 200 Mbps UL |
 | Antenna Freq. | 617–5925 MHz |
 | Antenna Gain | 617–894 MHz: 2 dBi; 1700–5000 MHz: 4.11 dBi |
 | <span style="color: green;">**Wi-Fi**</span> | |
@@ -174,7 +171,9 @@
 
 ## <span style="color: green;">Model Code</span>
 
-**Model code:** FWA02-\u003cWMNN\u003e\u003cWMNN\u003e: Type & Module
+**Model code:** FWA02-\<WMNN\>
+
+\<WMNN\>: Type & Module
 
 ## <span style="color: green;">Product Models</span>
 

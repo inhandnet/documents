@@ -786,6 +786,30 @@ def _same_doc_series(old_doc: str, new_doc: str) -> bool:
     return strip_ver(old_name) == strip_ver(new_name)
 
 
+def _same_product_datasheets(old_doc: str, new_doc: str) -> bool:
+    """判断两份路径是否同属同一语言、同一产品的 Datasheets 目录。"""
+    old_parts = [p for p in old_doc.replace("\\", "/").strip().lstrip("./").split("/") if p]
+    new_parts = [p for p in new_doc.replace("\\", "/").strip().lstrip("./").split("/") if p]
+    if len(old_parts) < 5 or len(new_parts) < 5:
+        return False
+    return (
+        old_parts[0].lower() == "docs"
+        and new_parts[0].lower() == "docs"
+        and old_parts[1].lower() == new_parts[1].lower()
+        and old_parts[2].lower() == new_parts[2].lower()
+        and old_parts[3].lower() == "datasheets"
+        and new_parts[3].lower() == "datasheets"
+    )
+
+
+def _repo_file_exists(rel_path: str) -> bool:
+    """检查相对仓库根路径的文件当前是否仍存在于磁盘。"""
+    p = rel_path.replace("\\", "/").strip().lstrip("./")
+    if not p:
+        return False
+    return (REPO_ROOT / p).is_file()
+
+
 def check_diff_and_circuit_breaker(
     new_headers: list, new_rows: list, existing: dict, force: bool = False, new_source_doc: str = ""
 ) -> str:
@@ -801,9 +825,12 @@ def check_diff_and_circuit_breaker(
 
     old_source = str(existing.get("source_doc") or "").strip()
     if not force and new_source_doc and old_source and not _same_doc_series(old_source, new_source_doc):
-        raise GuardError(
-            f"来源冲突拦截：线上已绑定 '{old_source}'，本次为不同子系列文档 '{new_source_doc}'，避免多规格书互相覆盖（确需切换请加 --force）"
-        )
+        if _same_product_datasheets(old_source, new_source_doc) and not _repo_file_exists(old_source):
+            log(f"来源文档已改名/替换（旧文件 '{old_source}' 已不在仓库中），自动切换绑定至 '{new_source_doc}'")
+        else:
+            raise GuardError(
+                f"来源冲突拦截：线上已绑定 '{old_source}'，本次为不同子系列文档 '{new_source_doc}'，避免多规格书互相覆盖（确需切换请加 --force）"
+            )
 
     old_norm = _norm_table_for_diff(existing.get("headers", []), existing.get("rows", []))
     new_norm = _norm_table_for_diff(new_headers, new_rows)

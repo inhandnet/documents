@@ -237,7 +237,7 @@ def _load_sec_gate_skip_set() -> set:
 
 def _should_skip_path(rel_path: str) -> bool:
     low = rel_path.replace("\\", "/").lower()
-    if "/special/" in low or "/images/" in low:
+    if any(seg in low for seg in ("/special/", "/images/", "/img/", "/imgs/")):
         return True
     return False
 

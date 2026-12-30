@@ -34,7 +34,7 @@
 - **High computing capability:** RK3588-based platform with multi-core CPU, high-performance GPU, and up to 6 TOPS NPU
 - **Scalable AI acceleration:** Supports Hailo-8 module expansion up to 26 TOPS
 - **Rich industrial interfaces:** 3×GE, serial, CAN, DI/DO, HDMI, USB3.0, audio I/O
-- **Secure and reliable:** Secure Boot, TPM2.0 (Optional), watchdog, dual-SIM failover
+- **Secure and reliable:** Secure Boot, TPM2.0, watchdog, dual-SIM failover
 - **Cloud-managed operations:** DeviceLive remote monitoring and edge app/container management
 
 ## <span style="color: green;">Core Technical Specifications</span>
@@ -49,7 +49,7 @@
 | Data Acquisition | Modbus RTU/TCP, EtherNet/IP, OPC UA, DNP3.0, BACnet, CNC |
 | Cellular Network | 5G NR / 4G Cat.6 (model-dependent) |
 | Network Features | Dual-SIM backup, multi-level link detection, auto-redial |
-| Security (TPM2.0 Optional) | Secure Boot, TPM2.0 |
+| Security | Secure Boot, TPM2.0 |
 | Cloud Management | DeviceLive, HTTP/HTTPS/SSH remote management |
 | Interfaces | 3×GE, 2×RS-232 + 2×RS-485, CAN, DI/DO, USB3.0, HDMI, MIC/SPK |
 | Power Input | 9~36V DC |
@@ -110,11 +110,11 @@
 | SIM Card Holders | 2×Nano-SIM |
 | LED Indicators | Power, Status, 4G, USER |
 | USB | 4×USB3.0 |
-| Expansion Interfaces | 1x M.2(Supports SATA3.0 SSD, supports 2242 size)<br/>1x M.2(Supports Hailo-8 M.2 module, up to 26TOPs computing power) |
+| Expansion Interfaces | 1× M.2 M-KEY (2242/2280, PCIe 3.0 x4, for NVMe SSD or Hailo-8 AI module, up to 26 TOPS)<br/>1× M.2 B-KEY (2242, PCIe 2.0 x1 by default, switchable to SATA 3.0, for SATA SSD)<br/><span style="display: block; margin-top: 8px; font-size: 11px; color: #888;">Note: The M-KEY slot does not support SATA SSDs; once a Hailo-8 module is installed, no NVMe SSD can be added. The B-KEY slot does not support cellular modules. SSDs are for data storage only; the device cannot boot from an SSD.</span> |
 | HDMI | 2×HDMI2.0 |
 | MIC | Supported |
 | SPK | Supported |
-| Wi-Fi | STA, 802.11ac/a/b/g/n, 2.4G/5G dual band, supports 2T2R (2×2 MIMO) |
+| Wi-Fi | Supports STA and AP modes (switchable), 802.11ac/a/b/g/n, 2.4G/5G dual band, supports 2T2R (2×2 MIMO) |
 | Bluetooth | BLE5.0 |
 | GPS | Supported (requires cellular module support) |
 | <span style="color: green;">**Power & Power Consumption**</span> |  |
@@ -125,7 +125,7 @@
 | Mounting Method | DIN-rail / wall mounting |
 | Protection Rating | IP40 |
 | Enclosure & Heat Dissipation | Metal enclosure, fanless design |
-| TPM (Optional) | TPM2.0 |
+| TPM | TPM2.0 |
 | <span style="color: green;">**Environment & Certifications**</span> |  |
 | Storage Temperature | -40 °C ~ 85 °C (-40 °F ~ 185 °F) |
 | Operating Temperature | -20 °C ~ 60 °C (-4 °F ~ 140 °F) |
@@ -139,6 +139,7 @@
 |--------------------------|------|
 | <span style="color: green;">**Operating System**</span> |  |
 | Operating System | Linux |
+| Docker | Supported |
 | <span style="color: green;">**Network Features**</span> |  |
 | Network Access | 5G NR / LTE Cat.6 (model-dependent), Ethernet |
 | <span style="color: green;">**Security**</span> |  |

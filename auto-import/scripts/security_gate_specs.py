@@ -62,13 +62,15 @@ MAX_CHUNK_CHARS = 100_000         # 单次送审 AI 的最大字符数（超长 
 AI_MAX_RETRIES = 2                # AI 失败后重试次数（共 3 次尝试）
 AI_TIMEOUT_SEC = 60               # AI 单次请求超时秒数
 
-# ===== 映翰通官方资产事实（全库 236 份规格书实测） =====
+# ===== 映翰通官方资产事实（全库实测） =====
 OFFICIAL_ROOT_DOMAINS = (
     "inhand.com.cn",
     "inhand.com",
     "inhandnetworks.com",
+    "inhandnetworks.eu",
     "inhandcloud.com",
     "inhandcloud.cn",
+    "inhandiot.com",
 )
 OFFICIAL_EMAIL_DOMAINS = (
     "inhand.com.cn",
@@ -97,13 +99,14 @@ _FATAL_HTML_RULES: list[tuple[str, re.Pattern[str]]] = [
 # 零宽/不可见混淆字符（不含文件首 BOM）
 _ZERO_WIDTH_RE = re.compile(r"[\u200b\u200c\u200d\u2060\ufeff]")
 
-# URL 与邮箱提取（全线限定长度防 ReDoS，包含 https?://、全角冒号/字母、协议相对 //）
-_URL_SCHEME_RE = re.compile(r"(?:https?|HTTPS?)\s*[:：]\s*//([^\s/\"'<>)\]]{1,255})", re.I)
+# URL 与邮箱提取（全线限定长度防 ReDoS，遇反引号/反斜杠/中文标点截断防误判，但保留西里尔/全角拉丁仿冒）
+_HOST_CHARS = r"[^\s/\"'<>)\],;`\\\u4e00-\u9fff\u3000-\u303f\uff01-\uff0c\uff0f\uff1a-\uff20\uff3b-\uff40\uff5b-\uff65]"
+_URL_SCHEME_RE = re.compile(rf"(?:https?|HTTPS?)\s*[:：]\s*//({_HOST_CHARS}{{1,255}})", re.I)
 _PROTO_REL_HTML_RE = re.compile(
-    r"(?:href|src)\s*=\s*['\"]?\s*//([^\s/\"'<>)\]]{1,253}\.[^\s/\"'<>)\]]{2,32})", re.I
+    rf"(?:href|src)\s*=\s*['\"]?\s*//({_HOST_CHARS}{{1,253}}\.{_HOST_CHARS}{{2,32}})", re.I
 )
 _PROTO_REL_MD_RE = re.compile(
-    r"\]\(\s*//([^\s/\"'<>)\]]{1,253}\.[^\s/\"'<>)\]]{2,32})", re.I
+    rf"\]\(\s*//({_HOST_CHARS}{{1,253}}\.{_HOST_CHARS}{{2,32}})", re.I
 )
 _EMAIL_RE = re.compile(r"(?<![a-zA-Z0-9._%+-])[a-zA-Z0-9._%+-]{1,64}@([a-zA-Z0-9.-]{1,253}\.[a-zA-Z]{2,24})")
 
@@ -111,7 +114,7 @@ SYSTEM_PROMPT = """你是企业官网产品规格书发布前的安全内容审�
 待审核的是映翰通（InHand Networks，工业物联网/路由器/边缘计算/工业交换机厂商）即将自动同步到中英文官网产品页的规格书 Markdown 变更（git diff 或正文）。
 
 【映翰通官方资产事实（请严格核对）】
-- 官方根域名仅限 5 个：inhand.com.cn、inhand.com、inhandnetworks.com、inhandcloud.com、inhandcloud.cn（及其合法子域）。
+- 官方根域名仅限 7 个：inhand.com.cn、inhand.com、inhandnetworks.com、inhandnetworks.eu、inhandcloud.com、inhandcloud.cn、inhandiot.com（及其合法子域）。
 - 官方邮箱仅限 @inhand.com.cn、@inhand.com、@inhandnetworks.com。
 - 官方中文电话仅限 400-888-5252、010-84170010。
 
@@ -289,8 +292,10 @@ def check_deterministic_content(
         if _ZERO_WIDTH_RE.search(raw_h):
             hard_rejects.append(f"URL 域名内夹带零宽隐身字符: {raw_h[:60]}")
             continue
+        norm_h = unicodedata.normalize("NFKC", raw_h)
+        if "." not in norm_h:
+            continue
         if has_non_ascii(raw_h) or raw_h.lower().startswith("xn--") or ".xn--" in raw_h.lower():
-            norm_h = unicodedata.normalize("NFKC", raw_h)
             hard_rejects.append(f"检测到非 ASCII/同形或全角仿冒域名: {raw_h} (归一化: {norm_h})")
             continue
         host_lower = raw_h.lower().strip(".")

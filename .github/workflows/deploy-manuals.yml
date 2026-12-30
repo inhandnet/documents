@@ -37,11 +37,19 @@ on:
         required: false
         default: ""
         type: string
+      skip_security_gate:
+        description: "跳过手册站内容安全守门审核（仅用于管理员确认误报或主动大改主题后手动放行）"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
+  actions: read
 
-# 同一分支排队执行，避免连推两次并发构建互抢资源或旧构建覆盖新版本
+# 同一分支排队执行，避免连推两次并发构建互抢资源或旧构建覆盖新版本；
+# 下方 Detect changed languages 会自动将增量起点对齐到「上一次成功部署的 push 提交」，
+# 即使连续合并多个 PR 导致中间排队任务被 GitHub 并发组取消，最后一次执行也会一次性补齐全部增量。
 concurrency:
   group: deploy-manuals-${{ github.ref }}
   cancel-in-progress: false
@@ -55,18 +63,24 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Detect changed languages
+      - name: Detect changed languages and incremental baseline
         id: changes
         env:
           EVENT_NAME: ${{ github.event_name }}
           BEFORE_SHA: ${{ github.event.before }}
           CURRENT_SHA: ${{ github.sha }}
           TARGET_FILES: ${{ inputs.target_files }}
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_API_URL: ${{ github.api_url }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
         run: |
           build_zh=false
           build_en=false
+          effective_before="$BEFORE_SHA"
 
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            effective_before=""
             if [ -n "$(echo "$TARGET_FILES" | tr -d '[:space:],')" ]; then
               echo "workflow_dispatch with target_files -> targeted PLM upload/validate only, skip site build & deploy"
             else
@@ -75,12 +89,85 @@ jobs:
               echo "workflow_dispatch -> build both zh & en"
             fi
           elif [ "$EVENT_NAME" = "push" ]; then
-            if [ -z "$BEFORE_SHA" ] || [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BEFORE_SHA^{commit}" 2>/dev/null; then
-              echo "No valid before SHA ($BEFORE_SHA) -> fallback to build both zh & en"
+            # 查询上一次真正 success 跑完的 push 提交作为真实增量起点，防止并发取消导致中间 PR 漏传/漏审
+            RESOLVED_BEFORE=$(python3 - <<'PYEOF'
+          import json, os, subprocess, sys, urllib.request
+
+          before = (os.environ.get("BEFORE_SHA") or "").strip()
+          current = (os.environ.get("CURRENT_SHA") or "").strip()
+          token = (os.environ.get("GH_TOKEN") or "").strip()
+          repo = (os.environ.get("GITHUB_REPOSITORY") or "").strip()
+          api_url = (os.environ.get("GITHUB_API_URL") or "https://api.github.com").rstrip("/")
+          cur_run_id = str(os.environ.get("GITHUB_RUN_ID") or "").strip()
+
+          def is_valid_commit(sha: str) -> bool:
+              if not sha or set(sha) == {"0"}:
+                  return False
+              return subprocess.run(["git", "cat-file", "-e", f"{sha}^{{commit}}"], capture_output=True).returncode == 0
+
+          def is_ancestor(older: str, newer: str) -> bool:
+              return subprocess.run(["git", "merge-base", "--is-ancestor", older, newer], capture_output=True).returncode == 0
+
+          def commit_distance(older: str, newer: str) -> int:
+              r = subprocess.run(["git", "rev-list", "--count", f"{older}..{newer}"], capture_output=True, text=True)
+              return int(r.stdout.strip()) if r.returncode == 0 and r.stdout.strip().isdigit() else 999999
+
+          fallback = before if is_valid_commit(before) else ""
+          if not (token and repo and is_valid_commit(current)):
+              print(fallback)
+              sys.exit(0)
+
+          try:
+              url = f"{api_url}/repos/{repo}/actions/workflows/deploy-manuals.yml/runs?branch=master&event=push&status=success&per_page=10"
+              req = urllib.request.Request(
+                  url,
+                  headers={
+                      "Authorization": f"Bearer {token}",
+                      "Accept": "application/vnd.github+json",
+                      "User-Agent": "deploy-manuals-baseline-resolver",
+                  },
+              )
+              with urllib.request.urlopen(req, timeout=15) as resp:
+                  runs = json.loads(resp.read().decode("utf-8")).get("workflow_runs", [])
+
+              chosen = ""
+              for run in runs:
+                  if str(run.get("id", "")) == cur_run_id:
+                      continue
+                  cand = (run.get("head_sha") or "").strip()
+                  if not cand or cand == current or not is_valid_commit(cand):
+                      continue
+                  if not is_ancestor(cand, current):
+                      continue
+                  dist = commit_distance(cand, current)
+                  if dist > 50:
+                      print(f"[baseline] last success {cand[:8]} is {dist} commits behind (>50 cap), keeping push before", file=sys.stderr)
+                      break
+                  # 仅当上次成功提交比当前 push before 更早（或相同）时才回拨
+                  if not fallback or is_ancestor(cand, fallback):
+                      chosen = cand
+                      if fallback and cand != fallback:
+                          skipped_cnt = commit_distance(cand, fallback)
+                          print(f"[baseline] rewound effective_before {fallback[:8]} -> {cand[:8]} (+{skipped_cnt} commits from cancelled/prior runs)", file=sys.stderr)
+                      else:
+                          print(f"[baseline] effective_before matches last successful push: {cand[:8]}", file=sys.stderr)
+                  break
+              print(chosen or fallback)
+          except Exception as exc:
+              print(f"[baseline] API lookup failed ({exc}), fallback to push before {fallback[:8]}", file=sys.stderr)
+              print(fallback)
+          PYEOF
+            )
+            if [ -n "$RESOLVED_BEFORE" ]; then
+              effective_before="$RESOLVED_BEFORE"
+            fi
+
+            if [ -z "$effective_before" ] || [ "$effective_before" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$effective_before^{commit}" 2>/dev/null; then
+              echo "No valid effective_before SHA ($effective_before) -> fallback to build both zh & en"
               build_zh=true
               build_en=true
             else
-              CHANGED=$(git -c core.quotepath=false diff --name-only "$BEFORE_SHA" "$CURRENT_SHA" || true)
+              CHANGED=$(git -c core.quotepath=false diff --name-only "$effective_before" "$CURRENT_SHA" || true)
               if [ -z "$CHANGED" ]; then
                 echo "Empty git diff -> fallback to build both zh & en"
                 build_zh=true
@@ -105,12 +192,14 @@ jobs:
               fi
             fi
           else
+            effective_before=""
             echo "Event $EVENT_NAME (e.g. pull_request) -> validation only, skip build/deploy"
           fi
 
           echo "build_zh=$build_zh" >> "$GITHUB_OUTPUT"
           echo "build_en=$build_en" >> "$GITHUB_OUTPUT"
-          echo "Detected build targets: build_zh=$build_zh, build_en=$build_en"
+          echo "effective_before=$effective_before" >> "$GITHUB_OUTPUT"
+          echo "Detected build targets: build_zh=$build_zh, build_en=$build_en, effective_before=${effective_before:-<empty>}"
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -124,6 +213,24 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt requests
 
+      # 0. Exit 2 content security gate (blocks before cloud upload / Playwright / rsync / PLM)
+      - name: Security gate (Exit 2 manuals audit)
+        id: security_gate
+        if: >-
+          (github.event_name == 'push' || github.event_name == 'pull_request') ||
+          (github.event_name == 'workflow_dispatch' && inputs.target_files == '' && inputs.skip_security_gate != true)
+        env:
+          LLM_API_URL: ${{ secrets.LLM_API_URL || 'https://llm-tg3jkhnwwk1q7xif.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/chat/completions' }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL || 'deepseek-v4.1-flash' }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_EVENT_BEFORE: ${{ steps.changes.outputs.effective_before }}
+          GITHUB_BASE_REF: ${{ github.base_ref }}
+          GITHUB_SHA: ${{ github.sha }}
+        run: |
+          set -o pipefail
+          python scripts/security_gate_manuals.py --report-json /tmp/security_gate_manuals_report.json 2>&1 | tee /tmp/security_gate_manuals.log
+
       # 1. Upload non-Markdown files to Cloud Storage
       - name: Upload docs files to Cloud Storage
         if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (inputs.upload_mode != 'skip' || inputs.target_files != ''))
@@ -132,7 +239,7 @@ jobs:
           PLM_API_ZHENG_ZH_TOKEN: ${{ secrets.PLM_API_ZHENG_ZH_TOKEN }}
           PLM_API_ZHENG_EN_URL: ${{ secrets.PLM_API_ZHENG_EN_URL }}
           PLM_API_ZHENG_EN_TOKEN: ${{ secrets.PLM_API_ZHENG_EN_TOKEN }}
-          GITHUB_EVENT_BEFORE: ${{ github.event.before }}
+          GITHUB_EVENT_BEFORE: ${{ steps.changes.outputs.effective_before }}
           UPLOAD_MODE: ${{ inputs.upload_mode }}
           TARGET_FILES: ${{ inputs.target_files }}
         run: |
@@ -369,7 +476,7 @@ jobs:
       # 6. Sync paths to resource center (validate)
       - name: Sync docs paths
         env:
-          GITHUB_EVENT_BEFORE: ${{ github.event.before }}
+          GITHUB_EVENT_BEFORE: ${{ steps.changes.outputs.effective_before }}
           PLM_API_ZHENG_ZH_URL: ${{ secrets.PLM_API_ZHENG_ZH_URL }}
           PLM_API_ZHENG_ZH_TOKEN: ${{ secrets.PLM_API_ZHENG_ZH_TOKEN }}
           PLM_API_ZHENG_EN_URL: ${{ secrets.PLM_API_ZHENG_EN_URL }}
@@ -397,7 +504,7 @@ jobs:
       - name: Forbid deleted docs
         if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.target_files == '')
         env:
-          GITHUB_EVENT_BEFORE: ${{ github.event.before }}
+          GITHUB_EVENT_BEFORE: ${{ steps.changes.outputs.effective_before }}
           PLM_API_ZHENG_ZH_URL: ${{ secrets.PLM_API_ZHENG_ZH_URL }}
           PLM_API_ZHENG_ZH_TOKEN: ${{ secrets.PLM_API_ZHENG_ZH_TOKEN }}
           PLM_API_ZHENG_EN_URL: ${{ secrets.PLM_API_ZHENG_EN_URL }}
@@ -450,6 +557,22 @@ jobs:
           done
           echo "All health checks passed."
 
+      - name: Notify administrator for security review (non-blocking)
+        if: ${{ success() && github.event_name != 'pull_request' && steps.security_gate.outputs.review_needed == 'true' }}
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT || '465' }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ISSUE_OWNERS_JSON: ${{ secrets.ISSUE_OWNERS_JSON || vars.ISSUE_OWNERS_JSON }}
+          NOTIFY_EMAILS: ${{ secrets.NOTIFY_EMAILS }}
+        run: |
+          python scripts/notify_workflow_failure.py \
+            --level warn \
+            --workflow "手册站构建与部署 (deploy-manuals)" \
+            --summary "手册站内容安全守门发现待抽查项（已放行部署）：${{ steps.security_gate.outputs.summary }}" \
+            --logs /tmp/security_gate_manuals.log
+
       - name: Notify administrator on deploy failure
         if: failure() && github.event_name != 'pull_request'
         env:
@@ -462,4 +585,5 @@ jobs:
         run: |
           python scripts/notify_workflow_failure.py \
             --workflow "手册站构建与部署 (deploy-manuals)" \
-            --summary "Deploy Manuals to Formal Server 存在失败步骤，请点击链接排查。"
+            --summary "Deploy Manuals to Formal Server 存在失败步骤（security_gate=${{ steps.security_gate.outcome }}），请点击链接排查。" \
+            --logs /tmp/security_gate_manuals.log

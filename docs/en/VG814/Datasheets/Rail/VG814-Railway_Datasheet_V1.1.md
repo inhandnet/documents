@@ -4,12 +4,12 @@
       <img src="images/logo.png" alt="logo" />
     </div>
     <div style="font-size: 28px; font-weight: bold; color:#000;text-align: center; margin-bottom: 60px;">
-      All-in-one, high-performance, railway  certificated 
+      All-in-one, high-performance, railway certified
     </div>
   </div>
   <div style="padding-left: 40px;">
     <div style="font-size: 40px; font-weight: bold; color:#000;margin-bottom: 30px;">
-       VG814 Series Cellular Vehice Gateway
+       VG814 Series Cellular Vehicle Gateway
     </div>
     <div style="text-align: center;">
       <div style="display: flex; flex-wrap: wrap; gap: 16px; ">
@@ -28,18 +28,19 @@
 
 # <span style="color: green;">1. Product Overview</span>
 
-**The InVehicle G814 is an ITxPT-ready cellular gateway designed for metro, light rail, and train deployments, delivering secure and reliable onboard broadband networking.**
+**The VG 814 is an ITxPT-ready cellular gateway designed for metro, light rail, and train deployments, delivering secure and reliable onboard broadband networking.**
 
 **Positioning:** Rugged all-in-one rail gateway with high-speed WAN, Wi-Fi, GNSS, and edge computing
 
 **Key Features:**
+
 - **Rail-ready hardware:** TNC RF and M12 connectors for vibration and harsh environments
 - **High-speed connectivity:** 5G/LTE-A, dual SIM, and link backup for uninterrupted service
 - **Global positioning:** Multi-constellation GNSS with ADR and up to 10 Hz update rate
 - **Open edge platform:** Supports C/C++, Python, Docker, and cloud SDK integration
 - **Fleet operation enablement:** Supports diagnostics collection and OTA lifecycle management
 
-## <span style="color: green;">Core Technical Specifications</span>
+## <span style="color: green;">1.1 Core Technical Specifications</span>
 
 |Technical Metric|Specification|
 |---|---|
@@ -89,7 +90,7 @@
 | Category / Parameter | Specification |
 |--------------------------|------|
 | <span style="color: green;">**Core Platform**</span> | |
-| CPU | ARM Cortex-A7 (quad-core) |
+| CPU | Quad-core ARM Cortex-A7 |
 | Frequency | 717 MHz |
 | RAM | 1 GB DDR3L |
 | Flash | 8 GB eMMC |
@@ -178,13 +179,13 @@
 
 # <span style="color: green;">5. Ordering Information</span>
 
-## <span style="color: green;">Model Rule</span>
+## <span style="color: green;">5.1 Model Rule</span>
 
 **Model code:** VG814-\<WMNN\>-W-G-R
 
 \<WMNN\>: Cellular Type & Module
 
-## <span style="color: green;">Product Models</span>
+## <span style="color: green;">5.2 Product Models</span>
 
 <table style="width:100%; table-layout:fixed;">
   <colgroup>
@@ -197,15 +198,51 @@
   <tr><td>VG814-NRQ3-W-G-R</td><td>5G Global</td><td>5G NSA n1/2/3/5/7/8/12/20/25/28/<br>38/40/41/48/66/71/77/78/79<br/>5G SA <br>n1/2/3/5/7/8/12/20/25/28<br>/38/40/41/48/66/71/77/78/79<br/>LTE-FDD B1/2/3/4/5/7/8/9/12(17)/13/14/18<br>/19/20/25/26/28/29/30/32/66/71<br>LTE-TDD B34/38/39/40/41/42/43/48<br>LAA B46<br> WCDMA B1/2/3/4/5/6/8/19</td></tr>
 </table>
 
-# <span style="color: green;">6. Contact Us</span>
+## <span style="color: green;">5.3 Package Contents</span>
 
-- **Website:** [InHand Networks](https://www.inhand.com)
-- **Copyright:** © InHand Networks. All rights reserved.
+**Standard Package**
 
-# <span style="color: green;">7. Terminal Definition</span>
+- VG814-R Vehicle Gateway × 1
+- VG814 Power Cable × 1
+
+**Optional Accessories**
+
+- 4G TNC Antenna × 2
+- 5G  TNC Antenna × 4
+- Wi-Fi  TNC Antenna × 2
+- GNSS TNC Antenna × 1
+- Ethernet Cable M12 X-coded to RJ45
+
+## <span style="color: green;">5.4 Accessory Ordering Codes</span>
+
+<table style="width:100%; table-layout:fixed;">
+  <colgroup>
+    <col style="width:30%;">
+    <col style="width:20%;">
+    <col style="width:50%;">
+  </colgroup>
+  <tr><th>Accessory</th><th>Order Code</th><th>Specifications</th></tr>
+  <tr><td>4G TNC Antenna</td><td>AANT090037</td><td>4G adhesive antenna,RP-TNC female Connector 2000 mm cable</td></tr>
+  <tr><td>5G TNC Antenna</td><td>AANT110004</td><td>5G  Mobility TNC Antenna RP-TNC female Connector 700-1000MHz;1400-6000MHz,length 235mm</td></tr>
+  <tr><td>Wi-Fi TNC Antenna</td><td>AANT060023</td><td>Wi-Fi adhesive antenna 2.4-2.5GHz 5-5.8GHz RP-TNC female Connector Cable length 2000mm</td></tr>
+  <tr><td>GNSS TNC Antenna</td><td>AANT040012</td><td>GNSS adhesive antenna  L1 1575.42MHZ & BD 1561.098MHz &GLONASS 1602MHz RP-TNC female Connector Cable length 2000mm</td></tr>
+  <tr><td>VG814 Power Cable</td><td>SCAB000339</td><td>Power Cable VG814 M12 A-coded female 4PIN cable length 2980mm</td></tr>
+  <tr><td>Ethernet Cable M12 X-coded to RJ45</td><td>AETH050002</td><td>M12 X-coded Male to RJ45 cable, 1000 mm</td></tr>
+  <tr><td>Ethernet Cable M12 X-coded to M12 X-coded</td><td>AETH050005</td><td>Ethernet Cable M12 X-coded Male to M12 X-coded Male, shielded network cable, with a length of 1.5 meters.</td></tr>
+  <tr><td>Ethernet Cable M12 X-coded to M12 D-coded</td><td>AETH050004</td><td>Ethernet Cable M12 X-coded Male to M12 D-coded Male, shielded network cable, with a length of 1.5 meters.</td></tr>
+</table>
+
+
+# <span style="color: green;">6. Terminal Definition</span>
 
 <div style="display: flex; align-items: end; flex-wrap: wrap; justify-content: space-between;row-gap: 16px;">
   <div style="width: 100%;">
     <img src="四图_Railway/端子定义图.png" alt="Front View" />
     <div style="width: 100%; text-align: center; font-size: 12px;"></div>
   </div>
+</div>
+
+# <span style="color: green;">7. Contact Us</span>
+
+- **Website:** [InHand Networks](https://www.inhand.com)
+- **Copyright:** © InHand Networks. All rights reserved.
